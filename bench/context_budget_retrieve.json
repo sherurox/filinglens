@@ -1,0 +1,10 @@
+{
+  "command": "python -m filinglens.agents.budget retrieve",
+  "finished_utc": "2026-11-28T23:06:35+00:00",
+  "questions": 182,
+  "depth": 200,
+  "candidates_min": 199,
+  "candidates_mean": 200.0,
+  "questions_below_depth": 1,
+  "hits": "data/interim/agents/budget_hits.jsonl"
+}

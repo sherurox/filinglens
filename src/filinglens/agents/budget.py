@@ -6,11 +6,13 @@ ret-dev questions (gold/retrieval/queries.dev.jsonl: 182 synthetic questions, 77
 graded automatically). Dev only: the budget is chosen here, then written into
 bench/m6_crew_rule.json before the crew's test run.
 
-    uv run --group agents python -m filinglens.agents.budget retrieve   # reranker sidecar up
-    uv run --group agents python -m filinglens.agents.budget recall
+    # the reranker sidecar (agents.rerank serve) must be up for retrieve
+    uv run --group api --group agents python -m filinglens.agents.budget retrieve
+    uv run --group api --group agents python -m filinglens.agents.budget recall
     set -a; source .env; set +a
-    uv run --group agents python -m filinglens.agents.budget answer --max-gemini-calls 320
-    uv run --group agents python -m filinglens.agents.budget report
+    uv run --group api --group agents python -m filinglens.agents.budget answer \
+        --max-gemini-calls 320
+    uv run --group api --group agents python -m filinglens.agents.budget report
 
 - retrieve: each question's dense top DEPTH (200) within its company, from the tools' store
   (Tools.ranked: int8 ONNX query encoder, exact per-company pgvector search), reranked by the

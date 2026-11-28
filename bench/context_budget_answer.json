@@ -1,0 +1,17 @@
+{
+  "command": "python -m filinglens.agents.budget answer --max-gemini-calls 320",
+  "finished_utc": "2026-11-28T23:40:39+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "prompt": "docs/labeling/context_qa_prompt.md",
+  "rpm": {
+    "2048": 15,
+    "4096": 15,
+    "8192": 15,
+    "16384": 9
+  },
+  "planned_calls": 320,
+  "calls": 320,
+  "stopped": null,
+  "pairs_done": 320,
+  "answers": "data/interim/agents/budget_answers.jsonl"
+}
