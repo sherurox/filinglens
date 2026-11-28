@@ -65,6 +65,8 @@ def test_server_and_client_round_trip():
         try:
             assert (await client.health())["device"] == "cpu"
             assert await client("q", ["a", "abc"]) == [1.0, 3.0]
+            many = ["x" * (i % 7 + 1) for i in range(120)]  # > MAX_TEXTS: needs three batches
+            assert await client("q", many) == [float(len(t)) for t in many]
             with pytest.raises(RerankError, match="HTTP 400"):
                 await client("q", [])
         finally:
@@ -75,3 +77,11 @@ def test_server_and_client_round_trip():
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_client_rejects_a_batch_the_server_would_refuse():
+    pytest.importorskip("httpx")
+    from filinglens.agents.rerank import HttpReranker
+
+    with pytest.raises(ValueError, match="batch"):
+        HttpReranker(batch=MAX_TEXTS + 1)

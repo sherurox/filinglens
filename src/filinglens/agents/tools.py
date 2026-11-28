@@ -43,6 +43,7 @@ from filinglens.api.logic import sec_filing_url
 
 DEPTH = 50  # FL-M3: rerank the dense top 50
 MAX_K = 20
+MAX_DEPTH = 200  # T9: the budget sweep's candidate depth
 MAX_PEERS = 20
 MAX_YEARS = 8
 MAX_QUERY_CHARS = 500
@@ -291,12 +292,26 @@ class Tools:
     async def search_filings(
         self, company: Any, query: Any, fiscal_years: Any = None, k: Any = 10, rerank: bool = True
     ) -> dict:
+        k = check_k(k, MAX_K)
+        res = await self.ranked(company, query, fiscal_years, rerank=rerank)
+        return res | {"hits": res["hits"][:k]}
+
+    async def ranked(
+        self,
+        company: Any,
+        query: Any,
+        fiscal_years: Any = None,
+        depth: int | None = None,
+        rerank: bool = True,
+    ) -> dict:
+        """Every candidate of the dense top `depth` (default: the tools' depth), reranked.
+        search_filings returns the first k; the T9 budget sweep uses all of them."""
         c = self.company(company)
         query = check_query(query)
         years = check_years(fiscal_years, required=False)
-        k = check_k(k, MAX_K)
+        depth = self.depth if depth is None else check_k(depth, MAX_DEPTH, "depth")
         vector = self.embedder.embed_queries([query])[0]
-        cands = self.db.search(c.cik, vector, years, self.depth)
+        cands = self.db.search(c.cik, vector, years, depth)
         order = list(range(len(cands)))
         scores: list[float | None] = [None] * len(cands)
         reranked = bool(rerank and self.reranker is not None and cands)
@@ -308,7 +323,7 @@ class Tools:
             order = [int(i) for i in rerank_order(ids, got)]
             scores = got
         hits = []
-        for rank, i in enumerate(order[:k], start=1):
+        for rank, i in enumerate(order, start=1):
             x = cands[i]
             hits.append(
                 {

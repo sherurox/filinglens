@@ -38,6 +38,7 @@ RERANK_HOST = "127.0.0.1"
 RERANK_PORT = 58090
 RERANK_URL = f"http://{RERANK_HOST}:{RERANK_PORT}"
 MAX_TEXTS = 64
+BATCH = 50  # FL-M3 reranked the dense top 50 in one batch
 MAX_QUESTION_CHARS = 2000
 MAX_BODY_BYTES = 4_000_000
 RULE = Path("bench/m6_rerank_rule.json")
@@ -133,13 +134,27 @@ class RerankError(RuntimeError):
 class HttpReranker:
     """`await reranker(question, texts)` -> list of scores, from the sidecar."""
 
-    def __init__(self, url: str = RERANK_URL, timeout_s: float = 60.0, client=None) -> None:
+    def __init__(
+        self, url: str = RERANK_URL, timeout_s: float = 60.0, client=None, batch: int = BATCH
+    ) -> None:
         import httpx
 
-        self.url, self.timeout_s = url.rstrip("/"), timeout_s
+        if not 1 <= batch <= MAX_TEXTS:
+            raise ValueError(f"batch must be between 1 and {MAX_TEXTS}")
+        self.url, self.timeout_s, self.batch = url.rstrip("/"), timeout_s, batch
         self._client = client or httpx.AsyncClient()
 
     async def __call__(self, question: str, texts: list[str]) -> list[float]:
+        """Scores for every text; more than `batch` texts go in consecutive requests (T9 reranks
+        a dense top 200). Cross-encoder scores are per pair, so batches concatenate."""
+        if len(texts) <= self.batch:
+            return await self._post(question, texts)
+        scores: list[float] = []
+        for i in range(0, len(texts), self.batch):
+            scores += await self._post(question, texts[i : i + self.batch])
+        return scores
+
+    async def _post(self, question: str, texts: list[str]) -> list[float]:
         import httpx
 
         try:

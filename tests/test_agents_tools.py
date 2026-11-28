@@ -162,6 +162,16 @@ def test_search_reranks_keeps_dense_rank_and_links_the_filing():
     assert first["filing_url"].startswith("https://www.sec.gov/Archives/edgar/data/27904/")
 
 
+def test_ranked_returns_every_candidate_at_the_asked_depth():
+    t, db = tools()
+    out = asyncio.run(t.ranked("DAL", "fuel prices", [2023], depth=200))
+    assert db.searches == [(27904, [2023], 200)]
+    assert len(out["hits"]) == out["candidates"] == 4  # more than search_filings' k=3 above
+    assert [h["rank"] for h in out["hits"]] == [1, 2, 3, 4]
+    with pytest.raises(ToolError, match="depth"):
+        asyncio.run(t.ranked("DAL", "fuel prices", depth=201))
+
+
 def test_search_without_reranker_keeps_dense_order():
     t, _ = tools(reranker=None)
     out = asyncio.run(t.search_filings("DAL", "fuel", None, k=2))
