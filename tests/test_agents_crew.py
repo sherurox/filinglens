@@ -222,3 +222,17 @@ def test_figure_lines_cover_restatements_growth_and_margin_changes():
     )
     assert "operating margin change from 2022 to 2023: +5.00 percentage points" in text
     assert cites["F1"] == {2022: "u2022"} and set(cites["F3"]) == {2022, 2023}
+
+
+def test_planner_schema_allows_only_bare_tickers():
+    import re
+
+    from filinglens.agents.crew import TICKER_PATTERN, plan_schema
+
+    schema = plan_schema()["properties"]
+    assert schema["companies"]["items"]["pattern"] == TICKER_PATTERN
+    assert schema["searches"]["items"]["properties"]["company"]["pattern"] == TICKER_PATTERN
+    for ok in ("DAL", "TEAM", "BRK.B", "BF-B"):
+        assert re.fullmatch(TICKER_PATTERN.strip("^$"), ok)
+    for bad in ("ATLASSIAN CORP (TEAM)", "team", "", "TOOLONGTK"):
+        assert not re.fullmatch(TICKER_PATTERN.strip("^$"), bad)

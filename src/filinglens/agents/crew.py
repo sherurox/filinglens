@@ -61,7 +61,11 @@ METRICS = (
     "operating_margin_change",
     "net_margin_change",
 )
-TICKER_IN_PARENS = re.compile(r"\(([A-Z][A-Z0-9.\-]{0,6})\)")
+TICKER = r"[A-Z][A-Z0-9.\-]{0,6}"
+TICKER_IN_PARENS = re.compile(rf"\(({TICKER})\)")
+# The planner may only emit a bare ticker: guided decoding enforces it (dev1: dev-008 wrote
+# "ATLASSIAN CORP (TEAM)"). validate_plan still checks the ticker exists.
+TICKER_PATTERN = f"^{TICKER}$"
 YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 CITATION = re.compile(r"\[(F?\d+)\]")
 
@@ -115,7 +119,11 @@ def plan_schema() -> dict:
     return {
         "type": "object",
         "properties": {
-            "companies": {"type": "array", "items": {"type": "string"}, "maxItems": 3},
+            "companies": {
+                "type": "array",
+                "items": {"type": "string", "pattern": TICKER_PATTERN},
+                "maxItems": 3,
+            },
             "fiscal_years": {"type": "array", "items": {"type": "integer"}, "maxItems": 6},
             "metrics": {"type": "array", "items": {"enum": list(METRICS)}, "maxItems": 8},
             "searches": {
@@ -124,7 +132,7 @@ def plan_schema() -> dict:
                 "items": {
                     "type": "object",
                     "properties": {
-                        "company": {"type": "string"},
+                        "company": {"type": "string", "pattern": TICKER_PATTERN},
                         "fiscal_year": {"type": "integer"},
                         "query": {"type": "string"},
                     },
@@ -141,7 +149,8 @@ def plan_schema() -> dict:
 PLANNER_SYSTEM = (
     "You plan how to answer an analyst question about US public companies' 10-K filings. Reply "
     "with JSON only.\n"
-    "- companies: the ticker of every company the question names (the symbol in parentheses).\n"
+    "- companies: the ticker of every company the question names: only the symbol in "
+    "parentheses, such as 'DAL', never the company name.\n"
     "- fiscal_years: every fiscal year the question needs, as four-digit years (a growth or "
     "change question needs both years). 'The fiscal year that ended in 2023' is 2023.\n"
     f"- metrics: the financial figures it asks for, from {list(METRICS)}.\n"
