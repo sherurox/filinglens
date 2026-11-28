@@ -40,14 +40,15 @@ from workflows.events import Event, StartEvent, StopEvent
 
 from filinglens.agents.context import build_context
 from filinglens.agents.numbers import Allowed, allowed_values, check_answer
-from filinglens.agents.tools import FIRST_YEAR, LAST_YEAR, ToolError
+from filinglens.agents.tools import FIRST_YEAR, LAST_YEAR, MAX_K, ToolError
 
 ROUTER_RESULTS = Path("bench/router_results.json")
 SCENARIO = "S1_gpu_on/main"
 ROLES = {"planner": "short_qa", "writer": "long_synthesis", "extract": "extraction"}
 MAX_ATTEMPTS = 2  # the first draft plus one revision
 MAX_SEARCHES = 4
-SEARCH_K = 8
+SEARCH_K = 8  # dev1/dev2; T9 chose budget 8192, which needs more hits (--search-k)
+MAX_SEARCH_K = MAX_K
 PLAN_MAX_TOKENS = 400
 WRITE_MAX_TOKENS = 700
 WORKFLOW_TIMEOUT_S = 900.0  # above two 100 s Gemini deadlines plus retrieval
@@ -409,6 +410,7 @@ class Crew:
     count: Callable
     user: str = "fl-m6"
     calls: dict = field(default_factory=dict)
+    search_k: int = SEARCH_K  # hits per search; the crew rule sets it with the budget
 
 
 class AnalystWorkflow(Workflow):
@@ -463,7 +465,7 @@ class AnalystWorkflow(Workflow):
         for s in plan["searches"]:
             try:
                 res = await tools.search_filings(
-                    s["company"], s["query"][:500], [s["fiscal_year"]], SEARCH_K
+                    s["company"], s["query"][:500], [s["fiscal_year"]], self.crew.search_k
                 )
                 hits += [h | {"ticker": res["company"]["ticker"]} for h in res["hits"]]
             except ToolError as error:
@@ -636,7 +638,9 @@ def summarize_run(rows: list[dict], gemini_used: int, gemini_cap: int | None) ->
     }
 
 
-def build_crew(budget: int, max_gemini_calls: int | None, user: str) -> tuple[Crew, CallCap]:
+def build_crew(
+    budget: int, max_gemini_calls: int | None, user: str, search_k: int = SEARCH_K
+) -> tuple[Crew, CallCap]:
     from filinglens.agents.context import student_counter
     from filinglens.agents.tools import local_tools
     from filinglens.serve.backends import GeminiBackend, OpenAICompatBackend
@@ -661,8 +665,38 @@ def build_crew(budget: int, max_gemini_calls: int | None, user: str) -> tuple[Cr
         count=student_counter(),
         user=user,
         calls={role: routes[cls] for role, cls in ROLES.items()},
+        search_k=search_k,
     )
     return crew, cap
+
+
+async def preflight(checks: dict[str, str], get=None) -> None:
+    """Stop before the first question if a local server is down (dev2: vLLM was down, so every
+    plan silently fell back). `checks` is {name: URL}; `get(url)` raises if unreachable."""
+    if get is None:
+        import httpx
+
+        async def get(url: str) -> None:
+            async with httpx.AsyncClient() as client:
+                (await client.get(url, timeout=10)).raise_for_status()
+
+    down = []
+    for name, url in checks.items():
+        try:
+            await get(url)
+        except Exception as error:  # any failure means the run would measure a broken setup
+            down.append(f"{name} ({url}): {type(error).__name__}")
+    if down:
+        raise SystemExit("not running, nothing sent: " + "; ".join(down))
+
+
+def local_checks(calls: dict) -> dict[str, str]:
+    checks = {"reranker": f"{RERANK_URL}/health"}
+    if "vllm" in calls.values():
+        checks["vllm"] = f"{VLLM_URL}/v1/models"
+    if "gguf" in calls.values():
+        checks["gguf"] = f"{GGUF_URL}/v1/models"
+    return checks
 
 
 async def run_split(args) -> dict:
@@ -678,7 +712,11 @@ async def run_split(args) -> dict:
         questions = [q for q in questions if q["qid"] in set(args.qid)]
     if args.limit:
         questions = questions[: args.limit]
-    crew, cap = build_crew(args.budget, args.max_gemini_calls, f"fl-m6-{args.split}-{args.tag}")
+    if not 1 <= args.search_k <= MAX_SEARCH_K:
+        raise SystemExit(f"--search-k must be from 1 to {MAX_SEARCH_K} (the tool's limit)")
+    user = f"fl-m6-{args.split}-{args.tag}"
+    crew, cap = build_crew(args.budget, args.max_gemini_calls, user, args.search_k)
+    await preflight(local_checks(crew.calls))
     rows = []
     for q in questions:
         result = await answer(crew, q["question"])
@@ -695,6 +733,7 @@ async def run_split(args) -> dict:
     return {
         "routes": crew.calls,
         "budget": args.budget,
+        "search_k": args.search_k,
         "answers": str(out),
         **summarize_run(rows, cap.used, args.max_gemini_calls),
     }
@@ -716,6 +755,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--tag", required=True)
     r.add_argument("--qid", nargs="*", default=None)
     r.add_argument("--limit", type=int, default=None)
+    r.add_argument("--search-k", type=int, default=SEARCH_K, help="hits per search_filings call")
     argv = sys.argv[1:] if argv is None else argv
     args = parser.parse_args(argv)
     started = datetime.now(UTC).isoformat(timespec="seconds")

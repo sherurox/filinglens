@@ -236,3 +236,25 @@ def test_planner_schema_allows_only_bare_tickers():
         assert re.fullmatch(TICKER_PATTERN.strip("^$"), ok)
     for bad in ("ATLASSIAN CORP (TEAM)", "team", "", "TOOLONGTK"):
         assert not re.fullmatch(TICKER_PATTERN.strip("^$"), bad)
+
+
+def test_preflight_stops_before_anything_is_sent_if_a_server_is_down():
+    from filinglens.agents.crew import local_checks, preflight
+
+    checks = local_checks({"planner": "vllm", "writer": "gemini"})
+    assert set(checks) == {"reranker", "vllm"}  # Gemini is remote: no local check
+    seen = []
+
+    async def get(url):
+        seen.append(url)
+        if "58000" in url:
+            raise ConnectionError("refused")
+
+    with pytest.raises(SystemExit, match=r"vllm .*ConnectionError"):
+        asyncio.run(preflight(checks, get))
+    assert len(seen) == 2  # every server checked, all failures reported at once
+
+    async def ok(url):
+        return None
+
+    asyncio.run(preflight(checks, ok))
