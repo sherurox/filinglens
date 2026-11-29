@@ -335,3 +335,21 @@ def test_httpx_transport_limits_the_whole_call():
             await transport.aclose()
 
     asyncio.run(run())
+
+
+def test_a_timeout_is_retried_only_when_the_caller_opts_in(tmp_path):
+    backend, transport, quota = gemini(
+        tmp_path, [TransportError("Timeout"), ok_gemini()], retries_on_timeout=1, deadline_s=None
+    )
+    reply = asyncio.run(backend.chat([{"role": "user", "content": "hi"}]))
+    assert reply.error is None and len(transport.calls) == 2 and quota.used() == 2
+    backend, transport, _ = gemini(
+        tmp_path, [TransportError("Timeout")], retries_on_timeout=1, deadline_s=None
+    )
+    reply = asyncio.run(backend.chat([{"role": "user", "content": "hi"}]))
+    assert reply.error == "transport: Timeout" and len(transport.calls) == 2
+    backend, transport, _ = gemini(
+        tmp_path, [TransportError("ConnectError")], retries_on_timeout=1, deadline_s=None
+    )
+    reply = asyncio.run(backend.chat([{"role": "user", "content": "hi"}]))
+    assert reply.error == "transport: ConnectError" and len(transport.calls) == 1

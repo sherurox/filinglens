@@ -341,6 +341,7 @@ class GeminiBackend:
         thinking_level: str = "minimal",
         retries_on_429: int = 1,
         retries_on_503: int = 1,
+        retries_on_timeout: int = 0,
         timeout_s: float = GEMINI_TIMEOUT_S,
         deadline_s: float | None = GEMINI_DEADLINE_S,
         rng: Callable[[], float] = random.random,
@@ -353,6 +354,7 @@ class GeminiBackend:
             raise ValueError("timeout_s must be > 0 and deadline_s >= MIN_ATTEMPT_S (or None)")
         self.model, self.thinking_level, self.retries = model, thinking_level, retries_on_429
         self.retries_503, self.timeout_s, self.deadline_s = retries_on_503, timeout_s, deadline_s
+        self.retries_timeout = retries_on_timeout  # 0 for the API (Cloud Run's 120 s limit)
         self.rng = rng
         self.quota = quota
         self.clock = clock or MonotonicClock()
@@ -384,7 +386,7 @@ class GeminiBackend:
     ) -> Reply:
         body = gemini_body(conv, schema, max_tokens, self.thinking_level)
         deadline = None if self.deadline_s is None else self.clock.now() + self.deadline_s
-        retried_429 = retried_503 = 0
+        retried_429 = retried_503 = retried_timeout = 0
         while True:
             await self.bucket.acquire()
             left = self._left(deadline)
@@ -399,6 +401,13 @@ class GeminiBackend:
                 timeout = min(self.timeout_s, left)
                 result = await self.transport.post(self.url, self._headers, body, timeout)
             except TransportError as error:
+                if (
+                    str(error) == "Timeout"
+                    and retried_timeout < self.retries_timeout
+                    and self._left(deadline) >= MIN_ATTEMPT_S
+                ):
+                    retried_timeout += 1  # offline batch callers (the crew) opt in
+                    continue
                 return self._failed(f"transport: {error}", self.clock.now() - started)
             latency = self.clock.now() - started
             wait = None

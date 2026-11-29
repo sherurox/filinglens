@@ -630,6 +630,9 @@ async def answer(crew: Crew, question: str) -> dict:
 
 GEMINI_MODEL = "gemini-3.1-flash-lite"  # FL-M5's hosted backend (AI Studio free tier)
 GEMINI_RPM, GEMINI_RPD = 15, 500  # its free-tier limits (AI Studio rate-limit page, 26 Nov)
+# T14: offline runs wait out busy spells (29 Nov dev runs: 7 of 20 writer calls hit 503 or a 60 s
+# timeout); the API keeps T3's one 503 retry and 100 s deadline (Cloud Run's 120 s limit)
+CREW_GEMINI = {"retries_on_503": 3, "retries_on_timeout": 1, "deadline_s": 180.0}
 VLLM_URL, VLLM_MODEL = "http://127.0.0.1:58000", "gptq-w4a16"
 GGUF_URL = "http://127.0.0.1:58081"
 RERANK_URL = "http://127.0.0.1:58090"
@@ -688,7 +691,7 @@ def build_crew(
     inner = {
         "vllm": OpenAICompatBackend("vllm", VLLM_URL, VLLM_MODEL),
         "gguf": OpenAICompatBackend("gguf", GGUF_URL, "gguf"),
-        "gemini": GeminiBackend.from_env(GEMINI_MODEL, GEMINI_RPM, GEMINI_RPD),
+        "gemini": GeminiBackend.from_env(GEMINI_MODEL, GEMINI_RPM, GEMINI_RPD, **CREW_GEMINI),
     }
     metered = {name: MeteredBackend(b, prices, [sink]) for name, b in inner.items()}
     cap = CallCap(metered["gemini"].chat, max_gemini_calls, "gemini")
