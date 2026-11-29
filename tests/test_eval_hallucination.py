@@ -8,6 +8,7 @@ import pytest
 
 from filinglens.agents.numbers import find_figures
 from filinglens.eval.hallucination import (
+    add_r1,
     before_one,
     classify,
     crew_texts,
@@ -252,3 +253,34 @@ def test_score_and_summarize_three_systems():
     assert s["after_last_draft"]["unsupported_share"] == 0.5  # $9 billion of 2 figures
     assert s["after_withheld"] == {"blocked": 1, "error": 0, "questions": 2}
     assert s["after_last_draft"]["answers_with_unsupported"] == 1
+
+
+def test_r1_judges_both_systems_with_one_rubric_call():
+    seen = []
+
+    def fake_r1(q, rec):
+        seen.append(rec)
+        return ("$58" in (rec.get("answer") or ""), [])
+
+    q = question()
+    before = {"status": "answered", "answer": "The excerpts don't give revenue [1].", "inputs": ""}
+    crew = crew_rec("answered", "Revenue was $58.05 billion [F1].", "", INPUTS, [])
+    row = add_r1({"answerable": True}, q, before, crew, check=fake_r1)
+    assert (row["before_r1"], row["after_r1"]) == (False, True)
+    assert seen[0] == {"status": "answered", "answer": before["answer"]}  # the crew's shape
+    assert add_r1({"answerable": True}, q, None, None, check=fake_r1)["before_r1"] is None
+
+    rows = [
+        {**score_question(q, ALLOWED, before, crew), "before_r1": False, "after_r1": True},
+        {**score_question(q | {"answerable": False}, ALLOWED, before, crew),
+         "before_r1": True, "after_r1": True},
+    ]  # fmt: skip
+    s = summarize(rows)
+    r = s["r1_asked_figures_stated"]
+    assert r["before"]["all"] == {"pass": 1, "of": 2, "ci95": r["before"]["all"]["ci95"]}
+    assert r["before"]["answerable"]["pass"] == 0 and r["before"]["answerable"]["of"] == 1
+    assert r["after"]["all"]["pass"] == 2
+    assert (
+        s["before"]["answers_with_figures"] == 0
+        and s["after_delivered"]["answers_with_figures"] == 2
+    )

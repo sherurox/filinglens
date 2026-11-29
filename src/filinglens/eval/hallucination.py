@@ -26,6 +26,11 @@ The two systems (T1 piece 2):
 - after: the FL-M6 crew's records on disk (data/interim/agents/answers_<split>_<tag>.jsonl); no new
   calls. Scored twice: the delivered text (status answered) and the last draft (blocked included).
 
+An answer with no figures has nothing to fail (dev: the FL-M5 path stated none), so each answer is
+also checked with the FL-M6 rubric's R1 (agents.score.r1, the rule D1 used): does it state every
+figure the question asks for, correctly? Figure shares say how often a stated number is wrong; R1
+says whether the asked numbers are there at all.
+
     uv run --group api --group agents python -m filinglens.eval.hallucination before \
         --split dev --tag dev --max-gemini-calls 12
     uv run --group api --group agents python -m filinglens.eval.hallucination report \
@@ -48,6 +53,7 @@ from typing import Any
 from filinglens.agents.figures import figure_matches
 from filinglens.agents.numbers import Allowed, Figure, allowed_values, check_answer, find_figures
 from filinglens.agents.questions import load_questions
+from filinglens.agents.score import r1, wilson
 from filinglens.agents.tools import ToolError, check_years
 from filinglens.api.logic import ANSWER_CONTEXT_CHUNKS, ANSWER_MAX_TOKENS, Hit, answer_messages
 
@@ -229,6 +235,25 @@ def score_question(q: dict, allowed: list[Allowed], before: dict | None, crew: d
     return row
 
 
+def add_r1(row: dict, q: dict, before: dict | None, crew: dict | None, check=r1) -> dict:
+    """R1 for both systems (None where the system has no record). The before record is given the
+    crew's shape (status, answer), so the same rubric code judges both."""
+    row["before_r1"] = (
+        check(q, {"status": before["status"], "answer": before["answer"]})[0] if before else None
+    )
+    row["after_r1"] = check(q, crew)[0] if crew else None
+    return row
+
+
+def r1_summary(rows: list[dict], key: str) -> dict:
+    out = {}
+    for name, part in (("all", rows), ("answerable", [r for r in rows if r["answerable"]])):
+        judged = [r[key] for r in part if r.get(key) is not None]
+        passed = sum(bool(x) for x in judged)
+        out[name] = {"pass": passed, "of": len(judged), "ci95": wilson(passed, len(judged))}
+    return out
+
+
 def share(part: int, whole: int) -> float | None:
     return round(part / whole, 4) if whole else None
 
@@ -249,11 +274,17 @@ def summarize(rows: list[dict]) -> dict:
             "failing_share": share(totals["failing"], totals["figures"]),
             "unsupported_share": share(totals["unsupported"], totals["figures"]),
             "in_excerpts_share": share(totals["in_excerpts"], totals["figures"]),
+            "answers_with_figures": sum(s["figures"] > 0 for s in scored),
             "answers_with_unsupported": sum(s["unsupported"] > 0 for s in scored),
         }
     statuses = Counter(r["after_status"] for r in rows)
     out["after_withheld"] = {"blocked": statuses["blocked"], "error": statuses["error"],
                              "questions": len(rows)}  # fmt: skip
+    if any("before_r1" in r for r in rows):
+        out["r1_asked_figures_stated"] = {
+            "before": r1_summary(rows, "before_r1"),
+            "after": r1_summary(rows, "after_r1"),
+        }
     return out
 
 
@@ -295,10 +326,11 @@ def cmd_report(args: argparse.Namespace) -> dict:
     if not before or not crew:
         raise SystemExit(f"no answers: before {len(before)}, after {len(crew)} ({crew_file})")
     tools = local_tools()
-    rows = [
-        score_question(q, yardstick(financials(tools, q)), before.get(q["qid"]), crew.get(q["qid"]))
-        for q in questions
-    ]
+    rows = []
+    for q in questions:
+        b, c = before.get(q["qid"]), crew.get(q["qid"])
+        row = score_question(q, yardstick(financials(tools, q)), b, c)
+        rows.append(add_r1(row, q, b, c))
     detail = OUT_DIR / f"halluc_rows_{args.split}.jsonl"
     detail.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     return {
