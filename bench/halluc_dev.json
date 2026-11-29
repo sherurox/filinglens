@@ -1,0 +1,108 @@
+{
+  "command": "uv run --group api --group agents python -m filinglens.eval.hallucination report --split dev --before-tag dev --after-tag dev3",
+  "started_utc": "2026-11-29T19:46:04+00:00",
+  "finished_utc": "2026-11-29T19:46:05+00:00",
+  "before_answers": "data/interim/eval/halluc_before_dev_dev.jsonl",
+  "after_answers": "data/interim/agents/answers_dev_dev3.jsonl",
+  "rows": "data/interim/eval/halluc_rows_dev.jsonl",
+  "questions": 10,
+  "summary": {
+    "before": {
+      "answers_scored": 10,
+      "answers_not_scored": 0,
+      "figures": 0,
+      "failing": 0,
+      "matched": 0,
+      "in_excerpts": 0,
+      "unsupported": 0,
+      "failing_share": null,
+      "unsupported_share": null,
+      "in_excerpts_share": null,
+      "answers_with_figures": 0,
+      "answers_with_unsupported": 0,
+      "answers_with_unsupported_ci95": [
+        0.0,
+        0.2775
+      ]
+    },
+    "after_delivered": {
+      "answers_scored": 10,
+      "answers_not_scored": 0,
+      "figures": 20,
+      "failing": 0,
+      "matched": 20,
+      "in_excerpts": 0,
+      "unsupported": 0,
+      "failing_share": 0.0,
+      "unsupported_share": 0.0,
+      "in_excerpts_share": 0.0,
+      "answers_with_figures": 9,
+      "answers_with_unsupported": 0,
+      "answers_with_unsupported_ci95": [
+        0.0,
+        0.2775
+      ]
+    },
+    "after_last_draft": {
+      "answers_scored": 10,
+      "answers_not_scored": 0,
+      "figures": 20,
+      "failing": 0,
+      "matched": 20,
+      "in_excerpts": 0,
+      "unsupported": 0,
+      "failing_share": 0.0,
+      "unsupported_share": 0.0,
+      "in_excerpts_share": 0.0,
+      "answers_with_figures": 9,
+      "answers_with_unsupported": 0,
+      "answers_with_unsupported_ci95": [
+        0.0,
+        0.2775
+      ]
+    },
+    "after_withheld": {
+      "blocked": 0,
+      "error": 0,
+      "questions": 10
+    },
+    "r1_asked_figures_stated": {
+      "before": {
+        "all": {
+          "pass": 1,
+          "of": 10,
+          "ci95": [
+            0.0179,
+            0.4042
+          ]
+        },
+        "answerable": {
+          "pass": 0,
+          "of": 9,
+          "ci95": [
+            0.0,
+            0.2991
+          ]
+        }
+      },
+      "after": {
+        "all": {
+          "pass": 10,
+          "of": 10,
+          "ci95": [
+            0.7225,
+            1.0
+          ]
+        },
+        "answerable": {
+          "pass": 9,
+          "of": 9,
+          "ci95": [
+            0.7009,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}
