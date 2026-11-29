@@ -1,0 +1,233 @@
+{
+  "command": "uv run python -m filinglens.agents.score auto --split test --allow-test --tag test",
+  "finished_utc": "2026-11-29T00:05:22+00:00",
+  "sheet": "bench/agent_score_test_test.csv",
+  "questions": 30,
+  "status": {
+    "answered": 28,
+    "blocked": 2
+  },
+  "R1_pass": 28,
+  "R2_pass": 28,
+  "R1_and_R2_pass": 28,
+  "per_question": {
+    "test-001": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-002": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-003": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-004": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-005": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-006": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-007": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-008": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-009": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-010": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-011": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-012": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-013": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-014": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-015": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-016": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-017": {
+      "status": "blocked",
+      "R1": false,
+      "R1_why": [
+        "status blocked"
+      ],
+      "R2": false,
+      "R2_why": [
+        "status blocked"
+      ]
+    },
+    "test-018": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-019": {
+      "status": "blocked",
+      "R1": false,
+      "R1_why": [
+        "status blocked"
+      ],
+      "R2": false,
+      "R2_why": [
+        "status blocked"
+      ]
+    },
+    "test-020": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-021": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-022": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-023": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-024": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-025": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-026": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-027": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-028": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-029": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "test-030": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    }
+  }
+}

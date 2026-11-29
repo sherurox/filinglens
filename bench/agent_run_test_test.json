@@ -1,0 +1,36 @@
+{
+  "command": "uv run --group api --group agents python -m filinglens.agents.crew run --split test --allow-test --budget 8192 --search-k 20 --max-gemini-calls 60 --tag test",
+  "started_utc": "2026-11-29T00:02:35+00:00",
+  "routes": {
+    "planner": "vllm",
+    "writer": "gemini",
+    "extract": "vllm"
+  },
+  "budget": 8192,
+  "search_k": 20,
+  "answers": "data/interim/agents/answers_test_test.jsonl",
+  "questions": 30,
+  "status": {
+    "answered": 28,
+    "blocked": 2
+  },
+  "plan_source": {
+    "model": 30
+  },
+  "plan_valid_rate": 1.0,
+  "attempts": {
+    "1": 26,
+    "2": 4
+  },
+  "gemini_calls": {
+    "used": 34,
+    "cap": 60
+  },
+  "seconds_per_question": {
+    "p50": 4.46,
+    "p95": 8.96
+  },
+  "context_tokens_mean": 7096.1,
+  "tool_errors": 0,
+  "finished_utc": "2026-11-29T00:05:21+00:00"
+}
