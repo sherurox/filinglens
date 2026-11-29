@@ -1,0 +1,10 @@
+slice,value,rows,companies,accuracy,macro_f1,categories_present,gap_vs_rest,gap_ci95,ci_includes_0,flagged,dev_gap,dev_flagged,confirmed
+sector,finance,9,5,0.6667,0.6286,7,-0.1817,"[-0.4369, 0.0914]",True,False,0.3323,True,False
+sector,manufacturing,9,7,0.7778,0.7333,5,-0.0601,"[-0.3209, 0.2698]",True,False,-0.0057,False,False
+sector,mining_energy,17,8,0.7647,0.7433,10,0.0161,"[-0.2451, 0.2488]",True,False,-0.003,False,False
+sector,retail,10,7,0.7,0.6458,8,-0.1676,"[-0.4481, 0.1578]",True,False,-0.331,True,False
+sector,services,9,6,1.0,1.0,7,0.2342,"[0.1489, 0.37]",False,True,-0.1986,False,False
+sector,transport_utilities,11,7,0.8182,0.7619,7,-0.0395,"[-0.3164, 0.2605]",True,False,-0.2643,False,False
+size,large,17,12,0.7059,0.6519,9,-0.1709,"[-0.3802, 0.0526]",True,False,0.0277,False,False
+size,mid,17,11,0.8824,0.875,8,0.1172,"[-0.1117, 0.3216]",True,False,-0.2608,True,False
+size,small,31,17,0.7742,0.8052,11,0.0401,"[-0.2025, 0.2131]",True,False,0.0524,False,False
