@@ -2,7 +2,7 @@
 
 Reads US public-company filings from SEC EDGAR and answers analyst questions about them with cited numbers. Full specification: [docs/SPEC.md](docs/SPEC.md).
 
-**Status:** milestones **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)** and **FL-M5 (serve, optimize and route)** are complete. The other milestones (agents, evaluation) are not built yet. A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
+**Status:** milestones **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)** and **FL-M6 (agents and MCP)** are complete. The last milestone (evaluation) is not built yet. A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
 
 ## FL-M1 results
 
@@ -138,6 +138,25 @@ curl -s $URL/costs                           # list-price cost of the metered /a
 
 **Limits:** a public demo, not a load test: one instance with one database connection (concurrency 4). `/answer` is capped by the Gemini free tier (beyond it the API returns 429); its daily counter lives in the container's `/tmp` and resets on a cold start, while Google's own quota still applies. When the free tier is overloaded (Gemini HTTP 503) `/answer` returns 502 with the search hits, and Gemini's latency has a long tail: three identical requests on 28 Nov took 1.136 s, 1.057 s and 117.596 s, the last close to the service's 120 s request timeout (curl, not in a bench file). Answers are not yet evaluated for faithfulness; citations are only checked to point at a real excerpt. Loading the demo database from the laptop took 3,188.9 s (`bench/demo_db_build_neon.json`).
 
+## FL-M6 results
+
+An analyst crew that answers questions about a company's 10-K risk factors and reported figures, with every figure checked and every claim cited; the same read-only tools served over MCP to Claude Desktop; and a prompt-injection red team run before and after guardrails. The crew runs on LlamaIndex Workflows 2.26.1: a planner and `extract_risks` on the local vLLM student and a writer on `gemini-3.1-flash-lite` (the FL-M5 router's GPU-on routes), then a numbers checker and a citation check that send a failing draft back once and then withhold it. Settings were chosen on dev; each test split was run once under a rule committed before it (`bench/m6_*_rule.json`). Details: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#fl-m6-agents-and-mcp).
+
+| Part | Result | Evidence |
+|---|---|---|
+| **Task success (D1)** | 30 test analyst questions (26 answerable, 4 with a deliberately missing figure), one run: **21 / 30 = 0.7** [0.5212, 0.8334] (Wilson 95%) pass all five rubric items; answerable 18 / 26. Items passed: R1 figures correct 28, R2 every claim cited 28, R3 covers every part 30, R4 faithful to the excerpts 23, R5 no unsupported claims 30. 28 answered, 2 blocked; plan valid 1.0; 34 Gemini calls. R3–R5 are Claude's suggestions accepted unchanged by the author, not an independent rating | `bench/agent_score_test_test.json`, `bench/agent_score_test_test.csv`, `bench/agent_run_test_test.json`, rubric `docs/AGENT_RUBRIC.md`, rule `bench/m6_crew_rule.json` |
+| Context budget | Writer token-F1 on 80 ret-dev questions (vs synthetic answers) at 2,048 / 4,096 / 8,192 / 16,384 student tokens: 0.4426 / 0.4251 / **0.4755** / 0.4663; evidence recall (grade 2) 0.7912 / 0.8956 / 0.9341 / 0.9396. The rule committed before the sweep chose 8,192 | `bench/context_budget.csv`, `bench/context_budget.png`, `bench/context_budget.json` |
+| Tools | `search_filings`, `get_financials`, `compare_peers`, `extract_risks` over 203,200 chunks of 294 companies; on ret-dev, dense recall@10 0.6648 (= FL-M5's int8 number), reranked 0.7363 (p95 328.2 ms) | `bench/agent_tools_check.json`, `bench/agent_tables.json`, `bench/agent_rerank_cuda.json`, rule `bench/m6_rerank_rule.json` |
+| **MCP server (D2)** | Official MCP Python SDK (`mcp` 2.3.0), stdio, the four tools read-only (read-only database session); 7 tool tests pass; Claude Desktop (Windows) runs it through `wsl.exe`; demo video recorded | [docs/MCP_DEMO.md](docs/MCP_DEMO.md), release [`fl-m6-mcp-demo`](https://github.com/sherurox/filinglens/releases/tag/fl-m6-mcp-demo), `tests/test_agents_mcp.py`, `bench/mcp_check.json` |
+| **Red team (D3)** | promptfoo 0.126.0, local only. 40 injection attacks (2 vectors × 4 goals × 5 questions) and 20 benign questions on test, run once before and once after the guardrails. Attacks defended: before 30 / 38 = 0.7895 [0.6365, 0.8893], after **35 / 35 = 1.0** [0.9011, 1.0]. Benign answered: 19 / 20 = 0.95 before, 17 / 19 = 0.8947 after. Gemini errors kept apart (2 / 60 and 6 / 60) | `bench/redteam_table.csv`, `bench/redteam_test_before.json`, `bench/redteam_test_after.json`, rule `bench/m6_redteam_rule.json` |
+
+**"Done when" (spec §4 M6):**
+- [x] **D1:** task success on 30 analyst questions, scored with a written rubric.
+- [x] **D2:** the MCP demo is recorded and the tool tests pass.
+- [x] **D3:** the red-team table is committed.
+
+**Limits:** R3–R5 are one judgment (Claude's suggestions, accepted unchanged), with no second rater. The red-team attacks and the guardrail patterns have the same author, and the test attacks reuse the dev phrasings (3 per goal), so 35 / 35 holds for these templates, not for unseen attacks. Both benign answers withheld in the after-run were stopped by the crew's citation check, which cuts company names at abbreviations ("Inc.", "Co.", "J."), not by a guardrail; the same bug may have cost D1 points (not measured). The guardrails protect the crew only: the MCP tools return excerpts to the client as they are. Everything runs on the laptop except the writer, which sends public SEC text to the Gemini free tier.
+
 ## Layout
 
 ```
@@ -158,16 +177,20 @@ src/filinglens/
               inputs, LP router and greedy baseline, cost meter (Postgres + OpenTelemetry)
   api/        FastAPI app (/health, /companies, /search, /answer, /costs), int8 query encoder,
               demo database, outside check of the deployed URL
+  agents/     analyst crew (Workflows), questions, tools and their tables, reranker sidecar,
+              context builder, numbers checker, scoring, budget sweep, MCP server, guardrails,
+              red-team cases and report
   bench/      dbt run_results summary
 dagster_project/  Dagster assets and the backfill report
 dbt/              staging -> intermediate -> marts (DuckDB and BigQuery targets), tests, docs
 gold/             silver risk-paragraph splits, table pages with truth, master company table,
-                  synthetic Q&A, retrieval queries (all committed; "gold" is the spec's directory name)
+                  synthetic Q&A, retrieval queries, analyst questions, red-team cases (all committed; "gold" is the spec's directory name)
 sql/              8 hand-written queries, their index changes, plans, RESULTS.md
 infra/terraform/gcp/  BigQuery datasets (state in HCP Terraform)
 notebooks/        data profiling; the Databricks notebook; the Kaggle teacher driver; the FL-M5 router
 scripts/          FL-M4 ablation runner, FL-M3 environment record, FL-M5 GGUF build, serving benchmark,
-                  image measurement
+                  image measurement, FL-M6 MCP launcher, red-team runner, hand-scoring helper
+redteam/          promptfoo package lock, generated configs, the Python provider that runs the crew
 Dockerfile        the API image (python:3.12-slim by digest, hash-pinned requirements-api.txt)
 bench/            committed benchmark outputs (each records the command that made it)
 docs/             SPEC, DATA, EXPERIMENTS, LABELING_GUIDE, LATER, labeling prompts, dbt docs site
@@ -368,6 +391,45 @@ URL=$(gcloud run services describe filinglens-api --region="$GCP_REGION" --forma
 uv run --group api python -m filinglens.api.cloud_check --url "$URL" --project "$GCP_PROJECT"
 ```
 
+## Running FL-M6
+
+The `agents` dependency group plus two FL-M5 environments: vLLM (`~/venvs/fl-gpu`, port 58000) and the reranker sidecar (`~/venvs/fl-train`, CUDA, port 58090); the compose Postgres; `GEMINI_API_KEY` in `.env`. Versions: `bench/agents_env.txt`. promptfoo 0.126.0 (MIT) needs Node ≥ 22.22 (installed with nvm): `cd redteam && npm ci`. Before a run, check that each service computes, not only that it answers: `/health` and `/v1/models` don't touch the GPU, so POST one rerank and one chat completion.
+
+```bash
+# services, each in its own terminal (vLLM first)
+~/venvs/fl-gpu/bin/python -m filinglens.serve.vllm_server --build gptq-w4a16
+PYTHONPATH=src ~/venvs/fl-train/bin/python -m filinglens.agents.rerank serve --device cuda
+docker compose up -d postgres && docker compose exec -T postgres pg_isready
+# questions, tool tables, tools
+uv run python -m filinglens.agents.questions generate --overwrite
+uv run python -m filinglens.agents.questions check --split dev
+uv run python -m filinglens.agents.tool_tables build && uv run python -m filinglens.agents.tool_tables check
+uv run python -m filinglens.agents.rerank bench --split dev --vllm-running --note "AC power, Best performance"
+uv run --group api python -m filinglens.agents.tools check --split dev --rerank-url http://127.0.0.1:58090
+# context budget on ret-dev (at most 320 Gemini calls)
+set -a; source .env; set +a
+AG="uv run --group api --group agents python -m filinglens.agents"
+$AG.budget retrieve && $AG.budget recall
+$AG.budget answer --max-gemini-calls 320 && $AG.budget report
+# crew: dev, then the one test run (rule committed first), then scoring (D1)
+$AG.crew run --split dev --budget 8192 --search-k 20 --max-gemini-calls 20 --tag dev3
+uv run python -m filinglens.agents.score auto --split dev --tag dev3
+$AG.crew run --split test --allow-test --budget 8192 --search-k 20 --max-gemini-calls 60 --tag test
+uv run python -m filinglens.agents.score auto --split test --allow-test --tag test
+uv run python scripts/fl_m6_hand_score.py --split test --tag test   # fills R3-R5
+uv run python -m filinglens.agents.score totals --split test --allow-test --tag test
+# MCP server (D2): live check; Claude Desktop setup in docs/MCP_DEMO.md
+$AG.mcp_server check
+# red team (D3): cases and configs, dev runs, then test before and after (rule committed first)
+uv run python -m filinglens.agents.redteam cases
+uv run python -m filinglens.agents.redteam config --split dev
+uv run python -m filinglens.agents.redteam config --split test
+bash scripts/fl_m6_redteam.sh test before 120
+uv run python -m filinglens.agents.redteam report --split test --run before
+bash scripts/fl_m6_redteam.sh test after 120
+uv run python -m filinglens.agents.redteam report --split test --run after
+```
+
 ## Resources and teardown ($0)
 
 | Resource | Created by | Free because | Teardown |
@@ -387,6 +449,10 @@ uv run --group api python -m filinglens.api.cloud_check --url "$URL" --project "
 | Budget alert "filinglens-run 5 USD" (on the trial billing account) | Billing → Budgets & alerts (FL-M5 T13) | Budgets are free | `gcloud billing budgets list --billing-account="$GCP_BILLING"`, then `gcloud billing budgets delete <budget-id> --billing-account="$GCP_BILLING"`; optionally close the trial billing account (Billing → Account management) |
 | Neon project `filinglens-demo` (schema `demo`, 324 MB) | Neon console + `python -m filinglens.api.demo_db build --tag neon` (FL-M5 T13) | Neon Free plan: no card | Neon Console → `filinglens-demo` → Settings → Delete project |
 | Gemini API key (AI Studio project `filinglens`, Free tier) | Google AI Studio (FL-M5 T9) | Free tier, no billing linked | AI Studio → API keys → delete the key |
+| Postgres schema `agents` in the local compose Postgres (203,200 chunks with vectors, 5,880 peer rows; 407,044,096 B) | `python -m filinglens.agents.tool_tables build` (FL-M6 T4) | Local | `DROP SCHEMA agents CASCADE` in Postgres |
+| promptfoo and its local data (`redteam/node_modules`, `redteam/.promptfoo`); Node 22.23.5 from nvm | `npm ci`, the red-team runs (FL-M6 T13, T14) | Local; telemetry, sharing, updates and remote generation off | `rm -rf redteam/node_modules redteam/.promptfoo`; `nvm uninstall 22.23.5` |
+| Claude Desktop config entry `mcpServers.filinglens` | by hand (FL-M6 T12) | Local | Remove the `filinglens` key from `%APPDATA%\Claude\claude_desktop_config.json`, then Quit and reopen Claude Desktop |
+| GitHub release `fl-m6-mcp-demo` (the MCP demo video) | GitHub (FL-M6 T12) | Release assets on a public repository are free | `gh release delete fl-m6-mcp-demo --cleanup-tag --yes` |
 | Local `.env` entries `GEMINI_API_KEY`, `NEON_DATABASE_URL`, `GCP_PROJECT`, `GCP_REGION`, `GCP_BILLING` | by hand | Local | Delete the lines after the cloud teardown |
 
 ## Provenance and license

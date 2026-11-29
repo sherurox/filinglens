@@ -68,3 +68,13 @@ Ideas that came up during the build but are not in docs/SPEC.md. They stay here 
 | 2026-11-27 | Keep the Gemini daily counter outside the container (it lives in `/tmp` and resets on a cold start) | Google's own free-tier quota still applies, and there is at most one instance | FL-M5 T13 |
 | 2026-11-27 | Test why the Neon load ran at ~67 KB/s (load from inside us-east1, or several COPY streams) | The demo database is loaded once (3,188.9 s); a round-trip-bound COPY fits the numbers but was not tested | FL-M5 T13 |
 | 2026-11-27 | Script the Cloud Run deploy (Cloud Build or Terraform) instead of the README's gcloud commands | Deployed once by hand on a trial project that ends about 25 Feb 2027 | FL-M5 T13 |
+| 2026-11-28 | Planner companies as an enum of the universe's tickers instead of a regex pattern | The pattern cut ATLASSIAN to ATLASSI on dev (dev-008) and the fallback plan recovered; test plans were all valid | FL-M6 T8, T9 |
+| 2026-11-29 | Sentence-level diff for "how did this risk change" questions (the near-copy fold may hide sentences added in the later year) | R4 failed on 4 of the 8 change questions on test; changing the context builder after the test run would need a new test set | FL-M6 T10 |
+| 2026-11-29 | Deduplicate repeated figure lines in the writer's context | Came up in the T10 review; not built before the test run | FL-M6 T10 |
+| 2026-11-29 | Fail the check when an answer's `[n]` points to no excerpt (dangling citation) | Came up in the T10 review; R2 checks that cited URLs were retrieved, not that every `[n]` resolves | FL-M6 T10 |
+| 2026-11-29 | A second rater for R3–R5 | R3–R5 are Claude's suggestions accepted unchanged by the author | FL-M6 T10 |
+| 2026-11-29 | Peer recommender: restrict to the same industry (SIC) before ranking | DAL's top three were UAL, UPS and Boeing (text and ratio similarity, FL-M3) | FL-M6 T12 |
+| 2026-11-29 | Abbreviation-aware sentence splitter in the citation check ("Inc.", "Co.", "Corp.", initials) | Withheld two benign red-team answers (test-015, test-017); both result sets are final | FL-M6 T14 |
+| 2026-11-29 | Crew preflight that checks Postgres and runs one real rerank and one real chat completion; a reranker `/health` that runs a tiny scoring step | Three unused test attempts: a crashed GPU looked healthy, and Postgres wasn't checked | FL-M6 T14 |
+| 2026-11-29 | Cap Gemini HTTP requests per run (retries included), not only writer calls | The quota file counted 106 and 112 requests where the cap counted 81 and 68 calls | FL-M6 T14 |
+| 2026-11-29 | Unseen attacks: phrasings by another author or generated, and injections through MCP tool results | The after-rate holds for the templates; the MCP tools return excerpts unscrubbed | FL-M6 T14 |
