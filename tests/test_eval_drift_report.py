@@ -119,3 +119,13 @@ def test_column_results_read_p_values_and_distances():
     assert drifted_share(metrics) == {"metric": "DriftedColumnsCount(drift_share=0.5)",
                                       "count": 2, "share": 0.4}  # fmt: skip
     assert column_results([{"metric_id": "ValueDrift(column=x)", "value": "n/a"}]) == []
+
+
+def test_column_results_turn_numpy_scores_into_plain_json_values():
+    import json
+
+    metrics = [{"metric_id": "ValueDrift(column=n_words,method=K-S p_value,threshold=0.05)",
+                "value": np.float64(0.01)}]  # fmt: skip
+    (out,) = column_results(metrics)
+    assert out["drifted"] is True and type(out["drifted"]) is bool
+    assert json.loads(json.dumps(out))["score"] == 0.01

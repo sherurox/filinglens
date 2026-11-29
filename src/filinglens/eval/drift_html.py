@@ -56,8 +56,8 @@ def column_results(metrics: list[dict]) -> list[dict]:
         method_name = method.group(1) if method else None
         p_value = method_name is not None and "p_value" in method_name
         drifted = None
-        if threshold is not None:
-            drifted = value < threshold if p_value else value >= threshold
+        if threshold is not None:  # bool(): Evidently's scores are numpy floats
+            drifted = bool(value < threshold) if p_value else bool(value >= threshold)
         out.append(
             {
                 "column": col.group(1),
@@ -126,7 +126,9 @@ def main(argv: list[str] | None = None) -> None:
         "raw_metrics": metrics,
     }
     OUT.write_text(json.dumps(record, indent=2, default=str) + "\n")
-    print(json.dumps({k: v for k, v in record.items() if k != "raw_metrics"}, indent=2))
+    print(
+        json.dumps({k: v for k, v in record.items() if k != "raw_metrics"}, indent=2, default=str)
+    )
 
 
 if __name__ == "__main__":
