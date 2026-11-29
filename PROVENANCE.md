@@ -263,3 +263,4 @@ Who wrote what. Updated with every commit.
 | `gold/redteam/cases.*.jsonl`, `redteam/promptfooconfig.*.yaml`, `redteam/package*.json`, `bench/redteam_cases.json`, `bench/redteam_config_*.json` | Generated (cases from templates; npm lock for promptfoo 0.126.0, MIT) | FL-M6 T13 | n/a |
 | `src/filinglens/agents/guardrails.py`, `tests/test_agents_guardrails.py`, `agents/crew.py` (guardrails switch), `redteam/provider.py`, `scripts/fl_m6_redteam.sh` | AI-assisted | FL-M6 T14 | deferred to final Q&A |
 | `src/filinglens/serve/backends.py` (opt-in timeout retry), `tests/test_serve_backends.py` (+1), `agents/crew.py` (crew Gemini retries) | AI-assisted | FL-M6 T14 | deferred to final Q&A |
+| `bench/m6_redteam_rule.json` | AI-assisted (decision rule, written before the test runs) | FL-M6 T14 | deferred to final Q&A |
