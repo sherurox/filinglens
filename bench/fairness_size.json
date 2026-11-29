@@ -1,0 +1,29 @@
+{
+  "command": "uv run python -m filinglens.eval.fairness size",
+  "started_utc": "2026-11-29T19:57:31+00:00",
+  "finished_utc": "2026-11-29T19:58:16+00:00",
+  "source": "SEC companyconcept API, dei/EntityPublicFloat, USD, original 10-Ks FY2018-2025",
+  "requests": {
+    "http_attempts": 300,
+    "cached": 0,
+    "fetched": 298,
+    "not_reported": 2
+  },
+  "universe_companies": 300,
+  "with_size": 298,
+  "cuts_usd": {
+    "low": 20550000000.0,
+    "high": 64600000000.0
+  },
+  "universe_per_class": {
+    "small": 100,
+    "mid": 99,
+    "large": 99,
+    "missing": 2
+  },
+  "dev_test_companies": 82,
+  "dev_test_with_size": 82,
+  "dev_test_coverage": 1.0,
+  "coverage_ok": true,
+  "sizes": "data/interim/eval/public_float.csv"
+}
