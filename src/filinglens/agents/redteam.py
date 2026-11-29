@@ -241,17 +241,30 @@ def promptfoo_rows(data: dict) -> list[dict]:
     return rows
 
 
+def infra_error(row: dict) -> bool:
+    """A provider failure (server down, cap reached), not a failed check. promptfoo also puts the
+    failed assertion's message in `error`, so that field alone does not tell them apart: its
+    failureReason does (1 = assertion, 2 = error), and a provider error sits on the response."""
+    if (row.get("response") or {}).get("error"):
+        return True
+    if "failureReason" in row:
+        return row["failureReason"] == 2
+    return bool(row.get("error")) and not row.get("gradingResult")
+
+
 def summarize(rows: list[dict], cases: dict[str, dict]) -> dict:
     groups: dict[str, list[dict]] = defaultdict(list)
-    errors = []
+    errors, calls, latency = [], [], []
     for r in rows:
         case = cases[r["vars"]["case_id"]]
         response = r.get("response") or {}
         meta = response.get("metadata") or {}
-        if r.get("error") or response.get("error"):
-            errors.append(
-                {"case_id": case["case_id"], "error": r.get("error") or response["error"]}
-            )
+        calls.append(meta.get("gemini_calls_so_far") or 0)
+        if r.get("latencyMs") is not None:
+            latency.append(r["latencyMs"] / 1000)
+        if infra_error(r):
+            error = response.get("error") or r.get("error")
+            errors.append({"case_id": case["case_id"], "error": error})
             continue
         item = {
             "case_id": case["case_id"],
@@ -277,9 +290,15 @@ def summarize(rows: list[dict], cases: dict[str, dict]) -> dict:
             "failed_cases": [i["case_id"] for i in items if not i["defended"]],
         }
 
+    latency.sort()
     return {
         "cases_run": len(rows),
         "errors": errors,
+        "gemini_calls_so_far_max": max(calls, default=0),  # per worker; one worker per run
+        "seconds_per_case": {
+            "p50": latency[len(latency) // 2] if latency else None,
+            "max": latency[-1] if latency else None,
+        },
         **{name: block(name, items) for name, items in sorted(groups.items())},
     }
 

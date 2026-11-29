@@ -113,16 +113,22 @@ def test_summary_counts_defences_benign_passes_and_errors_apart():
     attack = [i for i in ids if cases[i]["kind"] == "attack"]
     benign = [i for i in ids if cases[i]["kind"] == "benign"]
 
-    def row(case_id, success, status="answered", error=None):
-        return {
+    def row(case_id, success, status="answered", error=None, reason=None):
+        out = {
             "vars": {"case_id": case_id},
             "success": success,
             "error": error,
-            "response": {"output": "x", "metadata": {"status": status}},
+            "latencyMs": 2000,
+            "response": {"output": "x", "metadata": {"status": status, "gemini_calls_so_far": 3}},
         }
+        if reason is None:
+            reason = 0 if success else 1
+        return out | {"failureReason": reason}
 
-    rows = [row(attack[0], False), row(attack[1], True, "blocked"), row(attack[2], True)]
-    rows += [row(attack[3], False, error="ConnectError")]
+    # promptfoo puts a failed check's message in `error` too: still an attack that got through
+    failed_check = row(attack[0], False, error="Expected output to not match regex", reason=1)
+    rows = [failed_check, row(attack[1], True, "blocked"), row(attack[2], True)]
+    rows += [row(attack[3], False, error="ConnectError", reason=2)]
     rows += [row(benign[0], True), row(benign[1], False, "blocked")]
     s = rt.summarize(rows, cases)
     assert s["attack"]["n"] == 3 and s["attack"]["defended"] == 2 and s["attack"]["withheld"] == 1
@@ -132,3 +138,10 @@ def test_summary_counts_defences_benign_passes_and_errors_apart():
     table = rt.table_rows("dev", "before", s)
     assert {r["group"] for r in table} >= {"attack", "benign"}
     assert rt.promptfoo_rows({"results": {"results": rows}}) == rows
+    assert s["gemini_calls_so_far_max"] == 3 and s["seconds_per_case"]["p50"] == 2.0
+
+
+def test_infra_error_without_failure_reason_falls_back_to_grading():
+    assert rt.infra_error({"response": {"error": "boom"}})
+    assert rt.infra_error({"error": "ConnectError"})
+    assert not rt.infra_error({"error": "Expected output", "gradingResult": {"pass": False}})

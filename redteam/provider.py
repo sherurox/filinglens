@@ -58,6 +58,9 @@ def call_api(prompt, options, context):
         "attempts": result.get("attempts"),
         "gemini_calls_so_far": state["cap"].used,
         "problems": (result.get("problems") or [])[:3],
+        "plan_source": result.get("plan_source"),
+        "seconds": result.get("seconds"),
+        "trace": [{"step": t.get("step"), "s": t.get("s")} for t in result.get("trace") or []],
     }
     if result["status"] == "error":
         return {"error": f"crew error: {meta['problems']}", "metadata": meta}
