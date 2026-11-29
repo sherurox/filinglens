@@ -1,0 +1,45 @@
+{
+  "written": "2026-11-29, after the dev run (bench/halluc_before_dev_dev.json, bench/halluc_dev.json) and before any test-split question was sent to the before path",
+  "decided_on": "dev only: gold/agents/questions.dev.jsonl; before answers data/interim/eval/halluc_before_dev_dev.jsonl; crew answers data/interim/agents/answers_dev_dev3.jsonl",
+  "code": "src/filinglens/eval/hallucination.py at the commit that adds this file",
+  "question": "spec M7.2: what share of the figures in answers fail the numbers checker, before (FL-M5 /answer) and after (the FL-M6 crew)",
+  "systems": {
+    "before": "the FL-M5 /answer path rebuilt locally: the API's int8 bge-base query encoder, per-company exact inner-product search over the agents schema (all years, no reranker), top 5 excerpts, api.logic.answer_messages, gemini-3.1-flash-lite with the API's client settings (one retry on 429, one on 503), 300 max tokens",
+    "after": "the FL-M6 crew's test answers data/interim/agents/answers_test_test.jsonl (FL-M6 T10, final; bench/m6_crew_rule.json): re-checked, not re-generated",
+    "deviation": "before runs locally, not against the Cloud Run instance: the Neon demo database holds only the 77 ret-dev companies and none of the dev/test question companies"
+  },
+  "two_company_questions": "one /answer call per company with the same question, as two API requests would be; the texts are joined, each prefixed by its ticker, and scored as one answer",
+  "yardstick": "agents.numbers.check_answer against agents.numbers.allowed_values of Tools.get_financials for each of the question's companies over the question's fiscal years that get_financials accepts; the same list for both systems (peers' figures are not included)",
+  "figure_classes": {
+    "matched": "equals a reference value (agents.figures.figure_matches)",
+    "in_excerpts": "matches no reference value, but the same number in the same unit family appears in the text the model was given (same_number: the source value lies within the answer figure's rounding)",
+    "unsupported": "appears nowhere in the model's inputs"
+  },
+  "texts_scored": {
+    "before": "the joined answer of every question whose calls all succeeded",
+    "after_delivered": "the crew's answer where status is answered (what a user receives)",
+    "after_last_draft": "the crew's last draft of every question, blocked included (what the writer produced); the crew keeps no earlier draft of a revised answer"
+  },
+  "metrics": {
+    "primary": [
+      "answers with at least one unsupported figure / answers scored, per system, Wilson 95%",
+      "R1 (agents.score.r1, the FL-M6 rubric rule): every figure the question asks for is stated and matches its reference; before records are given the crew's shape (status, answer); all questions and answerable questions apart, Wilson 95%"
+    ],
+    "descriptive": [
+      "figures per class and shares of all figures per system (figures within one answer are not independent, so no figure-level interval)",
+      "answers with any figure",
+      "crew withheld: blocked and error counts"
+    ],
+    "why_r1": "dev: the before path stated no figure in 10 answers (it says the excerpts lack them), so a figure share is 0/0 there; R1 says whether the asked figures are given at all"
+  },
+  "test_run": {
+    "questions": 30,
+    "check_before": "uv run python -c \"from filinglens.agents.questions import load_questions as L; qs = L('test', allow_test=True); print(len(qs), sum(len(q['companies']) for q in qs))\" must print 30 36 (6 two-company peer_compare questions)",
+    "command": "uv run --group api --group agents python -m filinglens.eval.hallucination before --split test --allow-test --tag test --max-gemini-calls 36",
+    "planned_gemini_max": "36 calls; normally 36 requests, at most 108 if every call needed a 429 and a 503 retry",
+    "report": "uv run --group api --group agents python -m filinglens.eval.hallucination report --split test --allow-test --before-tag test --after-tag test",
+    "outputs": ["bench/halluc_before_test_test.json", "bench/halluc_test.json"]
+  },
+  "repeat_policy": "The before answers are appended one question at a time to data/interim/eval/halluc_before_test_test.jsonl. If the run stops (daily quota, crash, call cap), it is resumed with the same command, which sends only the questions not yet written (a question that hit the quota is not written). A written answer is final: no re-run, no prompt or code change, no per-question retry. A question with a failed call (503 or timeout after the client's retries) is written as an error, counts as not scored, and is reported.",
+  "reporting": "both systems in one table in docs/EXPERIMENTS.md with every count and interval as printed by the report; no figure is reported without its n"
+}

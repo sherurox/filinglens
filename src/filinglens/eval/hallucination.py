@@ -259,8 +259,9 @@ def share(part: int, whole: int) -> float | None:
 
 
 def summarize(rows: list[dict]) -> dict:
-    """Per system: answers scored, figures and their classes, shares of all figures, and answers
-    with at least one unsupported figure. Confidence intervals come with the T2 rule."""
+    """Per system: answers scored, figures and their classes, shares of all figures (descriptive),
+    and answers with at least one unsupported figure with a Wilson 95% interval (bench/
+    m7_halluc_rule.json). With R1 records, the R1 pass counts per system, all and answerable."""
     out = {}
     for system in SYSTEMS:
         scored = [r[system] for r in rows if r[system] is not None]
@@ -275,7 +276,9 @@ def summarize(rows: list[dict]) -> dict:
             "unsupported_share": share(totals["unsupported"], totals["figures"]),
             "in_excerpts_share": share(totals["in_excerpts"], totals["figures"]),
             "answers_with_figures": sum(s["figures"] > 0 for s in scored),
-            "answers_with_unsupported": sum(s["unsupported"] > 0 for s in scored),
+            "answers_with_unsupported": (bad := sum(s["unsupported"] > 0 for s in scored)),
+            # answers, not figures, are the unit: figures in one answer are not independent
+            "answers_with_unsupported_ci95": wilson(bad, len(scored)),
         }
     statuses = Counter(r["after_status"] for r in rows)
     out["after_withheld"] = {"blocked": statuses["blocked"], "error": statuses["error"],

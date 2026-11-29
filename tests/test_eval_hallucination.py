@@ -253,6 +253,8 @@ def test_score_and_summarize_three_systems():
     assert s["after_last_draft"]["unsupported_share"] == 0.5  # $9 billion of 2 figures
     assert s["after_withheld"] == {"blocked": 1, "error": 0, "questions": 2}
     assert s["after_last_draft"]["answers_with_unsupported"] == 1
+    assert s["after_last_draft"]["answers_with_unsupported_ci95"] == [0.0945, 0.9055]  # 1 of 2
+    assert s["after_delivered"]["answers_with_unsupported_ci95"] == [0.0, 0.7935]  # 0 of 1
 
 
 def test_r1_judges_both_systems_with_one_rubric_call():
