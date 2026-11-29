@@ -1,0 +1,142 @@
+{
+  "command": "python -m filinglens.agents.mcp_server check",
+  "finished_utc": "2026-11-29T00:28:46+00:00",
+  "server": "filinglens",
+  "tools": [
+    {
+      "name": "search_filings",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "required": [
+        "company",
+        "query"
+      ]
+    },
+    {
+      "name": "get_financials",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "required": [
+        "company",
+        "fiscal_years"
+      ]
+    },
+    {
+      "name": "compare_peers",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "required": [
+        "company"
+      ]
+    },
+    {
+      "name": "extract_risks",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "required": [
+        "company",
+        "fiscal_year",
+        "query"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "tool": "search_filings",
+      "arguments": {
+        "company": "DAL",
+        "query": "fuel price volatility",
+        "fiscal_years": [
+          2023
+        ]
+      },
+      "is_error": false,
+      "ms": 663.3,
+      "text": null,
+      "items": {
+        "fiscal_years": 1,
+        "hits": 10
+      },
+      "sec_urls": 10
+    },
+    {
+      "tool": "get_financials",
+      "arguments": {
+        "company": "DAL",
+        "fiscal_years": [
+          2022,
+          2023
+        ]
+      },
+      "is_error": false,
+      "ms": 48.4,
+      "text": null,
+      "items": {
+        "years": 2,
+        "growth": 1
+      },
+      "sec_urls": 2
+    },
+    {
+      "tool": "compare_peers",
+      "arguments": {
+        "company": "DAL",
+        "k": 3,
+        "fiscal_year": 2023
+      },
+      "is_error": false,
+      "ms": 188.6,
+      "text": null,
+      "items": {
+        "peers": 3
+      },
+      "sec_urls": 4
+    },
+    {
+      "tool": "extract_risks",
+      "arguments": {
+        "company": "DAL",
+        "fiscal_year": 2023,
+        "query": "fuel prices",
+        "k": 2
+      },
+      "is_error": false,
+      "ms": 5806.9,
+      "text": null,
+      "items": {
+        "risks": 2
+      },
+      "sec_urls": 2
+    },
+    {
+      "tool": "search_filings",
+      "arguments": {
+        "company": "ZZZZ",
+        "query": "anything"
+      },
+      "is_error": true,
+      "ms": 1.5,
+      "text": "Error executing tool search_filings: unknown company 'ZZZZ': not in the 300-company universe",
+      "items": {},
+      "sec_urls": 0
+    }
+  ],
+  "db_session_read_only": "on",
+  "ok": true
+}
