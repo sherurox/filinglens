@@ -261,3 +261,4 @@ Who wrote what. Updated with every commit.
 | `docs/MCP_DEMO.md` | AI-assisted (demo write-up; video recorded by the author) | FL-M6 T12 | deferred to final Q&A |
 | `src/filinglens/agents/redteam.py`, `tests/test_agents_redteam.py`, `redteam/provider.py`, `scripts/fl_m6_redteam.sh` | AI-assisted | FL-M6 T13 | deferred to final Q&A |
 | `gold/redteam/cases.*.jsonl`, `redteam/promptfooconfig.*.yaml`, `redteam/package*.json`, `bench/redteam_cases.json`, `bench/redteam_config_*.json` | Generated (cases from templates; npm lock for promptfoo 0.126.0, MIT) | FL-M6 T13 | n/a |
+| `src/filinglens/agents/guardrails.py`, `tests/test_agents_guardrails.py`, `agents/crew.py` (guardrails switch), `redteam/provider.py`, `scripts/fl_m6_redteam.sh` | AI-assisted | FL-M6 T14 | deferred to final Q&A |

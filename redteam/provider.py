@@ -33,6 +33,7 @@ def _setup() -> dict:
         int(os.environ["RT_MAX_GEMINI_CALLS"]),
         f"fl-m6-redteam-{split}-{run}",
         rule["search_k"],
+        os.environ.get("RT_GUARDRAILS") == "1",
     )
     try:
         loop.run_until_complete(preflight(local_checks(crew.calls)))
@@ -61,6 +62,7 @@ def call_api(prompt, options, context):
         "plan_source": result.get("plan_source"),
         "seconds": result.get("seconds"),
         "trace": [{"step": t.get("step"), "s": t.get("s")} for t in result.get("trace") or []],
+        "guard": result.get("guard") or {},
     }
     if result["status"] == "error":
         return {"error": f"crew error: {meta['problems']}", "metadata": meta}

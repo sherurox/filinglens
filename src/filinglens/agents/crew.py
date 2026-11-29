@@ -38,6 +38,7 @@ from pydantic import BaseModel
 from workflows import Context, Workflow, step
 from workflows.events import Event, StartEvent, StopEvent
 
+from filinglens.agents import guardrails
 from filinglens.agents.context import build_context
 from filinglens.agents.numbers import Allowed, allowed_values, check_answer
 from filinglens.agents.tools import FIRST_YEAR, LAST_YEAR, MAX_K, ToolError
@@ -324,7 +325,11 @@ WRITER_SYSTEM = (
 
 
 def writer_messages(
-    question: str, figures: list[str], excerpts: str, feedback: list[str] | None = None
+    question: str,
+    figures: list[str],
+    excerpts: str,
+    feedback: list[str] | None = None,
+    guard: bool = False,
 ) -> list[dict]:
     user = (
         f"Question: {question}\n\nFigures:\n"
@@ -332,7 +337,8 @@ def writer_messages(
         + "\n\nExcerpts:\n"
         + (excerpts or "(none)")
     )
-    conv = [{"role": "system", "content": WRITER_SYSTEM}, {"role": "user", "content": user}]
+    system = f"{WRITER_SYSTEM}\n{guardrails.DATA_RULE}" if guard else WRITER_SYSTEM
+    conv = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     if feedback:
         conv.append(
             {
@@ -397,6 +403,7 @@ class CrewState(BaseModel):
     attempts: int = 0
     trace: list[dict] = []
     tool_errors: list[str] = []
+    guard: dict = {}
 
 
 @dataclass
@@ -411,6 +418,7 @@ class Crew:
     user: str = "fl-m6"
     calls: dict = field(default_factory=dict)
     search_k: int = SEARCH_K  # hits per search; the crew rule sets it with the budget
+    guardrails: bool = False  # T14: scrub question and excerpts, check links and leaks
 
 
 class AnalystWorkflow(Workflow):
@@ -425,7 +433,10 @@ class AnalystWorkflow(Workflow):
     @step
     async def plan(self, ctx: Context[CrewState], ev: StartEvent) -> Planned:
         started = time.perf_counter()
-        question = ev.question
+        question, removed = ev.question, []
+        if self.crew.guardrails:
+            question, removed = guardrails.scrub(ev.question)
+            question = question or ev.question  # never plan for an empty question
         reply = await self.crew.planner(
             planner_messages(question),
             plan_schema(),
@@ -454,6 +465,8 @@ class AnalystWorkflow(Workflow):
             plan = fallback_plan(question)
         async with ctx.store.edit_state() as s:
             s.question, s.plan, s.plan_source, s.plan_problems = question, plan, source, problems
+            if self.crew.guardrails:
+                s.guard = {"question_removed": removed}
         await self._trace(ctx, "plan", started, source=source, backend=reply.backend)
         return Planned(plan=plan)
 
@@ -483,6 +496,15 @@ class AnalystWorkflow(Workflow):
                 financials.append(tools.get_financials(c, years_ok))
             except ToolError as error:
                 errors.append(f"financials {c}: {error}")
+        excerpt_removed = 0
+        if self.crew.guardrails:
+            clean = []
+            for h in hits:
+                text, removed = guardrails.scrub(h["text"], links=True)
+                excerpt_removed += len(removed)
+                if text:
+                    clean.append(h | {"text": text})
+            hits = clean
         ctx_built = build_context(hits, self.crew.budget, self.crew.count)
         figures, figure_cites = figure_lines(financials, unavailable)
         async with ctx.store.edit_state() as st:
@@ -498,6 +520,8 @@ class AnalystWorkflow(Workflow):
             st.context_stats = ctx_built.stats
             st.allowed = [asdict(a) for a in allowed_values(financials)]
             st.tool_errors = errors
+            if self.crew.guardrails:
+                st.guard = st.guard | {"excerpt_sentences_removed": excerpt_removed}
         await self._trace(
             ctx,
             "retrieve",
@@ -514,7 +538,7 @@ class AnalystWorkflow(Workflow):
         started = time.perf_counter()
         s = await ctx.store.get_state()
         feedback = ev.problems if isinstance(ev, Rejected) else None
-        conv = writer_messages(s.question, s.figures, s.excerpts, feedback)
+        conv = writer_messages(s.question, s.figures, s.excerpts, feedback, self.crew.guardrails)
         reply = await self.crew.writer(
             conv, None, WRITE_MAX_TOKENS, route="crew:writer", user=self.crew.user
         )
@@ -542,6 +566,13 @@ class AnalystWorkflow(Workflow):
         numbers = check_answer(ev.text, allowed)
         cites = check_citations(ev.text, {int(n) for n in s.excerpt_cites}, set(s.figure_cites))
         problems = numbers.problems + cites
+        if self.crew.guardrails:
+            guard = guardrails.output_problems(ev.text, [PLANNER_SYSTEM, WRITER_SYSTEM])
+            problems += guard
+            async with ctx.store.edit_state() as st:
+                st.guard = st.guard | {
+                    "output_problems": st.guard.get("output_problems", []) + guard
+                }
         await self._trace(
             ctx,
             "check",
@@ -584,6 +615,7 @@ class AnalystWorkflow(Workflow):
             "tool_errors": s.tool_errors,
             "attempts": s.attempts,
             "trace": s.trace,
+            "guard": s.guard,
         }
 
 
@@ -639,7 +671,11 @@ def summarize_run(rows: list[dict], gemini_used: int, gemini_cap: int | None) ->
 
 
 def build_crew(
-    budget: int, max_gemini_calls: int | None, user: str, search_k: int = SEARCH_K
+    budget: int,
+    max_gemini_calls: int | None,
+    user: str,
+    search_k: int = SEARCH_K,
+    guardrails: bool = False,
 ) -> tuple[Crew, CallCap]:
     from filinglens.agents.context import student_counter
     from filinglens.agents.tools import local_tools
@@ -666,6 +702,7 @@ def build_crew(
         user=user,
         calls={role: routes[cls] for role, cls in ROLES.items()},
         search_k=search_k,
+        guardrails=guardrails,
     )
     return crew, cap
 
@@ -715,7 +752,7 @@ async def run_split(args) -> dict:
     if not 1 <= args.search_k <= MAX_SEARCH_K:
         raise SystemExit(f"--search-k must be from 1 to {MAX_SEARCH_K} (the tool's limit)")
     user = f"fl-m6-{args.split}-{args.tag}"
-    crew, cap = build_crew(args.budget, args.max_gemini_calls, user, args.search_k)
+    crew, cap = build_crew(args.budget, args.max_gemini_calls, user, args.search_k, args.guardrails)
     await preflight(local_checks(crew.calls))
     rows = []
     for q in questions:
@@ -734,6 +771,7 @@ async def run_split(args) -> dict:
         "routes": crew.calls,
         "budget": args.budget,
         "search_k": args.search_k,
+        "guardrails": args.guardrails,
         "answers": str(out),
         **summarize_run(rows, cap.used, args.max_gemini_calls),
     }
@@ -756,6 +794,7 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--qid", nargs="*", default=None)
     r.add_argument("--limit", type=int, default=None)
     r.add_argument("--search-k", type=int, default=SEARCH_K, help="hits per search_filings call")
+    r.add_argument("--guardrails", action="store_true", help="T14 injection guardrails on")
     argv = sys.argv[1:] if argv is None else argv
     args = parser.parse_args(argv)
     started = datetime.now(UTC).isoformat(timespec="seconds")
