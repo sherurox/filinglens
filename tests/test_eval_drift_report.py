@@ -12,6 +12,7 @@ from filinglens.eval.drift_report import (
     confidence_by_category,
     holm,
     sign_flip_p,
+    year_profile,
 )
 
 
@@ -129,3 +130,21 @@ def test_column_results_turn_numpy_scores_into_plain_json_values():
     (out,) = column_results(metrics)
     assert out["drifted"] is True and type(out["drifted"]) is bool
     assert json.loads(json.dumps(out))["score"] == 0.01
+
+
+def test_year_profile_describes_each_year():
+    import pandas as pd
+
+    frame = pd.DataFrame(
+        {"period_year": [2019, 2019, 2025, 2025], "n_words": [40, 60, 100, 120],
+         "digit_word_share": [0.0, 0.1, 0.2, 0.2], "chosen_confidence": [0.9, None, 0.8, 0.6],
+         "category": ["a", "invalid", "a", "b"], "theme_pandemic": [0, 0, 1, 0]}
+    )  # fmt: skip
+    p = year_profile(frame)
+    assert p["2019"]["n_words_mean"] == 50.0 and p["2025"]["n_words_median"] == 110.0
+    assert p["2019"]["chosen_confidence_mean"] == 0.9 and p["2019"]["invalid"] == 1
+    assert p["2025"]["chosen_confidence_mean"] == 0.7
+    assert (
+        p["2019"]["theme_share"] == {"pandemic": 0.0}
+        and p["2025"]["theme_share"]["pandemic"] == 0.5
+    )

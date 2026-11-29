@@ -170,6 +170,30 @@ def confidence_by_category(rows: Sequence[dict], n_boot: int = N_BOOT, seed: int
     return out
 
 
+def year_profile(frame) -> dict:
+    """Descriptive per-year numbers for the write-up (direction of each column's change): mean
+    and median words, mean digit-word share, mean chosen-category confidence, invalid answers,
+    and the share of paragraphs that mention each theme. Not a test."""
+    out = {}
+    for y in YEARS:
+        part = frame[frame["period_year"] == y]
+        conf = part["chosen_confidence"].dropna()
+        themes = sorted(c for c in part.columns if c.startswith("theme_"))
+        out[str(y)] = {
+            "rows": int(len(part)),
+            "n_words_mean": round(float(part["n_words"].mean()), 2),
+            "n_words_median": float(part["n_words"].median()),
+            "digit_word_share_mean": round(float(part["digit_word_share"].mean()), 4),
+            "chosen_confidence_mean": round(float(conf.mean()), 4),
+            "chosen_confidence_median": round(float(conf.median()), 4),
+            "invalid": int((part["category"] == "invalid").sum()),
+            "theme_share": {
+                t.removeprefix("theme_"): round(float(part[t].mean()), 4) for t in themes
+            },  # fmt: skip
+        }
+    return out
+
+
 def main(argv: list[str] | None = None) -> None:
     import pandas as pd
 
@@ -194,6 +218,7 @@ def main(argv: list[str] | None = None) -> None:
         "categories": lines,
         "drifted": [x["category"] for x in lines if x["drifted"]],
         "confidence_by_category": confidence_by_category(rows),
+        "year_profile": year_profile(frame),
         "evidently": "bench/drift_evidently.json and bench/drift_report.html (eval/drift_html.py)",
         "finished_utc": datetime.now(UTC).isoformat(timespec="seconds"),
     }
