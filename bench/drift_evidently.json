@@ -1,0 +1,340 @@
+{
+  "command": "PYTHONPATH=src ~/venvs/fl-evidently/bin/python -m filinglens.eval.drift_html",
+  "started_utc": "2026-11-29T21:12:58+00:00",
+  "finished_utc": "2026-11-29T21:12:58+00:00",
+  "environment": {
+    "evidently": "0.7.23",
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  },
+  "reference": "FY2019",
+  "current": "FY2025",
+  "rows": {
+    "2019": 1024,
+    "2025": 1024
+  },
+  "numerical_columns": [
+    "n_words",
+    "digit_word_share",
+    "chosen_confidence"
+  ],
+  "categorical_columns": [
+    "category",
+    "theme_artificial_intelligence",
+    "theme_climate",
+    "theme_cybersecurity",
+    "theme_energy_prices",
+    "theme_inflation",
+    "theme_interest_rates",
+    "theme_labor",
+    "theme_pandemic",
+    "theme_supply_chain",
+    "theme_trade_tariffs"
+  ],
+  "preset": "DataDriftPreset, default tests and thresholds of the installed version",
+  "drifted_columns": {
+    "metric": "DriftedColumnsCount(columns=n_words,digit_word_share,chosen_confidence,category,theme_artificial_intelligence,theme_climate,theme_cybersecurity,theme_energy_prices,theme_inflation,theme_interest_rates,theme_labor,theme_pandemic,theme_supply_chain,theme_trade_tariffs,drift_share=0.5)",
+    "count": 3.0,
+    "share": 0.21428571428571427
+  },
+  "columns": [
+    {
+      "column": "category",
+      "method": "Jensen-Shannon distance",
+      "score": 0.07881676376729164,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "chosen_confidence",
+      "method": "Wasserstein distance (normed",
+      "score": 0.10451910620002501,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": true
+    },
+    {
+      "column": "digit_word_share",
+      "method": "Wasserstein distance (normed",
+      "score": 0.0726566862903137,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "n_words",
+      "method": "Wasserstein distance (normed",
+      "score": 0.15628301734347314,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": true
+    },
+    {
+      "column": "theme_artificial_intelligence",
+      "method": "Jensen-Shannon distance",
+      "score": 0.14547156011440637,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": true
+    },
+    {
+      "column": "theme_climate",
+      "method": "Jensen-Shannon distance",
+      "score": 0.031453204493826076,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "theme_cybersecurity",
+      "method": "Jensen-Shannon distance",
+      "score": 0.037687286724434686,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "theme_energy_prices",
+      "method": "Jensen-Shannon distance",
+      "score": 0.008489991778669041,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "theme_inflation",
+      "method": "Jensen-Shannon distance",
+      "score": 0.04065459190125491,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "theme_interest_rates",
+      "method": "Jensen-Shannon distance",
+      "score": 0.011569705440292228,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "theme_labor",
+      "method": "Jensen-Shannon distance",
+      "score": 0.019034475769446703,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "theme_pandemic",
+      "method": "Jensen-Shannon distance",
+      "score": 0.043486463234910504,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "theme_supply_chain",
+      "method": "Jensen-Shannon distance",
+      "score": 0.06068171280316034,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    },
+    {
+      "column": "theme_trade_tariffs",
+      "method": "Jensen-Shannon distance",
+      "score": 0.030973506909423396,
+      "threshold": 0.1,
+      "score_is_p_value": false,
+      "drifted": false
+    }
+  ],
+  "html": "bench/drift_report.html",
+  "raw_metrics": [
+    {
+      "id": "e4b53defdc0b4467fbeb9c7865845255",
+      "metric_name": "DriftedColumnsCount(columns=n_words,digit_word_share,chosen_confidence,category,theme_artificial_intelligence,theme_climate,theme_cybersecurity,theme_energy_prices,theme_inflation,theme_interest_rates,theme_labor,theme_pandemic,theme_supply_chain,theme_trade_tariffs,drift_share=0.5)",
+      "config": {
+        "type": "evidently:metric_v2:DriftedColumnsCount",
+        "columns": [
+          "n_words",
+          "digit_word_share",
+          "chosen_confidence",
+          "category",
+          "theme_artificial_intelligence",
+          "theme_climate",
+          "theme_cybersecurity",
+          "theme_energy_prices",
+          "theme_inflation",
+          "theme_interest_rates",
+          "theme_labor",
+          "theme_pandemic",
+          "theme_supply_chain",
+          "theme_trade_tariffs"
+        ],
+        "drift_share": 0.5
+      },
+      "value": {
+        "count": 3.0,
+        "share": 0.21428571428571427
+      }
+    },
+    {
+      "id": "13b7d90afdf4475dd7846d61c3502815",
+      "metric_name": "ValueDrift(column=n_words,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "n_words",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.15628301734347314
+    },
+    {
+      "id": "332ec77724cacf84956a74343c75ac9f",
+      "metric_name": "ValueDrift(column=digit_word_share,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "digit_word_share",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.0726566862903137
+    },
+    {
+      "id": "ed099c944644105865e38346b4ba0ee5",
+      "metric_name": "ValueDrift(column=chosen_confidence,method=Wasserstein distance (normed),threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "chosen_confidence",
+        "method": "Wasserstein distance (normed)",
+        "threshold": 0.1
+      },
+      "value": 0.10451910620002501
+    },
+    {
+      "id": "fe8488e41d73f6adaa238f632d4d7dc3",
+      "metric_name": "ValueDrift(column=category,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "category",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.07881676376729164
+    },
+    {
+      "id": "04afba786ac45bdb1701d8595d051d7a",
+      "metric_name": "ValueDrift(column=theme_artificial_intelligence,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_artificial_intelligence",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.14547156011440637
+    },
+    {
+      "id": "1b46ef6d9e1d1f31233d48e199ad83af",
+      "metric_name": "ValueDrift(column=theme_climate,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_climate",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.031453204493826076
+    },
+    {
+      "id": "dab5e5cb94c464703706b1583e7387e4",
+      "metric_name": "ValueDrift(column=theme_cybersecurity,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_cybersecurity",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.037687286724434686
+    },
+    {
+      "id": "07e4811c9a85194dc485449294a4cef1",
+      "metric_name": "ValueDrift(column=theme_energy_prices,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_energy_prices",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.008489991778669041
+    },
+    {
+      "id": "52781747a77d059856fd33298c77e511",
+      "metric_name": "ValueDrift(column=theme_inflation,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_inflation",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.04065459190125491
+    },
+    {
+      "id": "25bdbd0132fbfbde89ddf48b9646c3a4",
+      "metric_name": "ValueDrift(column=theme_interest_rates,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_interest_rates",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.011569705440292228
+    },
+    {
+      "id": "1996c1e2398d4113b6fbb680982b004c",
+      "metric_name": "ValueDrift(column=theme_labor,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_labor",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.019034475769446703
+    },
+    {
+      "id": "d7817b2445baf556bd3d9c6a1621c1a0",
+      "metric_name": "ValueDrift(column=theme_pandemic,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_pandemic",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.043486463234910504
+    },
+    {
+      "id": "d6f545c4134ab9af7b9eb8dd58b510df",
+      "metric_name": "ValueDrift(column=theme_supply_chain,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_supply_chain",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.06068171280316034
+    },
+    {
+      "id": "6ae04ae06251c53b21489b490271a789",
+      "metric_name": "ValueDrift(column=theme_trade_tariffs,method=Jensen-Shannon distance,threshold=0.1)",
+      "config": {
+        "type": "evidently:metric_v2:ValueDrift",
+        "column": "theme_trade_tariffs",
+        "method": "Jensen-Shannon distance",
+        "threshold": 0.1
+      },
+      "value": 0.030973506909423396
+    }
+  ]
+}

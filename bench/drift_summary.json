@@ -1,0 +1,376 @@
+{
+  "command": "uv run python -m filinglens.eval.drift_report",
+  "started_utc": "2026-11-29T21:18:28+00:00",
+  "rows": 2048,
+  "per_year": {
+    "2019": 1024,
+    "2025": 1024
+  },
+  "companies": 256,
+  "test": "per-category sign-flip permutation over companies (10000 flips, seed 0), Holm over 11 categories, alpha 0.05; share change CI: company bootstrap (2000, seed 0)",
+  "categories": [
+    {
+      "category": "climate_environment",
+      "count_2019": 34,
+      "count_2025": 54,
+      "share_2019": 0.0332,
+      "share_2025": 0.0527,
+      "share_change": 0.0195,
+      "share_change_ci95": [
+        0.001,
+        0.0381
+      ],
+      "companies_changed": 62,
+      "p": 0.05699,
+      "p_holm": 0.51291,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "competition_demand",
+      "count_2019": 108,
+      "count_2025": 71,
+      "share_2019": 0.1055,
+      "share_2025": 0.0693,
+      "share_change": -0.0361,
+      "share_change_ci95": [
+        -0.0605,
+        -0.0127
+      ],
+      "companies_changed": 102,
+      "p": 0.0043,
+      "p_holm": 0.0473,
+      "drifted": true,
+      "direction": "down"
+    },
+    {
+      "category": "financial_capital",
+      "count_2019": 115,
+      "count_2025": 101,
+      "share_2019": 0.1123,
+      "share_2025": 0.0986,
+      "share_change": -0.0137,
+      "share_change_ci95": [
+        -0.042,
+        0.0137
+      ],
+      "companies_changed": 120,
+      "p": 0.35156,
+      "p_holm": 1.0,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "geopolitical_international",
+      "count_2019": 53,
+      "count_2025": 41,
+      "share_2019": 0.0518,
+      "share_2025": 0.04,
+      "share_change": -0.0117,
+      "share_change_ci95": [
+        -0.0273,
+        0.0039
+      ],
+      "companies_changed": 63,
+      "p": 0.19528,
+      "p_holm": 1.0,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "health_pandemic",
+      "count_2019": 5,
+      "count_2025": 17,
+      "share_2019": 0.0049,
+      "share_2025": 0.0166,
+      "share_change": 0.0117,
+      "share_change_ci95": [
+        0.0029,
+        0.0215
+      ],
+      "companies_changed": 21,
+      "p": 0.0177,
+      "p_holm": 0.177,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "macro_market",
+      "count_2019": 93,
+      "count_2025": 101,
+      "share_2019": 0.0908,
+      "share_2025": 0.0986,
+      "share_change": 0.0078,
+      "share_change_ci95": [
+        -0.0176,
+        0.0323
+      ],
+      "companies_changed": 113,
+      "p": 0.59064,
+      "p_holm": 1.0,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "operations_supply",
+      "count_2019": 115,
+      "count_2025": 112,
+      "share_2019": 0.1123,
+      "share_2025": 0.1094,
+      "share_change": -0.0029,
+      "share_change_ci95": [
+        -0.0293,
+        0.0225
+      ],
+      "companies_changed": 120,
+      "p": 0.88751,
+      "p_holm": 1.0,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "people",
+      "count_2019": 35,
+      "count_2025": 36,
+      "share_2019": 0.0342,
+      "share_2025": 0.0352,
+      "share_change": 0.001,
+      "share_change_ci95": [
+        -0.0146,
+        0.0176
+      ],
+      "companies_changed": 55,
+      "p": 1.0,
+      "p_holm": 1.0,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "regulatory_legal",
+      "count_2019": 272,
+      "count_2025": 280,
+      "share_2019": 0.2656,
+      "share_2025": 0.2734,
+      "share_change": 0.0078,
+      "share_change_ci95": [
+        -0.0283,
+        0.043
+      ],
+      "companies_changed": 172,
+      "p": 0.72143,
+      "p_holm": 1.0,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "strategy_corporate",
+      "count_2019": 117,
+      "count_2025": 117,
+      "share_2019": 0.1143,
+      "share_2025": 0.1143,
+      "share_change": 0.0,
+      "share_change_ci95": [
+        -0.0254,
+        0.0254
+      ],
+      "companies_changed": 108,
+      "p": 1.0,
+      "p_holm": 1.0,
+      "drifted": false,
+      "direction": null
+    },
+    {
+      "category": "technology_cyber",
+      "count_2019": 76,
+      "count_2025": 94,
+      "share_2019": 0.0742,
+      "share_2025": 0.0918,
+      "share_change": 0.0176,
+      "share_change_ci95": [
+        -0.0049,
+        0.04
+      ],
+      "companies_changed": 107,
+      "p": 0.15288,
+      "p_holm": 1.0,
+      "drifted": false,
+      "direction": null
+    }
+  ],
+  "drifted": [
+    "competition_demand"
+  ],
+  "confidence_by_category": [
+    {
+      "category": "climate_environment",
+      "rows_2019": 34,
+      "rows_2025": 54,
+      "mean_2019": 0.9379,
+      "mean_2025": 0.9564,
+      "change": 0.0184,
+      "change_ci95": [
+        -0.0232,
+        0.0581
+      ]
+    },
+    {
+      "category": "competition_demand",
+      "rows_2019": 108,
+      "rows_2025": 71,
+      "mean_2019": 0.9223,
+      "mean_2025": 0.9044,
+      "change": -0.0179,
+      "change_ci95": [
+        -0.0644,
+        0.0259
+      ]
+    },
+    {
+      "category": "financial_capital",
+      "rows_2019": 115,
+      "rows_2025": 101,
+      "mean_2019": 0.9194,
+      "mean_2025": 0.8853,
+      "change": -0.0341,
+      "change_ci95": [
+        -0.0666,
+        0.0011
+      ]
+    },
+    {
+      "category": "geopolitical_international",
+      "rows_2019": 53,
+      "rows_2025": 41,
+      "mean_2019": 0.9166,
+      "mean_2025": 0.9308,
+      "change": 0.0142,
+      "change_ci95": [
+        -0.0503,
+        0.0759
+      ]
+    },
+    {
+      "category": "health_pandemic",
+      "rows_2019": 5,
+      "rows_2025": 17
+    },
+    {
+      "category": "macro_market",
+      "rows_2019": 93,
+      "rows_2025": 101,
+      "mean_2019": 0.9118,
+      "mean_2025": 0.8815,
+      "change": -0.0304,
+      "change_ci95": [
+        -0.0738,
+        0.0139
+      ]
+    },
+    {
+      "category": "operations_supply",
+      "rows_2019": 115,
+      "rows_2025": 112,
+      "mean_2019": 0.8671,
+      "mean_2025": 0.8234,
+      "change": -0.0437,
+      "change_ci95": [
+        -0.0887,
+        0.0009
+      ]
+    },
+    {
+      "category": "people",
+      "rows_2019": 35,
+      "rows_2025": 36,
+      "mean_2019": 0.9707,
+      "mean_2025": 0.955,
+      "change": -0.0157,
+      "change_ci95": [
+        -0.0586,
+        0.0257
+      ]
+    },
+    {
+      "category": "regulatory_legal",
+      "rows_2019": 272,
+      "rows_2025": 280,
+      "mean_2019": 0.9364,
+      "mean_2025": 0.9263,
+      "change": -0.0101,
+      "change_ci95": [
+        -0.0334,
+        0.0131
+      ]
+    },
+    {
+      "category": "strategy_corporate",
+      "rows_2019": 117,
+      "rows_2025": 117,
+      "mean_2019": 0.9131,
+      "mean_2025": 0.8985,
+      "change": -0.0146,
+      "change_ci95": [
+        -0.0518,
+        0.0206
+      ]
+    },
+    {
+      "category": "technology_cyber",
+      "rows_2019": 76,
+      "rows_2025": 94,
+      "mean_2019": 0.9526,
+      "mean_2025": 0.9477,
+      "change": -0.005,
+      "change_ci95": [
+        -0.0438,
+        0.0376
+      ]
+    }
+  ],
+  "year_profile": {
+    "2019": {
+      "rows": 1024,
+      "n_words_mean": 127.8,
+      "n_words_median": 109.5,
+      "digit_word_share_mean": 0.0062,
+      "chosen_confidence_mean": 0.9216,
+      "chosen_confidence_median": 0.9961,
+      "invalid": 1,
+      "theme_share": {
+        "artificial_intelligence": 0.002,
+        "climate": 0.0322,
+        "cybersecurity": 0.0527,
+        "energy_prices": 0.0166,
+        "inflation": 0.0205,
+        "interest_rates": 0.0303,
+        "labor": 0.0391,
+        "pandemic": 0.0127,
+        "supply_chain": 0.0166,
+        "trade_tariffs": 0.0254
+      }
+    },
+    "2025": {
+      "rows": 1024,
+      "n_words_mean": 138.91,
+      "n_words_median": 120.0,
+      "digit_word_share_mean": 0.005,
+      "chosen_confidence_mean": 0.9072,
+      "chosen_confidence_median": 0.9905,
+      "invalid": 0,
+      "theme_share": {
+        "artificial_intelligence": 0.0703,
+        "climate": 0.0498,
+        "cybersecurity": 0.0791,
+        "energy_prices": 0.0137,
+        "inflation": 0.04,
+        "interest_rates": 0.0361,
+        "labor": 0.0293,
+        "pandemic": 0.0303,
+        "supply_chain": 0.0459,
+        "trade_tariffs": 0.041
+      }
+    }
+  },
+  "evidently": "bench/drift_evidently.json and bench/drift_report.html (eval/drift_html.py)",
+  "finished_utc": "2026-11-29T21:18:29+00:00"
+}
