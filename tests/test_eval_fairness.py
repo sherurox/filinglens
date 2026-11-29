@@ -8,6 +8,8 @@ import pytest
 from filinglens.eval import fairness
 from filinglens.eval.fairness import (
     company_size,
+    confirm,
+    confusions,
     fetch_concepts,
     float_values,
     joined_rows,
@@ -145,3 +147,45 @@ def test_a_single_slice_has_no_gap():
     rows = [r for r in rows_for_table() if r["sector"] == "finance"]
     (only,) = slice_table(rows, "sector", LABELS, n_boot=200)
     assert "gap_vs_rest" not in only
+
+
+def test_confusions_list_wrong_answers_most_frequent_first():
+    gold = ["cyber", "cyber", "macro", "macro", "people"]
+    pred = ["macro", "macro", "macro", "invalid", "cyber"]
+    assert confusions(gold, pred) == [
+        ["cyber", "macro", 2], ["macro", "invalid", 1], ["people", "cyber", 1],
+    ]  # fmt: skip
+    assert confusions(["cyber"], ["cyber"]) == []
+
+
+def test_flag_needs_enough_rows_and_an_interval_without_0():
+    rows = rows_for_table()
+    finance, retail = slice_table(rows, "sector", LABELS, n_boot=200)
+    # finance is all right and retail all wrong: the interval excludes 0 ...
+    assert finance["ci_includes_0"] is False and finance["rows"] == 6
+    # ... but 6 rows is below the minimum, so neither is flagged
+    assert finance["flagged"] is False and retail["flagged"] is False
+    bigger = rows + [r | {"para_id": r["para_id"] + "b"} for r in rows]  # 12 rows per sector
+    finance2, _ = slice_table(bigger, "sector", LABELS, n_boot=200)
+    assert finance2["rows"] == 12 and finance2["flagged"] is True
+
+
+def line(value, gap, flagged):
+    return {"slice": "sector", "value": value, "gap_vs_rest": gap, "flagged": flagged}
+
+
+def test_confirm_needs_both_splits_flagged_with_the_same_sign():
+    dev = [line("retail", -0.33, True), line("finance", 0.33, True), line("mining", 0.1, False)]
+    test = [
+        line("retail", -0.2, True),  # confirmed
+        line("finance", -0.25, True),  # flagged, but the sign flipped
+        line("mining", 0.3, True),  # flagged on test only
+        line("services", -0.4, True),  # no dev line at all
+        line("transport", -0.1, False),  # not flagged on test
+    ]
+    out = {x["value"]: x for x in confirm(test, dev)}
+    assert out["retail"]["confirmed"] and out["retail"]["dev_gap"] == -0.33
+    assert not out["finance"]["confirmed"]
+    assert not out["mining"]["confirmed"] and out["mining"]["dev_flagged"] is False
+    assert not out["services"]["confirmed"] and out["services"]["dev_gap"] is None
+    assert not out["transport"]["confirmed"]

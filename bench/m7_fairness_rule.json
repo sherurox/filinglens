@@ -1,0 +1,35 @@
+{
+  "written": "2026-11-29, after the dev slices (bench/fairness_dev.json) and before the test split was sliced",
+  "decided_on": "dev only: gold/risk_paragraphs.dev.jsonl (71 rows) and the student's dev predictions",
+  "code": "src/filinglens/eval/fairness.py and src/filinglens/eval/slices.py (slice_gap, hand-written) at the commit that adds this file",
+  "question": "spec M7.4: extraction F1 by sector and by company size (market-cap terciles); explain any gap and what you changed",
+  "model": "the FL-M4 shipped student teacher-n1500-r16-lr0.0002-e1 (Qwen3-1.7B + LoRA, MLflow registry filinglens-risk-student), test predictions data/interim/fields/fields_zero_test_teacher-n1500-r16-lr0.0002-e1.jsonl made in FL-M4 T12 (--max-num-seqs 1); not re-generated",
+  "labels": "silver (Granite 4.1 3B); every F1 is agreement with that labeler, not correctness",
+  "slices": {
+    "sector": "the six universe sectors (dbt/seeds/universe.csv)",
+    "size": "public float terciles (decision M7-1): company size = median dei:EntityPublicFloat over its original 10-Ks FY2018-2025 (SEC companyconcept API); cut points fixed in bench/fairness_size.json over the universe ($20,550,000,000 and $64,600,000,000); a company without a value would be 'missing' (none among dev+test companies)"
+  },
+  "metric": {
+    "per_slice": "rows, companies, accuracy, macro-F1 over the risk categories present in the slice's gold or predictions (a category absent from a small slice does not count as F1 0), the gold -> predicted confusions",
+    "gap": "slice macro-F1 minus the macro-F1 of all other rows of the split",
+    "interval": "95% percentile bootstrap, 2000 resamples, seed 0, rows resampled within each side (slice_gap)"
+  },
+  "flag": {
+    "flagged": "the gap's 95% interval excludes 0 and the slice has at least 8 rows (smaller slices are reported, never flagged)",
+    "confirmed": "flagged on test and flagged on dev (bench/fairness_dev.json) with the same sign: dev is the discovery split, test the confirmation split",
+    "unconfirmed": "flagged on one split only, or with opposite signs: reported as not confirmed",
+    "not_flagged": "reported as 'no difference detected', never as 'no gap' (slices of about 10 rows give wide intervals)",
+    "multiplicity": "9 slices are compared (6 sectors, 3 terciles); at 95% each, about 0.45 false flags are expected by chance on one split, which is why a gap must appear on both splits to count",
+    "dev_flags_seen": "finance +0.3323 [0.2236, 0.513], retail -0.331 [-0.5564, -0.0057], mid tercile -0.2608 [-0.5117, -0.0012]"
+  },
+  "response": {
+    "decided": "2026-11-29 by the author: document only",
+    "what_may_change": "nothing in the model, prompt, labels or thresholds: the FL-M4 student is final and the test split is used once",
+    "what_is_done": "each confirmed gap is explained from its confusions (dev and test) and goes into docs/MODEL_CARD.md (slices, limits) and docs/LATER.md (a fix to evaluate on a new split, e.g. more teacher rows for that sector)"
+  },
+  "test_run": {
+    "command": "uv run python -m filinglens.eval.fairness slices --split test --allow-test",
+    "outputs": ["bench/fairness_test.json", "bench/fairness_table.csv"],
+    "runs": "once; the computation is deterministic (seeded), so a crash may be rerun with the same command, but no code, slice or rule change is made after seeing the test slices"
+  }
+}

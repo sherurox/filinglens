@@ -34,6 +34,7 @@ import json
 import shlex
 import statistics
 import sys
+from collections import Counter
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -56,6 +57,8 @@ MISSING = "missing"
 COVERAGE_MIN = 0.9  # plan M7-1: below this share of dev+test companies, size becomes a question
 N_BOOT, SEED = 2000, 0
 RULE = Path("bench/m7_fairness_rule.json")
+DEV_RESULT = Path("bench/fairness_dev.json")
+MIN_ROWS_TO_FLAG = 8  # bench/m7_fairness_rule.json: smaller slices are reported, never flagged
 
 
 # ---------------------------------------------------------------- size: public float
@@ -183,12 +186,42 @@ def slice_table(
             "accuracy": round(sum(a == b for a, b in zip(g, p, strict=True)) / len(part), 4),
             "macro_f1": round(present_macro_f1(g, p, labels), 4),
             "categories_present": sum(x in set(g) | set(p) for x in labels),
+            "errors": confusions(g, p),
         }
         if len(part) < len(rows):
             gap, low, high = slice_gap(gold, pred, inside, labels, n_boot, seed)
             line |= {"gap_vs_rest": gap, "gap_ci95": [low, high], "ci_includes_0": low <= 0 <= high}
+            line["flagged"] = len(part) >= MIN_ROWS_TO_FLAG and not line["ci_includes_0"]
         table.append(line)
     return table
+
+
+def confusions(gold: list[str], pred: list[str]) -> list[list]:
+    """The wrong answers of a slice as [gold, predicted, count], most frequent first (ties by
+    name): the error analysis that explains a gap."""
+    wrong = Counter((g, p) for g, p in zip(gold, pred, strict=True) if g != p)
+    return [[g, p, n] for (g, p), n in sorted(wrong.items(), key=lambda kv: (-kv[1], kv[0]))]
+
+
+def confirm(test_lines: list[dict], dev_lines: list[dict]) -> list[dict]:
+    """Mark each test slice confirmed when it is flagged on test and on dev with the same sign
+    (dev found the gap, test confirmed it). A slice flagged only on test is reported as
+    unconfirmed; dev is the discovery split, test the confirmation split."""
+    dev = {(d["slice"], d["value"]): d for d in dev_lines}
+    out = []
+    for line in test_lines:
+        d = dev.get((line["slice"], line["value"]))
+        extra = {"dev_gap": d.get("gap_vs_rest") if d else None,
+                 "dev_flagged": bool(d and d.get("flagged"))}  # fmt: skip
+        same_sign = (
+            d is not None
+            and "gap_vs_rest" in line
+            and d.get("gap_vs_rest") is not None
+            and (line["gap_vs_rest"] > 0) == (d["gap_vs_rest"] > 0)
+        )
+        extra["confirmed"] = bool(line.get("flagged")) and extra["dev_flagged"] and same_sign
+        out.append(line | extra)
+    return out
 
 
 # ---------------------------------------------------------------- command line
@@ -249,11 +282,14 @@ def cmd_slices(args: argparse.Namespace) -> dict:
     gold, pred = [r["gold"] for r in rows], [r["pred"] for r in rows]
     tables = {key: slice_table(rows, key) for key in ("sector", "size")}
     if args.split == "test":
+        dev = json.loads(DEV_RESULT.read_text())
+        tables = {key: confirm(lines, dev[key]) for key, lines in tables.items()}
         out = Path("bench/fairness_table.csv")
         with out.open("w", newline="") as f:
             fields = ["slice", "value", "rows", "companies", "accuracy", "macro_f1",
-                      "categories_present", "gap_vs_rest", "gap_ci95", "ci_includes_0"]  # fmt: skip
-            w = csv.DictWriter(f, fieldnames=fields)
+                      "categories_present", "gap_vs_rest", "gap_ci95", "ci_includes_0",
+                      "flagged", "dev_gap", "dev_flagged", "confirmed"]  # fmt: skip
+            w = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
             w.writeheader()
             for line in tables["sector"] + tables["size"]:
                 w.writerow(line | {"gap_ci95": json.dumps(line.get("gap_ci95"))})
@@ -268,6 +304,8 @@ def cmd_slices(args: argparse.Namespace) -> dict:
             "macro_f1_present": round(present_macro_f1(gold, pred, RISK_CATEGORIES), 4),
         },
         "bootstrap": {"n": N_BOOT, "seed": SEED, "resampling": "rows within each side"},
+        "flag_rule": f"95% interval excludes 0 and at least {MIN_ROWS_TO_FLAG} rows; confirmed ="
+        " flagged on test and on dev with the same sign (bench/m7_fairness_rule.json)",
         **tables,
     }
 
