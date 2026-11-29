@@ -1,0 +1,40 @@
+{
+  "written": "2026-11-29, after the T5 inputs (bench/drift_inputs.json, whose per-year category counts were printed) and before any drift statistic was computed",
+  "question": "spec M7.3: an Evidently report comparing 2019 vs 2025 risk-factor text features and extraction confidence; which categories drifted",
+  "data": {
+    "rows": "data/interim/eval/drift_rows.parquet (bench/drift_inputs.json: sample and extract sha256)",
+    "design": "256 panel companies with eligible Item 1A paragraphs in FY2019 and FY2025, 4 paragraphs per company and year (2,048 rows); category and confidence from the served student gptq-w4a16 (silver-trained: categories are the student's reading, not ground truth)",
+    "reference": "FY2019 (1,024 rows)",
+    "current": "FY2025 (1,024 rows)"
+  },
+  "category_drift": {
+    "unit": "the company: d_c = (company c's 2025 paragraphs in the category) - (its 2019 paragraphs in the category), because a company's 4 paragraphs per year are not independent and the two years are paired",
+    "test": "two-sided sign-flip permutation test of mean(d) = 0: 10,000 random sign flips, seed 0, p = (1 + hits) / (1 + 10,000)",
+    "categories_tested": "every category the student assigned in either year; 'invalid' (1 row) is not a category",
+    "multiplicity": "Holm over the categories tested",
+    "drifted": "Holm-adjusted p < 0.05; direction from the sign of the share change",
+    "effect": "share change = mean(d) / 4, with a 95% percentile interval from 2,000 company bootstrap resamples, seed 0"
+  },
+  "confidence": {
+    "per_category": "mean chosen-category confidence in each year and its change, with a 95% company-bootstrap interval (2,000, seed 0), for categories with at least 20 rows in both years; descriptive only, not a drift decision",
+    "overall": "the distribution of chosen-category confidence 2019 vs 2025 in the Evidently report"
+  },
+  "evidently": {
+    "role": "renders bench/drift_report.html and gives per-column drift for the text features (words, digit-word share, 10 theme flags), the overall confidence and the category column, as a screen",
+    "environment": "its own venv ~/venvs/fl-evidently (evidently 0.7.23 with pandas < 3), because Evidently 0.7.23 does not import with the project's pandas 3; exact versions recorded in bench/drift_evidently.json",
+    "settings": "the data-drift preset with the installed version's default tests and thresholds; its per-column tests treat rows as independent, so they are read as a screen, while the category decision uses the company-level test above",
+    "columns": [
+      "n_words",
+      "digit_word_share",
+      "theme_*",
+      "chosen_confidence",
+      "category"
+    ]
+  },
+  "reporting": "every category with counts, shares, change, interval, p and Holm-adjusted p; the write-up names the drifted categories and their direction, and says 'no change detected' (not 'no change') for the rest",
+  "runs": "deterministic (seeded); run once after this file is committed; a crash may be rerun with the same command, with no change to the test, thresholds or columns",
+  "outputs": [
+    "bench/drift_summary.json (uv run python -m filinglens.eval.drift_report)",
+    "bench/drift_evidently.json and bench/drift_report.html (PYTHONPATH=src ~/venvs/fl-evidently/bin/python -m filinglens.eval.drift_html)"
+  ]
+}
