@@ -1,0 +1,149 @@
+{
+  "command": "uv run python -m filinglens.agents.score totals --split test --allow-test --tag test",
+  "finished_utc": "2026-11-29T00:26:07+00:00",
+  "sheet": "bench/agent_score_test_test.csv",
+  "all": {
+    "n": 30,
+    "success": 21,
+    "rate": 0.7,
+    "wilson95": [
+      0.5212,
+      0.8334
+    ],
+    "items": {
+      "R1": 28,
+      "R2": 28,
+      "R3": 30,
+      "R4": 23,
+      "R5": 30
+    },
+    "blocked": 2,
+    "error": 0
+  },
+  "answerable": {
+    "n": 26,
+    "success": 18,
+    "rate": 0.6923,
+    "wilson95": [
+      0.5001,
+      0.835
+    ],
+    "items": {
+      "R1": 24,
+      "R2": 24,
+      "R3": 26,
+      "R4": 20,
+      "R5": 26
+    },
+    "blocked": 2,
+    "error": 0
+  },
+  "template:growth": {
+    "n": 6,
+    "success": 5,
+    "rate": 0.8333,
+    "wilson95": [
+      0.4365,
+      0.9699
+    ],
+    "items": {
+      "R1": 6,
+      "R2": 6,
+      "R3": 6,
+      "R4": 5,
+      "R5": 6
+    },
+    "blocked": 0,
+    "error": 0
+  },
+  "template:metric_margin_risk": {
+    "n": 6,
+    "success": 5,
+    "rate": 0.8333,
+    "wilson95": [
+      0.4365,
+      0.9699
+    ],
+    "items": {
+      "R1": 6,
+      "R2": 6,
+      "R3": 6,
+      "R4": 5,
+      "R5": 6
+    },
+    "blocked": 0,
+    "error": 0
+  },
+  "template:missing_data": {
+    "n": 4,
+    "success": 3,
+    "rate": 0.75,
+    "wilson95": [
+      0.3006,
+      0.9544
+    ],
+    "items": {
+      "R1": 4,
+      "R2": 4,
+      "R3": 4,
+      "R4": 3,
+      "R5": 4
+    },
+    "blocked": 0,
+    "error": 0
+  },
+  "template:peer_compare": {
+    "n": 6,
+    "success": 4,
+    "rate": 0.6667,
+    "wilson95": [
+      0.3,
+      0.9032
+    ],
+    "items": {
+      "R1": 4,
+      "R2": 4,
+      "R3": 6,
+      "R4": 6,
+      "R5": 6
+    },
+    "blocked": 2,
+    "error": 0
+  },
+  "template:risk_change_metric": {
+    "n": 8,
+    "success": 4,
+    "rate": 0.5,
+    "wilson95": [
+      0.2152,
+      0.7848
+    ],
+    "items": {
+      "R1": 8,
+      "R2": 8,
+      "R3": 8,
+      "R4": 4,
+      "R5": 8
+    },
+    "blocked": 0,
+    "error": 0
+  },
+  "unanswerable": {
+    "n": 4,
+    "success": 3,
+    "rate": 0.75,
+    "wilson95": [
+      0.3006,
+      0.9544
+    ],
+    "items": {
+      "R1": 4,
+      "R2": 4,
+      "R3": 4,
+      "R4": 3,
+      "R5": 4
+    },
+    "blocked": 0,
+    "error": 0
+  }
+}
