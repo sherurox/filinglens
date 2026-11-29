@@ -1,0 +1,33 @@
+{
+  "command": "uv run python -m filinglens.eval.drift sample",
+  "started_utc": "2026-11-29T20:45:14+00:00",
+  "finished_utc": "2026-11-29T20:45:26+00:00",
+  "corpus": "data/interim/risk_paragraphs.parquet",
+  "years": [
+    2019,
+    2025
+  ],
+  "rule": "eligible = >= 40 words, not a bullet; panel = eligible in both years; up to 4 per company and year, seed 20261129 per cell",
+  "panel_companies": 256,
+  "paragraphs": 2048,
+  "per_year": {
+    "2019": 1024,
+    "2025": 1024
+  },
+  "per_sector_year": {
+    "finance 2019": 156,
+    "finance 2025": 156,
+    "manufacturing 2019": 176,
+    "manufacturing 2025": 176,
+    "mining_energy 2019": 160,
+    "mining_energy 2025": 160,
+    "retail 2019": 188,
+    "retail 2025": 188,
+    "services 2019": 160,
+    "services 2025": 160,
+    "transport_utilities 2019": 184,
+    "transport_utilities 2025": 184
+  },
+  "para_ids_sha256": "0aa9ee97ecbc97e4f078e392c6f81a2737fb78a445c6a6364cd21199e167f6be",
+  "sample": "data/interim/eval/drift_sample.jsonl"
+}

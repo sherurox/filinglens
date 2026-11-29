@@ -1,0 +1,21 @@
+{
+  "command": "uv run --group api python -m filinglens.eval.drift extract --limit 3",
+  "started_utc": "2026-11-29T20:47:59+00:00",
+  "finished_utc": "2026-11-29T20:48:00+00:00",
+  "server": "http://127.0.0.1:58000",
+  "model": "gptq-w4a16",
+  "tasks": 3,
+  "already_done": 0,
+  "sent": 3,
+  "ok": 3,
+  "wall_s": 1.1,
+  "records_ok_total": 3,
+  "first_token_consistent": 3,
+  "first_token_inconsistent": 0,
+  "confidence_errors": {},
+  "valid": 3,
+  "category_step_leads": {
+    "''": 3
+  },
+  "extract": "data/interim/eval/drift_extract.jsonl"
+}

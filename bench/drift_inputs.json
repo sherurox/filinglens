@@ -1,0 +1,44 @@
+{
+  "command": "uv run python -m filinglens.eval.drift build",
+  "started_utc": "2026-11-29T20:53:46+00:00",
+  "finished_utc": "2026-11-29T20:53:46+00:00",
+  "rows": 2048,
+  "per_year": {
+    "2019": 1024,
+    "2025": 1024
+  },
+  "missing_extraction": 0,
+  "invalid": 1,
+  "categories_per_year": {
+    "2019": {
+      "regulatory_legal": 272,
+      "strategy_corporate": 117,
+      "operations_supply": 115,
+      "financial_capital": 115,
+      "competition_demand": 108,
+      "macro_market": 93,
+      "technology_cyber": 76,
+      "geopolitical_international": 53,
+      "people": 35,
+      "climate_environment": 34,
+      "health_pandemic": 5,
+      "invalid": 1
+    },
+    "2025": {
+      "regulatory_legal": 280,
+      "strategy_corporate": 117,
+      "operations_supply": 112,
+      "macro_market": 101,
+      "financial_capital": 101,
+      "technology_cyber": 94,
+      "competition_demand": 71,
+      "climate_environment": 54,
+      "geopolitical_international": 41,
+      "people": 36,
+      "health_pandemic": 17
+    }
+  },
+  "sample_sha256": "8d84588c56760fb3e12604cde7cfc3b3b3c5a6352f4c2852d5386501e4ddeff0",
+  "extract_sha256": "8d352bc421a57360d35b99e7f791bb01c23c065869aaecedcc8c7306f3f3bd05",
+  "rows_file": "data/interim/eval/drift_rows.parquet"
+}
