@@ -1,0 +1,34 @@
+{
+  "written": "2026-11-28, before any test-split run of the crew",
+  "decided_on": "dev only: gold/agents/questions.dev.jsonl (crew) and gold/retrieval/queries.dev.jsonl (context budget)",
+  "code_commit": "ba86a9c",
+  "crew": {
+    "budget_student_tokens": 8192,
+    "search_k": 20,
+    "max_attempts": 2,
+    "workflow_timeout_s": 900,
+    "routes": "bench/router_results.json scenario S1_gpu_on/main: planner (short_qa) and extract_risks (extraction) -> vLLM gptq-w4a16 student; writer (long_synthesis) -> Gemini gemini-3.1-flash-lite",
+    "planner": "JSON schema with a ticker pattern, validated; rule-based fallback plan when invalid",
+    "numbers_checker": "every figure in the answer must match an allowed value from get_financials / compare_peers (agents.numbers.check_answer, agents.figures.figure_matches), else revise once, then block"
+  },
+  "why": {
+    "budget": "bench/context_budget.json: the committed selection rule (smallest budget whose paired token-F1 difference to the best has a 95% CI including 0) chose 8192, which was also the best (0.4755 on 80 ret-dev questions). A sensitivity check on the 75 questions with no failed call at any budget agrees (8192 best; 2048 and 4096 CIs below 0; 16384 CI includes 0); it is descriptive and did not choose.",
+    "search_k": "bench/agent_run_dev_dev3.json: with 20 hits per search the dev contexts filled 7275.7 of 8192 tokens on average (dev1, 8 hits at 4096: 3361.4 of 4096). 20 is the search_filings limit (tools.MAX_K).",
+    "dev3": "10/10 answered, plan valid 0.9 (dev-008: the ticker pattern cut ATLASSIAN to ATLASSI; the fallback plan recovered), R1 10/10, R2 10/10, 12 Gemini calls"
+  },
+  "test_run": {
+    "questions": 30,
+    "runs": 1,
+    "command": "uv run --group api --group agents python -m filinglens.agents.crew run --split test --allow-test --budget 8192 --search-k 20 --max-gemini-calls 60 --tag test",
+    "planned_gemini_max": 60,
+    "preconditions": "vLLM (gptq-w4a16, port 58000) and the reranker sidecar (CUDA, port 58090) running; the crew's preflight stops the run before any call otherwise",
+    "repeat_policy": "If the run stops before writing its answers file (preflight, quota, crash), it is run again with the same command. Once data/interim/agents/answers_test_test.jsonl exists, it is final: no re-run, no prompt or code change, no per-question retry. A question that errors or is blocked counts as a failure."
+  },
+  "scoring": {
+    "rubric": "docs/AGENT_RUBRIC.md (R1, R2 automatic; R3, R4, R5 by hand; success = all five)",
+    "auto": "uv run python -m filinglens.agents.score auto --split test --allow-test --tag test",
+    "hand": "the user fills R3-R5 (0 or 1) in bench/agent_score_test_test.csv, with a note for every 0, from the answer and its cited excerpts only",
+    "totals": "uv run python -m filinglens.agents.score totals --split test --allow-test --tag test",
+    "report": "task success rate over 30 with a Wilson 95% CI; per item (R1-R5) and per template; answerable questions that were blocked counted apart; no pass threshold (spec D1 asks for the measured success rate)"
+  }
+}

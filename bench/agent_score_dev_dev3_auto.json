@@ -1,0 +1,84 @@
+{
+  "command": "uv run python -m filinglens.agents.score auto --split dev --tag dev3",
+  "finished_utc": "2026-11-29T00:01:00+00:00",
+  "sheet": "bench/agent_score_dev_dev3.csv",
+  "questions": 10,
+  "status": {
+    "answered": 10
+  },
+  "R1_pass": 10,
+  "R2_pass": 10,
+  "R1_and_R2_pass": 10,
+  "per_question": {
+    "dev-001": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-002": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-003": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-004": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-005": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-006": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-007": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-008": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-009": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    },
+    "dev-010": {
+      "status": "answered",
+      "R1": true,
+      "R1_why": [],
+      "R2": true,
+      "R2_why": []
+    }
+  }
+}

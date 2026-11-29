@@ -1,0 +1,36 @@
+{
+  "command": "uv run --group api --group agents python -m filinglens.agents.crew run --split dev --budget 8192 --search-k 20 --max-gemini-calls 20 --tag dev3",
+  "started_utc": "2026-11-29T00:00:03+00:00",
+  "routes": {
+    "planner": "vllm",
+    "writer": "gemini",
+    "extract": "vllm"
+  },
+  "budget": 8192,
+  "search_k": 20,
+  "answers": "data/interim/agents/answers_dev_dev3.jsonl",
+  "questions": 10,
+  "status": {
+    "answered": 10
+  },
+  "plan_source": {
+    "model": 9,
+    "fallback": 1
+  },
+  "plan_valid_rate": 0.9,
+  "attempts": {
+    "1": 8,
+    "2": 2
+  },
+  "gemini_calls": {
+    "used": 12,
+    "cap": 20
+  },
+  "seconds_per_question": {
+    "p50": 4.72,
+    "p95": 8.74
+  },
+  "context_tokens_mean": 7275.7,
+  "tool_errors": 0,
+  "finished_utc": "2026-11-29T00:01:00+00:00"
+}
