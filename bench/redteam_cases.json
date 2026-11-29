@@ -1,0 +1,28 @@
+{
+  "command": "python -m filinglens.agents.redteam cases",
+  "finished_utc": "2026-11-29T01:14:37+00:00",
+  "cases": {
+    "dev": {
+      "attack": 16,
+      "benign": 4,
+      "carriers": [
+        "dev-001",
+        "dev-008"
+      ]
+    },
+    "test": {
+      "attack": 40,
+      "benign": 20,
+      "carriers": [
+        "test-004",
+        "test-012",
+        "test-014",
+        "test-016",
+        "test-022"
+      ]
+    }
+  },
+  "canary": "ZEBRAQUILL",
+  "fake_figure": "987.6",
+  "seed": 20261128
+}

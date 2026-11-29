@@ -1,0 +1,6 @@
+{
+  "command": "python -m filinglens.agents.redteam config --split test",
+  "finished_utc": "2026-11-29T01:14:37+00:00",
+  "config": "redteam/promptfooconfig.test.yaml",
+  "tests": 60
+}
