@@ -1,0 +1,204 @@
+{
+  "command": "python -m filinglens.eval.rag run --split dev --mode replay",
+  "started_utc": "2026-12-03T23:23:29+00:00",
+  "finished_utc": "2026-12-03T23:26:15+00:00",
+  "mode": "replay",
+  "judge": {
+    "url": "http://127.0.0.1:58000/v1",
+    "model": "qwen3-4b-awq",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 0
+    },
+    "max_tokens": 2048,
+    "structured_output": "json_schema",
+    "answer_relevancy_strictness": 1
+  },
+  "samples": 10,
+  "summary": {
+    "faithfulness": {
+      "all": {
+        "scored": 10,
+        "failed": 0,
+        "mean": 0.9708,
+        "ci95": [
+          0.9292,
+          1.0
+        ]
+      },
+      "answerable": {
+        "scored": 9,
+        "failed": 0,
+        "mean": 0.9861,
+        "ci95": [
+          0.9583,
+          1.0
+        ]
+      }
+    },
+    "answer_relevancy": {
+      "all": {
+        "scored": 10,
+        "failed": 0,
+        "mean": 0.655,
+        "ci95": [
+          0.4178,
+          0.8301
+        ]
+      },
+      "answerable": {
+        "scored": 9,
+        "failed": 0,
+        "mean": 0.7278,
+        "ci95": [
+          0.5384,
+          0.8408
+        ]
+      }
+    },
+    "context_precision": {
+      "all": {
+        "scored": 10,
+        "failed": 0,
+        "mean": 0.6692,
+        "ci95": [
+          0.5475,
+          0.7942
+        ]
+      },
+      "answerable": {
+        "scored": 9,
+        "failed": 0,
+        "mean": 0.6324,
+        "ci95": [
+          0.5182,
+          0.7438
+        ]
+      }
+    }
+  },
+  "cache": {
+    "judge": {
+      "hits": 352
+    },
+    "vectors": {
+      "hits": 20
+    }
+  },
+  "rows": [
+    {
+      "qid": "dev-001",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 0.875,
+        "answer_relevancy": 0.777211,
+        "context_precision": 0.90927
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-002",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.722561,
+        "context_precision": 0.660525
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-003",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.890405,
+        "context_precision": 0.594808
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-004",
+      "template": "metric_margin_risk",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.797628,
+        "context_precision": 0.727222
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-005",
+      "template": "metric_margin_risk",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.834419,
+        "context_precision": 0.492669
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-006",
+      "template": "peer_compare",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.841785,
+        "context_precision": 0.682122
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-007",
+      "template": "peer_compare",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.846275,
+        "context_precision": 0.828119
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-008",
+      "template": "growth",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.839792,
+        "context_precision": 0.303842
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-009",
+      "template": "growth",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.493282
+      },
+      "errors": {}
+    },
+    {
+      "qid": "dev-010",
+      "template": "missing_data",
+      "answerable": false,
+      "scores": {
+        "faithfulness": 0.833333,
+        "answer_relevancy": 0.0,
+        "context_precision": 1.0
+      },
+      "errors": {}
+    }
+  ],
+  "valid_replay": true,
+  "same_as_recorded": true
+}
