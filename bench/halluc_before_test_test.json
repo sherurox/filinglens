@@ -1,0 +1,17 @@
+{
+  "command": "uv run --group api --group agents python -m filinglens.eval.hallucination before --split test --allow-test --tag test --max-gemini-calls 36",
+  "started_utc": "2026-12-03T22:04:16+00:00",
+  "finished_utc": "2026-12-03T22:07:43+00:00",
+  "model": "gemini-3.1-flash-lite",
+  "answers": "data/interim/eval/halluc_before_test_test.jsonl",
+  "questions": 30,
+  "max_gemini_calls": 36,
+  "already_done": 0,
+  "answered_now": 30,
+  "gemini_calls": 36,
+  "stopped": null,
+  "quota_file_requests": {
+    "before": 0,
+    "after": 37
+  }
+}
