@@ -224,3 +224,23 @@ def test_through_the_real_openai_client(tmp_path):
     assert run(ask(rec)) == "supported"
     rep = CachingTransport(JudgeCache(path, "replay"), no_judge(), EXTRA)
     assert run(ask(rep)) == "supported"
+
+
+def test_prune_keeps_only_what_the_run_served(tmp_path):
+    path = tmp_path / "judge.jsonl"
+    inner, _ = fake_judge()
+    first = CachingTransport(JudgeCache(path, "record"), inner, EXTRA)
+    for _ in range(3):
+        run(post(first, MSG))
+    other = MSG | {"messages": [{"role": "user", "content": "Another claim?"}]}
+    run(post(first, other))
+    second = JudgeCache(path, "record")  # a later run asks MSG once and nothing else
+    run(post(CachingTransport(second, no_judge(), EXTRA), MSG))
+    second.compact(prune=True)
+    assert list(read_entries(path)) == [f"{body_hash(MSG | EXTRA)}#0"]
+    vec = tmp_path / "v.jsonl"
+    VectorCache(vec, "record", lambda ts: [[1.0]] * len(ts)).vectors(["a", "b"])
+    later = VectorCache(vec, "record", lambda ts: [[2.0]] * len(ts))
+    later.vectors(["b"])
+    later.compact(prune=True)
+    assert list(read_entries(vec)) == [VectorCache.key("b")]

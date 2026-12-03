@@ -18,7 +18,8 @@ used is committed and served again from these files:
 * `VectorCache`: text -> float32 vector (base64), keyed by the text's sha256. The recording run
   returns the decoded stored copy, so record and replay see the same bits.
 
-Files are JSON lines; `compact()` rewrites one sorted by key, so the committed file is stable.
+Files are JSON lines; `compact()` rewrites one sorted by key, so the committed file is stable;
+`compact(prune=True)` after a full recording run also drops entries that run did not serve.
 """
 
 from __future__ import annotations
@@ -80,8 +81,15 @@ class _Store:
             f.write(json.dumps({"key": key, "value": value}, ensure_ascii=False) + "\n")
         self.stats["stored"] += 1
 
-    def compact(self) -> None:
-        """Rewrite the file sorted by key (also drops lines a crashed run duplicated)."""
+    def used(self, key: str) -> bool:
+        raise NotImplementedError
+
+    def compact(self, prune: bool = False) -> None:
+        """Rewrite the file sorted by key (also drops lines a crashed run duplicated). With
+        prune, keep only what this run served: after a full recording run, the file then holds
+        exactly what a replay of the same samples asks for."""
+        if prune:
+            self.entries = {k: v for k, v in self.entries.items() if self.used(k)}
         write_sorted(self.path, self.entries)
 
 
@@ -90,13 +98,17 @@ class JudgeCache(_Store):
 
     def __init__(self, path: Path, mode: str) -> None:
         super().__init__(path, mode)
-        self.used: Counter[str] = Counter()  # occurrences served this run, per request hash
+        self.served: Counter[str] = Counter()  # occurrences served this run, per request hash
+
+    def used(self, key: str) -> bool:
+        h, k = key.rsplit("#", 1)
+        return int(k) < self.served[h]
 
     def take(self, h: str) -> dict | None:
         """The next stored reply for this request hash (and count it as served), or None."""
-        key = f"{h}#{self.used[h]}"
+        key = f"{h}#{self.served[h]}"
         if key in self.entries:
-            self.used[h] += 1
+            self.served[h] += 1
             self.stats["hits"] += 1
             return self.entries[key]  # type: ignore[return-value]
         return None
@@ -107,7 +119,7 @@ class JudgeCache(_Store):
         while f"{h}#{k}" in self.entries:
             k += 1
         self._append(f"{h}#{k}", reply)
-        self.used[h] += 1
+        self.served[h] += 1
         return reply
 
 
@@ -181,6 +193,10 @@ class VectorCache(_Store):
         if mode == "record" and embed is None:
             raise ValueError("record mode needs an embed function")
         self.embed = embed
+        self.served: set[str] = set()
+
+    def used(self, key: str) -> bool:
+        return key in self.served
 
     @staticmethod
     def key(text: str) -> str:
@@ -188,6 +204,7 @@ class VectorCache(_Store):
 
     def vectors(self, texts: list[str]) -> list[list[float]]:
         keys = [self.key(t) for t in texts]
+        self.served.update(keys)
         new = (t for t, k in zip(texts, keys, strict=True) if k not in self.entries)
         todo = list(dict.fromkeys(new))
         if todo:
