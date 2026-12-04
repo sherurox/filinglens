@@ -107,6 +107,8 @@ The FL-M4 student (Qwen3-1.7B + LoRA) served five ways on the laptop, a cost rou
 
 **URL:** https://filinglens-api-557912440708.us-east1.run.app (public, no key; scales to zero, so the first request after an idle period takes about 10 s).
 
+**Demo video** (recorded 4 Dec 2026, FL-M8): [`fl-m5-cloudrun-demo.mp4`](https://github.com/sherurox/filinglens/releases/download/fl-m5-cloudrun-demo/fl-m5-cloudrun-demo.mp4), 21.6 s, release [`fl-m5-cloudrun-demo`](https://github.com/sherurox/filinglens/releases/tag/fl-m5-cloudrun-demo). The numbers it shows and the $0 check made before it: [docs/CLOUD_RUN_DEMO.md](docs/CLOUD_RUN_DEMO.md).
+
 ```bash
 URL=https://filinglens-api-557912440708.us-east1.run.app
 curl -s $URL/health
@@ -136,7 +138,7 @@ curl -s $URL/costs                           # list-price cost of the metered /a
 | `/answer` (3 companies) | 3 / 3 answered with `[n]` citations; Gemini latency 0.77 s, 3.82 s and 21.05 s in one run (heavy tail, as in T9) | `bench/cloud_run_check.json` |
 | Cost | list price $0.00144425 per 3 answers, and `/costs` reports exactly the sum of all calls; **actual spend $0** | `bench/cloud_run_check.json` |
 
-**Limits:** a public demo, not a load test: one instance with one database connection (concurrency 4). `/answer` is capped by the Gemini free tier (beyond it the API returns 429); its daily counter lives in the container's `/tmp` and resets on a cold start, while Google's own quota still applies. When the free tier is overloaded (Gemini HTTP 503) `/answer` returns 502 with the search hits, and Gemini's latency has a long tail: three identical requests on 28 Nov took 1.136 s, 1.057 s and 117.596 s, the last close to the service's 120 s request timeout (curl, not in a bench file). Answers are not yet evaluated for faithfulness; citations are only checked to point at a real excerpt. Loading the demo database from the laptop took 3,188.9 s (`bench/demo_db_build_neon.json`).
+**Limits:** a public demo, not a load test: one instance with one database connection (concurrency 4). `/answer` is capped by the Gemini free tier (beyond it the API returns 429); its daily counter lives in the container's `/tmp` and resets on a cold start, while Google's own quota still applies. When the free tier is overloaded (Gemini HTTP 503) `/answer` returns 502 with the search hits, and Gemini's latency has a long tail: three identical requests on 28 Nov took 1.136 s, 1.057 s and 117.596 s, the last close to the service's 120 s request timeout (curl, not in a bench file). Answers are not yet evaluated for faithfulness; citations are only checked to point at a real excerpt. Loading the demo database from the laptop took 3,188.9 s (`bench/demo_db_build_neon.json`). A known failure (seen 4 Dec): the API keeps one database connection and never reconnects, so once Neon suspends (after 5 idle minutes) and closes it, database routes return 500 until Cloud Run replaces the idle instance (up to about 15 minutes); see [docs/CLOUD_RUN_DEMO.md](docs/CLOUD_RUN_DEMO.md#finding-a-stale-database-connection-after-neon-suspends).
 
 ## FL-M6 results
 
@@ -522,6 +524,7 @@ Jaeger's UI is at http://127.0.0.1:16686; its query API is v3 (`/api/v3/traces/<
 | promptfoo and its local data (`redteam/node_modules`, `redteam/.promptfoo`); Node 22.23.5 from nvm | `npm ci`, the red-team runs (FL-M6 T13, T14) | Local; telemetry, sharing, updates and remote generation off | `rm -rf redteam/node_modules redteam/.promptfoo`; `nvm uninstall 22.23.5` |
 | Claude Desktop config entry `mcpServers.filinglens` | by hand (FL-M6 T12) | Local | Remove the `filinglens` key from `%APPDATA%\Claude\claude_desktop_config.json`, then Quit and reopen Claude Desktop |
 | GitHub release `fl-m6-mcp-demo` (the MCP demo video) | GitHub (FL-M6 T12) | Release assets on a public repository are free | `gh release delete fl-m6-mcp-demo --cleanup-tag --yes` |
+| GitHub release `fl-m5-cloudrun-demo` (the Cloud Run demo video) | `gh release create` (FL-M8 T3) | Release assets on a public repository are free | `gh release delete fl-m5-cloudrun-demo --cleanup-tag --yes` |
 | Local Jaeger (`compose.yaml`; traces in memory, gone when it stops) and its image `jaegertracing/jaeger:2.23.0` | `docker compose up -d jaeger` (FL-M7 T10) | Local | `docker compose rm -sf jaeger && docker image rm jaegertracing/jaeger:2.23.0` |
 | Evidently venv `~/venvs/fl-evidently` | `uv venv` + `uv pip install` (FL-M7 T6) | Local | `rm -rf ~/venvs/fl-evidently` |
 | Judge model link `data/interim/serve/qwen3-4b-awq` (points into the Hugging Face cache; `Qwen3-4B-AWQ` was already cached in FL-M2) | `ln -s` (FL-M7 T8) | Local disk | `rm data/interim/serve/qwen3-4b-awq` |

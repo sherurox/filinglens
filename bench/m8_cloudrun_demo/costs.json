@@ -1,0 +1,1 @@
+{"window":"last 30 days","by_route_backend":[{"route":"answer","backend":"gemini","requests":24,"prompt_tokens":26446,"output_tokens":2668,"latency_p95_s":24.572728658499976,"cost_usd":0.010613499999999998,"errors":2}],"list_price_usd_total":0.010613499999999998,"actual_spend_usd":0}
