@@ -52,6 +52,14 @@ req() { # req <name> GET <path> | req <name> POST <path> <json> [header]
   BODY=$(cat "$RUN_DIR/$name.json")
   printf '%s %s %s %s\n' "$name" "$CODE" "$SECS" "$(date -u +%H:%M:%SZ)" >>"$RUN_DIR/calls.txt"
 }
+ok_or_stop() { # anything but HTTP 200 with a JSON body stops the walk-through, raw body shown
+  if [[ $CODE != 200 ]] || ! jq -e . >/dev/null 2>&1 <<<"$BODY"; then
+    printf '\nHTTP %s in %.2f s, body (first 400 bytes):\n%s\n' "$CODE" "$SECS" "${BODY:0:400}"
+    echo "stopped: see $RUN_DIR (a 500 on /health usually means a stale database connection:" \
+      "let the instance scale to zero, ~15 min idle, and start again)" >&2
+    exit 1
+  fi
+}
 show() { printf '\n\033[1m== %s\033[0m\n$ %s\n\n' "$1" "$2"; }
 status() { printf '\n(HTTP %s in %.2f s)\n' "$CODE" "$SECS"; }
 next() { if [[ $pause == 1 ]]; then read -r -p $'\n[Enter] ' _; fi; }
@@ -60,6 +68,7 @@ if [[ $warm == 1 ]]; then # untimed: wakes the instance (cold start ~10 s) befor
   echo "warm-up: GET /health ..."
   req warmup GET /health
   printf 'warm-up: HTTP %s in %.2f s\n' "$CODE" "$SECS"
+  ok_or_stop
   [[ $pause == 1 ]] && read -r -p $'\nStart the screen recording, then press Enter ' _
 fi
 
@@ -71,12 +80,14 @@ next
 
 show "GET /health" "curl -s \$URL/health"
 req health GET /health
+ok_or_stop
 jq . <<<"$BODY"
 status
 next
 
 show "GET /companies: the demo database" "curl -s \$URL/companies"
 req companies GET /companies
+ok_or_stop
 jq -r '"\(.count) companies", "",
   (.companies | group_by(.sector)[] | "\(.[0].sector): \(map(.ticker) | join(" "))")' \
   <<<"$BODY" | fold -s -w 110
@@ -87,6 +98,7 @@ SEARCH=$(jq -cn --arg t "$TICKER" --arg q "$QUESTION" '{ticker: $t, question: $q
 show "POST /search: int8 bge-base query vector, exact search within one company" \
   "curl -s -X POST \$URL/search -d '$SEARCH'"
 req search POST /search "$SEARCH"
+ok_or_stop
 jq -r '.hits | to_entries[] | "[\(.key + 1)] score \(.value.score)  FY\(.value.fiscal_year)  \(.value.heading // "")",
   "    \(.value.text[:260] | gsub("\\s+"; " "))…", "    \(.value.filing_url)", ""' <<<"$BODY"
 status
@@ -108,7 +120,8 @@ if [[ $answer == 1 ]]; then
       <<<"$BODY"
   else
     echo "Gemini call failed; the API returns the error and the search hits:"
-    jq -r '.detail.error? // .detail? // .' <<<"$BODY" | head -5
+    jq -r '.detail.error? // .detail? // .' 2>/dev/null <<<"$BODY" | head -5 || true
+    jq -e . >/dev/null 2>&1 <<<"$BODY" || echo "${BODY:0:400}"
   fi
   status
   echo "(/answer calls used for FL-M8: $((used + 1)) of $MAX_ANSWERS)"
@@ -117,6 +130,7 @@ fi
 
 show "GET /costs: every model call metered in Postgres (last 30 days)" "curl -s \$URL/costs"
 req costs GET /costs
+ok_or_stop
 {
   echo -e "route\tbackend\trequests\tprompt_tok\toutput_tok\tp95_s\tlist_usd\terrors"
   jq -r '.by_route_backend[] | [.route, .backend, .requests, .prompt_tokens, .output_tokens,
