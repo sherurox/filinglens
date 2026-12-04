@@ -31,7 +31,6 @@ Ideas that came up during the build but are not in docs/SPEC.md. They stay here 
 | 2026-11-19 | Signatures given by an attorney-in-fact ("*" next to directors' names), and titles that keep a name prefix | SO lists 1 signer; WEC titles start with the name; counts are still right | FL-M2 T15 |
 | 2026-11-19 | Exhibit 21 history (every year, not the latest only) and OCR for the 1 PDF exhibit | A snapshot is enough for the graph; 8× the requests | FL-M2 T15 |
 | 2026-11-19 | Synthetic Q&A with sampling (temperature > 0) and per-type quotas | Greedy gives few cause (37) and mitigation (16) questions | FL-M2 T14 |
-| 2026-11-20 | DPO on ~200 preference pairs (good vs bad extraction) | Optional spec item (M4 step 5); time went to the teacher pipeline and the ablations | FL-M4 plan |
 | 2026-11-20 | Train with `not_a_risk` teacher rows (`sft_data.py --keep-not-a-risk`) so the student can reject non-risk text | All eval rows are risks, so the class can only cost points on this eval | FL-M4 T7 |
 | 2026-11-20 | Rename `gradient_checkpointing_kwargs` → `activation_checkpointing_kwargs` in `prepare_model_for_kbit_training` | PEFT deprecation warning (removed in PEFT 1.2); the new name exists in the installed version | FL-M4 T8 |
 | 2026-11-21 | Calibrate the teacher's confidence (temperature scaling on a labeled slice) before filtering by it | Greedy + long rule prompt makes confidence saturated (4,994 of 6,871 ≥ 0.9999); no human labels to calibrate against | FL-M4 T6 |
@@ -88,3 +87,4 @@ Ideas that came up during the build but are not in docs/SPEC.md. They stay here 
 | 2026-12-04 | Strip or validate the incoming `traceparent` at a public edge | FastAPI joins any caller's trace; harmless on a local-only route | FL-M7 T10 |
 | 2026-12-04 | FastAPI's request metrics with a meter provider (OTLP or Prometheus) | FL-M7 needed traces only; FastAPI's metrics and logs are off | FL-M7 T10 |
 | 2026-12-04 | Export the red gate run's log before GitHub's log retention removes it | The evidence is a GitHub Actions run; its failure message is quoted in docs/EXPERIMENTS.md | FL-M7 T9 |
+| 2026-12-04 | A permanent free demo as a Gradio Space on Hugging Face (spec M5.7, optional) | Compute Spaces now need a paid plan (checked 4 Dec 2026; only static Spaces are free); the spec replaces it with FL-M9's static site on GitHub Pages + an API on Render free | FL-M8 T1 (spec copy) |

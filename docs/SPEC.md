@@ -20,6 +20,7 @@ FilingLens also offers:
 - **Structured extraction:** filing text and PDF tables become JSON fields, for example `{risk_category, severity, first_seen_year}` or a table's rows and columns.
 - **Peer recommendations:** "companies whose filings read most like this one", with a reranker on top.
 - **An MCP server** so any MCP client can call FilingLens tools.
+- **A website** (from M8–M10): a company explorer, an Ask page backed by the live API, and the project's documentation, results and evidence.
 
 ### Why this data
 
@@ -59,6 +60,11 @@ flowchart LR
   end
   ML[MLflow] -. tracks .- SFT & RET
   EV[RAGAS / DeepEval + Evidently] -. M7 .- AG
+  subgraph Web [M9-M10]
+    EX[explorer export: JSON per company] --> SITE[Astro Starlight site on GitHub Pages]
+    SITE -->|Ask, CORS| API3[public API: Render free]
+  end
+  D --> EX
 ```
 
 **Runs on ($0 throughout):**
@@ -70,6 +76,7 @@ flowchart LR
 - **Neon** free Postgres (pgvector) as the cloud database.
 - **Gemini API free tier** as the hosted model backend.
 - **Databricks Free Edition** to rerun the Spark job once.
+- **GitHub Pages** (public repo) for the website, **GHCR** (public image) for the API image, **Render** free web service (no card) for the permanent API (M9–M10).
 
 ---
 
@@ -84,19 +91,21 @@ filinglens/
     extract/       # M2 OCR, VLM table extraction, field extraction, entity resolution
     kg/            # M2 knowledge graph build
     retrieval/     # M3 indexers (pgvector, Qdrant, FAISS), reranker, recommender
-    train/         # M4 SFT, distillation, HP search
+    train/         # M4 SFT, distillation, HP search, DPO (M8)
     serve/         # M5 vLLM client, ONNX reranker, GGUF runner, LP router, cost meter
     agents/        # M6 analyst crew, context builder, guardrails
     mcp_server/    # M6 MCP tools
-    api/           # FastAPI app (Cloud Run)
+    api/           # FastAPI app (Cloud Run, then Render)
     eval/          # M7 RAGAS/DeepEval suites, drift, fairness slices
+    app/           # M9 explorer export, batch risk tagging
+  site/            # M9-M10 Astro Starlight website (React islands)
   dagster_project/ # M1 asset definitions
   dbt/             # M1 models, tests, docs
   sql/             # hand-written analytics queries with EXPLAIN notes
   notebooks/       # analysis only; never the only copy of logic
   bench/           # committed benchmark outputs (CSV + the command that made them)
   data/            # git-ignored
-  docs/            # SPEC, DATA, EXPERIMENTS, MODEL_CARD, LABELING_GUIDE
+  docs/            # SPEC, DATA, EXPERIMENTS, MODEL_CARD, LABELING_GUIDE, ARCHITECTURE, SYSTEM_DESIGN, adr/
   tests/
 ```
 
@@ -199,7 +208,7 @@ Each milestone lists what to build and its **Done when** criteria. "Done" always
    - Record peak VRAM.
    - If a run won't fit, run that one on Kaggle and note it.
 4. **Ablations:** gold only, teacher only, and both, plus LoRA rank 8 vs 16 and two learning rates. Add a small hyperparameter search (Optuna) and log all of it to MLflow.
-5. **Optional:** DPO on 200 preference pairs (good vs bad extraction) and report whether it helps.
+5. **Optional:** DPO on 200 preference pairs (good vs bad extraction) and report whether it helps. (Done in M8.)
 6. **Register the best model** in the MLflow registry with its config and data version.
 
 **Done when:**
@@ -229,8 +238,8 @@ Each milestone lists what to build and its **Done when** criteria. "Done" always
 7. **Deploy at $0:**
    - The FastAPI app runs on **Cloud Run** under the Google Cloud **$300 trial**. The trial bills nothing unless you upgrade; when it ends after 90 days, workloads stop.
    - It uses **Neon** free Postgres (pgvector) loaded with a demo subset that fits in 1 GB, and calls the Gemini backend.
-   - Record a demo video before the trial ends.
-   - Optional permanent free demo: a Gradio Space on Hugging Face (free CPU Basic, or ZeroGPU).
+   - Record a demo video before the trial ends. (Done in M8.)
+   - Optional permanent free demo: ~~a Gradio Space on Hugging Face~~ (no longer free: compute Spaces need a paid plan; replaced by M9's site + Render API).
    - Local GPU backends are demo-only; say so in the README.
 
 **Done when:**
@@ -269,13 +278,58 @@ Each milestone lists what to build and its **Done when** criteria. "Done" always
 - [ ] Eval report and CI gate are in place.
 - [ ] Drift report HTML, fairness table and model card are committed.
 
+### M8 Close the spec (about 12 h)
+
+**Build:**
+1. **Cloud Run demo video** (M5.7), while the trial is live: a free check first (trial open, max 1 instance, budget alert, net $0) with the teardown printed; record `/health`, `/companies`, `/search`, `/answer`, `/costs`; publish it as a GitHub release asset; write `docs/CLOUD_RUN_DEMO.md`. At most 3 Gemini `/answer` calls.
+2. **Human re-label (M2.3):** with the rule committed first, label a random 10% of the gold paragraphs by hand, blind to the silver labels, then re-label the same paragraphs at least 7 days later. Report intra-rater Cohen's kappa, and agreement between the hand labels and the silver labels.
+3. **Entity hand-check (M2 D4):** check the 100 committed entity pairs by hand; report hand-checked precision next to the CIK-checked one.
+4. **DPO (M4.5):** 200 preference pairs (good vs bad extraction) built from **train and dev only**; DPO on top of the shipped student within the 8 GB budget; compare on dev, commit the rule, then evaluate on test once. Report whether it helps, either way.
+5. **Loose ends:** no placeholder left in the README or docs; deviation notes updated where a human check now exists.
+
+**Done when:**
+- [ ] The demo video is a release asset linked from the README.
+- [ ] Intra-rater kappa, hand-vs-silver agreement and hand-checked entity precision are in `docs/EXPERIMENTS.md`, each with its committed rule.
+- [ ] The DPO dev and test comparison is committed with its rule.
+
+### M9 Product: explorer, live app and public API (20–24 h)
+
+**Build:**
+1. **Batch risk tagging (`app/batch_tag.py`):** run the served student over every Item 1A risk paragraph of the universe's 10-Ks. Resumable and idempotent (keyed by paragraph hash), with throughput, failures and invalid-JSON counts logged to `bench/`.
+2. **Explorer export (`app/export.py`):** one JSON file per company (financial series and ratios from the marts, risk-category mix by fiscal year, peers from the M3 recommender, filing links) plus a search index. Validated against a JSON Schema, deterministic, sizes recorded.
+3. **Web app inside the site** (static pages, React islands): company search; a company page (financial charts, risk mix over time, peers); peer comparison; drift view; a gallery of the 30 test analyst questions with the crew's actual answers and citations from `bench/`; an **Ask** page that calls the live API and falls back to recorded answers when it is down.
+4. **Public API hardening:** CORS allowlist (the site's origin only), per-IP rate limit, a global daily Gemini cap that fails closed, request size limits, structured logs, `/health`. Image published to GHCR (public).
+5. **Permanent API at $0:** a Render free web service (no card) + Neon free + Gemini free tier. Go/no-go first: run the image locally under `--memory=512m --cpus=0.1` and record memory and latency. Write the teardown before deploying. If it's a no-go, the site runs gallery-only after the trial and the measurement is committed.
+6. **End-to-end tests:** Playwright smoke tests against the built site (pages render; Ask falls back when the API is down), in CI.
+
+**Done when:**
+- [ ] Explorer pages exist for every universe company, generated from the export (counts from the export's log).
+- [ ] Ask works against the live API and falls back when it's down; the API's limits are tested.
+- [ ] Playwright E2E is green in CI; the Render URL works, or the no-go measurement is committed.
+
+### M10 Engineering polish and showcase (16–20 h)
+
+**Build:**
+1. **Architecture docs:** `docs/ARCHITECTURE.md` (C4 context and container diagrams in Mermaid), `docs/adr/` (one decision record per major choice, each with context, options, decision and consequences), `docs/SYSTEM_DESIGN.md` (how it would scale and fail; labeled as design, not measurement), `SECURITY.md` (public API threat model, prompt injection, secrets).
+2. **CI hygiene:** a type checker on `src/`, a coverage report and badge, `pip-audit`, secret scanning, a pre-commit config; all green.
+3. **Release v1.0.0:** CHANGELOG, a tagged GitHub release, `CITATION.cff`.
+4. **README rewrite:** a one-minute top section (what it does, the architecture diagram, a headline results table with every number linked to its `bench/` file, the demo video, a quickstart, the site link). The long per-milestone "Running" sections move to the site.
+5. **Website (Astro Starlight on GitHub Pages):** Home, Architecture, one page per milestone (what, why, results, limits, reproduce), Model card, Data and licenses, Experiments, Demo, Costs ($0 ledger and teardown), Reproduce, Provenance, plus the M9 app pages. Numbers are generated from `bench/` at build time, and the build fails if a cited file is missing. Link check and accessibility check (axe) in CI.
+6. **Product walkthrough video** (2–3 minutes: site, explorer, Ask, MCP) as a release asset, embedded on the site.
+7. **Tech report** (`docs/TECH_REPORT.md` and a PDF): the system, methods, results and limits, with every number from `bench/`.
+
+**Done when:**
+- [ ] The site is live at `sherurox.github.io/filinglens`, deployed by Actions from `main`.
+- [ ] The bench-number check, link check and accessibility check pass in CI.
+- [ ] v1.0.0 is released; the ADRs, architecture docs and tech report are committed.
+
 ---
 
 ## 5. Rules that apply everywhere
 
-- **Measured numbers only.** Every number in the README or docs comes from a committed command's output in `bench/` or an MLflow run. No estimates are written as results.
+- **Measured numbers only.** Every number in the README, docs or website comes from a committed command's output in `bench/` or an MLflow run. No estimates are written as results.
 - **Keep the test split clean.** No prompt tuning on it and no training on it.
-- **Licenses.** Record the license of every model and dataset in `docs/DATA.md`.
-- **Secrets.** Secrets live in `.env`, which is git-ignored; only `.env.example` is committed.
-- **Cost: $0.** Use only the sandbox, free tiers and the trial credit, and never upgrade a trial to paid. Write teardown steps for every cloud resource.
+- **Licenses.** Record the license of every model, dataset and library in `docs/DATA.md` (and the README's dependency section for the site).
+- **Secrets.** Secrets live in `.env`, which is git-ignored; only `.env.example` is committed. Deployed secrets live in the host's secret store.
+- **Cost: $0, always.** Use only the sandbox, free tiers and the trial credit, and never upgrade a trial to paid. **Never add a payment card to a new service; if a service asks for one, stop and choose another path.** Hosted model keys stay on free tiers with no billing linked. Write teardown steps for every cloud resource before creating it.
 - **Provenance.** Log in `PROVENANCE.md` which parts you hand-wrote and which were AI-assisted, as you go.
