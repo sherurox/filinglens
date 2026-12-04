@@ -1,0 +1,401 @@
+{
+  "command": "python -m filinglens.eval.rag run --split test --allow-test --mode record",
+  "started_utc": "2026-12-03T23:31:23+00:00",
+  "finished_utc": "2026-12-04T01:07:57+00:00",
+  "mode": "record",
+  "judge": {
+    "url": "http://127.0.0.1:58000/v1",
+    "model": "qwen3-4b-awq",
+    "extra_body": {
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      },
+      "seed": 0
+    },
+    "max_tokens": 2048,
+    "structured_output": "json_schema",
+    "answer_relevancy_strictness": 1
+  },
+  "samples": 28,
+  "summary": {
+    "faithfulness": {
+      "all": {
+        "scored": 28,
+        "failed": 0,
+        "mean": 0.9411,
+        "ci95": [
+          0.8903,
+          0.9814
+        ]
+      },
+      "answerable": {
+        "scored": 24,
+        "failed": 0,
+        "mean": 0.9312,
+        "ci95": [
+          0.8729,
+          0.9783
+        ]
+      }
+    },
+    "answer_relevancy": {
+      "all": {
+        "scored": 28,
+        "failed": 0,
+        "mean": 0.6872,
+        "ci95": [
+          0.57,
+          0.7837
+        ]
+      },
+      "answerable": {
+        "scored": 24,
+        "failed": 0,
+        "mean": 0.7664,
+        "ci95": [
+          0.6881,
+          0.8187
+        ]
+      }
+    },
+    "context_precision": {
+      "all": {
+        "scored": 28,
+        "failed": 0,
+        "mean": 0.6648,
+        "ci95": [
+          0.5839,
+          0.7433
+        ]
+      },
+      "answerable": {
+        "scored": 24,
+        "failed": 0,
+        "mean": 0.6167,
+        "ci95": [
+          0.5381,
+          0.6948
+        ]
+      }
+    }
+  },
+  "cache": {
+    "judge": {
+      "stored": 977
+    },
+    "vectors": {
+      "stored": 56,
+      "hits": 0
+    }
+  },
+  "rows": [
+    {
+      "qid": "test-001",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 0.758673,
+        "context_precision": 0.948777
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-002",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.677275,
+        "context_precision": 0.41179
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-003",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.767796,
+        "context_precision": 0.828959
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-004",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.672324,
+        "context_precision": 0.521347
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-005",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.835072,
+        "context_precision": 0.79802
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-006",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.861418,
+        "context_precision": 0.745174
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-007",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.864601,
+        "context_precision": 0.502796
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-008",
+      "template": "risk_change_metric",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 0.6,
+        "answer_relevancy": 0.843375,
+        "context_precision": 0.506848
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-009",
+      "template": "metric_margin_risk",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.819084,
+        "context_precision": 0.384354
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-010",
+      "template": "metric_margin_risk",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.84048,
+        "context_precision": 0.889741
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-011",
+      "template": "metric_margin_risk",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 0.9,
+        "answer_relevancy": 0.854979,
+        "context_precision": 0.836646
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-012",
+      "template": "metric_margin_risk",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 0.923077,
+        "answer_relevancy": 0.821254,
+        "context_precision": 0.832697
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-013",
+      "template": "metric_margin_risk",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 0.769231,
+        "answer_relevancy": 0.823875,
+        "context_precision": 0.637606
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-014",
+      "template": "metric_margin_risk",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.840789,
+        "context_precision": 0.822341
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-015",
+      "template": "peer_compare",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.720274,
+        "context_precision": 0.827539
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-016",
+      "template": "peer_compare",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 0.5,
+        "answer_relevancy": 0.860151,
+        "context_precision": 0.45789
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-018",
+      "template": "peer_compare",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.833585,
+        "context_precision": 0.18964
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-020",
+      "template": "peer_compare",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.860457,
+        "context_precision": 0.632223
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-021",
+      "template": "growth",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.858069,
+        "context_precision": 0.530298
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-022",
+      "template": "growth",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 0.857143,
+        "answer_relevancy": 0.781869,
+        "context_precision": 0.530968
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-023",
+      "template": "growth",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.669977,
+        "context_precision": 0.525325
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-024",
+      "template": "growth",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.474013
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-025",
+      "template": "growth",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.824376,
+        "context_precision": 0.643353
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-026",
+      "template": "growth",
+      "answerable": true,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.70325,
+        "context_precision": 0.323143
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-027",
+      "template": "missing_data",
+      "answerable": false,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 1.0
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-028",
+      "template": "missing_data",
+      "answerable": false,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.988786
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-029",
+      "template": "missing_data",
+      "answerable": false,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.0,
+        "context_precision": 0.824505
+      },
+      "errors": {}
+    },
+    {
+      "qid": "test-030",
+      "template": "missing_data",
+      "answerable": false,
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.847625,
+        "context_precision": 1.0
+      },
+      "errors": {}
+    }
+  ]
+}
