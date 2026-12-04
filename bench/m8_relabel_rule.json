@@ -1,0 +1,66 @@
+{
+  "rule": "FL-M8 human re-label (spec M8.2 / M2.3)",
+  "committed_before": "the first hand label: no row exists in gold/human/relabel_pass1.jsonl when this file is committed",
+  "population": {
+    "rows": "all 327 rows of gold/risk_paragraphs.{train,dev,test}.jsonl (silver set, gold/MANIFEST.json finished 2026-11-19T09:38:45+00:00)",
+    "split_sha256": {
+      "train": "f20313634f89a36db91ec4a76a39f49bfc1e3b68236a0de4297cd35ece24c62b",
+      "dev": "1e2079dcd46f53248c207cabe9c875db6d171d111df39d7a01d81f777561cac2",
+      "test": "6b475c4e12a408221e452fbf91bc559f9d7d3547ca696af9f79317ca6ad62d4a"
+    },
+    "why_test_rows_are_included": "hand labels measure the labeler's reliability; they are never used for prompts, training or model selection, so reading test text here doesn't tune anything"
+  },
+  "sample": {
+    "size": 33,
+    "size_reason": "ceil(0.10 * 327) = 33: the spec asks for a random 10%, so round up",
+    "method": "sort the 327 para_ids by sha256('20261205:' + para_id) as hex, take the first 33",
+    "seed": "20261205",
+    "file": "gold/human/relabel_sample.json (para_id, split, text_sha256 only)"
+  },
+  "fields_labeled_by_hand": {
+    "category": "one of the 11 categories of docs/LABELING_GUIDE.md v1.0, or not_a_risk",
+    "severity": "1, 2 or 3; none when the category is not_a_risk",
+    "unsure": "true or false (guide section 1, step 5)",
+    "note": "optional free text"
+  },
+  "not_labeled_by_hand": {
+    "first_seen_year": "needs reading 1-7 earlier-year candidate paragraphs per row (about 3x the time) and is a lookup rather than a judgement; it stays model-only and is reported as a limit"
+  },
+  "guide": {
+    "file": "docs/LABELING_GUIDE.md",
+    "version": "1.0",
+    "sha256": "352a623a6ddfa8ea5938ea2f488f9614913c0e255831e0d90f7f2c76138398d6",
+    "frozen": "unchanged from the start of pass 1 to the end of pass 2"
+  },
+  "blinding": {
+    "shown": ["ticker", "sector", "period_year", "heading", "text"],
+    "never_shown_or_written": ["category", "severity", "first_seen_year", "check_category", "check_severity", "check_first_seen_year", "check_model", "label_source", "models_agree_category", "sampled_as"],
+    "pass_2": "never shows pass-1 labels; reads pass-1 timestamps only, for the gap check",
+    "limit": "the labeler may remember silver labels seen in FL-M2; stated as a limit, not controlled"
+  },
+  "procedure": {
+    "tool": "uv run python -m filinglens.extract.hand_label label --pass N",
+    "order": "pass N shows the 33 rows sorted by sha256('20261205:passN:' + para_id), so the two passes use different orders",
+    "no_going_back": "each label is confirmed, then appended; no edits afterwards (guide section 1: each label comes from the guide alone)",
+    "resumable": "an interrupted pass continues at the first unlabeled row",
+    "gap": "pass 2 refuses to start before 7 x 24 h after the last pass-1 label (labeled_utc)",
+    "files": ["gold/human/relabel_pass1.jsonl", "gold/human/relabel_pass2.jsonl"]
+  },
+  "metrics": {
+    "function": "filinglens.eval.agreement (hand-written in FL-M8 T6): observed agreement and Cohen's kappa, unweighted or quadratic-weighted",
+    "intra_rater": {
+      "pairs": "pass 1 vs pass 2, the same 33 paragraphs",
+      "category": "observed agreement and unweighted kappa over the 12 labels (11 + not_a_risk)",
+      "severity": "observed agreement, unweighted and quadratic kappa, on rows where both passes gave a severity (count reported)"
+    },
+    "hand_vs_silver": {
+      "primary": "pass 1 vs the silver label (ibm-granite/granite-4.1-3b: category, severity): the same statistics as intra_rater",
+      "secondary": ["pass 2 vs the silver label", "pass 1 vs the check labeler (Qwen/Qwen3-4B-AWQ) on rows where it answered validly"],
+      "also": "the pass-1 x silver category confusion table"
+    },
+    "intervals": "95% percentile bootstrap over paragraphs, 2,000 resamples, seed 20261205; a resample where kappa is undefined (expected agreement 1) is skipped and counted",
+    "undefined": "kappa with expected agreement 1 is reported as null with the reason"
+  },
+  "use_of_results": "reported in docs/EXPERIMENTS.md and docs/DATA.md whatever the values; no label, prompt or model is changed because of them",
+  "output": "bench/relabel_agreement.json"
+}
