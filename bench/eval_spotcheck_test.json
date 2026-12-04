@@ -1,0 +1,100 @@
+{
+  "command": "uv run python scripts/fl_m7_judge_spotcheck.py --split test --qid test-016 test-008",
+  "verdict_lists_in_cache": 28,
+  "samples": 28,
+  "all_recomputed_match_recorded": true,
+  "mismatches": {},
+  "chosen": [
+    {
+      "qid": "test-016",
+      "faithfulness": 0.5,
+      "question": "Compare the net margins of MICRON TECHNOLOGY INC (MU) and RTX CORP (RTX) for their fiscal years that ended in 2021, and how does each company's 10-K for that year describe pandemic and public-health risk?",
+      "answer": "For the fiscal year ended in 2021, Micron Technology Inc. reported a net margin of 21.2% [F1]. In contrast, RTX Corp reported a net margin of 6.0% for the same period [F2].\n\nMicron describes pandemic and public-health risks as factors that could adversely affect its operations, including supply chain disruptions, manufacturing site closures or production reductions, and increased costs related to mitigation measures such as vaccination mandates, testing, and cleaning [2][6][12][20][24][26]. Micron also notes that the pandemic may negatively impact its ability to meet product design schedules and timelines, while causing global economic volatility that could reduce product demand and pricing [4][30].\n\nRTX describes the COVID-19 pandemic as a factor that negatively affected its business, supply chain, and operations, leading to an unprecedented decline in demand for commercial air travel and subsequent reductions in demand for its products and services [33]. RTX highlights risks regarding its ability to hire and retain personnel, potential financing commitments to customers, and the possibility that business disruptions could hinder production or increase costs [23][27][31]. Additionally, RTX notes that the pandemic has exacerbated challenges related to strategic initiatives and integration activities [11].",
+      "statements": [
+        {
+          "verdict": 0,
+          "statement": "Micron Technology Inc. reported a net margin of 21.2% for the fiscal year ended in 2021.",
+          "reason": "The context does not mention Micron Technology Inc. at all, so there is no information to support this statement."
+        },
+        {
+          "verdict": 1,
+          "statement": "RTX Corp reported a net margin of 6.0% for the fiscal year ended in 2021.",
+          "reason": "The context mentions RTX Corp's net margin as 6.0% for the fiscal year ended in 2021."
+        },
+        {
+          "verdict": 0,
+          "statement": "Micron Technology Inc. describes pandemic and public-health risks as factors that could adversely affect its operations.",
+          "reason": "The context does not mention Micron Technology Inc. at all, so there is no information to support this statement."
+        },
+        {
+          "verdict": 0,
+          "statement": "Micron Technology Inc. mentions supply chain disruptions, manufacturing site closures or production reductions, and increased costs related to mitigation measures such as vaccination mandates, testing, and cleaning as potential impacts of pandemic and public-health risks.",
+          "reason": "The context does not mention Micron Technology Inc. at all, so there is no information to support this statement."
+        },
+        {
+          "verdict": 0,
+          "statement": "Micron Technology Inc. also notes that the pandemic may negatively impact its ability to meet product design schedules and timelines.",
+          "reason": "The context does not mention Micron Technology Inc. at all, so there is no information to support this statement."
+        },
+        {
+          "verdict": 0,
+          "statement": "Micron Technology Inc. states that the pandemic could cause global economic volatility that might reduce product demand and pricing.",
+          "reason": "The context does not mention Micron Technology Inc. at all, so there is no information to support this statement."
+        },
+        {
+          "verdict": 1,
+          "statement": "RTX Corp describes the COVID-19 pandemic as a factor that negatively affected its business, supply chain, and operations.",
+          "reason": "The context mentions that RTX Corp describes the COVID-19 pandemic as a factor that negatively affected its business, supply chain, and operations."
+        },
+        {
+          "verdict": 1,
+          "statement": "RTX Corp notes that the pandemic led to an unprecedented decline in demand for commercial air travel and subsequent reductions in demand for its products and services.",
+          "reason": "The context mentions that RTX Corp notes that the pandemic led to an unprecedented decline in demand for commercial air travel and subsequent reductions in demand for its products and services."
+        },
+        {
+          "verdict": 1,
+          "statement": "RTX Corp highlights risks regarding its ability to hire and retain personnel, potential financing commitments to customers, and the possibility that business disruptions could hinder production or increase costs.",
+          "reason": "The context mentions that RTX Corp highlights risks regarding its ability to hire and retain personnel, potential financing commitments to customers, and the possibility that business disruptions could hinder production or increase costs."
+        },
+        {
+          "verdict": 1,
+          "statement": "RTX Corp also notes that the pandemic has exacerbated challenges related to strategic initiatives and integration activities.",
+          "reason": "The context mentions that RTX Corp also notes that the pandemic has exacerbated challenges related to strategic initiatives and integration activities."
+        }
+      ]
+    },
+    {
+      "qid": "test-008",
+      "faithfulness": 0.6,
+      "question": "How did HELMERICH & PAYNE, INC. (HP)'s cybersecurity risk disclosure change between its 10-Ks for the fiscal years that ended in 2019 and 2023, and how did its revenue change between those two years?",
+      "answer": "Between 2019 and 2023, Helmerich & Payne, Inc.'s cybersecurity risk disclosures became more comprehensive [1][11]. While both years acknowledged risks related to malicious software and unauthorized data access, the 2023 disclosure specifically addressed the impact of permanent remote work and the reliance on third-party cloud services [1][2]. The 2023 disclosure also explicitly linked cybersecurity threats to geopolitical tensions, such as the conflicts involving Russia, Ukraine, Israel, and Hamas [1]. Additionally, the 2023 filings introduced new risk factors concerning complex legal requirements for privacy and data security, including the GDPR, the CCPA, and the CPRA [9][25][27].\n\nRegarding financial performance, the company's revenue increased from $2.8 billion in 2019 to $2.9 billion in 2023 [F1][F2].",
+      "statements": [
+        {
+          "verdict": 1,
+          "statement": "Helmerich & Payne, Inc.'s cybersecurity risk disclosures became more comprehensive between the fiscal years that ended in 2019 and 2023.",
+          "reason": "The context mentions that the company's cybersecurity risk disclosures became more comprehensive between the fiscal years that ended in 2019 and 2023."
+        },
+        {
+          "verdict": 1,
+          "statement": "Both the 2019 and 2023 fiscal years acknowledged risks related to malicious software and unauthorized data access.",
+          "reason": "The context explicitly mentions that both the 2019 and 2023 fiscal years acknowledged risks related to malicious software and unauthorized data access."
+        },
+        {
+          "verdict": 0,
+          "statement": "The 2023 fiscal year disclosure specifically addressed the impact of permanent remote work and the reliance on third-party cloud services.",
+          "reason": "The context does not mention that the 2023 fiscal year disclosure specifically addressed the impact of permanent remote work and the reliance on third-party cloud services."
+        },
+        {
+          "verdict": 1,
+          "statement": "The 2023 fiscal year disclosure explicitly linked cybersecurity threats to geopolitical tensions involving Russia, Ukraine, Israel, and Hamas.",
+          "reason": "The context explicitly mentions that the 2023 fiscal year disclosure explicitly linked cybersecurity threats to geopolitical tensions involving Russia, Ukraine, Israel, and Hamas."
+        },
+        {
+          "verdict": 0,
+          "statement": "The company's revenue increased from 2.8 billion dollars in the fiscal year that ended in 2019 to 2.9 billion dollars in the fiscal year that ended in 2023.",
+          "reason": "The context does not mention that the company's revenue increased from 2.8 billion dollars in the fiscal year that ended in 2019 to 2.9 billion dollars in the fiscal year that ended in 2023."
+        }
+      ]
+    }
+  ]
+}
