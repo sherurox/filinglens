@@ -2,7 +2,7 @@
 
 Reads US public-company filings from SEC EDGAR and answers analyst questions about them with cited numbers. Full specification: [docs/SPEC.md](docs/SPEC.md).
 
-**Status:** milestones **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)** and **FL-M6 (agents and MCP)** are complete. The last milestone (evaluation) is not built yet. A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
+**Status:** all seven milestones of the spec are complete: **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)**, **FL-M6 (agents and MCP)** and **FL-M7 (evaluation, monitoring and responsible AI)**. Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
 
 ## FL-M1 results
 
@@ -157,6 +157,26 @@ An analyst crew that answers questions about a company's 10-K risk factors and r
 
 **Limits:** R3–R5 are one judgment (Claude's suggestions, accepted unchanged), with no second rater. The red-team attacks and the guardrail patterns have the same author, and the test attacks reuse the dev phrasings (3 per goal), so 35 / 35 holds for these templates, not for unseen attacks. Both benign answers withheld in the after-run were stopped by the crew's citation check, which cuts company names at abbreviations ("Inc.", "Co.", "J."), not by a guardrail; the same bug may have cost D1 points (not measured). The guardrails protect the crew only: the MCP tools return excerpts to the client as they are. Everything runs on the laptop except the writer, which sends public SEC text to the Gemini free tier.
 
+## FL-M7 results
+
+How well the FL-M4 student and the FL-M6 crew work, for whom, and whether that changes over time; a CI gate on answer quality; and traces through a whole request. Every test-split result was computed once, under a rule committed before it (`bench/m7_*_rule.json`). The results are collected in the [model card](docs/MODEL_CARD.md); details in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#fl-m7-evaluation-monitoring-and-responsible-ai).
+
+| Part | Result | Evidence |
+|---|---|---|
+| **RAGAS evaluation (D1)** | The crew's 28 delivered answers to the 30 FL-M6 test questions, judged by `Qwen3-4B-AWQ` on the local vLLM (thinking off, seed 0, JSON-schema output; no Gemini): faithfulness **0.9411** [0.8903, 0.9814], answer relevancy 0.6872 [0.57, 0.7837] (answerable 0.7664), context precision 0.6648 [0.5839, 0.7433]; 0 failed scores. A spot-check of the two lowest-faithfulness answers found all 7 "unsupported" verdicts were judge errors on correct statements (5 because the contexts name the company only by ticker) | `bench/eval_test.json`, `bench/eval_spotcheck_test.json`, `bench/eval_env.txt`, rule `bench/m7_eval_rule.json` |
+| **CI gate (D1)** | The `eval-gate` workflow replays the committed judge verdicts with no model (about 10 s) and fails on a faithfulness drop of more than 0.03, a cache miss, or fewer scored / more failed answers. Green on main; red on a branch whose 28 answers each got one false sentence: "faithfulness dropped 0.1044 (> 0.03): 0.8366 vs baseline 0.9411" | `.github/workflows/eval-gate.yml`, `bench/eval_baseline.json`, runs [green](https://github.com/sherurox/filinglens/actions/runs/47297668341) and [red](https://github.com/sherurox/filinglens/actions/runs/47299703466) |
+| Hallucination, before vs after FL-M6 | One check for both (`agents.numbers` against reported figures), 30 test questions. FL-M5's single-call `/answer` path stated 0 figures (asked figures stated on answerable questions 0 / 26). The crew's delivered answers stated 49, all 49 matched, 0 unsupported (answers with an unsupported figure 0 / 28 [0.0, 0.1206]); asked figures stated 24 / 26 [0.7586, 0.9786] | `bench/halluc_test.json`, `bench/halluc_before_test_test.json`, rule `bench/m7_halluc_rule.json` |
+| **Fairness table (D2)** | Student macro-F1 by sector and public-float tercile, test (65 rows) against dev: **0 gaps confirmed** (a gap counts only if flagged on both splits with the same sign). Two dev flags reversed sign on test; retail is negative on both (watch list). Nothing in the model changed (decided before the test slices) | `bench/fairness_table.csv`, `bench/fairness_size.json`, rule `bench/m7_fairness_rule.json` |
+| **Drift report (D2)** | FY2019 vs FY2025, a panel of 256 companies, 2,048 paragraphs labeled by the served student. Company-level permutation test with Holm: only `competition_demand` drifted, 10.55% → 6.93%, −3.61 pp [−6.05, −1.27], Holm p 0.0473. Evidently screen: 3 of 14 columns drifted (paragraph length, the AI theme 0.2% → 7.03%, the student's confidence) | `bench/drift_report.html`, `bench/drift_summary.json`, `bench/drift_evidently.json`, rule `bench/m7_drift_rule.json` |
+| **Model card (D2)** | Both models: intended use, the not-investment-advice notice, data, evaluation, fairness, drift, monitoring, limits, ethics; every number cites its bench file | [docs/MODEL_CARD.md](docs/MODEL_CARD.md) |
+| Traces | FastAPI's own server span → `invoke_agent` → `crew plan / retrieve / write / check` → `execute_tool` and `chat <model>` spans, exported over OTLP to Jaeger v2. One live `/crew` request: one trace of 16 spans, 5,831.553 ms, all 9 chain checks pass (planner on vLLM 1,323.727 ms, writer on Gemini 2,304.983 ms) | `bench/otel_trace.json`, `docs/img/jaeger_crew_trace.png` |
+
+**"Done when" (spec §4 M7):**
+- [x] **D1:** the eval report (RAGAS: faithfulness, answer relevance, context precision) and a CI job that fails if faithfulness drops by more than 3 points, shown failing on a deliberate drop.
+- [x] **D2:** the drift report HTML, the fairness table and the model card are committed.
+
+**Limits:** RAGAS scores are one 4B judge's verdicts; the spot-check covered 2 of 28 answers and found only judge errors, so 0.9411 is more likely low than high. The gate re-checks committed verdicts; it cannot judge new text in CI. Classifier numbers are agreement with silver labels on 65 test rows, and fairness slices have 9–31 rows. Drift categories are the student's own labels. The `/crew` route is local only.
+
 ## Layout
 
 ```
@@ -174,26 +194,31 @@ src/filinglens/
               ranking metrics, reranker, offline A/B (power analysis, cluster bootstrap), peers
   serve/      merge, quantization (llm-compressor), GGUF client, vLLM wrapper, load generator, GPU
               monitor, ONNX reranker and query encoder, backends (OpenAI-compatible, Gemini), router
-              inputs, LP router and greedy baseline, cost meter (Postgres + OpenTelemetry)
-  api/        FastAPI app (/health, /companies, /search, /answer, /costs), int8 query encoder,
-              demo database, outside check of the deployed URL
+              inputs, LP router and greedy baseline, cost meter (Postgres + OpenTelemetry),
+              tracing setup (OTLP), Jaeger trace checker
+  api/        FastAPI app (/health, /companies, /search, /answer, /costs; /crew local only),
+              int8 query encoder, demo database, outside check of the deployed URL
   agents/     analyst crew (Workflows), questions, tools and their tables, reranker sidecar,
               context builder, numbers checker, scoring, budget sweep, MCP server, guardrails,
               red-team cases and report
+  eval/       hallucination check, fairness slices (public float), drift inputs, test and Evidently
+              report, RAGAS run with a record/replay judge cache, baseline and CI gate
   bench/      dbt run_results summary
 dagster_project/  Dagster assets and the backfill report
 dbt/              staging -> intermediate -> marts (DuckDB and BigQuery targets), tests, docs
 gold/             silver risk-paragraph splits, table pages with truth, master company table,
                   synthetic Q&A, retrieval queries, analyst questions, red-team cases (all committed; "gold" is the spec's directory name)
+eval_cache/       RAGAS samples and the recorded judge replies and vectors (replayed by the CI gate)
 sql/              8 hand-written queries, their index changes, plans, RESULTS.md
 infra/terraform/gcp/  BigQuery datasets (state in HCP Terraform)
 notebooks/        data profiling; the Databricks notebook; the Kaggle teacher driver; the FL-M5 router
 scripts/          FL-M4 ablation runner, FL-M3 environment record, FL-M5 GGUF build, serving benchmark,
-                  image measurement, FL-M6 MCP launcher, red-team runner, hand-scoring helper
+                  image measurement, FL-M6 MCP launcher, red-team runner, hand-scoring helper,
+                  FL-M7 eval environment record, judge spot-check, red gate run
 redteam/          promptfoo package lock, generated configs, the Python provider that runs the crew
 Dockerfile        the API image (python:3.12-slim by digest, hash-pinned requirements-api.txt)
 bench/            committed benchmark outputs (each records the command that made it)
-docs/             SPEC, DATA, EXPERIMENTS, LABELING_GUIDE, LATER, labeling prompts, dbt docs site
+docs/             SPEC, DATA, EXPERIMENTS, MODEL_CARD, LABELING_GUIDE, LATER, labeling prompts, dbt docs site
 data/             git-ignored: downloads, Iceberg warehouse, DuckDB file
 ```
 
@@ -430,6 +455,50 @@ bash scripts/fl_m6_redteam.sh test after 120
 uv run python -m filinglens.agents.redteam report --split test --run after
 ```
 
+## Running FL-M7
+
+The FL-M6 setup (vLLM, the reranker sidecar, the compose Postgres, `.env`), plus the `eval` dependency group (`bench/eval_env.txt`), a separate venv for Evidently (`~/venvs/fl-evidently`: evidently 0.7.23, pandas 2.3.3, numpy 2.5.5, scipy 1.18.1, pyarrow 26.0.1; Evidently 0.7.23 fails at import with pandas 3) and Jaeger from `compose.yaml`. Each test split runs once, after its rule is committed.
+
+```bash
+set -a; source .env; set +a
+# hallucination, before vs after FL-M6 (Postgres; test: at most 36 Gemini calls)
+H="uv run --group api --group agents python -m filinglens.eval.hallucination"
+$H before --split dev --tag dev --max-gemini-calls 12
+$H before --split test --allow-test --tag test --max-gemini-calls 36
+$H report --split test --allow-test --before-tag test --after-tag test
+# fairness (public float from SEC's XBRL API), dev, then test once
+uv run python -m filinglens.eval.fairness size
+uv run python -m filinglens.eval.fairness slices --split dev
+uv run python -m filinglens.eval.fairness slices --split test --allow-test
+# drift (vLLM student up for extract), the test, then the Evidently screen in its own venv
+uv run python -m filinglens.eval.drift sample
+uv run --group api python -m filinglens.eval.drift extract
+uv run python -m filinglens.eval.drift build
+uv run python -m filinglens.eval.drift_report
+PYTHONPATH=src ~/venvs/fl-evidently/bin/python -m filinglens.eval.drift_html
+# RAGAS: environment record, judge on vLLM, dev, then test once; replays must be identical
+bash scripts/fl_m7_eval_env.sh
+ln -sfn ~/.cache/huggingface/hub/models--Qwen--Qwen3-4B-AWQ/snapshots/74d4bd2bd4bff9cafc9345221320bffb08b406a3 data/interim/serve/qwen3-4b-awq
+~/venvs/fl-gpu/bin/python -m filinglens.serve.vllm_server --build qwen3-4b-awq --max-model-len 16384 --max-num-seqs 4 --eager
+R="uv run --group api --group eval python -m filinglens.eval.rag"
+$R samples --split dev && $R run --split dev --mode record && $R run --split dev --mode replay
+$R samples --split test --allow-test && $R run --split test --allow-test --mode record
+$R run --split test --allow-test --mode replay
+uv run python scripts/fl_m7_judge_spotcheck.py --split test --qid test-016 test-008
+# CI gate: the baseline, the gate (what .github/workflows/eval-gate.yml runs), the red run on a throwaway branch
+uv run --group eval python -m filinglens.eval.rag baseline
+uv run --group eval python -m filinglens.eval.rag gate
+git switch -c m7-gate-red && uv run python scripts/fl_m7_gate_red.py
+$R run --split test --allow-test --mode record --metrics faithfulness   # judge up; then gate: exit 1
+# traces: Jaeger, the API with the crew (vLLM student, reranker and Postgres up), one question, the check
+docker compose up -d --wait postgres jaeger
+FILINGLENS_CREW=1 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318 uv run --group api --group agents uvicorn filinglens.api.app:app --host 127.0.0.1 --port 8080
+curl -s -X POST localhost:8080/crew -H 'content-type: application/json' -d @/tmp/crew_q.json -o bench/otel_crew_response.json   # {"question": dev-001's question}
+uv run --group api python -m filinglens.serve.trace_check --response bench/otel_crew_response.json
+```
+
+Jaeger's UI is at http://127.0.0.1:16686; its query API is v3 (`/api/v3/traces/<trace_id>`).
+
 ## Resources and teardown ($0)
 
 | Resource | Created by | Free because | Teardown |
@@ -453,6 +522,10 @@ uv run python -m filinglens.agents.redteam report --split test --run after
 | promptfoo and its local data (`redteam/node_modules`, `redteam/.promptfoo`); Node 22.23.5 from nvm | `npm ci`, the red-team runs (FL-M6 T13, T14) | Local; telemetry, sharing, updates and remote generation off | `rm -rf redteam/node_modules redteam/.promptfoo`; `nvm uninstall 22.23.5` |
 | Claude Desktop config entry `mcpServers.filinglens` | by hand (FL-M6 T12) | Local | Remove the `filinglens` key from `%APPDATA%\Claude\claude_desktop_config.json`, then Quit and reopen Claude Desktop |
 | GitHub release `fl-m6-mcp-demo` (the MCP demo video) | GitHub (FL-M6 T12) | Release assets on a public repository are free | `gh release delete fl-m6-mcp-demo --cleanup-tag --yes` |
+| Local Jaeger (`compose.yaml`; traces in memory, gone when it stops) and its image `jaegertracing/jaeger:2.23.0` | `docker compose up -d jaeger` (FL-M7 T10) | Local | `docker compose rm -sf jaeger && docker image rm jaegertracing/jaeger:2.23.0` |
+| Evidently venv `~/venvs/fl-evidently` | `uv venv` + `uv pip install` (FL-M7 T6) | Local | `rm -rf ~/venvs/fl-evidently` |
+| Judge model link `data/interim/serve/qwen3-4b-awq` (points into the Hugging Face cache; `Qwen3-4B-AWQ` was already cached in FL-M2) | `ln -s` (FL-M7 T8) | Local disk | `rm data/interim/serve/qwen3-4b-awq` |
+| GitHub branch `m7-gate-red` (the red gate run; never merged) | `git push` (FL-M7 T9) | Branches on a public repository are free | Keep while the run is cited; then `git push origin --delete m7-gate-red` |
 | Local `.env` entries `GEMINI_API_KEY`, `NEON_DATABASE_URL`, `GCP_PROJECT`, `GCP_REGION`, `GCP_BILLING` | by hand | Local | Delete the lines after the cloud teardown |
 
 ## Provenance and license

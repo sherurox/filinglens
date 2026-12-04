@@ -464,3 +464,40 @@ Results are in [EXPERIMENTS.md](EXPERIMENTS.md). Labels for retrieval are synthe
 | SciPy | 1.18.1 | BSD-3-Clause (classifier "BSD License") | noncentral-t power, root finding (already installed with scikit-learn) |
 
 Versions and licenses are from the installed package metadata (`importlib.metadata`, 24 Nov 2026) and `bench/retrieval_env.txt`; the model licenses are from the model cards at the pinned revisions.
+
+## FL-M7: evaluation inputs
+
+### Company size: public float (`bench/fairness_size.json`)
+
+- Command: `uv run python -m filinglens.eval.fairness size` (29 Nov 2026).
+- Source: SEC's XBRL companyconcept API (`data.sec.gov`, `dei:EntityPublicFloat`, the public float on each 10-K's cover page); SEC terms as above. It isn't in `fct_financials`, and the FSDS `num` files had no `EntityPublicFloat` rows (checked 29 Nov), hence the API.
+- A company's size is the median public float over its original 10-Ks for FY2018–2025: 298 / 300 companies have a value; every dev and test company is covered (82 / 82). Tercile cut points over the universe: $20,550,000,000 and $64,600,000,000.
+
+### Drift panel (`bench/drift_sample.json`, `bench/drift_inputs.json`)
+
+- Commands: `uv run python -m filinglens.eval.drift sample`, `uv run --group api python -m filinglens.eval.drift extract` (vLLM student up), `uv run python -m filinglens.eval.drift build`.
+- From the 201,516 Item 1A paragraphs: FY2019 21,200 paragraphs (261 companies), FY2025 27,761 (288); the 256 companies with both years form the panel; 4 paragraphs per company-year, 2,048 in all (`data/interim/eval/`, git-ignored; the features in `drift_rows.parquet`).
+- Labels: the served student (GPTQ-W4A16 on vLLM), category and first-token confidence from the top-20 logprobs: 2,048 / 2,048 returned, valid 2,047.
+
+### RAGAS samples and the judge cache: `eval_cache/` (committed)
+
+- Commands: `rag samples` and `rag run --mode record` (README, Running FL-M7). The samples are the FL-M6 crew's delivered answers with the excerpts and figure lines they were written from (public SEC text): dev 10 answers (322 contexts), test 28 (893 contexts).
+- `judge.jsonl`: every judge reply, keyed by request hash and occurrence (dev 352, test 977 on main); `vectors.jsonl`: the AnswerRelevancy embeddings (dev 20, test 56). The CI gate replays these; it never calls a model.
+
+### Models, libraries, images and services added in FL-M7
+
+| Name | Version | License / terms | Used for |
+|---|---|---|---|
+| Evidently | 0.7.23 (own venv `~/venvs/fl-evidently` with pandas 2.3.3, numpy 2.5.5, scipy 1.18.1, pyarrow 26.0.1) | Apache-2.0 | drift report HTML (screen) |
+| ragas | 0.4.4 | Apache-2.0 | faithfulness, answer relevancy, context precision |
+| openai (Python client) | 3.63.0 | Apache-2.0 | the judge's client (vLLM's OpenAI-compatible API) |
+| instructor | 1.18.0 | MIT | structured judge output (ragas) |
+| Everything the `eval` group resolves to | `bench/eval_env.txt` | all permissive; MPL-2.0 (certifi, tqdm, orjson) is the only weak copyleft, used unmodified | ragas dependencies |
+| Qwen/Qwen3-4B-AWQ | revision `74d4bd2bd4bff9cafc9345221320bffb08b406a3` | Apache-2.0 (model card) | the RAGAS judge (already cached for FL-M2) |
+| opentelemetry-exporter-otlp-proto-http, -proto-common, opentelemetry-proto | 1.45.2 | Apache-2.0 | OTLP/HTTP span export (`api` group) |
+| protobuf | 6.33.6 | BSD-3-Clause | OTLP exporter dependency |
+| Jaeger v2, image `jaegertracing/jaeger` | 2.23.0, `sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e` | Apache-2.0 | trace collector, in-memory store, UI (`compose.yaml`) |
+| FastAPI built-in telemetry | 0.165.0 (installed since FL-M5) | MIT | HTTP server and operation spans |
+| SEC XBRL companyconcept API | data.sec.gov | SEC terms (above) | public float |
+
+Versions and licenses are from the installed package metadata (`scripts/env_info.py`, 3–4 Dec 2026; `bench/eval_env.txt`), the model card at the pinned revision and the pulled image's digest.

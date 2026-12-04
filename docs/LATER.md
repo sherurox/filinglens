@@ -78,3 +78,13 @@ Ideas that came up during the build but are not in docs/SPEC.md. They stay here 
 | 2026-11-29 | Crew preflight that checks Postgres and runs one real rerank and one real chat completion; a reranker `/health` that runs a tiny scoring step | Three unused test attempts: a crashed GPU looked healthy, and Postgres wasn't checked | FL-M6 T14 |
 | 2026-11-29 | Cap Gemini HTTP requests per run (retries included), not only writer calls | The quota file counted 106 and 112 requests where the cap counted 81 and 68 calls | FL-M6 T14 |
 | 2026-11-29 | Unseen attacks: phrasings by another author or generated, and injections through MCP tool results | The after-rate holds for the templates; the MCP tools return excerpts unscrubbed | FL-M6 T14 |
+| 2026-11-29 | More gold rows per fairness slice, and `competition_demand` boundary examples, evaluated on a new split | Slices have 9–31 test rows; two dev flags reversed sign on test; the student is final and test is used once | FL-M7 T4 |
+| 2026-11-29 | Gold labels on a FY2025 paragraph sample; embedding drift on the bge vectors | Drift categories are the student's own labels, and `competition_demand` (the one drifted category) is its most-confused one | FL-M7 T5–T6 |
+| 2026-11-29 | Evidently method names: keep the "(normed)" suffix when parsing | Cosmetic, in `bench/drift_evidently.json` only | FL-M7 T6 |
+| 2026-12-04 | Company names, not only tickers, in the excerpt and figure headers; figure lines also in rounded form | The RAGAS judge rejected correct statements about "Micron" (contexts say "MU") and a revenue figure rounded from the raw value; the test split is judged once | FL-M7 T8 |
+| 2026-12-04 | A stronger or second judge, and a human-rated sample to calibrate the RAGAS scores | One 4B judge; the spot-check covered 2 of 28 answers | FL-M7 T8 |
+| 2026-12-04 | AnswerRelevancy at RAGAS's strictness 3, with a different seed per generation | With one fixed seed the three generations were identical; strictness 1 was used | FL-M7 T8 |
+| 2026-12-04 | Run the retriever's searches concurrently | In the traced request, four `search_filings` calls ran one after another (357–646 ms each) | FL-M7 T11 |
+| 2026-12-04 | Strip or validate the incoming `traceparent` at a public edge | FastAPI joins any caller's trace; harmless on a local-only route | FL-M7 T10 |
+| 2026-12-04 | FastAPI's request metrics with a meter provider (OTLP or Prometheus) | FL-M7 needed traces only; FastAPI's metrics and logs are off | FL-M7 T10 |
+| 2026-12-04 | Export the red gate run's log before GitHub's log retention removes it | The evidence is a GitHub Actions run; its failure message is quoted in docs/EXPERIMENTS.md | FL-M7 T9 |

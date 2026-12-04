@@ -582,3 +582,133 @@ Attempts 2–4 reached no model, so they measured nothing; they are recorded as 
 - The preflight checks that vLLM and the reranker answer, not that they compute, and doesn't check Postgres; three of the unused test attempts came from that gap.
 - The guardrails live in the crew; the MCP tools return excerpts to the client unscrubbed.
 - One laptop, one run per setting; Gemini's free-tier latency and 503s varied by hour.
+
+## FL-M7: evaluation, monitoring and responsible AI
+
+How well the FL-M4 student and the FL-M6 crew work, for whom, and whether that changes over time; plus a CI gate on answer quality and traces through the whole request. Hardware and services as in FL-M6 (RTX 5070 Laptop GPU, AC power, "Best performance"). Every test-split result was computed once, under a rule committed before it (`bench/m7_*_rule.json`). Gemini use, each run's stated maximum first: 12 requests for the dev hallucination run (29 Nov), 36 calls / 37 requests for the test run (3 Dec), 1 request for the live trace (4 Dec); the RAGAS judge runs locally and sends nothing to Gemini. The results are collected in [MODEL_CARD.md](MODEL_CARD.md).
+
+### Decisions
+
+- **M7-1 company size = public float** (29 Nov). Market capitalization needs share prices, which the data doesn't hold. Every 10-K's cover page reports the public float (`dei:EntityPublicFloat`): it isn't in `fct_financials`, and the FSDS `num` files had no such rows, so it comes from SEC's XBRL companyconcept API. A company's size is its median over FY2018–2025; terciles are cut over the universe.
+- **M7-1b fairness response: document only** (29 Nov, before the test slices). The FL-M4 student is final and the test split is used once, so a gap is explained, not trained away.
+- **Evidently in its own venv.** Evidently 0.7.23 fails at import with pandas 3 (`infer_dtype_from_object`), so it runs in `~/venvs/fl-evidently` (pandas 2.3.3) and only renders the screen; the decision test is our own code in the project environment.
+- **M7-2 evaluation set and judge** (29 Nov): the FL-M6 analyst questions with the crew's existing answers (not regenerated); RAGAS (Apache-2.0); a local judge, `Qwen/Qwen3-4B-AWQ` on vLLM (no quota, a different model family from the Gemini writer); CI replays cached verdicts instead of judging.
+- **M7-3 API → agents:** a `POST /crew` route, registered only with `FILINGLENS_CREW=1`, local only (it needs vLLM, the reranker and Postgres), never deployed.
+- **Server spans from FastAPI itself.** FastAPI 0.165 traces requests natively once a tracer provider is configured; a hand-written middleware duplicated its server span and was removed (T10, below).
+
+### Hallucination: before vs after FL-M6 (B2)
+
+One yardstick for both systems: `agents.numbers.check_answer` against the reported figures (`allowed_values` of `get_financials`). Each figure in an answer is **matched** (equals a reported value at its stated precision and scale), **in excerpts** (not a reported value, but present in the excerpts the system was given) or **unsupported**. Because a system that states no figures has none unsupported, each answer is also scored on R1 (the asked figures are stated; FL-M6 rubric). **Before** is FL-M5's `/answer` path (top 5 excerpts of the company, one Gemini call per company), rebuilt locally over the `agents` schema: a deviation, since the Neon demo database holds only 77 companies. **After** is the FL-M6 crew's final test run, re-checked, not regenerated. Rule `bench/m7_halluc_rule.json` (`ed52adf`) was written on dev, before any test question.
+
+| Test, 30 questions | Before (FL-M5 `/answer` path) | After (FL-M6 crew, delivered answers) |
+|---|---|---|
+| Answers scored | 30 | 28 (2 withheld by the crew) |
+| Figures stated | 0 | 49: 49 matched, 0 in excerpts only, 0 unsupported |
+| Answers with an unsupported figure [Wilson 95%] | 0 / 30 [0.0, 0.1135] | 0 / 28 [0.0, 0.1206] |
+| Asked figures stated (R1), all questions | 4 / 30 [0.0531, 0.2968] | 28 / 30 [0.7868, 0.9815] |
+| R1, answerable questions | 0 / 26 [0.0, 0.1287] | 24 / 26 [0.7586, 0.9786] |
+
+- The crew's last drafts, the two withheld ones included: 53 figures, all 53 matched.
+- Dev (10 questions, `bench/halluc_dev.json`): before 0 figures in 10 answers, R1 answerable 0 / 9 [0.0, 0.2991]; after 20 / 20 matched, R1 answerable 9 / 9 [0.7009, 1.0].
+- Reading: the single-call path did not hallucinate figures; it stated none, saying the excerpts lacked them (its 4 R1 passes are the 4 unanswerable questions, where that is correct). The crew's change is coverage: it gives the asked figures and every figure it gives is a reported value. The upper bounds (0.1135, 0.1206) are what n = 30 can show.
+
+### Fairness: classifier F1 by sector and company size (D2)
+
+The FL-M4 student's test predictions (FL-M4 T12, not regenerated) against the silver labels, sliced by sector and by public-float tercile (`bench/fairness_size.json`: 298 / 300 companies have a value; cut points $20,550,000,000 and $64,600,000,000; every dev and test company covered, 82 / 82). Per slice: macro-F1 over the categories present in the slice. Gap: the slice's macro-F1 minus that of the rest of the split, with a 95% bootstrap interval (2,000 resamples within each side; `eval/slices.py`, hand-written). Rule `bench/m7_fairness_rule.json` (`bc6dc08`): a slice is **flagged** if the interval excludes 0 and it has at least 8 rows; a gap is **confirmed** only if flagged on dev and on test with the same sign (9 slices at 95% give about 0.45 false flags per split by chance).
+
+- **Dev** (71 rows, accuracy 0.7606, macro-F1 0.7414; `bench/fairness_dev.json`): flagged finance +0.3323 [0.2236, 0.513], retail −0.331 [−0.5564, −0.0057], mid tercile −0.2608 [−0.5117, −0.0012].
+- **Test** (65 rows, accuracy 0.7846, macro-F1 0.7948, the FL-M4 number; `bench/fairness_table.csv`, `bench/fairness_test.json`):
+
+| Slice | Rows | Macro-F1 | Test gap [95% CI] | Dev gap |
+|---|---|---|---|---|
+| finance | 9 | 0.6286 | −0.1817 [−0.4369, 0.0914] | +0.3323 flagged |
+| manufacturing | 9 | 0.7333 | −0.0601 [−0.3209, 0.2698] | −0.0057 |
+| mining_energy | 17 | 0.7433 | +0.0161 [−0.2451, 0.2488] | −0.003 |
+| retail | 10 | 0.6458 | −0.1676 [−0.4481, 0.1578] | −0.331 flagged |
+| services | 9 | 1.0 | +0.2342 [0.1489, 0.37] flagged | −0.1986 |
+| transport_utilities | 11 | 0.7619 | −0.0395 [−0.3164, 0.2605] | −0.2643 |
+| large | 17 | 0.6519 | −0.1709 [−0.3802, 0.0526] | +0.0277 |
+| mid | 17 | 0.875 | +0.1172 [−0.1117, 0.3216] | −0.2608 flagged |
+| small | 31 | 0.8052 | +0.0401 [−0.2025, 0.2131] | +0.0524 |
+
+- **0 gaps confirmed.** Finance and mid reversed sign from dev to test; services was flagged on test only; retail is negative on both splits but flagged on dev only, so it is on a watch list.
+- The errors repeat across slices rather than belonging to one: `competition_demand` → people / operations_supply / strategy_corporate, regulatory_legal ↔ strategy_corporate, macro_market → financial_capital (twice in test finance).
+- Response, as decided before the test slices: nothing in the model changed. More gold rows per slice and `competition_demand` boundary examples, evaluated on a new split, are in `docs/LATER.md`.
+
+### Drift: FY2019 vs FY2025 risk paragraphs (D2)
+
+**Inputs** (`bench/drift_sample.json`, `bench/drift_inputs.json`): of 201,516 Item 1A paragraphs, FY2019 has 21,200 (261 companies) and FY2025 27,761 (288); the 256 companies with both form a panel. 4 paragraphs per company-year, 2,048 in all. Each was labeled by the served student (GPTQ-W4A16 on vLLM) with its category and a confidence from the top-20 logprobs of the category's first token (FL-M4's `category_confidence`): 2,048 / 2,048 returned, first token consistent 2,048, valid 2,047, 251.3 s. Text features: length, digit share and 10 keyword themes.
+
+**Decision test** (rule `bench/m7_drift_rule.json`, committed with the code before any statistic, `2f97eef`): per category, each company's FY2025 share minus its FY2019 share; a sign-flip permutation test over companies (10,000 flips), Holm over the 11 categories at α 0.05, and a company bootstrap interval (`bench/drift_summary.json`):
+
+| Category | FY2019 → FY2025 | Change [95% CI] | p | Holm p |
+|---|---|---|---|---|
+| competition_demand | 10.55% → 6.93% (108 → 71) | −3.61 pp [−6.05, −1.27] | 0.0043 | **0.0473** |
+| health_pandemic | 0.49% → 1.66% | +1.17 pp [+0.29, +2.15] | 0.0177 | 0.177 |
+| climate_environment | 3.32% → 5.27% | +1.95 pp [+0.10, +3.81] | 0.057 | 0.513 |
+| technology_cyber | 7.42% → 9.18% | +1.76 pp [−0.49, +4.00] | 0.153 | – |
+
+The other categories have Holm p 1.0. The student's confidence within a category did not change detectably either; the largest drops were operations_supply −0.0437 [−0.0887, 0.0009] and financial_capital −0.0341 [−0.0666, 0.0011].
+
+**Evidently screen** (`bench/drift_report.html`, `bench/drift_evidently.json`; DataDriftPreset, which calls dataset drift at half the columns): 3 of 14 columns drifted, share 0.2143. Paragraph length (Wasserstein, normed, 0.1563; mean 127.8 → 138.91 words, median 109.5 → 120.0); the AI theme (Jensen–Shannon 0.1455; 0.2% → 7.03% of paragraphs); the student's confidence (0.1045 against a 0.1 threshold; mean 0.9216 → 0.9072, median 0.9961 → 0.9905). Not drifted: the category (0.0788), the digit share and the other 9 themes (supply chain 1.66% → 4.59%, pandemic 1.27% → 3.03%, inflation 2.05% → 4.0%, cyber 5.27% → 7.91%, tariffs 2.54% → 4.1%, climate 3.22% → 4.98%, interest rates 3.03% → 3.61%, energy 1.66% → 1.37%, labor 3.91% → 2.93%). A re-run of the report gave the same decision.
+
+Reading: one narrow output drift (`competition_demand`, the student's most-confused category, so partly possibly labeling drift) and clear input drift the model was not trained on (longer paragraphs, AI). Gold labels on a FY2025 sample would separate the two (LATER).
+
+### RAGAS evaluation (D1)
+
+**Set:** the 30 FL-M6 test questions; the 28 answers the crew delivered (2 withheld, counted, not scored). A sample is the question as the crew got it, the answer as delivered (citations kept), and as contexts every numbered excerpt the writer saw plus one block with its figure lines: 20–41 contexts per answer, 893 in all (`eval_cache/test/samples.jsonl`).
+
+**Metrics and judge** (`eval/rag.py`; ragas 0.4.4, `ragas.metrics.collections`): Faithfulness, AnswerRelevancy and ContextPrecisionWithoutReference (the excerpts have no chunk-level gold). Judge `Qwen/Qwen3-4B-AWQ` (revision `74d4bd2…`) on vLLM 0.34 (`--max-model-len 16384 --max-num-seqs 4 --eager`), thinking off, seed 0, JSON-schema structured output; embeddings for AnswerRelevancy from the int8 bge-base encoder. AnswerRelevancy runs at strictness 1, not RAGAS's 3: with the fixed seed the three generations were identical (dev smoke run: 2 distinct vectors for question + 3 generations), so 3 only cost calls. A judge error or NaN counts as a failed score, never as 0. Environment: `bench/eval_env.txt` (every package permissive; MPL-2.0 in certifi, tqdm and orjson the only weak copyleft, used unmodified).
+
+**Record and replay** (`eval/judge_cache.py`): the judge's OpenAI client sends through an httpx transport that stores every reply under the hash of the canonical request body plus an occurrence index (identical requests each get their own reply; a failed call that the client retries uses no index). Recording returns the stored copy, so the local numbers and the replay's are the same bits; embeddings are stored the same way. A full recording run keeps only what it served. Replay serves only the cache and fails on any miss.
+
+| | Dev (10 answers) | Test (28 answers) |
+|---|---|---|
+| Faithfulness [95% bootstrap] | 0.9708 [0.9292, 1.0] | **0.9411 [0.8903, 0.9814]** |
+| Answer relevancy, all / answerable | 0.655 [0.4178, 0.8301] / 0.7278 | 0.6872 [0.57, 0.7837] / 0.7664 [0.6881, 0.8187] |
+| Context precision | 0.6692 [0.5475, 0.7942] | 0.6648 [0.5839, 0.7433] |
+| Failed scores | 0 | 0 |
+| Judge calls; wall time | 352; 38 min | 977; 1 h 36 min |
+| Replay | identical | identical |
+
+Sources: `bench/eval_dev.json`, `bench/eval_test.json`, `bench/eval_*_replay.json`. Rule `bench/m7_eval_rule.json` (`7b28d5c`) was committed at 18:30:35 ET on 3 Dec; the test recording started at 18:31:23 ET.
+
+- **Answer relevancy is 0 when the judge marks an answer noncommittal** (test-024, 027, 028, 029): an honest "not in the filings" answer, correct for an unanswerable question, scores 0; hence the answerable line.
+- **Context precision** rates every excerpt the writer was given; low values mean unused excerpts (the crew retrieves broadly), not wrong answers.
+- **Judge spot-check** (`scripts/fl_m7_judge_spotcheck.py` → `bench/eval_spotcheck_test.json`): the stored verdicts of the two lowest-faithfulness answers, matched back to their answers (28 / 28 verdict lists matched; each answer's faithfulness recomputed from its verdicts equals the recorded score). All 7 "unsupported" verdicts were judge errors on correct statements. test-016 (0.5): 5 verdicts say the context "does not mention Micron Technology Inc. at all"; "Micron" appears in 0 of its 35 contexts and "MU " in 17, and the answer's 21.2% net margin is `[F1] MU … net margin 21.16%`. test-008 (0.6): remote work and cloud services are stated in excerpt [1]; revenue "$2.8 billion → $2.9 billion" is `$2,798,490,000` → `$2,872,421,000` rounded. The judge sees only the contexts, not the question that names the company, so ticker-only headers mislead it. Only 2 of 28 answers were checked: 0.9411 is this judge's score, more likely low than high.
+
+### CI gate (D1)
+
+`rag baseline` stores the test run's exact faithfulness mean (0.9410518214285714), 28 scored and 0 failed (`bench/eval_baseline.json`). `rag gate` replays faithfulness only from the committed cache, with no model (56 cache hits, about 10 s), and exits 1 if the mean drops more than 0.03 below the baseline, on any cache miss, or if fewer answers are scored or more fail. The `eval-gate` workflow (`.github/workflows/eval-gate.yml`) runs it on changes to the eval code, `eval_cache/`, the baseline, the rule or the lock file. New crew answers are judged locally and committed with their cache and baseline; CI never judges.
+
+- **Green:** the push that added the gate, on main: https://github.com/sherurox/filinglens/actions/runs/47297668341.
+- **Red:** branch `m7-gate-red` (`7c8b591`, never merged): `scripts/fl_m7_gate_red.py` appended "In the same year, the company also announced it would move its headquarters to Reykjavik, Iceland [1]." to all 28 answers, which were re-judged locally for faithfulness (56 judge calls, 6.5 min): mean 0.8366 [0.7984, 0.8663]. The gate failed locally and in CI on that drop alone, with no cache miss: "faithfulness dropped 0.1044 (> 0.03): 0.8366 vs baseline 0.9411" (https://github.com/sherurox/filinglens/actions/runs/47299703466).
+- Per answer, 25 of 28 dropped and 3 rose (test-008 0.6 → 0.714286, test-013 0.769231 → 0.928571, test-022 0.857143 → 0.888889): a changed answer has all its statements re-extracted and re-judged. Single-answer scores are noisy; the gate uses the mean.
+
+### Traces: API → crew → model calls (B6)
+
+**Instrumentation** (`a428357`): `serve/tracing.py` builds one provider per process from the environment (`OTEL_EXPORTER_OTLP_ENDPOINT` → OTLP over HTTP, batched; `OTEL_CONSOLE=1` → stdout) and installs it globally at the API's startup. FastAPI 0.165's built-in telemetry then makes the SERVER span (`POST /crew`, `http.route`, parent only from the request's `traceparent`) and `fastapi.dependencies / endpoint / serialization`; its metrics, logs (which would carry exception messages and stack traces) and auto-configuration (a second exporter) are off. The crew adds `invoke_agent filinglens-crew`, one `crew <step>` span per step (parented explicitly to the agent span) and `execute_tool search_filings / get_financials`; the cost meter's `chat <model>` CLIENT spans (FL-M5, GenAI conventions) nest under the step that made the call. Collector and UI: Jaeger v2 2.23.0 in compose (`sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e`), in memory, localhost only.
+
+**Live run** (`bench/otel_crew_response.json`, `bench/otel_trace.json`, `docs/img/jaeger_crew_trace.png`): dev-001 (Lowe's pandemic disclosure 2020 vs 2024 and operating margin) through `POST /crew`, with vLLM, the reranker, Postgres and Jaeger up: answered on the first draft in 5.833 s, 1 Gemini request. `serve/trace_check.py` read the trace back from Jaeger's query API v3 by the returned `trace_id` and checked each link: 16 spans in one trace, 9 / 9 checks.
+
+| Span | Duration (ms) | Notes |
+|---|---|---|
+| `POST /crew` (SERVER, root) | 5,831.553 | |
+| `invoke_agent filinglens-crew` | 5,830.446 | under `fastapi.endpoint` |
+| `crew plan` → `chat gptq-w4a16` | 1,368.489 → 1,323.727 | vLLM, 274 input / 148 output tokens |
+| `crew retrieve` | 2,135.837 | 4 × `execute_tool search_filings` (470.651, 646.296, 379.006, 357.109) and `get_financials` (251.583), one after another |
+| `crew write` → `chat gemini-3.1-flash-lite` | 2,310.87 → 2,304.983 | 8,799 input / 208 output tokens |
+| `crew check` | 0.94 | |
+
+Jaeger's own GenAI view counts 8 GenAI spans (2 chat, 5 execute_tool, 1 invoke_agent). Jaeger 2.23 answers only the v3 query API (`/api/v3/services`, `/api/v3/traces/{id}`; the old `/api/services` is 404).
+
+**Three things that went wrong on the way, kept as lessons.** (1) `ConsoleSpanExporter`'s default output is the `sys.stdout` of the moment its module is first imported; under pytest that was a stale capture stream, so the exporter now gets `out=sys.stdout` when the provider is built. (2) The first tracing test passed alone and failed in the full suite. Running it after each other test file found the polluter (`tests/test_api_app.py`, whose apps install a real global provider), and a script printing every span's instrumentation scope showed FastAPI's own spans: a configured provider switches on FastAPI's native telemetry, which duplicated our middleware's server span. The middleware was removed. (3) The first trace check read Jaeger 4 spans in: the batch exporter sends spans in the order they end, and the root ends last, so the checker now waits for the root and an unchanged re-read.
+
+### Limits
+
+- Silver labels and small samples throughout: classifier F1 is agreement with Granite 4.1 3B on 65 test rows; fairness slices have 9–31 rows; "not detected" is not "absent".
+- RAGAS scores are one 4B judge's verdicts; the spot-check covered 2 of 28 answers and found only judge errors there. Answer relevancy penalizes correct refusals.
+- The gate only notices changes in answers that were re-judged locally; it cannot judge new text in CI. The red-run log lives in GitHub Actions, which deletes logs after the repository's retention period; the failure message is quoted above.
+- Drift categories are the student's own labels; one panel of 256 companies; FY2019 vs FY2025 only.
+- The hallucination "before" path was rebuilt locally (Neon holds 77 companies), not the deployed API.
+- One traced request; the `/crew` route is local only, with Gemini capped at 4 calls per process; Jaeger keeps traces in memory.
