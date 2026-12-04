@@ -104,3 +104,12 @@ def test_attribute_values_are_typed():
     assert tc.attr_value({"intValue": "42"}) == 42
     assert tc.attr_value({"arrayValue": {"values": [{"stringValue": "stop"}]}}) == ["stop"]
     assert tc.attr_value({"boolValue": True}) is True
+
+
+def test_a_trace_counts_as_read_once_its_root_is_in_and_a_reread_matches():
+    spans = tc.flatten([otlp(good_spans())])
+    partial = [s for s in spans if s["parent_span_id"] is not None][:4]  # first batch: no root
+    assert not tc.complete(partial, -1) and not tc.complete(partial, len(partial))
+    assert not tc.complete(spans, -1)  # root in, but not yet read twice
+    assert tc.complete(spans, len(spans))
+    assert not tc.complete([], 0)

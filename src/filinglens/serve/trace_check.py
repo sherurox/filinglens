@@ -169,28 +169,39 @@ def tree(spans: list[dict]) -> list[str]:
     return lines
 
 
+def complete(spans: list[dict], previous_count: int) -> bool:
+    """A trace is read back once its root is there and a second read found the same spans.
+
+    The batch exporter sends spans in the order they end and the root (the server span) ends
+    last, so its arrival means the rest has been sent; the repeat read is the safety margin."""
+    has_root = any(s["parent_span_id"] is None for s in spans)
+    return bool(spans) and has_root and len(spans) == previous_count
+
+
 def fetch(trace_id: str, base: str, attempts: int, wait_s: float) -> tuple[str, list[dict]]:
     url = f"{base}/api/v3/traces/{trace_id}"
-    last = ""
+    last, previous = "", -1
     for i in range(attempts):
         try:
             with urllib.request.urlopen(url, timeout=10) as r:  # localhost only
                 last = r.read().decode("utf-8")
             chunks = json_objects(last)
-            if flatten(chunks):
+            spans = flatten(chunks)
+            if complete(spans, previous):
                 return url, chunks
-        except OSError as error:  # 404 until the batch arrives; refused if Jaeger is down
+            previous = len(spans)
+        except OSError as error:  # 404 until the first batch arrives; refused if Jaeger is down
             last = f"{type(error).__name__}: {error}"
         if i + 1 < attempts:
             time.sleep(wait_s)
-    raise SystemExit(f"no trace {trace_id} at {url} after {attempts} tries: {last[:200]}")
+    raise SystemExit(f"trace {trace_id} at {url} not complete after {attempts} reads: {last[:200]}")
 
 
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--response", type=Path, required=True, help="the saved POST /crew response")
     p.add_argument("--jaeger", default=JAEGER)
-    p.add_argument("--attempts", type=int, default=6)
+    p.add_argument("--attempts", type=int, default=10)
     p.add_argument("--wait", type=float, default=3.0)
     args = p.parse_args(argv)
     response = json.loads(args.response.read_text())
