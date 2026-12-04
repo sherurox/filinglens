@@ -1,0 +1,25 @@
+FL-M8 C1 free check, 2026-12-04T22:30:28Z, project filinglens-run-261127, region us-east1
+Google Cloud SDK 593.0.0
+
+PASS  billing enabled on the project               true
+PASS  linked account = GCP_BILLING (trial account) 01C5…13ED
+PASS  trial billing account open                   True
+PASS  trial days left (console, by hand)           83
+PASS  trial credit left, USD (console, by hand)    300.00
+PASS  cost after credits this month, USD (by hand) 0.00
+PASS  Cloud Run max instances                      1
+PASS  Cloud Run min instances                      0
+      url https://filinglens-api-34oxcvkvka-ue.a.run.app
+      revision filinglens-api-00001-8dq
+      image us-east1-docker.pkg.dev/filinglens-run-261127/filinglens/filinglens-api@sha256:8734b2775366a14e13795190208224822ab35770081da91e8ffce7aee68155b3
+PASS  budget alert "filinglens-run 5 USD"          5 USD, thresholds 0.5 0.9 1.0
+PASS  Artifact Registry bytes (free 0.5 GB)        0
+PASS  active secret versions (free 6)              2
+
+Teardown (README "Resources and teardown"):
+  gcloud projects delete filinglens-run-261127
+  gcloud billing budgets list --billing-account="$GCP_BILLING"
+  gcloud billing budgets delete <budget-id> --billing-account="$GCP_BILLING"
+  gh release delete fl-m5-cloudrun-demo --cleanup-tag --yes   # after T3 creates it
+
+RESULT: all checks pass
