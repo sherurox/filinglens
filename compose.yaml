@@ -3,7 +3,8 @@
 # - labelstudio: labeling the gold set (FL-M2 T4–T16)
 # - mlflow: experiment tracking + model registry (FL-M4)
 # - qdrant: vector store compared with pgvector and FAISS (FL-M3)
-# Start one: docker compose up -d --wait postgres   (or labelstudio, mlflow, qdrant)
+# - jaeger: trace collector + UI for the API -> crew -> model-call traces (FL-M7 T10)
+# Start one: docker compose up -d --wait postgres   (or labelstudio, mlflow, qdrant, jaeger)
 # Stop: docker compose stop
 # Teardown, one service at a time. Never `docker compose down -v`: it would also delete the labels.
 # - postgres (rebuild with filinglens.sql.load_postgres):
@@ -14,6 +15,8 @@
 #     docker compose rm -sf mlflow && docker volume rm filinglens_mlflowdata
 # - qdrant (rebuild with filinglens.retrieval.stores):
 #     docker compose rm -sf qdrant && docker volume rm filinglens_qdrantdata
+# - jaeger (no volume: traces live in memory and go when it stops):
+#     docker compose rm -sf jaeger
 name: filinglens
 
 services:
@@ -130,6 +133,19 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  jaeger:
+    # Jaeger v2 (Apache-2.0): one binary built on the OpenTelemetry Collector. The image's default
+    # all-in-one config: OTLP receivers, in-memory storage, query API + UI. Tag and digest checked
+    # at pull (FL-M7 T10); the API exports with OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318.
+    image: jaegertracing/jaeger:2.23.0
+    container_name: filinglens-jaeger
+    environment:
+      JAEGER_LISTEN_HOST: 0.0.0.0  # inside the container; the ports are published on localhost only
+    ports:
+      - "127.0.0.1:16686:16686"  # UI and query API: http://127.0.0.1:16686
+      - "127.0.0.1:4318:4318"  # OTLP over HTTP (traces in)
+    mem_limit: 1g  # in-memory store; a demo keeps a handful of traces
 
 volumes:
   pgdata:

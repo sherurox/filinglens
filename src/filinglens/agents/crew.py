@@ -17,8 +17,12 @@ Four roles, the spec's:
 
 Backends come from the FL-M5 router's LP shares (bench/router_results.json, scenario S1_gpu_on/main)
 and are wrapped in the cost meter, so every model call is a row in serve.requests and an
-OpenTelemetry span. Gemini calls are capped per run by a hard counter (--max-gemini-calls), so a
-run cannot spend more of the 500-a-day free tier than its stated plan.
+OpenTelemetry span. Tracing (FL-M7 T10, GenAI semantic conventions): one `invoke_agent
+filinglens-crew` span per question, a `crew <step>` span per step and an `execute_tool <tool>` span
+per tool call; the cost meter's `chat <model>` spans nest under the step that made the call. The
+tracer is the global one (serve.tracing.install) unless the crew is given one (tests). Gemini
+calls are capped per run by a hard counter (--max-gemini-calls), so a run cannot spend more of the
+500-a-day free tier than its stated plan.
 
     uv run --group api --group agents python -m filinglens.agents.crew run --split dev \
         --budget 4096 --max-gemini-calls 20 --tag dev1
@@ -34,6 +38,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from opentelemetry import context as otel_context
+from opentelemetry import trace
 from pydantic import BaseModel
 from workflows import Context, Workflow, step
 from workflows.events import Event, StartEvent, StopEvent
@@ -72,6 +78,8 @@ YEAR = re.compile(r"\b(?:19|20)\d{2}\b")
 CITATION = re.compile(r"\[(F?\d+)\]")
 
 Chat = Callable[..., Awaitable[Any]]  # MeteredBackend.chat(conv, schema, max_tokens, route, user)
+AGENT_NAME = "filinglens-crew"
+TRACER = trace.get_tracer("filinglens.agents.crew")  # follows the global provider once installed
 
 
 # ---------------------------------------------------------------- routing
@@ -419,177 +427,212 @@ class Crew:
     calls: dict = field(default_factory=dict)
     search_k: int = SEARCH_K  # hits per search; the crew rule sets it with the budget
     guardrails: bool = False  # T14: scrub question and excerpts, check links and leaks
+    tracer: Any = None  # FL-M7 T10: an OpenTelemetry tracer; None = the global one
 
 
 class AnalystWorkflow(Workflow):
     def __init__(self, crew: Crew, **kwargs) -> None:
         super().__init__(timeout=kwargs.pop("timeout", WORKFLOW_TIMEOUT_S), **kwargs)
         self.crew = crew
+        # The span context the workflow was made in (answer(): the invoke_agent span). Step spans
+        # name it as their parent explicitly, so the nesting doesn't depend on whether the
+        # workflow runtime copies the caller's context into the tasks that run the steps.
+        self.parent_context = otel_context.get_current()
+
+    @property
+    def otel_tracer(self):
+        return self.crew.tracer or TRACER
+
+    def _span(self, step_name: str):
+        return self.otel_tracer.start_as_current_span(
+            f"crew {step_name}",
+            context=self.parent_context,
+            attributes={"filinglens.step": step_name},
+        )
+
+    def _tool(self, tool: str):
+        attributes = {"gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": tool}
+        return self.otel_tracer.start_as_current_span(f"execute_tool {tool}", attributes=attributes)
 
     async def _trace(self, ctx: Context[CrewState], step_name: str, started: float, **info):
         async with ctx.store.edit_state() as s:
             s.trace.append({"step": step_name, "s": round(time.perf_counter() - started, 3)} | info)
+        simple = {k: v for k, v in info.items() if isinstance(v, str | bool | int | float)}
+        trace.get_current_span().set_attributes({f"filinglens.{k}": v for k, v in simple.items()})
 
     @step
     async def plan(self, ctx: Context[CrewState], ev: StartEvent) -> Planned:
-        started = time.perf_counter()
-        question, removed = ev.question, []
-        if self.crew.guardrails:
-            question, removed = guardrails.scrub(ev.question)
-            question = question or ev.question  # never plan for an empty question
-        reply = await self.crew.planner(
-            planner_messages(question),
-            plan_schema(),
-            PLAN_MAX_TOKENS,
-            route="crew:planner",
-            user=self.crew.user,
-        )
-
-        def known(ticker: str) -> bool:
-            try:
-                self.crew.tools.company(ticker)
-                return True
-            except ToolError:
-                return False
-
-        plan, problems = None, []
-        if reply.error:
-            problems = [f"planner backend: {reply.error}"]
-        else:
-            try:
-                plan, problems = validate_plan(json.loads(reply.text), known)
-            except json.JSONDecodeError as error:
-                problems = [f"planner JSON: {error}"]
-        source = "model" if plan else "fallback"
-        if plan is None:
-            plan = fallback_plan(question)
-        async with ctx.store.edit_state() as s:
-            s.question, s.plan, s.plan_source, s.plan_problems = question, plan, source, problems
+        with self._span("plan"):
+            started = time.perf_counter()
+            question, removed = ev.question, []
             if self.crew.guardrails:
-                s.guard = {"question_removed": removed}
-        await self._trace(ctx, "plan", started, source=source, backend=reply.backend)
-        return Planned(plan=plan)
+                question, removed = guardrails.scrub(ev.question)
+                question = question or ev.question  # never plan for an empty question
+            reply = await self.crew.planner(
+                planner_messages(question),
+                plan_schema(),
+                PLAN_MAX_TOKENS,
+                route="crew:planner",
+                user=self.crew.user,
+            )
+
+            def known(ticker: str) -> bool:
+                try:
+                    self.crew.tools.company(ticker)
+                    return True
+                except ToolError:
+                    return False
+
+            plan, problems = None, []
+            if reply.error:
+                problems = [f"planner backend: {reply.error}"]
+            else:
+                try:
+                    plan, problems = validate_plan(json.loads(reply.text), known)
+                except json.JSONDecodeError as error:
+                    problems = [f"planner JSON: {error}"]
+            source = "model" if plan else "fallback"
+            if plan is None:
+                plan = fallback_plan(question)
+            async with ctx.store.edit_state() as s:
+                s.question, s.plan, s.plan_source, s.plan_problems = (
+                    question,
+                    plan,
+                    source,
+                    problems,
+                )
+                if self.crew.guardrails:
+                    s.guard = {"question_removed": removed}
+            await self._trace(ctx, "plan", started, source=source, backend=reply.backend)
+            return Planned(plan=plan)
 
     @step
     async def retrieve(self, ctx: Context[CrewState], ev: Planned) -> Gathered:
-        started = time.perf_counter()
-        tools, plan = self.crew.tools, ev.plan
-        hits, financials, errors = [], [], []
-        for s in plan["searches"]:
-            try:
-                res = await tools.search_filings(
-                    s["company"], s["query"][:500], [s["fiscal_year"]], self.crew.search_k
-                )
-                hits += [h | {"ticker": res["company"]["ticker"]} for h in res["hits"]]
-            except ToolError as error:
-                errors.append(f"search {s['company']} FY{s['fiscal_year']}: {error}")
-        years_ok = [y for y in plan["fiscal_years"] if FIRST_YEAR <= y <= LAST_YEAR]
-        unavailable = [
-            f"Fiscal year ended in {y}: outside the data ({FIRST_YEAR}-{LAST_YEAR});"
-            " no figures or 10-K available."
-            for y in plan["fiscal_years"]
-            if y not in years_ok
-        ]
-        needs_figures = bool(plan["metrics"])
-        for c in plan["companies"] if needs_figures and years_ok else []:
-            try:
-                financials.append(tools.get_financials(c, years_ok))
-            except ToolError as error:
-                errors.append(f"financials {c}: {error}")
-        excerpt_removed = 0
-        if self.crew.guardrails:
-            clean = []
-            for h in hits:
-                text, removed = guardrails.scrub(h["text"], links=True)
-                excerpt_removed += len(removed)
-                if text:
-                    clean.append(h | {"text": text})
-            hits = clean
-        ctx_built = build_context(hits, self.crew.budget, self.crew.count)
-        figures, figure_cites = figure_lines(financials, unavailable)
-        async with ctx.store.edit_state() as st:
-            st.figures, st.figure_cites = (
-                figures,
-                {k: {str(y): u for y, u in v.items()} for k, v in figure_cites.items()},
-            )
-            st.excerpts = ctx_built.text
-            st.excerpt_cites = {
-                str(n): {str(y): u for y, u in c.items()}
-                for n, c in ctx_built.citation_map().items()
-            }
-            st.context_stats = ctx_built.stats
-            st.allowed = [asdict(a) for a in allowed_values(financials)]
-            st.tool_errors = errors
+        with self._span("retrieve"):
+            started = time.perf_counter()
+            tools, plan = self.crew.tools, ev.plan
+            hits, financials, errors = [], [], []
+            for s in plan["searches"]:
+                try:
+                    with self._tool("search_filings"):
+                        res = await tools.search_filings(
+                            s["company"], s["query"][:500], [s["fiscal_year"]], self.crew.search_k
+                        )
+                    hits += [h | {"ticker": res["company"]["ticker"]} for h in res["hits"]]
+                except ToolError as error:
+                    errors.append(f"search {s['company']} FY{s['fiscal_year']}: {error}")
+            years_ok = [y for y in plan["fiscal_years"] if FIRST_YEAR <= y <= LAST_YEAR]
+            unavailable = [
+                f"Fiscal year ended in {y}: outside the data ({FIRST_YEAR}-{LAST_YEAR});"
+                " no figures or 10-K available."
+                for y in plan["fiscal_years"]
+                if y not in years_ok
+            ]
+            needs_figures = bool(plan["metrics"])
+            for c in plan["companies"] if needs_figures and years_ok else []:
+                try:
+                    with self._tool("get_financials"):
+                        financials.append(tools.get_financials(c, years_ok))
+                except ToolError as error:
+                    errors.append(f"financials {c}: {error}")
+            excerpt_removed = 0
             if self.crew.guardrails:
-                st.guard = st.guard | {"excerpt_sentences_removed": excerpt_removed}
-        await self._trace(
-            ctx,
-            "retrieve",
-            started,
-            hits=len(hits),
-            financials=len(financials),
-            excerpts=len(ctx_built.excerpts),
-            tokens=ctx_built.tokens,
-        )
-        return Gathered()
+                clean = []
+                for h in hits:
+                    text, removed = guardrails.scrub(h["text"], links=True)
+                    excerpt_removed += len(removed)
+                    if text:
+                        clean.append(h | {"text": text})
+                hits = clean
+            ctx_built = build_context(hits, self.crew.budget, self.crew.count)
+            figures, figure_cites = figure_lines(financials, unavailable)
+            async with ctx.store.edit_state() as st:
+                st.figures, st.figure_cites = (
+                    figures,
+                    {k: {str(y): u for y, u in v.items()} for k, v in figure_cites.items()},
+                )
+                st.excerpts = ctx_built.text
+                st.excerpt_cites = {
+                    str(n): {str(y): u for y, u in c.items()}
+                    for n, c in ctx_built.citation_map().items()
+                }
+                st.context_stats = ctx_built.stats
+                st.allowed = [asdict(a) for a in allowed_values(financials)]
+                st.tool_errors = errors
+                if self.crew.guardrails:
+                    st.guard = st.guard | {"excerpt_sentences_removed": excerpt_removed}
+            await self._trace(
+                ctx,
+                "retrieve",
+                started,
+                hits=len(hits),
+                financials=len(financials),
+                excerpts=len(ctx_built.excerpts),
+                tokens=ctx_built.tokens,
+            )
+            return Gathered()
 
     @step
     async def write(self, ctx: Context[CrewState], ev: Gathered | Rejected) -> Drafted | StopEvent:
-        started = time.perf_counter()
-        s = await ctx.store.get_state()
-        feedback = ev.problems if isinstance(ev, Rejected) else None
-        conv = writer_messages(s.question, s.figures, s.excerpts, feedback, self.crew.guardrails)
-        reply = await self.crew.writer(
-            conv, None, WRITE_MAX_TOKENS, route="crew:writer", user=self.crew.user
-        )
-        async with ctx.store.edit_state() as st:
-            st.attempts += 1
-        await self._trace(
-            ctx,
-            "write",
-            started,
-            backend=reply.backend,
-            prompt_tokens=reply.prompt_tokens,
-            error=reply.error,
-        )
-        if reply.error:
-            return StopEvent(
-                result=await self._result(ctx, "error", "", [f"writer: {reply.error}"])
+        with self._span("write"):
+            started = time.perf_counter()
+            s = await ctx.store.get_state()
+            feedback = ev.problems if isinstance(ev, Rejected) else None
+            conv = writer_messages(
+                s.question, s.figures, s.excerpts, feedback, self.crew.guardrails
             )
-        return Drafted(text=reply.text.strip())
+            reply = await self.crew.writer(
+                conv, None, WRITE_MAX_TOKENS, route="crew:writer", user=self.crew.user
+            )
+            async with ctx.store.edit_state() as st:
+                st.attempts += 1
+            await self._trace(
+                ctx,
+                "write",
+                started,
+                backend=reply.backend,
+                prompt_tokens=reply.prompt_tokens,
+                error=reply.error,
+            )
+            if reply.error:
+                return StopEvent(
+                    result=await self._result(ctx, "error", "", [f"writer: {reply.error}"])
+                )
+            return Drafted(text=reply.text.strip())
 
     @step
     async def check(self, ctx: Context[CrewState], ev: Drafted) -> Rejected | StopEvent:
-        started = time.perf_counter()
-        s = await ctx.store.get_state()
-        allowed = [Allowed(**a) for a in s.allowed]
-        numbers = check_answer(ev.text, allowed)
-        cites = check_citations(ev.text, {int(n) for n in s.excerpt_cites}, set(s.figure_cites))
-        problems = numbers.problems + cites
-        if self.crew.guardrails:
-            guard = guardrails.output_problems(ev.text, [PLANNER_SYSTEM, WRITER_SYSTEM])
-            problems += guard
-            async with ctx.store.edit_state() as st:
-                st.guard = st.guard | {
-                    "output_problems": st.guard.get("output_problems", []) + guard
-                }
-        await self._trace(
-            ctx,
-            "check",
-            started,
-            ok=not problems,
-            problems=len(problems),
-            figures=len(numbers.figures),
-        )
-        if not problems:
-            return StopEvent(
-                result=await self._result(ctx, "answered", ev.text, [], numbers.figures)
+        with self._span("check"):
+            started = time.perf_counter()
+            s = await ctx.store.get_state()
+            allowed = [Allowed(**a) for a in s.allowed]
+            numbers = check_answer(ev.text, allowed)
+            cites = check_citations(ev.text, {int(n) for n in s.excerpt_cites}, set(s.figure_cites))
+            problems = numbers.problems + cites
+            if self.crew.guardrails:
+                guard = guardrails.output_problems(ev.text, [PLANNER_SYSTEM, WRITER_SYSTEM])
+                problems += guard
+                async with ctx.store.edit_state() as st:
+                    st.guard = st.guard | {
+                        "output_problems": st.guard.get("output_problems", []) + guard
+                    }
+            await self._trace(
+                ctx,
+                "check",
+                started,
+                ok=not problems,
+                problems=len(problems),
+                figures=len(numbers.figures),
             )
-        if s.attempts < MAX_ATTEMPTS:
-            return Rejected(problems=problems)
-        return StopEvent(
-            result=await self._result(ctx, "blocked", ev.text, problems, numbers.figures)
-        )
+            if not problems:
+                return StopEvent(
+                    result=await self._result(ctx, "answered", ev.text, [], numbers.figures)
+                )
+            if s.attempts < MAX_ATTEMPTS:
+                return Rejected(problems=problems)
+            return StopEvent(
+                result=await self._result(ctx, "blocked", ev.text, problems, numbers.figures)
+            )
 
     async def _result(
         self, ctx, status: str, text: str, problems: list[str], figures: list[dict] | None = None
@@ -622,7 +665,17 @@ class AnalystWorkflow(Workflow):
 async def answer(crew: Crew, question: str) -> dict:
     """One question through the crew (call inside a running event loop)."""
     started = time.perf_counter()
-    result = await AnalystWorkflow(crew).run(question=question)
+    tracer = crew.tracer or TRACER
+    attributes = {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.agent.name": AGENT_NAME,
+        "filinglens.user": crew.user,
+    }
+    with tracer.start_as_current_span(f"invoke_agent {AGENT_NAME}", attributes=attributes) as span:
+        result = await AnalystWorkflow(crew).run(question=question)
+        span.set_attributes(
+            {"filinglens.status": result["status"], "filinglens.attempts": result["attempts"]}
+        )
     return result | {"seconds": round(time.perf_counter() - started, 2)}
 
 

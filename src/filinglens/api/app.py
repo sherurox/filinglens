@@ -15,12 +15,27 @@ Routes:
                     (header X-User, default "anonymous"; a demo label, not authentication)
 - GET  /costs       requests, tokens, p95 latency and list-price cost per route and backend from
                     serve.requests; actual spend is $0 (Gemini free tier)
+- POST /crew        {question}: the FL-M6 analyst crew (FL-M7 T10, decision M7-3). Local only: it
+                    needs vLLM, the reranker and Postgres on the laptop, so it is registered only
+                    when FILINGLENS_CREW=1 (and the `agents` group is installed); never deployed.
+                    Gemini calls are capped per process (CREW_MAX_GEMINI_CALLS, default 4).
+                    Returns the answer with its trace_id.
+
+Tracing (FL-M7 T10): every request is one trace. FastAPI's own telemetry (0.165) makes the SERVER
+span ("POST /crew", http.route, parent only from the request's traceparent header) and operation
+spans (fastapi.dependencies / endpoint / serialization); under fastapi.endpoint come the
+model-call spans (serve.cost_meter) and, for /crew, the crew's agent, step and tool spans
+(agents.crew). Our provider (serve.tracing: OTEL_EXPORTER_OTLP_ENDPOINT to Jaeger v2 in compose,
+OTEL_CONSOLE=1 to stdout) is installed globally at startup, so all of them share it. FastAPI's
+metrics and logs are off (its logs would carry exception messages and stack traces), and so is its
+auto-configuration (it would add a second OTLP exporter and send every span twice).
 
 Only Gemini runs in the cloud; the local GPU / CPU backends are demo-only on the laptop (spec).
 Settings, all from the environment: DATABASE_URL (or POSTGRES_PASSWORD for the local compose
 database), GEMINI_API_KEY, GEMINI_RPM / GEMINI_RPD (AI Studio free-tier limits), GEMINI_QUOTA_FILE,
 EMBED_MODEL / EMBED_TOKENIZER (ONNX graph + tokenizer.json), ROUTER_INPUTS (list prices),
-OTEL_CONSOLE=1 to print spans as JSON lines (Cloud Run sends stdout to Cloud Logging).
+OTEL_CONSOLE=1 to print spans as JSON lines (Cloud Run sends stdout to Cloud Logging),
+OTEL_EXPORTER_OTLP_ENDPOINT, FILINGLENS_CREW, CREW_MAX_GEMINI_CALLS, CREW_BUDGET, CREW_SEARCH_K.
 """
 
 from __future__ import annotations
@@ -35,6 +50,7 @@ from typing import Any, Protocol
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.concurrency import run_in_threadpool
+from opentelemetry import trace
 from pydantic import BaseModel, Field
 
 from filinglens.api.logic import (
@@ -114,21 +130,32 @@ class Deps:
     prices: Any  # serve.cost_meter.Prices
 
 
-def tracer_from_env():
-    """A real TracerProvider (so trace ids are real); spans printed only if OTEL_CONSOLE=1."""
-    from opentelemetry.sdk.resources import Resource
-    from opentelemetry.sdk.trace import TracerProvider
-
-    provider = TracerProvider(resource=Resource.create({"service.name": "filinglens-api"}))
-    if os.environ.get("OTEL_CONSOLE") == "1":
-        from opentelemetry.sdk.trace.export import ConsoleSpanExporter, SimpleSpanProcessor
-
-        exporter = ConsoleSpanExporter(formatter=lambda s: s.to_json(indent=None) + "\n")
-        provider.add_span_processor(SimpleSpanProcessor(exporter))
-    return provider.get_tracer("filinglens.api")
+TRACER_NAME = "filinglens.api"
+CREW_DEFAULTS = {"CREW_MAX_GEMINI_CALLS": "4", "CREW_BUDGET": "8192", "CREW_SEARCH_K": "20"}
+FASTAPI_TELEMETRY = {"tracing": True, "metrics": False, "logs": False, "auto_configure": False}
 
 
-def default_deps() -> Deps:
+def crew_enabled(crew: Any) -> bool:
+    return crew is not None or os.environ.get("FILINGLENS_CREW") == "1"
+
+
+def crew_from_env():
+    """The FL-M6 crew as run for its final test (budget 8192, 20 hits per search), with the T14
+    guardrails on (questions come from outside); Gemini capped for the life of the process."""
+    from filinglens.agents.crew import build_crew
+
+    env = CREW_DEFAULTS | dict(os.environ)
+    crew, _cap = build_crew(
+        budget=int(env["CREW_BUDGET"]),
+        max_gemini_calls=int(env["CREW_MAX_GEMINI_CALLS"]),
+        user="api:crew",
+        search_k=int(env["CREW_SEARCH_K"]),
+        guardrails=True,
+    )
+    return crew
+
+
+def default_deps(provider) -> Deps:
     from filinglens.api.embedder import OnnxEmbedder
     from filinglens.serve.backends import DailyQuota, GeminiBackend
     from filinglens.serve.cost_meter import MeteredBackend, PostgresSink, Prices
@@ -149,7 +176,7 @@ def default_deps() -> Deps:
     prices = Prices.from_inputs(
         json.loads(Path(env.get("ROUTER_INPUTS", "bench/router_inputs.json")).read_text())
     )
-    llm = MeteredBackend(gemini, prices, [PostgresSink()], tracer_from_env())
+    llm = MeteredBackend(gemini, prices, [PostgresSink()], provider.get_tracer(TRACER_NAME))
     return Deps(PgStore(), embedder, llm, prices)
 
 
@@ -164,15 +191,33 @@ class AnswerIn(BaseModel):
     question: str = Field(min_length=3, max_length=500)
 
 
-def create_app(deps: Deps | None = None) -> FastAPI:
-    """`deps` for tests; None = build the real ones at startup."""
+class CrewIn(BaseModel):
+    question: str = Field(min_length=3, max_length=500)
+
+
+CREW_KEYS = ("status", "answer", "citations", "problems", "attempts", "plan_source", "seconds")
+
+
+def create_app(deps: Deps | None = None, crew: Any = None, tracer_provider: Any = None) -> FastAPI:
+    """`deps`, `crew` and `tracer_provider` for tests; None = build the real ones at startup."""
+    with_crew = crew_enabled(crew)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        app.state.deps = deps or default_deps()
-        yield
+        from filinglens.serve.tracing import install, provider_from_env
 
-    app = FastAPI(title="FilingLens", version="0.1.0", lifespan=lifespan)
+        fresh = None if tracer_provider else provider_from_env("filinglens-api")
+        provider = tracer_provider or install(fresh)  # before the first request: FastAPI's
+        app.state.deps = deps or default_deps(provider)  # spans use the global provider
+        app.state.crew = crew or (crew_from_env() if with_crew else None)
+        yield
+        if provider is fresh:  # this app installed it: flush the batched spans
+            fresh.shutdown()
+
+    telemetry = FASTAPI_TELEMETRY | (
+        {"tracer_provider": tracer_provider} if tracer_provider else {}
+    )
+    app = FastAPI(title="FilingLens", version="0.1.0", lifespan=lifespan, telemetry=telemetry)
 
     def company_or_404(d: Deps, ticker: str) -> dict:
         company = d.store.company(ticker)
@@ -243,6 +288,19 @@ def create_app(deps: Deps | None = None) -> FastAPI:
             "list_price_usd_total": sum(r["cost_usd"] or 0 for r in rows),
             "actual_spend_usd": 0,
         }
+
+    if with_crew:
+
+        @app.post("/crew")
+        async def crew_route(body: CrewIn) -> dict:
+            from filinglens.agents.crew import answer
+
+            result = await answer(app.state.crew, body.question)
+            trace_id = format(trace.get_current_span().get_span_context().trace_id, "032x")
+            return {k: result[k] for k in CREW_KEYS} | {
+                "steps": result["trace"],
+                "trace_id": trace_id,
+            }
 
     return app
 
