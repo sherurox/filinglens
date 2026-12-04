@@ -3,6 +3,8 @@
     uv run python -m filinglens.eval.rag samples --split dev
     uv run --group api --group eval python -m filinglens.eval.rag run --split dev --mode record
     uv run --group eval python -m filinglens.eval.rag run --split dev --mode replay
+    uv run --group eval python -m filinglens.eval.rag baseline     # T9, from bench/eval_test.json
+    uv run --group eval python -m filinglens.eval.rag gate         # T9, the CI gate (exit 1 = fail)
 
 Set: the FL-M6 analyst questions with the crew's existing answers (no new answers). A sample is
 the question as the crew got it, the answer as delivered (citations kept), and as contexts every
@@ -19,6 +21,11 @@ calls. AnswerRelevancy's embeddings are bge-base-en-v1.5 (the project's int8 ONN
 query instruction: both sides are questions). Every judge reply and every vector goes through
 eval/judge_cache.py, so the CI replay recomputes the same scores with no model; a replay with any
 cache miss is invalid.
+
+CI gate (T9, bench/m7_eval_rule.json): `baseline` stores the test run's faithfulness (exact mean
+over scored answers, scored and failed counts); `gate` replays faithfulness only from the committed
+cache, with no model, and exits 1 if the mean is more than MAX_DROP below the baseline, if any
+cache entry is missing, or if fewer answers are scored or more fail than in the baseline.
 
 Summary per metric: answers scored, answers whose score failed (judge error or NaN), mean and a
 95% bootstrap interval over answers (10,000 resamples, seed 0), for all scored answers and for the
@@ -58,6 +65,8 @@ CONCURRENCY = 4  # = the server's --max-num-seqs
 STRICTNESS = 1  # AnswerRelevancy generations (see the docstring)
 METRICS = ("faithfulness", "answer_relevancy", "context_precision")
 N_BOOT = 10_000
+BASELINE = Path("bench/eval_baseline.json")
+MAX_DROP = 0.03  # faithfulness, 0-1 scale: "more than 3 points" (spec, D1)
 
 EXCERPT_START = re.compile(r"\n\s*\n(?=\[\d+\] )")
 
@@ -134,11 +143,11 @@ def metric_summary(rows: list[dict], metric: str) -> dict:
     }
 
 
-def summarize(rows: list[dict]) -> dict:
+def summarize(rows: list[dict], names=METRICS) -> dict:
     answerable = [r for r in rows if r["answerable"]]
     return {
         m: {"all": metric_summary(rows, m), "answerable": metric_summary(answerable, m)}
-        for m in METRICS
+        for m in names
     }
 
 
@@ -192,18 +201,21 @@ def make_llm(transport: CachingTransport, replay: bool, mode: str):
     )
 
 
-def make_metrics(llm, embeddings) -> dict:
+def make_metrics(llm, embeddings, names: tuple[str, ...] = METRICS) -> dict:
     from ragas.metrics.collections import (
         AnswerRelevancy,
         ContextPrecisionWithoutReference,
         Faithfulness,
     )
 
-    return {
-        "faithfulness": Faithfulness(llm=llm),
-        "answer_relevancy": AnswerRelevancy(llm=llm, embeddings=embeddings, strictness=STRICTNESS),
-        "context_precision": ContextPrecisionWithoutReference(llm=llm),
+    build = {
+        "faithfulness": lambda: Faithfulness(llm=llm),
+        "answer_relevancy": lambda: AnswerRelevancy(
+            llm=llm, embeddings=embeddings, strictness=STRICTNESS
+        ),
+        "context_precision": lambda: ContextPrecisionWithoutReference(llm=llm),
     }
+    return {n: build[n]() for n in names}
 
 
 def metric_args(name: str, s: dict) -> dict:
@@ -275,25 +287,42 @@ def cmd_samples(args: argparse.Namespace) -> dict:
     }
 
 
+def full_run(args: argparse.Namespace) -> bool:
+    """All samples and all metrics: only such a run writes bench files or prunes the cache."""
+    return not args.limit and tuple(args.metrics) == METRICS
+
+
+def score_split(split: str, mode: str, structured: str, limit, names) -> tuple[list, dict]:
+    replay = mode == "replay"
+    d = split_dir(split)
+    samples = read_jsonl(d / "samples.jsonl")
+    if limit:
+        samples = samples[:limit]
+    judge = JudgeCache(d / "judge.jsonl", mode)
+    vectors = VectorCache(d / "vectors.jsonl", mode, None if replay else onnx_embed())
+    transport = CachingTransport(judge, extra_body=JUDGE_EXTRA)
+    llm = make_llm(transport, replay, structured)
+    metrics = make_metrics(llm, make_embeddings(vectors), tuple(names))
+    rows = asyncio.run(score_all(metrics, samples))
+    full = not limit and tuple(names) == METRICS
+    if not replay:  # a full run keeps only what it served; a partial run keeps everything
+        judge.compact(prune=full)
+        vectors.compact(prune=full)
+    stats = {"judge": dict(judge.stats), "vectors": dict(vectors.stats)}
+    return rows, stats
+
+
+def valid(stats: dict) -> bool:
+    return stats["judge"].get("misses", 0) == 0 and stats["vectors"].get("misses", 0) == 0
+
+
 def cmd_run(args: argparse.Namespace) -> dict:
     if args.split == "test" and not args.allow_test:
         raise SystemExit("test split: pass --allow-test")
     if args.split == "test" and args.mode == "record" and not RULE.is_file():
         raise SystemExit(f"commit the rule {RULE} before judging the test split")
     replay = args.mode == "replay"
-    d = split_dir(args.split)
-    samples = read_jsonl(d / "samples.jsonl")
-    if args.limit:
-        samples = samples[: args.limit]
-    judge = JudgeCache(d / "judge.jsonl", args.mode)
-    vectors = VectorCache(d / "vectors.jsonl", args.mode, None if replay else onnx_embed())
-    transport = CachingTransport(judge, extra_body=JUDGE_EXTRA)
-    llm = make_llm(transport, replay, args.structured)
-    metrics = make_metrics(llm, make_embeddings(vectors))
-    rows = asyncio.run(score_all(metrics, samples))
-    if not replay:  # a full run keeps only what it served; a --limit smoke run keeps everything
-        judge.compact(prune=not args.limit)
-        vectors.compact(prune=not args.limit)
+    rows, stats = score_split(args.split, args.mode, args.structured, args.limit, args.metrics)
     body = {
         "mode": args.mode,
         "judge": {
@@ -304,17 +333,75 @@ def cmd_run(args: argparse.Namespace) -> dict:
             "structured_output": args.structured,
             "answer_relevancy_strictness": STRICTNESS,
         },
-        "samples": len(samples),
-        "summary": summarize(rows),
-        "cache": {"judge": dict(judge.stats), "vectors": dict(vectors.stats)},
+        "metrics": list(args.metrics),
+        "samples": len(rows),
+        "summary": summarize(rows, args.metrics),
+        "cache": stats,
         "rows": rows,
     }
     if replay:
-        body["valid_replay"] = judge.stats["misses"] == 0 and vectors.stats["misses"] == 0
+        body["valid_replay"] = valid(stats)
         recorded = Path(f"bench/eval_{args.split}.json")
-        if recorded.is_file():
+        if recorded.is_file() and full_run(args):
             body["same_as_recorded"] = json.loads(recorded.read_text())["rows"] == rows
     return body
+
+
+def faithfulness_stats(rows: list[dict]) -> dict:
+    """Exact (unrounded) mean over scored answers, with the counts the gate compares."""
+    values = [
+        r["scores"]["faithfulness"] for r in rows if r["scores"].get("faithfulness") is not None
+    ]
+    return {
+        "mean": float(np.mean(values)) if values else None,
+        "scored": len(values),
+        "failed": len(rows) - len(values),
+    }
+
+
+def gate_failures(baseline: dict, current: dict, max_drop: float = MAX_DROP) -> list[str]:
+    """The reasons the gate fails (empty = pass)."""
+    reasons = []
+    if not current["valid_replay"]:
+        reasons.append("cache miss: an answer or prompt changed without being judged locally")
+    if current["scored"] < baseline["scored"]:
+        reasons.append(f"fewer scored answers: {current['scored']} < {baseline['scored']}")
+    if current["failed"] > baseline["failed"]:
+        reasons.append(f"more failed scores: {current['failed']} > {baseline['failed']}")
+    if current["mean"] is None:
+        reasons.append("no faithfulness score")
+    elif round(baseline["mean"] - current["mean"], 9) > max_drop:
+        drop = baseline["mean"] - current["mean"]
+        reasons.append(
+            f"faithfulness dropped {drop:.4f} (> {max_drop}): "
+            f"{current['mean']:.4f} vs baseline {baseline['mean']:.4f}"
+        )
+    return reasons
+
+
+def cmd_baseline(args: argparse.Namespace) -> dict:
+    source = Path(f"bench/eval_{args.split}.json")
+    run = json.loads(source.read_text())
+    if run.get("mode") != "record":
+        raise SystemExit(f"{source} is not a recording run")
+    base = {"split": args.split, "source": str(source), "rule": str(RULE), "max_drop": MAX_DROP}
+    base |= faithfulness_stats(run["rows"])
+    BASELINE.write_text(json.dumps(base, indent=2) + "\n")
+    return {"baseline": str(BASELINE), **base}
+
+
+def cmd_gate(args: argparse.Namespace) -> dict:
+    base = json.loads(BASELINE.read_text())
+    rows, stats = score_split(base["split"], "replay", "json_schema", None, ("faithfulness",))
+    current = faithfulness_stats(rows) | {"valid_replay": valid(stats)}
+    failures = gate_failures(base, current, base["max_drop"])
+    return {
+        "baseline": base,
+        "current": current,
+        "cache": stats,
+        "passed": not failures,
+        "failures": failures,
+    }
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -329,22 +416,29 @@ def main(argv: list[str] | None = None) -> None:
     r.add_argument("--mode", choices=["record", "replay"], required=True)
     r.add_argument("--structured", choices=["json_schema", "json"], default="json_schema")
     r.add_argument("--limit", type=int, default=None, help="first N samples (smoke test)")
+    r.add_argument("--metrics", nargs="+", choices=METRICS, default=list(METRICS))
+    b = sub.add_parser("baseline", help="bench/eval_<split>.json -> bench/eval_baseline.json")
+    b.add_argument("--split", choices=["dev", "test"], default="test")
+    sub.add_parser("gate", help="replay faithfulness against the baseline (exit 1 on failure)")
     argv = sys.argv[1:] if argv is None else argv
     args = parser.parse_args(argv)
     started = datetime.now(UTC).isoformat(timespec="seconds")
-    body = cmd_samples(args) if args.command == "samples" else cmd_run(args)
+    commands = {"samples": cmd_samples, "run": cmd_run, "baseline": cmd_baseline, "gate": cmd_gate}
+    body = commands[args.command](args)
     record = {
         "command": " ".join(["python -m filinglens.eval.rag", *argv]),
         "started_utc": started,
         "finished_utc": datetime.now(UTC).isoformat(timespec="seconds"),
         **body,
     }
-    if args.command == "run" and not args.limit:
+    if args.command == "run" and full_run(args):
         suffix = "_replay" if args.mode == "replay" else ""
         out = Path(f"bench/eval_{args.split}{suffix}.json")
         out.write_text(json.dumps(record, indent=2) + "\n")
     shown = {k: v for k, v in record.items() if k != "rows"}
     print(json.dumps(shown, indent=2))
+    if args.command == "gate" and not body["passed"]:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

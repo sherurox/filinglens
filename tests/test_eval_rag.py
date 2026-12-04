@@ -135,3 +135,89 @@ def test_cached_embedding_serves_vectors_through_the_cache(tmp_path):
     assert calls == [["what risk?"], ["other"]]
     replay = rag.make_embeddings(VectorCache(tmp_path / "v.jsonl", "replay", None))
     assert asyncio.run(replay.aembed_text("other")) == [0.0, 1.0]
+
+
+# ---------------------------------------------------------------- T9 gate
+
+BASE = {"mean": 0.94, "scored": 28, "failed": 0}
+
+
+def current(mean, scored=28, failed=0, valid=True):
+    return {"mean": mean, "scored": scored, "failed": failed, "valid_replay": valid}
+
+
+def test_gate_passes_up_to_exactly_three_points():
+    assert rag.gate_failures(BASE, current(0.94)) == []
+    assert rag.gate_failures(BASE, current(0.91)) == []  # a drop of exactly 0.03 is not "more"
+    assert rag.gate_failures(BASE, current(0.99)) == []
+
+
+def test_gate_fails_on_a_drop_of_more_than_three_points():
+    (reason,) = rag.gate_failures(BASE, current(0.9099))
+    assert reason.startswith("faithfulness dropped 0.0301")
+
+
+def test_gate_fails_on_a_cache_miss_fewer_scored_or_more_failed():
+    assert "cache miss" in rag.gate_failures(BASE, current(0.94, valid=False))[0]
+    assert "fewer scored" in rag.gate_failures(BASE, current(0.94, scored=27))[0]
+    assert "more failed" in rag.gate_failures(BASE, current(0.94, failed=1))[0]
+    assert rag.gate_failures(BASE, current(None, scored=0))[-1] == "no faithfulness score"
+
+
+def test_faithfulness_stats_use_the_exact_mean_and_count_failures():
+    rows = [row("a", True, faithfulness=1.0), row("b", True, faithfulness=0.8)]
+    rows.append(row("c", False, faithfulness=None))
+    out = rag.faithfulness_stats(rows)
+    assert out == {"mean": 0.9, "scored": 2, "failed": 1}
+
+
+def test_only_a_full_run_writes_bench_files_or_prunes():
+    import argparse
+
+    ns = argparse.Namespace
+    assert rag.full_run(ns(limit=None, metrics=list(rag.METRICS)))
+    assert not rag.full_run(ns(limit=None, metrics=["faithfulness"]))
+    assert not rag.full_run(ns(limit=1, metrics=list(rag.METRICS)))
+
+
+def test_baseline_comes_from_a_recording_run(tmp_path, monkeypatch):
+    import argparse
+    import json
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(rag, "BASELINE", tmp_path / "bench" / "eval_baseline.json")
+    (tmp_path / "bench").mkdir()
+    rows = [row("a", True, faithfulness=1.0), row("b", True, faithfulness=0.5)]
+    run_file = tmp_path / "bench" / "eval_test.json"
+    run_file.write_text(json.dumps({"mode": "record", "rows": rows}))
+    rag.cmd_baseline(argparse.Namespace(split="test"))
+    base = json.loads(rag.BASELINE.read_text())
+    assert base["mean"] == 0.75 and base["scored"] == 2 and base["max_drop"] == 0.03
+    run_file.write_text(json.dumps({"mode": "replay", "rows": rows}))
+    with pytest.raises(SystemExit, match="not a recording run"):
+        rag.cmd_baseline(argparse.Namespace(split="test"))
+
+
+def red_script():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "fl_m7_gate_red.py"
+    spec = importlib.util.spec_from_file_location("fl_m7_gate_red", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_red_script_adds_one_unsupported_sentence_once(tmp_path, monkeypatch):
+    import json
+
+    red = red_script()
+    samples = tmp_path / "samples.jsonl"
+    samples.write_text(json.dumps({"qid": "t1", "response": "Revenue rose [F1]. "}) + "\n")
+    monkeypatch.setattr(red, "SAMPLES", samples)
+    red.main()
+    (out,) = [json.loads(x) for x in samples.read_text().splitlines()]
+    assert out["response"] == "Revenue rose [F1]. " + red.UNSUPPORTED
+    with pytest.raises(SystemExit, match="already applied"):
+        red.main()

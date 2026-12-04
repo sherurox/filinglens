@@ -1,0 +1,9 @@
+{
+  "split": "test",
+  "source": "bench/eval_test.json",
+  "rule": "bench/m7_eval_rule.json",
+  "max_drop": 0.03,
+  "mean": 0.9410518214285714,
+  "scored": 28,
+  "failed": 0
+}

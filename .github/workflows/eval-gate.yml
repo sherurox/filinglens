@@ -1,0 +1,44 @@
+name: eval-gate
+
+# FL-M7 T9 (D1): replays the committed RAGAS judge verdicts (eval_cache/test) with no model and
+# fails if faithfulness drops more than 3 points below bench/eval_baseline.json, if any verdict
+# is missing from the cache, or if fewer answers are scored or more fail (bench/m7_eval_rule.json).
+# New crew answers are judged locally (record mode) and committed with their cache; CI never judges.
+
+on:
+  push:
+    branches: [main]
+    paths: &eval_paths
+      - "src/filinglens/eval/**"
+      - "eval_cache/**"
+      - "bench/eval_baseline.json"
+      - "bench/m7_eval_rule.json"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+      - ".github/workflows/eval-gate.yml"
+  pull_request:
+    paths: *eval_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      RAGAS_DO_NOT_TRACK: "true"
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+      - run: uv sync --locked --group eval
+      - name: Replay the judge and compare with the baseline
+        run: uv run --group eval python -m filinglens.eval.rag gate
