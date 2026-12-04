@@ -1,0 +1,1159 @@
+{
+  "command": "uv run --group api python -m filinglens.serve.trace_check --response bench/otel_crew_response.json",
+  "fetched_utc": "2026-12-04T09:23:14+00:00",
+  "trace_id": "7c799459f634974e0a795001cb7340f9",
+  "source": "http://127.0.0.1:16686/api/v3/traces/7c799459f634974e0a795001cb7340f9",
+  "response": {
+    "status": "answered",
+    "attempts": 1,
+    "plan_source": "model",
+    "seconds": 5.83
+  },
+  "checks": {
+    "one_trace": true,
+    "root_is_fastapi_server_span": true,
+    "endpoint_under_server": true,
+    "agent_under_endpoint": true,
+    "steps_under_agent": true,
+    "planner_call_under_plan": true,
+    "writer_call_under_write": true,
+    "search_tool_under_retrieve": true,
+    "no_orphans": true
+  },
+  "ok": true,
+  "found": {
+    "spans": 16,
+    "names": {
+      "POST /crew": 1,
+      "fastapi.dependencies": 1,
+      "fastapi.endpoint": 1,
+      "invoke_agent filinglens-crew": 1,
+      "crew plan": 1,
+      "chat gptq-w4a16": 1,
+      "crew retrieve": 1,
+      "execute_tool search_filings": 4,
+      "execute_tool get_financials": 1,
+      "crew write": 1,
+      "chat gemini-3.1-flash-lite": 1,
+      "crew check": 1,
+      "fastapi.serialization": 1
+    },
+    "services": [
+      "filinglens-api"
+    ],
+    "model_calls": [
+      {
+        "name": "chat gptq-w4a16",
+        "under": "crew plan",
+        "provider": "vllm",
+        "input_tokens": 274,
+        "output_tokens": 148,
+        "duration_ms": 1323.727,
+        "status": "UNSET"
+      },
+      {
+        "name": "chat gemini-3.1-flash-lite",
+        "under": "crew write",
+        "provider": "gcp.gemini",
+        "input_tokens": 8799,
+        "output_tokens": 208,
+        "duration_ms": 2304.983,
+        "status": "UNSET"
+      }
+    ]
+  },
+  "tree": [
+    "POST /crew [SERVER, 5831.553 ms]",
+    "  fastapi.dependencies [INTERNAL, 0.076 ms]",
+    "  fastapi.endpoint [INTERNAL, 5830.499 ms]",
+    "    invoke_agent filinglens-crew [INTERNAL, 5830.446 ms]",
+    "      crew plan [INTERNAL, 1368.489 ms]",
+    "        chat gptq-w4a16 [CLIENT, 1323.727 ms]",
+    "      crew retrieve [INTERNAL, 2135.837 ms]",
+    "        execute_tool search_filings [INTERNAL, 470.651 ms]",
+    "        execute_tool search_filings [INTERNAL, 646.296 ms]",
+    "        execute_tool search_filings [INTERNAL, 379.006 ms]",
+    "        execute_tool search_filings [INTERNAL, 357.109 ms]",
+    "        execute_tool get_financials [INTERNAL, 251.583 ms]",
+    "      crew write [INTERNAL, 2310.87 ms]",
+    "        chat gemini-3.1-flash-lite [CLIENT, 2304.983 ms]",
+    "      crew check [INTERNAL, 0.94 ms]",
+    "  fastapi.serialization [INTERNAL, 0.032 ms]"
+  ],
+  "spans": [
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "3dc6790b0425e83c",
+      "parent_span_id": null,
+      "name": "POST /crew",
+      "kind": "SERVER",
+      "scope": "fastapi",
+      "service": "filinglens-api",
+      "duration_ms": 5831.553,
+      "start_ns": 1796376095445639814,
+      "status": "UNSET",
+      "attributes": {
+        "http.request.method": "POST",
+        "http.response.status_code": 200,
+        "http.route": "/crew",
+        "network.protocol.version": "1.1",
+        "server.address": "localhost",
+        "server.port": 8080,
+        "url.path": "/crew",
+        "url.scheme": "http"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "0fec9dec14abb5f1",
+      "parent_span_id": "3dc6790b0425e83c",
+      "name": "fastapi.dependencies",
+      "kind": "INTERNAL",
+      "scope": "fastapi",
+      "service": "filinglens-api",
+      "duration_ms": 0.076,
+      "start_ns": 1796376095446209270,
+      "status": "UNSET",
+      "attributes": {
+        "code.function.name": "filinglens.api.app.create_app.<locals>.crew_route"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "60925a09666845a3",
+      "parent_span_id": "3dc6790b0425e83c",
+      "name": "fastapi.endpoint",
+      "kind": "INTERNAL",
+      "scope": "fastapi",
+      "service": "filinglens-api",
+      "duration_ms": 5830.499,
+      "start_ns": 1796376095446333531,
+      "status": "UNSET",
+      "attributes": {
+        "code.function.name": "filinglens.api.app.create_app.<locals>.crew_route"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "1a7dac58fcdc5678",
+      "parent_span_id": "60925a09666845a3",
+      "name": "invoke_agent filinglens-crew",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 5830.446,
+      "start_ns": 1796376095446367788,
+      "status": "UNSET",
+      "attributes": {
+        "filinglens.attempts": 1,
+        "filinglens.status": "answered",
+        "filinglens.user": "api:crew",
+        "gen_ai.agent.name": "filinglens-crew",
+        "gen_ai.operation.name": "invoke_agent"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "a373a5722fb7f2ed",
+      "parent_span_id": "1a7dac58fcdc5678",
+      "name": "crew plan",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 1368.489,
+      "start_ns": 1796376095458364023,
+      "status": "UNSET",
+      "attributes": {
+        "filinglens.backend": "vllm",
+        "filinglens.source": "model",
+        "filinglens.step": "plan"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "9403529fdb965fb6",
+      "parent_span_id": "a373a5722fb7f2ed",
+      "name": "chat gptq-w4a16",
+      "kind": "CLIENT",
+      "scope": "filinglens.serve.cost_meter",
+      "service": "filinglens-api",
+      "duration_ms": 1323.727,
+      "start_ns": 1796376095458477133,
+      "status": "UNSET",
+      "attributes": {
+        "filinglens.cost_basis": "power x latency x electricity",
+        "filinglens.cost_usd": 4.286454951884439e-06,
+        "filinglens.latency_s": 1.3249143620000723,
+        "filinglens.route": "crew:planner",
+        "filinglens.user": "api:crew",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "vllm",
+        "gen_ai.request.max_tokens": 400,
+        "gen_ai.request.model": "gptq-w4a16",
+        "gen_ai.response.finish_reasons": [
+          "stop"
+        ],
+        "gen_ai.usage.input_tokens": 274,
+        "gen_ai.usage.output_tokens": 148,
+        "gen_ai.usage.reasoning.output_tokens": 0,
+        "server.address": "127.0.0.1",
+        "server.port": 58000
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "c113e6abf704fbc3",
+      "parent_span_id": "1a7dac58fcdc5678",
+      "name": "crew retrieve",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 2135.837,
+      "start_ns": 1796376096827639452,
+      "status": "UNSET",
+      "attributes": {
+        "filinglens.excerpts": 33,
+        "filinglens.financials": 1,
+        "filinglens.hits": 80,
+        "filinglens.step": "retrieve",
+        "filinglens.tokens": 8153
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "40f1bd213daae248",
+      "parent_span_id": "c113e6abf704fbc3",
+      "name": "execute_tool search_filings",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 470.651,
+      "start_ns": 1796376096827663108,
+      "status": "UNSET",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "search_filings"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "76dd72ccc324625c",
+      "parent_span_id": "c113e6abf704fbc3",
+      "name": "execute_tool search_filings",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 646.296,
+      "start_ns": 1796376097298388405,
+      "status": "UNSET",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "search_filings"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "c5b95d3660a9b2ed",
+      "parent_span_id": "c113e6abf704fbc3",
+      "name": "execute_tool search_filings",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 379.006,
+      "start_ns": 1796376097944781221,
+      "status": "UNSET",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "search_filings"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "7ce4945b2dca7979",
+      "parent_span_id": "c113e6abf704fbc3",
+      "name": "execute_tool search_filings",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 357.109,
+      "start_ns": 1796376098323858375,
+      "status": "UNSET",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "search_filings"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "694f85012f68891b",
+      "parent_span_id": "c113e6abf704fbc3",
+      "name": "execute_tool get_financials",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 251.583,
+      "start_ns": 1796376098681042804,
+      "status": "UNSET",
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "get_financials"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "18b4f6f1724da660",
+      "parent_span_id": "1a7dac58fcdc5678",
+      "name": "crew write",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 2310.87,
+      "start_ns": 1796376098964130779,
+      "status": "UNSET",
+      "attributes": {
+        "filinglens.backend": "gemini",
+        "filinglens.prompt_tokens": 8799,
+        "filinglens.step": "write"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "4b04cee6b0ab3ff6",
+      "parent_span_id": "18b4f6f1724da660",
+      "name": "chat gemini-3.1-flash-lite",
+      "kind": "CLIENT",
+      "scope": "filinglens.serve.cost_meter",
+      "service": "filinglens-api",
+      "duration_ms": 2304.983,
+      "start_ns": 1796376098964171528,
+      "status": "UNSET",
+      "attributes": {
+        "filinglens.cost_basis": "tokens x list price",
+        "filinglens.cost_usd": 0.00251175,
+        "filinglens.latency_s": 2.304332049000095,
+        "filinglens.route": "crew:writer",
+        "filinglens.user": "api:crew",
+        "gen_ai.operation.name": "chat",
+        "gen_ai.provider.name": "gcp.gemini",
+        "gen_ai.request.max_tokens": 700,
+        "gen_ai.request.model": "gemini-3.1-flash-lite",
+        "gen_ai.response.finish_reasons": [
+          "STOP"
+        ],
+        "gen_ai.usage.input_tokens": 8799,
+        "gen_ai.usage.output_tokens": 208,
+        "gen_ai.usage.reasoning.output_tokens": 0,
+        "server.address": "generativelanguage.googleapis.com",
+        "server.port": 443
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "46ffc2c9ee4f0502",
+      "parent_span_id": "1a7dac58fcdc5678",
+      "name": "crew check",
+      "kind": "INTERNAL",
+      "scope": "filinglens.agents.crew",
+      "service": "filinglens-api",
+      "duration_ms": 0.94,
+      "start_ns": 1796376101275594125,
+      "status": "UNSET",
+      "attributes": {
+        "filinglens.figures": 3,
+        "filinglens.ok": true,
+        "filinglens.problems": 0,
+        "filinglens.step": "check"
+      }
+    },
+    {
+      "trace_id": "7c799459f634974e0a795001cb7340f9",
+      "span_id": "f1a701f03b565920",
+      "parent_span_id": "3dc6790b0425e83c",
+      "name": "fastapi.serialization",
+      "kind": "INTERNAL",
+      "scope": "fastapi",
+      "service": "filinglens-api",
+      "duration_ms": 0.032,
+      "start_ns": 1796376101276873089,
+      "status": "UNSET",
+      "attributes": {
+        "code.function.name": "filinglens.api.app.create_app.<locals>.crew_route"
+      }
+    }
+  ],
+  "otlp": [
+    {
+      "result": {
+        "resourceSpans": [
+          {
+            "resource": {
+              "attributes": [
+                {
+                  "key": "service.instance.id",
+                  "value": {
+                    "stringValue": "d1f096e2-2f9d-48aa-b6df-3cbbf3c93e69"
+                  }
+                },
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "filinglens-api"
+                  }
+                },
+                {
+                  "key": "telemetry.sdk.language",
+                  "value": {
+                    "stringValue": "python"
+                  }
+                },
+                {
+                  "key": "telemetry.sdk.name",
+                  "value": {
+                    "stringValue": "opentelemetry"
+                  }
+                },
+                {
+                  "key": "telemetry.sdk.version",
+                  "value": {
+                    "stringValue": "1.45.2"
+                  }
+                }
+              ]
+            },
+            "scopeSpans": [
+              {
+                "scope": {
+                  "name": "fastapi",
+                  "version": "0.165.0"
+                },
+                "spans": [
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "0fec9dec14abb5f1",
+                    "parentSpanId": "3dc6790b0425e83c",
+                    "flags": 256,
+                    "name": "fastapi.dependencies",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376095446209270",
+                    "endTimeUnixNano": "1796376095446285698",
+                    "attributes": [
+                      {
+                        "key": "code.function.name",
+                        "value": {
+                          "stringValue": "filinglens.api.app.create_app.<locals>.crew_route"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  }
+                ],
+                "schemaUrl": "https://opentelemetry.io/schemas/1.44.0"
+              },
+              {
+                "scope": {
+                  "name": "filinglens.serve.cost_meter"
+                },
+                "spans": [
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "9403529fdb965fb6",
+                    "parentSpanId": "a373a5722fb7f2ed",
+                    "flags": 256,
+                    "name": "chat gptq-w4a16",
+                    "kind": 3,
+                    "startTimeUnixNano": "1796376095458477133",
+                    "endTimeUnixNano": "1796376096782203897",
+                    "attributes": [
+                      {
+                        "key": "filinglens.cost_basis",
+                        "value": {
+                          "stringValue": "power x latency x electricity"
+                        }
+                      },
+                      {
+                        "key": "filinglens.cost_usd",
+                        "value": {
+                          "doubleValue": 4.286454951884439e-06
+                        }
+                      },
+                      {
+                        "key": "filinglens.latency_s",
+                        "value": {
+                          "doubleValue": 1.3249143620000723
+                        }
+                      },
+                      {
+                        "key": "filinglens.route",
+                        "value": {
+                          "stringValue": "crew:planner"
+                        }
+                      },
+                      {
+                        "key": "filinglens.user",
+                        "value": {
+                          "stringValue": "api:crew"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.operation.name",
+                        "value": {
+                          "stringValue": "chat"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.provider.name",
+                        "value": {
+                          "stringValue": "vllm"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.request.max_tokens",
+                        "value": {
+                          "intValue": "400"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.request.model",
+                        "value": {
+                          "stringValue": "gptq-w4a16"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.response.finish_reasons",
+                        "value": {
+                          "arrayValue": {
+                            "values": [
+                              {
+                                "stringValue": "stop"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "key": "gen_ai.usage.input_tokens",
+                        "value": {
+                          "intValue": "274"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.usage.output_tokens",
+                        "value": {
+                          "intValue": "148"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.usage.reasoning.output_tokens",
+                        "value": {
+                          "intValue": "0"
+                        }
+                      },
+                      {
+                        "key": "server.address",
+                        "value": {
+                          "stringValue": "127.0.0.1"
+                        }
+                      },
+                      {
+                        "key": "server.port",
+                        "value": {
+                          "intValue": "58000"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  }
+                ]
+              },
+              {
+                "scope": {
+                  "name": "filinglens.agents.crew"
+                },
+                "spans": [
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "a373a5722fb7f2ed",
+                    "parentSpanId": "1a7dac58fcdc5678",
+                    "flags": 256,
+                    "name": "crew plan",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376095458364023",
+                    "endTimeUnixNano": "1796376096826852985",
+                    "attributes": [
+                      {
+                        "key": "filinglens.backend",
+                        "value": {
+                          "stringValue": "vllm"
+                        }
+                      },
+                      {
+                        "key": "filinglens.source",
+                        "value": {
+                          "stringValue": "model"
+                        }
+                      },
+                      {
+                        "key": "filinglens.step",
+                        "value": {
+                          "stringValue": "plan"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "40f1bd213daae248",
+                    "parentSpanId": "c113e6abf704fbc3",
+                    "flags": 256,
+                    "name": "execute_tool search_filings",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376096827663108",
+                    "endTimeUnixNano": "1796376097298314221",
+                    "attributes": [
+                      {
+                        "key": "gen_ai.operation.name",
+                        "value": {
+                          "stringValue": "execute_tool"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.tool.name",
+                        "value": {
+                          "stringValue": "search_filings"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "resource": {
+              "attributes": [
+                {
+                  "key": "service.instance.id",
+                  "value": {
+                    "stringValue": "d1f096e2-2f9d-48aa-b6df-3cbbf3c93e69"
+                  }
+                },
+                {
+                  "key": "service.name",
+                  "value": {
+                    "stringValue": "filinglens-api"
+                  }
+                },
+                {
+                  "key": "telemetry.sdk.language",
+                  "value": {
+                    "stringValue": "python"
+                  }
+                },
+                {
+                  "key": "telemetry.sdk.name",
+                  "value": {
+                    "stringValue": "opentelemetry"
+                  }
+                },
+                {
+                  "key": "telemetry.sdk.version",
+                  "value": {
+                    "stringValue": "1.45.2"
+                  }
+                }
+              ]
+            },
+            "scopeSpans": [
+              {
+                "scope": {
+                  "name": "filinglens.agents.crew"
+                },
+                "spans": [
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "76dd72ccc324625c",
+                    "parentSpanId": "c113e6abf704fbc3",
+                    "flags": 256,
+                    "name": "execute_tool search_filings",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376097298388405",
+                    "endTimeUnixNano": "1796376097944684824",
+                    "attributes": [
+                      {
+                        "key": "gen_ai.operation.name",
+                        "value": {
+                          "stringValue": "execute_tool"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.tool.name",
+                        "value": {
+                          "stringValue": "search_filings"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "c5b95d3660a9b2ed",
+                    "parentSpanId": "c113e6abf704fbc3",
+                    "flags": 256,
+                    "name": "execute_tool search_filings",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376097944781221",
+                    "endTimeUnixNano": "1796376098323787067",
+                    "attributes": [
+                      {
+                        "key": "gen_ai.operation.name",
+                        "value": {
+                          "stringValue": "execute_tool"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.tool.name",
+                        "value": {
+                          "stringValue": "search_filings"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "7ce4945b2dca7979",
+                    "parentSpanId": "c113e6abf704fbc3",
+                    "flags": 256,
+                    "name": "execute_tool search_filings",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376098323858375",
+                    "endTimeUnixNano": "1796376098680966926",
+                    "attributes": [
+                      {
+                        "key": "gen_ai.operation.name",
+                        "value": {
+                          "stringValue": "execute_tool"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.tool.name",
+                        "value": {
+                          "stringValue": "search_filings"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "694f85012f68891b",
+                    "parentSpanId": "c113e6abf704fbc3",
+                    "flags": 256,
+                    "name": "execute_tool get_financials",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376098681042804",
+                    "endTimeUnixNano": "1796376098932625920",
+                    "attributes": [
+                      {
+                        "key": "gen_ai.operation.name",
+                        "value": {
+                          "stringValue": "execute_tool"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.tool.name",
+                        "value": {
+                          "stringValue": "get_financials"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "c113e6abf704fbc3",
+                    "parentSpanId": "1a7dac58fcdc5678",
+                    "flags": 256,
+                    "name": "crew retrieve",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376096827639452",
+                    "endTimeUnixNano": "1796376098963476298",
+                    "attributes": [
+                      {
+                        "key": "filinglens.excerpts",
+                        "value": {
+                          "intValue": "33"
+                        }
+                      },
+                      {
+                        "key": "filinglens.financials",
+                        "value": {
+                          "intValue": "1"
+                        }
+                      },
+                      {
+                        "key": "filinglens.hits",
+                        "value": {
+                          "intValue": "80"
+                        }
+                      },
+                      {
+                        "key": "filinglens.step",
+                        "value": {
+                          "stringValue": "retrieve"
+                        }
+                      },
+                      {
+                        "key": "filinglens.tokens",
+                        "value": {
+                          "intValue": "8153"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "18b4f6f1724da660",
+                    "parentSpanId": "1a7dac58fcdc5678",
+                    "flags": 256,
+                    "name": "crew write",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376098964130779",
+                    "endTimeUnixNano": "1796376101275000843",
+                    "attributes": [
+                      {
+                        "key": "filinglens.backend",
+                        "value": {
+                          "stringValue": "gemini"
+                        }
+                      },
+                      {
+                        "key": "filinglens.prompt_tokens",
+                        "value": {
+                          "intValue": "8799"
+                        }
+                      },
+                      {
+                        "key": "filinglens.step",
+                        "value": {
+                          "stringValue": "write"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "46ffc2c9ee4f0502",
+                    "parentSpanId": "1a7dac58fcdc5678",
+                    "flags": 256,
+                    "name": "crew check",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376101275594125",
+                    "endTimeUnixNano": "1796376101276534421",
+                    "attributes": [
+                      {
+                        "key": "filinglens.figures",
+                        "value": {
+                          "intValue": "3"
+                        }
+                      },
+                      {
+                        "key": "filinglens.ok",
+                        "value": {
+                          "boolValue": true
+                        }
+                      },
+                      {
+                        "key": "filinglens.problems",
+                        "value": {
+                          "intValue": "0"
+                        }
+                      },
+                      {
+                        "key": "filinglens.step",
+                        "value": {
+                          "stringValue": "check"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "1a7dac58fcdc5678",
+                    "parentSpanId": "60925a09666845a3",
+                    "flags": 256,
+                    "name": "invoke_agent filinglens-crew",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376095446367788",
+                    "endTimeUnixNano": "1796376101276814004",
+                    "attributes": [
+                      {
+                        "key": "filinglens.attempts",
+                        "value": {
+                          "intValue": "1"
+                        }
+                      },
+                      {
+                        "key": "filinglens.status",
+                        "value": {
+                          "stringValue": "answered"
+                        }
+                      },
+                      {
+                        "key": "filinglens.user",
+                        "value": {
+                          "stringValue": "api:crew"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.agent.name",
+                        "value": {
+                          "stringValue": "filinglens-crew"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.operation.name",
+                        "value": {
+                          "stringValue": "invoke_agent"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  }
+                ]
+              },
+              {
+                "scope": {
+                  "name": "filinglens.serve.cost_meter"
+                },
+                "spans": [
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "4b04cee6b0ab3ff6",
+                    "parentSpanId": "18b4f6f1724da660",
+                    "flags": 256,
+                    "name": "chat gemini-3.1-flash-lite",
+                    "kind": 3,
+                    "startTimeUnixNano": "1796376098964171528",
+                    "endTimeUnixNano": "1796376101269154051",
+                    "attributes": [
+                      {
+                        "key": "filinglens.cost_basis",
+                        "value": {
+                          "stringValue": "tokens x list price"
+                        }
+                      },
+                      {
+                        "key": "filinglens.cost_usd",
+                        "value": {
+                          "doubleValue": 0.00251175
+                        }
+                      },
+                      {
+                        "key": "filinglens.latency_s",
+                        "value": {
+                          "doubleValue": 2.304332049000095
+                        }
+                      },
+                      {
+                        "key": "filinglens.route",
+                        "value": {
+                          "stringValue": "crew:writer"
+                        }
+                      },
+                      {
+                        "key": "filinglens.user",
+                        "value": {
+                          "stringValue": "api:crew"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.operation.name",
+                        "value": {
+                          "stringValue": "chat"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.provider.name",
+                        "value": {
+                          "stringValue": "gcp.gemini"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.request.max_tokens",
+                        "value": {
+                          "intValue": "700"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.request.model",
+                        "value": {
+                          "stringValue": "gemini-3.1-flash-lite"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.response.finish_reasons",
+                        "value": {
+                          "arrayValue": {
+                            "values": [
+                              {
+                                "stringValue": "STOP"
+                              }
+                            ]
+                          }
+                        }
+                      },
+                      {
+                        "key": "gen_ai.usage.input_tokens",
+                        "value": {
+                          "intValue": "8799"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.usage.output_tokens",
+                        "value": {
+                          "intValue": "208"
+                        }
+                      },
+                      {
+                        "key": "gen_ai.usage.reasoning.output_tokens",
+                        "value": {
+                          "intValue": "0"
+                        }
+                      },
+                      {
+                        "key": "server.address",
+                        "value": {
+                          "stringValue": "generativelanguage.googleapis.com"
+                        }
+                      },
+                      {
+                        "key": "server.port",
+                        "value": {
+                          "intValue": "443"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  }
+                ]
+              },
+              {
+                "scope": {
+                  "name": "fastapi",
+                  "version": "0.165.0"
+                },
+                "spans": [
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "60925a09666845a3",
+                    "parentSpanId": "3dc6790b0425e83c",
+                    "flags": 256,
+                    "name": "fastapi.endpoint",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376095446333531",
+                    "endTimeUnixNano": "1796376101276832460",
+                    "attributes": [
+                      {
+                        "key": "code.function.name",
+                        "value": {
+                          "stringValue": "filinglens.api.app.create_app.<locals>.crew_route"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "f1a701f03b565920",
+                    "parentSpanId": "3dc6790b0425e83c",
+                    "flags": 256,
+                    "name": "fastapi.serialization",
+                    "kind": 1,
+                    "startTimeUnixNano": "1796376101276873089",
+                    "endTimeUnixNano": "1796376101276904670",
+                    "attributes": [
+                      {
+                        "key": "code.function.name",
+                        "value": {
+                          "stringValue": "filinglens.api.app.create_app.<locals>.crew_route"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  },
+                  {
+                    "traceId": "7c799459f634974e0a795001cb7340f9",
+                    "spanId": "3dc6790b0425e83c",
+                    "flags": 256,
+                    "name": "POST /crew",
+                    "kind": 2,
+                    "startTimeUnixNano": "1796376095445639814",
+                    "endTimeUnixNano": "1796376101277192930",
+                    "attributes": [
+                      {
+                        "key": "http.request.method",
+                        "value": {
+                          "stringValue": "POST"
+                        }
+                      },
+                      {
+                        "key": "http.response.status_code",
+                        "value": {
+                          "intValue": "200"
+                        }
+                      },
+                      {
+                        "key": "http.route",
+                        "value": {
+                          "stringValue": "/crew"
+                        }
+                      },
+                      {
+                        "key": "network.protocol.version",
+                        "value": {
+                          "stringValue": "1.1"
+                        }
+                      },
+                      {
+                        "key": "server.address",
+                        "value": {
+                          "stringValue": "localhost"
+                        }
+                      },
+                      {
+                        "key": "server.port",
+                        "value": {
+                          "intValue": "8080"
+                        }
+                      },
+                      {
+                        "key": "url.path",
+                        "value": {
+                          "stringValue": "/crew"
+                        }
+                      },
+                      {
+                        "key": "url.scheme",
+                        "value": {
+                          "stringValue": "http"
+                        }
+                      }
+                    ],
+                    "status": {}
+                  }
+                ],
+                "schemaUrl": "https://opentelemetry.io/schemas/1.44.0"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
