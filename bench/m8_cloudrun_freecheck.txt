@@ -1,4 +1,4 @@
-FL-M8 C1 free check, 2026-12-04T22:30:28Z, project filinglens-run-261127, region us-east1
+FL-M8 C1 free check, 2026-12-04T22:34:41Z, project filinglens-run-261127, region us-east1
 Google Cloud SDK 593.0.0
 
 PASS  billing enabled on the project               true
@@ -13,7 +13,7 @@ PASS  Cloud Run min instances                      0
       revision filinglens-api-00001-8dq
       image us-east1-docker.pkg.dev/filinglens-run-261127/filinglens/filinglens-api@sha256:8734b2775366a14e13795190208224822ab35770081da91e8ffce7aee68155b3
 PASS  budget alert "filinglens-run 5 USD"          5 USD, thresholds 0.5 0.9 1.0
-PASS  Artifact Registry bytes (free 0.5 GB)        0
+PASS  Artifact Registry bytes (free 0.5 GB)        181361000 (from "Repository Size: 181.361MB")
 PASS  active secret versions (free 6)              2
 
 Teardown (README "Resources and teardown"):

@@ -16,7 +16,7 @@ set -uo pipefail
 : "${TRIAL_CREDIT_LEFT:?read it in the console}" "${TRIAL_DAYS_LEFT:?}" "${NET_COST:?}"
 SERVICE=filinglens-api
 BUDGET_NAME="filinglens-run 5 USD"
-FREE_AR_BYTES=$((512 * 1024 * 1024)) # Artifact Registry free storage: 0.5 GB
+FREE_AR_BYTES=500000000 # Artifact Registry free storage: 0.5 GB (decimal, the stricter reading)
 FREE_SECRET_VERSIONS=6
 fails=0
 
@@ -72,10 +72,21 @@ check "$found" "budget alert \"$BUDGET_NAME\"" \
     <<<"$budget")"
 
 # 5. Storage inside the always-free amounts.
-ar=$(gcloud artifacts repositories describe filinglens --location="$GCP_REGION" \
-  --format='value(sizeBytes)')
-check "$([[ "${ar:-0}" -le $FREE_AR_BYTES ]] && echo 1)" \
-  "Artifact Registry bytes (free 0.5 GB)" "${ar:-0}"
+# Recent gcloud has no sizeBytes field and prints "Repository Size: <n>MB" instead; an unreadable
+# size FAILS (a missing value must never pass as 0).
+ar_err=$(mktemp)
+ar_out=$(gcloud artifacts repositories describe filinglens --location="$GCP_REGION" --format=json \
+  2>"$ar_err") || true
+ar=$(jq -r '.sizeBytes // empty' <<<"$ar_out" 2>/dev/null) ar_src="sizeBytes"
+if [[ -z "$ar" ]]; then
+  mb=$(cat - "$ar_err" <<<"$ar_out" | sed -nE 's/.*Repository Size: *([0-9.]+) *MB.*/\1/p' | head -1)
+  if [[ -n "$mb" ]]; then
+    ar=$(awk -v m="$mb" 'BEGIN { printf "%d", m * 1000000 }') ar_src="\"Repository Size: ${mb}MB\""
+  fi
+fi
+rm -f "$ar_err"
+check "$([[ "$ar" =~ ^[0-9]+$ && "$ar" -gt 0 && "$ar" -le $FREE_AR_BYTES ]] && echo 1)" \
+  "Artifact Registry bytes (free 0.5 GB)" "${ar:-unreadable} (from ${ar_src})"
 versions=0
 for s in $(gcloud secrets list --format='value(name)'); do
   n=$(gcloud secrets versions list "$s" --filter='state=ENABLED' --format='value(name)' | wc -l)
