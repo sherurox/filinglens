@@ -28,6 +28,7 @@ EXPERIMENTS = {
     "teacher": "fl-m4-teacher",
     "optuna": "fl-m4-optuna",
     "compare": "fl-m4-compare",
+    "dpo": "fl-m8-dpo",
     "retrieval": "fl-m3-retrieval",  # embeddings, vector stores, reranker, A/B, peers
 }
 GPU_FIELDS = ("name", "temperature.gpu", "memory.used", "memory.total", "power.draw", "clocks.sm")
