@@ -1,0 +1,39 @@
+{
+  "rule": "FL-M8 entity hand-check (spec M8.3 / M2 D4)",
+  "committed_before": "the first hand verdict: gold/human/entity_hand.jsonl doesn't exist when this file is committed",
+  "population": {
+    "file": "bench/entity_pairs_100.csv",
+    "sha256": "29e224a56115771feecc026f5117fda0be676a3de744261578ebee3dc0c5d27f",
+    "primary": "the 100 rows with sample = all_matches (FL-M2 D4: 100 random matches from the eval half; CIK check 97 / 100, precision 0.97, Wilson 95% CI 0.9155-0.9897, bench/entity_precision.json)",
+    "secondary": "the 2 rows with sample = non_exact_matches (1 fuzzy, 1 compact; CIK check 2 / 2)"
+  },
+  "shown_per_pair": [
+    "query: the name exactly as the filer wrote it in FSDS sub.txt",
+    "filer CIK and its EDGAR page https://www.sec.gov/edgar/browse/?CIK=<cik>",
+    "matched CIK, matched name (company_tickers.json, 19 Nov 2026) and its EDGAR page"
+  ],
+  "hidden": ["correct", "method", "score", "margin", "gold_in_reference"],
+  "anchoring": "both CIKs are visible, so when they are equal question 1 is anchored; the hand check adds EDGAR evidence that the name belongs to that registrant and the same-company judgment, which the CIK check can't make. Stated as a limit, not hidden",
+  "questions": {
+    "registrant": "Is the matched CIK the registrant that used this name? Yes if the two CIKs are equal AND EDGAR shows the query name as that CIK's current or former name; otherwise no",
+    "company": "Is the matched company the same business as the filer? Yes if same registrant, or if EDGAR or the filings show a rename, a successor or predecessor registrant (reorganization, holding-company formation, re-domicile, emergence from bankruptcy) linking the two CIKs; no if they are different businesses that share a name",
+    "unsure": "y if the evidence is thin or conflicting",
+    "note": "the evidence in a few words (e.g. 'former name until 2021', 'successor after 2023 reorganization')"
+  },
+  "evidence_allowed": "EDGAR company pages and filing indexes for both CIKs; for the company question also the filings' own text (8-K, 10-K) and the company's website. No AI assistant decides a verdict",
+  "checker": "recorded per verdict: 'author' or 'volunteer'",
+  "procedure": {
+    "tool": "uv run python -m filinglens.extract.entity_hand check --checker author",
+    "order": "the 102 pairs sorted by sha256('20261205:entity:' + pair_id)",
+    "no_going_back": "each verdict is confirmed, then appended; no edits afterwards",
+    "resumable": "an interrupted run continues at the first unchecked pair"
+  },
+  "metrics": {
+    "primary": "on the 100 all_matches rows: hand registrant precision and hand company precision (yes / 100), each with a Wilson 95% interval (z = 1.959964), next to the CIK check's 97 / 100",
+    "agreement": "2 x 2 counts of hand registrant verdict vs the CIK check's `correct`, and the pairs where they differ (query and both CIKs)",
+    "secondary": "the same counts on the 2 non_exact rows",
+    "unsure": "number of unsure verdicts per question"
+  },
+  "use_of_results": "reported in docs/EXPERIMENTS.md and docs/DATA.md whatever the values; the resolver is not changed because of them",
+  "output": "bench/entity_hand_precision.json"
+}
