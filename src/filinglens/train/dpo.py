@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shlex
 import sys
 import time
@@ -33,6 +34,9 @@ PAIRS = Path("data/interim/dpo/pairs.jsonl")
 MANIFEST = Path("data/interim/dpo/MANIFEST.json")
 ADAPTER = Path("data/interim/adapters/teacher-n1500-r16-lr0.0002-e1/adapter")
 ADAPTERS = Path("data/interim/adapters")
+# 6 Dec, attempt 1: OOM at step 47/50 with 860 MiB reserved but unallocated (fragmentation);
+# expandable segments let the allocator grow segments instead of leaving unusable gaps.
+ALLOC_CONF = "expandable_segments:True"
 
 
 @dataclass(frozen=True)
@@ -131,6 +135,7 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def build(cfg: DpoConfig, args: argparse.Namespace):
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", ALLOC_CONF)  # before CUDA starts
     import torch
     from datasets import Dataset
     from peft import PeftModel, prepare_model_for_kbit_training
@@ -140,6 +145,7 @@ def build(cfg: DpoConfig, args: argparse.Namespace):
     from filinglens.train.smoke_qlora import MIB, cap_to_free_vram
 
     vram = cap_to_free_vram(args.headroom_mib)
+    vram["pytorch_cuda_alloc_conf"] = os.environ.get("PYTORCH_CUDA_ALLOC_CONF")
     tokenizer = AutoTokenizer.from_pretrained(cfg.model)
 
     def render_prompt(messages: list[dict]) -> str:
