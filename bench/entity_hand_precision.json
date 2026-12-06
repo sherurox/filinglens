@@ -1,0 +1,114 @@
+{
+  "command": "python -m filinglens.extract.entity_hand score",
+  "rule": "bench/m8_entity_hand_rule.json",
+  "created": "2026-12-06T01:30:22+00:00",
+  "pairs_file": "bench/entity_pairs_100.csv",
+  "verdicts_file": "gold/human/entity_hand.jsonl",
+  "checkers": [
+    "author"
+  ],
+  "checked_from_utc": "2026-12-06T00:16:23+00:00",
+  "checked_to_utc": "2026-12-06T01:30:11+00:00",
+  "all_matches": {
+    "pairs": 100,
+    "cik_check": {
+      "correct": 97,
+      "precision": 0.97,
+      "wilson_ci95": [
+        0.9155,
+        0.9897
+      ]
+    },
+    "hand_registrant": {
+      "yes": 97,
+      "precision": 0.97,
+      "wilson_ci95": [
+        0.9155,
+        0.9897
+      ]
+    },
+    "hand_company": {
+      "yes": 100,
+      "precision": 1.0,
+      "wilson_ci95": [
+        0.963,
+        1.0
+      ]
+    },
+    "registrant_vs_cik": {
+      "hand_True_cik_True": 97,
+      "hand_True_cik_False": 0,
+      "hand_False_cik_True": 0,
+      "hand_False_cik_False": 3
+    },
+    "unsure": {
+      "any": 1
+    },
+    "differences": [
+      {
+        "query": "STAR EQUITY HOLDINGS, INC.",
+        "gold_cik": "707388",
+        "pred_cik": "1210708",
+        "hand_registrant": false,
+        "hand_company": true,
+        "cik_correct": false,
+        "note": "Hudson Global (1210708) acquired old Star (707388) Aug 2025, took its name Sep 2025"
+      },
+      {
+        "query": "ANGEL STUDIOS, INC.",
+        "gold_cik": "1671941",
+        "pred_cik": "1865200",
+        "hand_registrant": false,
+        "hand_company": true,
+        "cik_correct": false,
+        "note": "Southport SPAC (1865200) merged with old Angel (1671941) Sep 2025, took its name"
+      },
+      {
+        "query": "HORNBECK OFFSHORE SERVICES INC /LA",
+        "gold_cik": "1131227",
+        "pred_cik": "866829",
+        "hand_registrant": false,
+        "hand_company": true,
+        "cik_correct": false,
+        "note": "Helix (866829) merged w/ Hornbeck (1131227) Sep 2026, took HOS name; 866829 was Helix pre-merger"
+      }
+    ]
+  },
+  "non_exact_matches": {
+    "pairs": 2,
+    "cik_check": {
+      "correct": 2,
+      "precision": 1.0,
+      "wilson_ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "hand_registrant": {
+      "yes": 2,
+      "precision": 1.0,
+      "wilson_ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "hand_company": {
+      "yes": 2,
+      "precision": 1.0,
+      "wilson_ci95": [
+        0.3424,
+        1.0
+      ]
+    },
+    "registrant_vs_cik": {
+      "hand_True_cik_True": 2,
+      "hand_True_cik_False": 0,
+      "hand_False_cik_True": 0,
+      "hand_False_cik_False": 0
+    },
+    "unsure": {
+      "any": 0
+    },
+    "differences": []
+  }
+}
