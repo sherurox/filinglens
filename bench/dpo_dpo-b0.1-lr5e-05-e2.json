@@ -1,0 +1,105 @@
+{
+  "command": "python -m filinglens.train.dpo --note 'AC power, Best performance; attempt 3 (attempts 1-2 OOM at step 47/50; attempt 2'\"'\"'s allocator setting came too late)'",
+  "finished_utc": "2026-12-06T14:22:39+00:00",
+  "note": "AC power, Best performance; attempt 3 (attempts 1-2 OOM at step 47/50; attempt 2's allocator setting came too late)",
+  "pairs_rule": "bench/m8_dpo_data_rule.json",
+  "config": {
+    "model": "Qwen/Qwen3-1.7B",
+    "start_adapter": "data/interim/adapters/teacher-n1500-r16-lr0.0002-e1/adapter",
+    "beta": 0.1,
+    "loss_type": "sigmoid",
+    "learning_rate": 5e-05,
+    "epochs": 2.0,
+    "max_steps": -1,
+    "grad_accum": 8,
+    "max_length": 4608,
+    "warmup_frac": 0.1,
+    "seed": 0,
+    "append_eos": false
+  },
+  "vram": {
+    "gpu_total_mib": 8124,
+    "gpu_free_at_start_mib": 6999,
+    "used_by_others_at_start_mib": 1125,
+    "vram_cap_mib": 6699,
+    "segments": 2,
+    "segments_expandable": 2,
+    "pytorch_cuda_alloc_conf": "expandable_segments:True",
+    "set_before_torch_import": true
+  },
+  "checks": {
+    "columns": [
+      "prompt",
+      "chosen",
+      "rejected",
+      "prompt_ids",
+      "chosen_ids",
+      "rejected_ids"
+    ],
+    "id_columns": {
+      "prompt": "prompt_ids",
+      "chosen": "chosen_ids",
+      "rejected": "rejected_ids"
+    },
+    "ref_adapter": true,
+    "ref_equals_start_adapter": true,
+    "ref_trainable_params": 0,
+    "trainable_params": 17432576,
+    "vram_reserved_after_build_mib": 2100,
+    "pairs": 200,
+    "tokens_max": 4529,
+    "tokens_median": 1802,
+    "problems": []
+  },
+  "run_id": "44840f1527ef4f03ae702938bf94284e",
+  "run_name": "dpo-b0.1-lr5e-05-e2",
+  "train_runtime_s": 1692.5,
+  "optimizer_steps": 50,
+  "final_train_loss": 0.3709,
+  "peak_allocated_mib": 6028,
+  "peak_reserved_mib": 6450,
+  "gpu_temp_max_c": 55.2,
+  "sec_per_optimizer_step": 33.85,
+  "adapter_dir": "data/interim/adapters/dpo-b0.1-lr5e-05-e2/adapter",
+  "steps_log": "data/interim/adapters/dpo-b0.1-lr5e-05-e2/steps.jsonl",
+  "history": {
+    "grad_norm": {
+      "first": 3.57812,
+      "last": 1.52344
+    },
+    "learning_rate": {
+      "first": 0.0,
+      "last": 0.0
+    },
+    "logps/chosen": {
+      "first": -30.1409,
+      "last": -32.76181
+    },
+    "logps/rejected": {
+      "first": -7.80399,
+      "last": -27.21327
+    },
+    "loss": {
+      "first": 0.69315,
+      "last": 0.3269
+    },
+    "rewards/accuracies": {
+      "first": 0.0,
+      "last": 1.0
+    },
+    "rewards/chosen": {
+      "first": 0.0,
+      "last": -0.5109
+    },
+    "rewards/margins": {
+      "first": 0.0,
+      "last": 1.4996
+    },
+    "rewards/rejected": {
+      "first": 0.0,
+      "last": -2.0105
+    }
+  },
+  "mlflow_synced": true,
+  "mlflow_errors": []
+}
