@@ -68,3 +68,13 @@ def test_config_run_name_and_defaults():
     assert cfg.run_name() == "dpo-b0.1-lr5e-05-e2"
     assert dpo.DpoConfig(max_steps=5).run_name().endswith("-s5")
     assert cfg.start_adapter.endswith("teacher-n1500-r16-lr0.0002-e1/adapter")
+
+
+def test_alloc_conf_is_set_and_reports_whether_torch_was_loaded(monkeypatch):
+    monkeypatch.delenv("PYTORCH_CUDA_ALLOC_CONF", raising=False)
+    monkeypatch.delitem(dpo.sys.modules, "torch", raising=False)
+    got = dpo.set_alloc_conf()
+    assert got["pytorch_cuda_alloc_conf"] == "expandable_segments:True"
+    assert got["set_before_torch_import"] is True
+    monkeypatch.setitem(dpo.sys.modules, "torch", object())
+    assert dpo.set_alloc_conf()["set_before_torch_import"] is False

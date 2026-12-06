@@ -34,8 +34,10 @@ PAIRS = Path("data/interim/dpo/pairs.jsonl")
 MANIFEST = Path("data/interim/dpo/MANIFEST.json")
 ADAPTER = Path("data/interim/adapters/teacher-n1500-r16-lr0.0002-e1/adapter")
 ADAPTERS = Path("data/interim/adapters")
-# 6 Dec, attempt 1: OOM at step 47/50 with 860 MiB reserved but unallocated (fragmentation);
-# expandable segments let the allocator grow segments instead of leaving unusable gaps.
+# 6 Dec, attempts 1 and 2: OOM at step 47/50 with 860 MiB reserved but unallocated
+# (fragmentation). Expandable segments let the allocator grow segments instead of leaving
+# unusable gaps. Attempt 2 set the variable too late: bitsandbytes (imported via smoke_qlora)
+# starts CUDA at import, so the variable must be set before torch is imported at all.
 ALLOC_CONF = "expandable_segments:True"
 
 
@@ -60,6 +62,16 @@ class DpoConfig:
 
 
 # ---------- pure helpers (tested in CI) ----------
+
+
+def set_alloc_conf() -> dict:
+    """Set PYTORCH_CUDA_ALLOC_CONF; it only works if torch hasn't been imported yet."""
+    torch_loaded = "torch" in sys.modules
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", ALLOC_CONF)
+    return {
+        "pytorch_cuda_alloc_conf": os.environ["PYTORCH_CUDA_ALLOC_CONF"],
+        "set_before_torch_import": not torch_loaded,
+    }
 
 
 def render_rows(pairs: list[dict], render_prompt, eos: str = "") -> list[dict]:
@@ -135,7 +147,6 @@ def read_jsonl(path: Path) -> list[dict]:
 
 
 def build(cfg: DpoConfig, args: argparse.Namespace):
-    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", ALLOC_CONF)  # before CUDA starts
     import torch
     from datasets import Dataset
     from peft import PeftModel, prepare_model_for_kbit_training
@@ -145,7 +156,6 @@ def build(cfg: DpoConfig, args: argparse.Namespace):
     from filinglens.train.smoke_qlora import MIB, cap_to_free_vram
 
     vram = cap_to_free_vram(args.headroom_mib)
-    vram["pytorch_cuda_alloc_conf"] = os.environ.get("PYTORCH_CUDA_ALLOC_CONF")
     tokenizer = AutoTokenizer.from_pretrained(cfg.model)
 
     def render_prompt(messages: list[dict]) -> str:
@@ -171,6 +181,12 @@ def build(cfg: DpoConfig, args: argparse.Namespace):
         gradient_checkpointing_kwargs={"use_reentrant": False},
     )  # fmt: skip
     model = PeftModel.from_pretrained(model, cfg.start_adapter, is_trainable=True)
+    try:  # proof that the allocator setting took effect (attempt 2 set it too late)
+        segments = torch.cuda.memory._snapshot()["segments"]
+        vram["segments"] = len(segments)
+        vram["segments_expandable"] = sum(bool(x.get("is_expandable")) for x in segments)
+    except Exception as e:  # private API: record, don't fail
+        vram["segments_expandable"] = f"unknown: {type(e).__name__}"
     start = {n: p.detach().clone() for n, p in model.named_parameters() if ".default." in n}
 
     steps_per_epoch = -(-len(rows) // cfg.grad_accum)
@@ -294,7 +310,7 @@ def train(cfg: DpoConfig, args: argparse.Namespace) -> dict:
             mlflow.log_artifacts(str(adapter_dir), artifact_path="adapter")
         summary["mlflow_synced"] = synced
     summary["mlflow_errors"] = step_log.errors
-    return {"config": asdict(cfg), "vram": vram, "checks": checks, **summary}
+    return {"config": asdict(cfg), "vram": vram | args.alloc, "checks": checks, **summary}
 
 
 # ---------- CLI ----------
@@ -314,11 +330,14 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--bench", type=Path, default=Path("bench"))
     argv = sys.argv[1:] if argv is None else argv
     args = parser.parse_args(argv)
+    args.alloc = set_alloc_conf()  # first: nothing has imported torch yet
+    if not args.alloc["set_before_torch_import"]:
+        sys.exit("torch was imported before PYTORCH_CUDA_ALLOC_CONF was set: not running")
     cfg = DpoConfig(max_steps=args.max_steps, append_eos=args.append_eos)
 
     if args.dry_run:
         _, _, _, total, vram, checks = build(cfg, args)
-        print(json.dumps({"optimizer_steps": total, "vram": vram, **checks}, indent=2))
+        print(json.dumps({"optimizer_steps": total, "vram": vram | args.alloc, **checks}, indent=2))
         sys.exit(1 if checks["problems"] else 0)
     body = train(cfg, args)
     record = {
