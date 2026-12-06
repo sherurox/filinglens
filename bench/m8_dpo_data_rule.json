@@ -1,0 +1,31 @@
+{
+  "rule": "FL-M8 DPO preference pairs (spec M8.4 / M4.5): how the 200 pairs are built",
+  "committed_before": "any pair exists: data/interim/dpo/pairs.jsonl is written only after this file is committed",
+  "policy": {
+    "model": "Qwen/Qwen3-1.7B + LoRA adapter data/interim/adapters/teacher-n1500-r16-lr0.0002-e1/adapter (the shipped FL-M4 student, registry filinglens-risk-student v1)",
+    "decoding": "filinglens.extract.fields.generate: greedy (temperature 0), JSON schema of silver_label.schema(), thinking off, max 400 tokens, LoRA on the bf16 base in vLLM; batched (the pairs are saved and hashed, so batch-dependent rounding doesn't matter for reproducing the training data)"
+  },
+  "candidates": {
+    "split": "train only. Dev rows are kept out because the DPO adapter is compared on dev; test rows are kept out entirely",
+    "silver": "all 191 rows of data/interim/sft/silver.jsonl (gold train split; reference = silver label, rationale from the primary labeler). The shipped adapter did not train on them",
+    "teacher": "rows 1800..4199 (2,400 rows, file order) of data/interim/sft/teacher.jsonl (train-split companies; reference = filtered teacher answer). Rows 0..1499 trained the shipped adapter and rows 1500..1799 were the Optuna held-out slice, so these prompts are new to the model",
+    "prompt": "the example's own prompt, unchanged (the eval prompt: silver_prompt.md + the zero-shot user message)"
+  },
+  "pair": {
+    "qualifies_when": "the student's answer is invalid JSON, breaks the labeling rules (silver_label.check with the paragraph's fiscal year read from the prompt), or names a different category than the reference",
+    "chosen": "the reference completion (compact JSON, keys rationale, category, severity, first_seen_year, unsure)",
+    "rejected": "the student's answer re-serialized the same way (compact JSON, same key order), so chosen and rejected differ in content only, never in formatting; invalid JSON is kept as the raw text",
+    "order": "all qualifying silver rows first (file order), then qualifying teacher rows in file order, until 200 pairs",
+    "if_fewer_than_200": "stop and write nothing; raise --teacher-n (more candidates), never relax the qualifying condition"
+  },
+  "guards": [
+    "every pair's company is a train-split company (gold/splits.csv)",
+    "no pair's para_id is in the dev or test split",
+    "chosen != rejected for every pair",
+    "nothing is written unless all guards hold"
+  ],
+  "outputs": {
+    "pairs": "data/interim/dpo/pairs.jsonl (TRL conversational preference format: prompt, chosen, rejected; plus id, source, categories) and data/interim/dpo/MANIFEST.json (sha256 of every file: the DPO data version)",
+    "stats": "bench/dpo_data.json"
+  }
+}
