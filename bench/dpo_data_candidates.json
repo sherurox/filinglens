@@ -1,0 +1,12 @@
+{
+  "command": "python -m filinglens.train.dpo_data candidates",
+  "finished_utc": "2026-12-06T12:26:06+00:00",
+  "rule": "bench/m8_dpo_data_rule.json",
+  "candidates": 2591,
+  "silver": 191,
+  "teacher": 2400,
+  "teacher_rows": [
+    1800,
+    4199
+  ]
+}

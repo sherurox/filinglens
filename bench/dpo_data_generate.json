@@ -1,0 +1,8 @@
+{
+  "command": "python -m filinglens.train.dpo_data generate --gpu-memory-utilization 0.70",
+  "finished_utc": "2026-12-06T12:35:38+00:00",
+  "rule": "bench/m8_dpo_data_rule.json",
+  "answers": 2591,
+  "elapsed_s_incl_model_load": 561.6,
+  "adapter": "data/interim/adapters/teacher-n1500-r16-lr0.0002-e1/adapter"
+}

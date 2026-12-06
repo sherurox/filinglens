@@ -1,0 +1,112 @@
+{
+  "command": "python -m filinglens.train.dpo_data build",
+  "finished_utc": "2026-12-06T12:35:51+00:00",
+  "rule": "bench/m8_dpo_data_rule.json",
+  "by_source": {
+    "silver": {
+      "candidates": 191,
+      "student_invalid": 0,
+      "student_category_differs": 44,
+      "qualifying": 44,
+      "pairs": 44
+    },
+    "teacher": {
+      "candidates": 2400,
+      "student_invalid": 0,
+      "student_category_differs": 268,
+      "qualifying": 268,
+      "pairs": 156
+    }
+  },
+  "pairs": 200,
+  "last_teacher_row_used": 3189,
+  "chosen_categories": {
+    "operations_supply": 45,
+    "financial_capital": 41,
+    "competition_demand": 22,
+    "macro_market": 21,
+    "regulatory_legal": 19,
+    "technology_cyber": 16,
+    "strategy_corporate": 12,
+    "geopolitical_international": 9,
+    "climate_environment": 7,
+    "people": 5,
+    "health_pandemic": 3
+  },
+  "rejected_categories": {
+    "regulatory_legal": 70,
+    "competition_demand": 31,
+    "operations_supply": 22,
+    "strategy_corporate": 18,
+    "geopolitical_international": 17,
+    "financial_capital": 11,
+    "macro_market": 10,
+    "technology_cyber": 7,
+    "health_pandemic": 5,
+    "people": 5,
+    "climate_environment": 4
+  },
+  "top_confusions": [
+    {
+      "chosen": "operations_supply",
+      "rejected": "regulatory_legal",
+      "pairs": 22
+    },
+    {
+      "chosen": "financial_capital",
+      "rejected": "regulatory_legal",
+      "pairs": 16
+    },
+    {
+      "chosen": "operations_supply",
+      "rejected": "competition_demand",
+      "pairs": 10
+    },
+    {
+      "chosen": "competition_demand",
+      "rejected": "regulatory_legal",
+      "pairs": 9
+    },
+    {
+      "chosen": "financial_capital",
+      "rejected": "operations_supply",
+      "pairs": 9
+    },
+    {
+      "chosen": "financial_capital",
+      "rejected": "macro_market",
+      "pairs": 6
+    },
+    {
+      "chosen": "strategy_corporate",
+      "rejected": "competition_demand",
+      "pairs": 6
+    },
+    {
+      "chosen": "regulatory_legal",
+      "rejected": "geopolitical_international",
+      "pairs": 6
+    },
+    {
+      "chosen": "technology_cyber",
+      "rejected": "competition_demand",
+      "pairs": 6
+    },
+    {
+      "chosen": "climate_environment",
+      "rejected": "regulatory_legal",
+      "pairs": 6
+    }
+  ],
+  "guards": {
+    "pairs_from_non_train_companies": 0,
+    "pairs_with_dev_or_test_para_id": 0,
+    "pairs_with_chosen_equal_rejected": 0
+  },
+  "data_version": "f018af99f12e285e2e519797f5e35db3a5c97bfd80ad2303bef8cc79f244a2cf",
+  "files": {
+    "candidates.jsonl": "bfa0ebf9afa5b70a58458a5914f5e92eba2586e4bcea121a0291945cb37ded8e",
+    "student.jsonl": "eb0bc9d05aafbc7d12a23e18eee469885c5e802f0bb3c12639b38d9dcb3a18c8",
+    "pairs.jsonl": "d3642bd311d2a8f721b19864f72da0ece80dd5bdbdddc31b57a0c12158772026"
+  }
+}
