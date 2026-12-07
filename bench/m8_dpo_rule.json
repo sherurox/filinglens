@@ -1,0 +1,36 @@
+{
+  "rule": "FL-M8 DPO test evaluation (spec M8.4): compare on dev, commit this rule, then evaluate on test once",
+  "committed_after": "the dev comparison (32c6395: DPO 0.6239 vs student 0.7414 category macro-F1, diff -0.1175 [-0.2004, -0.0243])",
+  "committed_before": "any test prediction of the DPO adapter or of the re-scored student exists",
+  "models": {
+    "a": "student-m8: the shipped student (Qwen/Qwen3-1.7B + data/interim/adapters/teacher-n1500-r16-lr0.0002-e1/adapter), re-scored in the current environment",
+    "b": "dpo-b0.1-lr5e-05-e2: the DPO adapter trained in FL-M8 T8 (bench/dpo_dpo-b0.1-lr5e-05-e2.json), unchanged after dev"
+  },
+  "no_retuning": "no other DPO setting is trained, scored or tested in FL-M8; ideas from the dev diagnosis go to docs/LATER.md",
+  "decoding": "filinglens.extract.fields generate --variant zero --split test --allow-test --max-model-len 4608 --max-num-seqs 1 --max-lora-rank 16 --gpu-memory-utilization 0.70 (deterministic, as dev)",
+  "test_use": "each model generates on the 65 test rows exactly once; each prediction file is scored once; one comparison",
+  "environment_check": "student-m8's test categories are compared row by row with FL-M4's file data/interim/fields/fields_zero_test_teacher-n1500-r16-lr0.0002-e1.jsonl and the count of identical rows is reported",
+  "primary": {
+    "metric": "category macro-F1 over the 11 risk categories, difference b - a",
+    "method": "filinglens.train.compare: paired bootstrap over the 65 rows, 2,000 resamples, seed 0, 95% percentile interval",
+    "labels": "silver (agreement with ibm-granite/granite-4.1-3b, not correctness)"
+  },
+  "decision": {
+    "helps": "the whole 95% interval of b - a is above 0",
+    "hurts": "the whole 95% interval of b - a is below 0",
+    "no_detectable_difference": "the interval contains 0"
+  },
+  "consequence": "the shipped model (registry filinglens-risk-student v1, served in FL-M5-M7) changes only if the decision is 'helps'; otherwise it stays the FL-M4 student",
+  "secondary": [
+    "category accuracy difference with the same bootstrap",
+    "rule-valid rate of both models",
+    "rows only a gets right / only b gets right",
+    "predicted-category counts of both models next to the silver counts"
+  ],
+  "reporting": "docs/EXPERIMENTS.md reports the dev and test results and the dev diagnosis whatever the decision",
+  "outputs": [
+    "bench/fields_zero_test_student-m8.json",
+    "bench/fields_zero_test_dpo-b0.1-lr5e-05-e2.json",
+    "bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+  ]
+}
