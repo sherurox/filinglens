@@ -1,0 +1,33 @@
+{
+  "command": "python -m filinglens.extract.fields score --variant zero --split dev --tag dpo-b0.1-lr5e-05-e2",
+  "finished_utc": "2026-12-06T18:13:24+00:00",
+  "split": "dev",
+  "labels": "silver (agreement with ibm-granite/granite-4.1-3b, not correctness)",
+  "predictions": "data/interim/fields/fields_zero_dev_dpo-b0.1-lr5e-05-e2.jsonl",
+  "all_rows": {
+    "rows": 71,
+    "rule_valid": 71,
+    "category_macro_f1": 0.6239,
+    "category_macro_f1_ci95": [
+      0.422,
+      0.689
+    ],
+    "category_accuracy": 0.5775,
+    "severity_macro_f1": 0.2969,
+    "first_seen_exact": 0.7606,
+    "first_seen_within_1y": 0.8732
+  },
+  "rows_where_silver_labelers_agree": {
+    "rows": 52,
+    "rule_valid": 52,
+    "category_macro_f1": 0.6887,
+    "category_macro_f1_ci95": [
+      0.463,
+      0.761
+    ],
+    "category_accuracy": 0.6923,
+    "severity_macro_f1": 0.2899,
+    "first_seen_exact": 0.7692,
+    "first_seen_within_1y": 0.9038
+  }
+}
