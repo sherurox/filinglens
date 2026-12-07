@@ -270,6 +270,7 @@ The spec asks for a hand-labeled gold set, a re-label a week later (kappa) and 1
 - **Risk paragraphs** are labeled by a local open-weight model following the committed guide ([LABELING_GUIDE.md](LABELING_GUIDE.md) v1.0, condensed into [labeling/silver_prompt.md](labeling/silver_prompt.md)). These are **silver labels**: no person labeled them, and every F1 against them measures agreement with the labeling model, not correctness.
 - **Agreement** is Cohen's kappa between two different model labelers, not a human test-retest.
 - **Entity-resolution precision** is checked against SEC's own identifier (CIK), not by hand.
+- **FL-M8 adds the human checks:** a re-label of 33 paragraphs (10%) by a volunteer labeler in two passes at least 7 days apart (`gold/human/relabel_*.jsonl`), and a hand check of the 100 entity pairs (`gold/human/entity_hand.jsonl`). The silver labels themselves are unchanged.
 - **Table cells** need no labels: the ground truth is the HTML each page image is rendered from.
 - The files under `gold/` keep that directory name for the layout the spec describes; `gold/MANIFEST.json` records `"labels": "silver (model-labeled, not hand-labeled)"`.
 
@@ -501,3 +502,42 @@ Versions and licenses are from the installed package metadata (`importlib.metada
 | SEC XBRL companyconcept API | data.sec.gov | SEC terms (above) | public float |
 
 Versions and licenses are from the installed package metadata (`scripts/env_info.py`, 3–4 Dec 2026; `bench/eval_env.txt`), the model card at the pinned revision and the pulled image's digest.
+
+## FL-M8: human labels, entity verdicts and DPO pairs
+
+Results are in [EXPERIMENTS.md](EXPERIMENTS.md#fl-m8-close-the-spec). This section describes the files.
+
+### Human re-label: `gold/human/relabel_*.jsonl` (committed)
+
+- `relabel_sample.json`: the 33 sampled paragraphs (`para_id`, split, `text_sha256` only; 17 train, 10 dev, 6 test), drawn by `python -m filinglens.extract.hand_label sample` under `bench/m8_relabel_rule.json`.
+- `relabel_pass1.jsonl` (5 Dec 2026) and `relabel_pass2.jsonl` (from 12 Dec): one row per paragraph with category, severity, unsure, note, `labeled_utc`, seconds spent and the guide version. Labeled by one volunteer labeler (not the author), blind to the silver labels. Hand labels are never used for prompts, training or model selection.
+
+### Entity verdicts: `gold/human/entity_hand.jsonl` (committed)
+
+- One row per pair of `bench/entity_pairs_100.csv` (102 rows): both CIKs, the verdicts (same registrant, same company), unsure, an evidence note and the checker ("author"), from `python -m filinglens.extract.entity_hand check` under `bench/m8_entity_hand_rule.json`. Evidence: SEC EDGAR company pages and filings.
+
+### DPO pairs: `data/interim/dpo/` (git-ignored), summary in `bench/dpo_data.json`
+
+- `candidates.jsonl`: all 191 silver train examples and teacher examples 1,800–4,199 of `data/interim/sft/teacher.jsonl` (train-split companies; rows 0–1,499 trained the shipped adapter, 1,500–1,799 were the Optuna held-out slice).
+- `student.jsonl`: the shipped student's answer to each candidate (vLLM, the evaluation's decoding, batched).
+- `pairs.jsonl`: 200 pairs in TRL's conversational preference format (prompt, chosen = the reference answer, rejected = the student's answer re-serialized as compact JSON) plus id, source and both categories; 44 silver, 156 teacher.
+- `MANIFEST.json`: SHA-256 of the three files; its own SHA-256 is the data version (`f018af99f12e285e2e519797f5e35db3a5c97bfd80ad2303bef8cc79f244a2cf`).
+- Guards (nothing is written unless all are 0): pairs from non-train companies 0, pairs with a dev or test `para_id` 0, pairs with chosen equal to rejected 0. Dev rows are kept out because the adapter is compared on dev.
+
+### Cloud Run demo responses: `bench/m8_cloudrun_demo/` (committed)
+
+- The response bodies of the recorded run (`health`, `companies`, `search`, `answer`, `costs`, the untimed warm-up) and `calls.txt` (status, client time, UTC time per call), plus the rehearsal's `/costs` response. Saved by `scripts/fl_m8_demo.sh`.
+
+### Models, libraries and tools used in FL-M8
+
+| Name | Version | License / terms | Used for |
+|---|---|---|---|
+| TRL | 1.18.2 (in `~/venvs/fl-train`; first used here) | Apache-2.0 (package metadata `License-Expression`) | `DPOTrainer` |
+| PEFT, transformers, PyTorch | 0.22.0, 5.23.0, 2.15.0+cu132 (`~/venvs/fl-train`) | Apache-2.0, Apache-2.0, BSD-3-Clause | QLoRA model, adapter, training |
+| vLLM | 0.34.0 (`~/venvs/fl-gpu`, since FL-M7) | Apache-2.0 | the student's answers for the pairs; dev and test scoring |
+| Qwen/Qwen3-1.7B + `filinglens-risk-student` v1 adapter | as in FL-M4 | Apache-2.0 | the policy and the DPO reference |
+| jq | 1.8.1 (Ubuntu package) | MIT | the demo and free-check scripts |
+| Windows Snipping Tool | built into Windows 11 | Microsoft license | screen recording of the demo |
+| SEC EDGAR company pages | sec.gov | SEC terms (above) | the entity hand-check's evidence |
+
+TRL, PEFT, transformers and torch versions were printed from the training venv on 6 Dec 2026; TRL's license is its installed package metadata.

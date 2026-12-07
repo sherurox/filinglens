@@ -13,6 +13,8 @@ The spec asks for a hand-labeled gold set and a human test-retest kappa. This mi
 - Extraction F1 against these labels measures agreement with the silver labeler, not correctness.
 - The table ground truth is not affected: it comes from the HTML each page image is rendered from.
 
+**FL-M8 update:** a human re-label of 10% of the set now exists (rule committed first; pass 1 by a volunteer on 5 Dec 2026, pass 2 from 12 Dec); its intra-rater and hand-vs-silver kappas are in the FL-M8 section. The silver labels themselves are unchanged.
+
 ### Silver labels and labeler agreement
 
 Labelers: `ibm-granite/granite-4.1-3b` (FP8, primary) and `Qwen/Qwen3-4B-AWQ` (check), greedy decoding constrained to a JSON schema (`bench/silver_ibm-granite-granite-4-1-3b.json`, `bench/silver_qwen-qwen3-4b-awq.json`).
@@ -108,6 +110,7 @@ Findings:
 - **The tune half limited fuzzy matching to near-identical names.** F0.5 picked the strictest corner of the grid (threshold 0.95, margin 0.2). Below a score of 0.9 the best candidate is usually the wrong company (tune half: 0.8–0.9: 8 of 21 right; 0.7–0.8: 26 of 75; 0.6–0.7: 27 of 94; 0.5–0.6: 33 of 189); at 0.9–1.0 it was right 4 of 4. The resolver is in effect exact-name-or-nothing on this task (1 fuzzy match on the eval half).
 - **Misses are mostly renames, not blocking.** Of 880 tune-half listed companies whose name did not match exactly, only 237 share any token with the current name (II-VI → Coherent); 197 of those 237 are reachable through a rare token. The low pair completeness on the eval half (0.2328) is driven by renames.
 - **Errors (47 on eval, all exact-name):** 44 are filers not listed today whose normalized name equals a listed company's. Most are the same company under a successor SEC registrant (new CIK after a holding-company formation, merger or redomicile: Walt Disney, Caesars, Spectrum Brands, Noble), which a check by CIK counts as wrong. The rest are true name collisions (Trinity Capital Corp vs Trinity Capital Inc., United Bancshares /PA vs /OH, Regency Centers LP vs Corp). So the precision above is strict for "same registrant" and a lower bound for "same economic company".
+- **FL-M8 hand check of the same 100 pairs** (`bench/entity_hand_precision.json`): same registrant 97 / 100, agreeing with the CIK check on every pair; same company 100 / 100 (Wilson 0.963–1.0). The CIK check's 3 errors are successor registrants. Details in the FL-M8 section.
 - Blocking compared 188,542 pairs instead of 33,003,097 (reduction ratio 0.9943) for the 4,129 eval queries without an exact match.
 
 Master table: `gold/company_master.csv` (300 companies: CIK, current name, tickers, exchanges, SIC, sector, EIN, state of incorporation, fiscal year end, former names, FSDS names; 181 have former names, 48 have several tickers). Dedup report: `bench/entities.json` (ticker file: 1,433 of 7,993 CIKs have several tickers, 8 normalized names belong to several CIKs; FSDS: 14,900 (CIK, name) pairs from 12,078 filers, 2,207 filers used more than one normalized name).
@@ -266,7 +269,7 @@ The first run of the ablation batch died at step 8 of 212: the MLflow container 
 - One seed per setting.
 - The student never sees `not_a_risk` (all eval rows are risks); it can't reject non-risk text.
 - Teacher confidence is very peaked (4,994 of 6,871 valid risks at ≥ 0.9999), so the τ = 0.9 filter removes a tail (525 rows below 0.9), not a large share; it is not calibrated.
-- Optional spec item not done: DPO (LATER).
+- DPO, optional here, was done in FL-M8: no detectable difference on test, so this student stays the shipped model (FL-M8 section).
 - The teacher's dev and test predictions came from batched decoding on a T4; base and student were scored deterministically.
 - The shipped student was chosen on dev from several adapters; one Optuna search, ending at the edge of its range.
 
@@ -712,3 +715,84 @@ Jaeger's own GenAI view counts 8 GenAI spans (2 chat, 5 execute_tool, 1 invoke_a
 - Drift categories are the student's own labels; one panel of 256 companies; FY2019 vs FY2025 only.
 - The hallucination "before" path was rebuilt locally (Neon holds 77 companies), not the deployed API.
 - One traced request; the `/crew` route is local only, with Gemini capped at 4 calls per process; Jaeger keeps traces in memory.
+
+## FL-M8: close the spec
+
+The items the earlier milestones left open: the Cloud Run demo video (M5.7), the human checks that FL-M2 replaced with automatic ones (M2.3 re-label, M2 D4 entity pairs), and DPO (M4.5). Every holdout or test use ran once, under a rule committed before it.
+
+### Decisions
+
+- **Rules first.** `bench/m8_relabel_rule.json` (`a7d4037`, with the sample, before any label), `bench/m8_entity_hand_rule.json` (`f862acf`, committed 19:11:20 ET on 5 Dec, before the first verdict at 19:16:23 ET), `bench/m8_dpo_data_rule.json` (`1b118e7`, before any pair), `bench/m8_dpo_rule.json` (`989afdb`, after the dev comparison, before any test prediction).
+- **Hand labels are a person's.** The re-label is done by a volunteer labeler (not the author), who had never seen the silver labels; the same person does pass 2. No AI assistant chose a label or a verdict.
+- **The DPO reference is the shipped student.** TRL 1.18.2 has no option to load an adapter twice, but when given a PEFT model with a trained adapter and no `ref_model`, it copies that adapter into a frozen `ref` adapter (`dpo_trainer.py`, the `is_peft_model(model) and ref_model is None` branch). The dry run checked that the copy exists, equals the starting weights and has 0 trainable parameters. This replaced a plan to merge the adapter into the base first.
+- **Baselines re-scored in today's environment.** vLLM moved from 0.33 (FL-M4) to 0.34 since the student was scored, so the student was scored again (tag `student-m8`) with the same deterministic settings before any comparison.
+
+### Cloud Run demo video (D1)
+
+Details and every number: [CLOUD_RUN_DEMO.md](CLOUD_RUN_DEMO.md). The $0 check (`scripts/fl_m8_freecheck.sh`, `bench/m8_cloudrun_freecheck.txt`) passed on every line: trial account open, 83 days and $300.00 of credit left and $0.00 cost after credits (the last three read by hand in the console), at most 1 instance, minimum 0, the budget alert, Artifact Registry 181.361 MB of the free 0.5 GB, 2 of 6 secret versions. The recording (4 Dec 2026, 23:12 UTC; 21.6 s; release asset, sha256 `668619c5…`) used 1 Gemini call.
+
+Two findings on the way:
+- **A false PASS in the first free check.** gcloud 593 has no `sizeBytes` field; the script read the empty value as 0 bytes and passed. Fixed (`ae2cd2b`): the size comes from gcloud's "Repository Size" line, an unreadable size fails, and the check was re-run.
+- **A stale database connection.** The first recording attempt got HTTP 500 from `/health`: `psycopg.errors.AdminShutdown` at 22:39:17 UTC, then `OperationalError: the connection is closed`. The API holds one connection for the instance's life with no reconnect; Neon suspends after 5 idle minutes and Cloud Run keeps an idle instance for up to about 15. The rehearsal had created exactly such an instance. The image was not changed (the video shows what FL-M5 measured); the recording was made after 32 minutes idle. The fix is in LATER for FL-M9.
+
+### Entity hand-check (D2)
+
+The 102 committed pairs (`bench/entity_pairs_100.csv`: the 100 random matches of FL-M2 D4 plus the 2 non-exact ones) checked on EDGAR by hand (`src/filinglens/extract/entity_hand.py`; verdicts `gold/human/entity_hand.jsonl`, the evening of 5 Dec 2026 ET, checker: the author). The checker saw both names, both CIKs and their EDGAR pages, but not the automatic verdict, the method, the score or the margin. Two questions per pair: is the matched CIK the registrant that used this name (same registrant), and is it the same business, counting renames and successor registrants (same company)?
+
+| 100 random matches (`bench/entity_hand_precision.json`) | Correct | Precision | Wilson 95% CI |
+|---|---|---|---|
+| CIK check (FL-M2, automatic) | 97 | 0.97 | 0.9155–0.9897 |
+| Hand: same registrant | 97 | 0.97 | 0.9155–0.9897 |
+| **Hand: same company** | **100** | **1.0** | 0.963–1.0 |
+
+- The hand registrant verdicts agree with the CIK check on all 100 pairs (97 yes/yes, 3 no/no). The CIKs were visible, so this question is anchored; the rule says so.
+- The CIK check's 3 errors are the same company under a successor registrant, each documented on EDGAR: STAR EQUITY HOLDINGS, INC. (707388 → 1210708: Hudson Global acquired the old Star Equity in Aug 2025 and took its name in Sep 2025), ANGEL STUDIOS, INC. (1671941 → 1865200: a SPAC merged with the old Angel Studios in Sep 2025 and took its name), HORNBECK OFFSHORE SERVICES INC /LA (1131227 → 866829: Helix merged with Hornbeck and took its name). FL-M2 argued that CIK precision is "a lower bound for 'same economic company'"; here the gap is measured: 0.97 vs 1.0.
+- The 2 non-exact matches: 2 / 2 on every question (0.3424–1.0). 1 verdict of 102 was marked unsure.
+
+### Human re-label (D2)
+
+Rule `bench/m8_relabel_rule.json`: 33 of the 327 silver paragraphs (ceil(10%); sha256 of seed 20261205 and the paragraph id; 17 train, 10 dev, 6 test; `gold/human/relabel_sample.json`), labeled by hand for category and severity following `docs/LABELING_GUIDE.md` v1.0, blind to the silver labels: `src/filinglens/extract/hand_label.py` reduces every row to company, sector, fiscal year, heading and text when it reads it, so no silver field reaches the screen or the label files (a test with sentinel values checks it). Pass 2 shows the same 33 in a different order and refuses to start until 7 days after pass 1's last label.
+
+- Pass 1: 33 / 33 on 5 Dec 2026 by a volunteer labeler (`gold/human/relabel_pass1.jsonl`, `48ce292`); pass 2 opens 2026-12-12 23:03:11 UTC.
+- The statistics use `src/filinglens/eval/agreement.py` (hand-written in FL-M8; 3,000 random comparisons with scikit-learn's `cohen_kappa_score`, 0 mismatches).
+- Intra-rater Cohen's kappa, category: [N]. Severity: [N] (quadratic [N]). Hand (pass 1) vs silver, category: [N].
+
+### DPO (D3)
+
+**Pairs** (`bench/dpo_data.json`, data version `f018af99…`). The shipped student answered 191 silver train rows and teacher rows 1,800–4,199 (rows the adapter never trained on; `src/filinglens/train/dpo_data.py`, decoding as in evaluation). A pair is a prompt the student got wrong: chosen = the reference answer, rejected = the student's own answer re-serialized in the same compact JSON, so the two differ in content only. Silver rows first, then teacher rows, up to 200.
+
+| | Candidates | Student's category differs | Pairs |
+|---|---|---|---|
+| Silver train rows | 191 | 44 (23%) | 44 |
+| Teacher rows 1,800–4,199 | 2,400 | 268 (11.2%) | 156 (rows up to 3,189) |
+
+The student gave no invalid answers. Guards: 0 pairs from non-train companies, 0 dev or test paragraphs, 0 pairs with chosen equal to rejected. The rejected answers were `regulatory_legal` in 70 of 200 pairs; the most common confusions were chosen `operations_supply` / rejected `regulatory_legal` (22) and chosen `financial_capital` / rejected `regulatory_legal` (16).
+
+**Training** (`src/filinglens/train/dpo.py`; `bench/dpo_dpo-b0.1-lr5e-05-e2.json`; MLflow experiment `fl-m8-dpo`). Qwen3-1.7B in 4-bit NF4 with the shipped adapter trainable, the frozen `ref` copy as the reference; β 0.1, sigmoid loss, learning rate 5e-5 (cosine, 5 warmup steps), 2 epochs, batch 1 × 8 = 50 optimizer steps; prompts rendered exactly as in evaluation. The dry run checked: TRL appends the end-of-sequence token itself, exactly once per completion; the longest pair is 4,529 tokens (median 1,802), under the 4,608 limit, so nothing is truncated; the first prompt tokenizes exactly as in evaluation. Run: 1,692.5 s (33.85 s per step), peak 6,028 MiB allocated and 6,450 MiB reserved, GPU at most 55.2 °C ("AC power, Best performance"). On the training pairs the loss fell from 0.69315 (ln 2: the policy equals the reference at step 0) to 0.3269 on the last step; reward accuracy 0 → 1.0 and margin 0 → 1.4996 on the last batch; the chosen reward ended at −0.5109 and the rejected at −2.0105.
+
+**Two runs ran out of memory first**, both at step 47 of 50 after about 27 minutes, with 5.61 GiB allocated, 860.47 MiB reserved but unallocated, and a 208 MiB request: fragmentation. `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` fixes that, but the second run set it inside the model-building function, after the training path had imported bitsandbytes, which starts CUDA when imported; the setting had no effect and the run failed identically (the data order is fixed by the seed). The fix (`29a9e97`) sets it first thing in `main()`, refuses to run if torch is already imported, and records the allocator's segments: 2 of 2 were expandable in the run that finished. Both failed runs are kept (local step logs, MLflow runs marked FAILED).
+
+**Dev** (71 rows, deterministic decoding; `bench/compare_dev_student-m8_vs_dpo-b0.1-lr5e-05-e2.json`). The student re-scored today matches its FL-M4 dev file on 71 of 71 rows.
+
+| Dev | Student (re-scored) | DPO | DPO − student | 95% CI (paired bootstrap, 2,000) |
+|---|---|---|---|---|
+| Category macro-F1 | 0.7414 | 0.6239 | −0.1175 | −0.2004 to −0.0243 |
+| Category accuracy | 0.7606 | 0.5775 | −0.1831 | −0.2958 to −0.0845 |
+
+Rows only the student gets right: 15; only DPO: 2. **Diagnosis** (dev predictions, not used to change anything): DPO's `regulatory_legal` predictions fell from 23 to 9 while `financial_capital` rose from 7 to 18 and `operations_supply` from 5 to 15. `regulatory_legal` is the most common silver class on dev (19 of 71), and 8 of the 23 rows DPO changed were correct `regulatory_legal` answers moved elsewhere; DPO fixed 2. Pairs whose rejected side is dominated by one class taught a shift in class frequencies, not finer distinctions.
+
+**Test** (65 rows, once, rule `bench/m8_dpo_rule.json`; `bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json`). The student re-scored today matches its FL-M4 test file on 65 of 65 rows (0.7948, as in FL-M4). Both models are rule-valid on 65 / 65.
+
+| Test | Student (re-scored) | DPO | DPO − student | 95% CI |
+|---|---|---|---|---|
+| **Category macro-F1** | 0.7948 | 0.7128 | **−0.082** | **−0.1961 to 0.0209** |
+| Category accuracy | 0.7846 | 0.6769 | −0.1077 | −0.2308 to 0.0154 |
+
+Rows only the student gets right: 12; only DPO: 5. On test DPO predicts `regulatory_legal` 3 times. **Decision by the rule: no detectable difference** (the interval contains 0), so the shipped model stays the FL-M4 student (`filinglens-risk-student` v1). The point estimate is negative on both splits, and the dev drop was detectable; 94.1% of the test bootstrap resamples have DPO not better. The student's first test generation failed at vLLM start-up (KV cache 0.38 GiB available, 0.49 GiB needed for 4,608 tokens, at memory utilization 0.70) before producing anything; the retry with the same settings ran (log kept in `data/interim/fields/`).
+
+### Limits
+
+- Silver labels: every DPO score is agreement with Granite 4.1 3B, on 71 dev and 65 test rows.
+- One DPO setting, decided before dev and not retuned; class-balanced pairs, silver-only pairs or a lower learning rate are in LATER.
+- The re-label measures one volunteer; the entity check was done by the author with both CIKs visible.
+- The demo video shows one question for one company, and the deployed image still has the stale-connection bug.

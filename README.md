@@ -2,7 +2,7 @@
 
 Reads US public-company filings from SEC EDGAR and answers analyst questions about them with cited numbers. Full specification: [docs/SPEC.md](docs/SPEC.md).
 
-**Status:** all seven milestones of the spec are complete: **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)**, **FL-M6 (agents and MCP)** and **FL-M7 (evaluation, monitoring and responsible AI)**. Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
+**Status:** seven of the spec's ten milestones are complete: **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)**, **FL-M6 (agents and MCP)** and **FL-M7 (evaluation, monitoring and responsible AI)**. **FL-M8 (close the spec)** is in progress: the demo video, the entity hand-check and DPO are done; the human re-label's second pass is due 12 Dec 2026. Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
 
 ## FL-M1 results
 
@@ -37,15 +37,15 @@ Labels in FL-M2 are **silver**: written by local open-weight models following th
 | Labeler agreement | Cohen's kappa, Granite 4.1 3B vs Qwen3-4B (326 pairs): category 0.697 (95% CI 0.644–0.747), severity 0.303, first-seen year (quadratic) 0.781 | `bench/kappa.json` |
 | Table extraction (40 test pages, 1,708 cells; truth from the HTML) | Cell accuracy: Tesseract OCR **0.7254**, Qwen3-VL-2B 0.5351, VLM with an OCR hint 0.4619 | `bench/tables_ocr_test_psm4.json`, `bench/tables_vlm_*_test_p2.json` |
 | Prompted extraction baseline (what M4 must beat) | Qwen3-1.7B zero-shot on 65 test paragraphs: category macro-F1 **0.6295** (0.474–0.712), severity macro-F1 0.2832, first-seen year exact 0.4308 | `bench/fields_zero_test.json` |
-| Entity resolution | Names filers used (FSDS) resolved to CIKs, checked against the filer's own CIK: precision 0.9861, recall 0.7884 on the held-out half; **97 of 100** sampled matches correct (Wilson 95% CI 0.916–0.990); master table of the 300 companies | `bench/entity_eval.json`, `bench/entity_precision.json`, `gold/company_master.csv` |
+| Entity resolution | Names filers used (FSDS) resolved to CIKs, checked against the filer's own CIK: precision 0.9861, recall 0.7884 on the held-out half; **97 of 100** sampled matches correct (Wilson 95% CI 0.916–0.990); master table of the 300 companies. FL-M8 hand check of the same 100 pairs: same registrant 97 / 100, same company **100 / 100** (Wilson 0.963–1.0) | `bench/entity_eval.json`, `bench/entity_precision.json`, `bench/entity_hand_precision.json`, `gold/company_master.csv` |
 | Synthetic Q&A | 550 checked pairs from train-split companies only, all `synthetic=true`; leakage test 0 / 0 / 0 | `gold/synthetic/risk_qa.train.jsonl`, `bench/synthetic_qa.json` |
 | Knowledge graph | 47,612 nodes (300 companies, 44,407 subsidiaries, 2,905 people), 47,757 edges, in Postgres edge tables; 203 people sign for 2+ of the 300 companies (SQL and NetworkX agree) | `bench/kg_stats.json`, `bench/kg_load.json` |
 
 **"Done when" (spec §4 M2):**
 - [x] **D1:** silver set exported with train/dev/test splits; the test split is never used for prompts or training (deviation: silver, not hand-labeled).
-- [x] **D2:** kappa reported, between two model labelers rather than a human re-label (deviation); the labeling guide was committed before any label.
+- [x] **D2:** kappa reported, between two model labelers rather than a human re-label (deviation); the labeling guide was committed before any label. FL-M8 adds the human re-label (in progress).
 - [x] **D3:** table-extraction accuracy and baseline extraction F1 are in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
-- [x] **D4:** entity-resolution precision on 100 pairs, checked against SEC CIKs rather than by hand (deviation).
+- [x] **D4:** entity-resolution precision on 100 pairs, checked against SEC CIKs rather than by hand (deviation). FL-M8 adds the hand check (FL-M8 results).
 
 ## FL-M3 results
 
@@ -179,6 +179,25 @@ How well the FL-M4 student and the FL-M6 crew work, for whom, and whether that c
 
 **Limits:** RAGAS scores are one 4B judge's verdicts; the spot-check covered 2 of 28 answers and found only judge errors, so 0.9411 is more likely low than high. The gate re-checks committed verdicts; it cannot judge new text in CI. Classifier numbers are agreement with silver labels on 65 test rows, and fairness slices have 9–31 rows. Drift categories are the student's own labels. The `/crew` route is local only.
 
+## FL-M8 results
+
+Closing the spec: the items the earlier milestones left open. Every holdout or test use ran once, under a rule committed before it (`bench/m8_*_rule.json`). Details: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#fl-m8-close-the-spec).
+
+| Part | Result | Evidence |
+|---|---|---|
+| **Cloud Run demo video (D1)** | A 21.6 s screen recording of the FL-M5 API on Cloud Run (`/health`, `/companies`, `/search`, `/answer`, `/costs`), made after a $0 check (trial open with 83 days and $300.00 left, $0.00 after credits, at most 1 instance, budget alert present); 1 Gemini call. Release asset [`fl-m5-cloudrun-demo.mp4`](https://github.com/sherurox/filinglens/releases/download/fl-m5-cloudrun-demo/fl-m5-cloudrun-demo.mp4) | [docs/CLOUD_RUN_DEMO.md](docs/CLOUD_RUN_DEMO.md), `bench/m8_cloudrun_freecheck.txt`, `bench/m8_cloudrun_demo/` |
+| Deployment finding | The API keeps one database connection and never reconnects: once Neon suspends (5 idle minutes) and closes it, every database route returns 500 until Cloud Run replaces the instance. The video was recorded from a cold start; the fix is in LATER for FL-M9 | Cloud Run log lines in [docs/CLOUD_RUN_DEMO.md](docs/CLOUD_RUN_DEMO.md) |
+| **Entity hand-check (D2)** | The 100 committed pairs checked by hand on EDGAR, the automatic verdict hidden: same registrant 97 / 100 (0.97, Wilson 95% CI 0.9155–0.9897), agreeing with the CIK check on all 100; **same company 100 / 100** (1.0, 0.963–1.0): the CIK check's 3 errors are successor registrants after an acquisition or merger | `bench/entity_hand_precision.json`, `gold/human/entity_hand.jsonl`, rule `bench/m8_entity_hand_rule.json` |
+| **Human re-label (D2)** | 33 of the 327 silver paragraphs (10%, rounded up; seed 20261205) labeled by a volunteer labeler (not the author), blind to the silver labels. Pass 1 done 5 Dec 2026; pass 2 from 12 Dec. Intra-rater Cohen's kappa (category) [N]; hand-vs-silver kappa (category) [N] | `gold/human/relabel_sample.json`, `gold/human/relabel_pass1.jsonl`, rule `bench/m8_relabel_rule.json` |
+| **DPO (D3)** | 200 preference pairs from the train split (44 silver + 156 teacher rows; rejected = the student's own wrong answer), DPO on the shipped student with a frozen copy of its adapter as the reference (TRL 1.18.2; 8 GB GPU, peak 6,028 MiB allocated, 1,692.5 s). Dev (71 rows): category macro-F1 0.6239 vs 0.7414, difference −0.1175 [−0.2004, −0.0243]. **Test (65 rows, once): 0.7128 vs 0.7948, difference −0.082 [−0.1961, 0.0209]: no detectable difference by the committed rule, so the shipped model stays the FL-M4 student.** On dev, DPO learned to avoid `regulatory_legal` (the rejected side of 70 of the 200 pairs; 23 → 9 predictions) rather than finer distinctions | `bench/dpo_data.json`, `bench/dpo_dpo-b0.1-lr5e-05-e2.json`, `bench/compare_dev_student-m8_vs_dpo-b0.1-lr5e-05-e2.json`, `bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json`, rules `bench/m8_dpo_data_rule.json`, `bench/m8_dpo_rule.json` |
+
+**"Done when" (spec §4 M8):**
+- [x] **D1:** the demo video is a release asset linked from the README.
+- [ ] **D2:** intra-rater kappa, hand-vs-silver agreement and hand-checked entity precision are in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md), each with its committed rule. The entity precision is in; the two kappas wait for pass 2 (12 Dec 2026).
+- [x] **D3:** the DPO dev and test comparison is committed with its rule.
+
+**Limits:** scores are still agreement with silver labels on 71 dev and 65 test rows. One DPO setting was trained and tested (no retuning after dev). One volunteer labels the re-label sample. The entity check is anchored by the visible CIKs for the "same registrant" question. The demo video shows one question for one company.
+
 ## Layout
 
 ```
@@ -188,10 +207,11 @@ src/filinglens/
   sql/        copy of the marts to Postgres; EXPLAIN before/after runner
   features/   ratio features (pandas apply, NumPy, Numba) and their benchmark
   extract/    Item 1A splitter, sampling, silver labels, kappa, table pages, OCR and VLM table
-              extraction, prompted baseline, entity resolution, synthetic Q&A
+              extraction, prompted baseline, entity resolution, synthetic Q&A, blind hand-labeling
+              tool, entity hand-check tool
   kg/         Exhibit 21 download, EX-21 and signature parsers, graph build (NetworkX, Postgres)
   train/      teacher inputs and Kaggle driver helpers, confidence, filter, SFT data, QLoRA trainer,
-              MLflow helpers, dev evaluation, paired bootstrap, Optuna search
+              MLflow helpers, dev evaluation, paired bootstrap, Optuna search, DPO pairs and trainer
   retrieval/  chunks, graded queries, embeddings, FAISS / pgvector / Qdrant stores and benchmark,
               ranking metrics, reranker, offline A/B (power analysis, cluster bootstrap), peers
   serve/      merge, quantization (llm-compressor), GGUF client, vLLM wrapper, load generator, GPU
@@ -204,19 +224,22 @@ src/filinglens/
               context builder, numbers checker, scoring, budget sweep, MCP server, guardrails,
               red-team cases and report
   eval/       hallucination check, fairness slices (public float), drift inputs, test and Evidently
-              report, RAGAS run with a record/replay judge cache, baseline and CI gate
+              report, RAGAS run with a record/replay judge cache, baseline and CI gate, agreement and
+              Cohen's kappa
   bench/      dbt run_results summary
 dagster_project/  Dagster assets and the backfill report
 dbt/              staging -> intermediate -> marts (DuckDB and BigQuery targets), tests, docs
 gold/             silver risk-paragraph splits, table pages with truth, master company table,
-                  synthetic Q&A, retrieval queries, analyst questions, red-team cases (all committed; "gold" is the spec's directory name)
+                  synthetic Q&A, retrieval queries, analyst questions, red-team cases, human labels and
+                  verdicts in gold/human/ (all committed; "gold" is the spec's directory name)
 eval_cache/       RAGAS samples and the recorded judge replies and vectors (replayed by the CI gate)
 sql/              8 hand-written queries, their index changes, plans, RESULTS.md
 infra/terraform/gcp/  BigQuery datasets (state in HCP Terraform)
 notebooks/        data profiling; the Databricks notebook; the Kaggle teacher driver; the FL-M5 router
 scripts/          FL-M4 ablation runner, FL-M3 environment record, FL-M5 GGUF build, serving benchmark,
                   image measurement, FL-M6 MCP launcher, red-team runner, hand-scoring helper,
-                  FL-M7 eval environment record, judge spot-check, red gate run
+                  FL-M7 eval environment record, judge spot-check, red gate run, FL-M8 Cloud Run
+                  free check and demo walk-through
 redteam/          promptfoo package lock, generated configs, the Python provider that runs the crew
 Dockerfile        the API image (python:3.12-slim by digest, hash-pinned requirements-api.txt)
 bench/            committed benchmark outputs (each records the command that made it)
@@ -501,6 +524,38 @@ uv run --group api python -m filinglens.serve.trace_check --response bench/otel_
 
 Jaeger's UI is at http://127.0.0.1:16686; its query API is v3 (`/api/v3/traces/<trace_id>`).
 
+## Running FL-M8
+
+The FL-M5 cloud setup for the video, the FL-M4 environments (`~/venvs/fl-train`, `~/venvs/fl-gpu`) and MLflow for DPO. Each rule is committed before the step it governs; the test split runs once.
+
+```bash
+set -a; source .env; set +a
+# C1: $0 check (three values read by hand in the console), then the recorded walk-through
+TRIAL_CREDIT_LEFT=<USD> TRIAL_DAYS_LEFT=<n> NET_COST=<USD> bash scripts/fl_m8_freecheck.sh | tee bench/m8_cloudrun_freecheck.txt
+bash scripts/fl_m8_demo.sh --no-answer   # rehearsal, 0 Gemini calls; then leave the service idle >= 15 min
+bash scripts/fl_m8_demo.sh               # 1 Gemini call; refuses after 3 in total
+# human re-label (pass 2 refuses to start < 7 days after pass 1) and entity hand-check
+uv run python -m filinglens.extract.hand_label sample
+uv run python -m filinglens.extract.hand_label label --pass 1
+uv run python -m filinglens.extract.entity_hand check --checker author
+uv run python -m filinglens.extract.entity_hand score
+# DPO: pairs, dry run, training (MLflow up: docker compose up -d --wait mlflow)
+uv run python -m filinglens.train.dpo_data candidates
+~/venvs/fl-gpu/bin/python -m filinglens.train.dpo_data generate --gpu-memory-utilization 0.70
+uv run python -m filinglens.train.dpo_data build
+~/venvs/fl-train/bin/python -m filinglens.train.dpo --dry-run
+~/venvs/fl-train/bin/python -m filinglens.train.dpo --note "AC power, Best performance"
+# dev, then (after bench/m8_dpo_rule.json) test once; the student is re-scored in the same environment
+E="--variant zero --max-model-len 4608 --max-num-seqs 1 --max-lora-rank 16 --gpu-memory-utilization 0.70"
+for s in dev test; do
+  T=$([ $s = test ] && echo --allow-test)
+  ~/venvs/fl-gpu/bin/python -m filinglens.extract.fields generate --split $s $T $E --lora data/interim/adapters/dpo-b0.1-lr5e-05-e2/adapter
+  ~/venvs/fl-gpu/bin/python -m filinglens.extract.fields generate --split $s $T $E --lora data/interim/adapters/teacher-n1500-r16-lr0.0002-e1/adapter --tag student-m8
+  for t in dpo-b0.1-lr5e-05-e2 student-m8; do uv run python -m filinglens.extract.fields score --variant zero --split $s $T --tag $t; done
+  uv run python -m filinglens.train.compare --a student-m8 --b dpo-b0.1-lr5e-05-e2 --split $s $T
+done
+```
+
 ## Resources and teardown ($0)
 
 | Resource | Created by | Free because | Teardown |
@@ -512,7 +567,7 @@ Jaeger's UI is at http://127.0.0.1:16686; its query API is v3 (`/api/v3/traces/<
 | Local Postgres (`compose.yaml`: schemas `marts` and `kg`) and Dagster home (`data/dagster`) | `docker compose up`, `dagster dev` | Local | `docker compose rm -sf postgres && docker volume rm filinglens_pgdata`; `rm -rf data/dagster` |
 | Local Label Studio (`compose.yaml`) | `docker compose up -d labelstudio` (FL-M2 T4) | Local | `docker compose rm -sf labelstudio && docker volume rm filinglens_lsdata` (done 19 Nov 2026) |
 | Hugging Face model cache (4 models, FL-M2) | vLLM downloads | Local disk | Remove the four `models--*` folders under `~/.cache/huggingface/hub` |
-| Kaggle account `shreyask007`: private datasets `filinglens-teacher-inputs` and `filinglens-teacher-labels`, notebook `filinglens-teacher`, API token | Kaggle website + Kaggle CLI (FL-M4 T4) | Kaggle free tier: no card, about 30 GPU hours a week | Expire the API token (Kaggle → Settings → API) [done: date]; optionally delete both datasets and the notebook |
+| Kaggle account `shreyask007`: private datasets `filinglens-teacher-inputs` and `filinglens-teacher-labels`, notebook `filinglens-teacher`, API token | Kaggle website + Kaggle CLI (FL-M4 T4) | Kaggle free tier: no card, about 30 GPU hours a week | Expire the API token (Kaggle → Settings → API) (done 7 Dec 2026); optionally delete both datasets and the notebook |
 | Local MLflow server (`compose.yaml`, volume `filinglens_mlflowdata`: runs, registry, adapters) | `docker compose up -d mlflow` (FL-M4 T2) | Local | After exporting what the docs need: `docker compose rm -sf mlflow && docker volume rm filinglens_mlflowdata` |
 | Local Qdrant (`compose.yaml`, volume `qdrantdata`) and the pgvector table `retrieval.chunk_vectors` in the local Postgres (FL-M3) | `docker compose up -d qdrant postgres`, `retrieval.build_indexes` | Local | `docker compose rm -sf qdrant && docker volume rm filinglens_qdrantdata`; `DROP SCHEMA retrieval CASCADE` in Postgres |
 | FL-M3 embeddings and FAISS indexes (`data/interim/retrieval/`, git-ignored) and the Hugging Face cache for `bge-base-en-v1.5` and `bge-reranker-base` | `retrieval.embed`, `retrieval.build_indexes` | Local disk | `rm -rf data/interim/retrieval`; remove the two `models--BAAI--*` folders under `~/.cache/huggingface/hub` |
@@ -525,6 +580,8 @@ Jaeger's UI is at http://127.0.0.1:16686; its query API is v3 (`/api/v3/traces/<
 | Claude Desktop config entry `mcpServers.filinglens` | by hand (FL-M6 T12) | Local | Remove the `filinglens` key from `%APPDATA%\Claude\claude_desktop_config.json`, then Quit and reopen Claude Desktop |
 | GitHub release `fl-m6-mcp-demo` (the MCP demo video) | GitHub (FL-M6 T12) | Release assets on a public repository are free | `gh release delete fl-m6-mcp-demo --cleanup-tag --yes` |
 | GitHub release `fl-m5-cloudrun-demo` (the Cloud Run demo video) | `gh release create` (FL-M8 T3) | Release assets on a public repository are free | `gh release delete fl-m5-cloudrun-demo --cleanup-tag --yes` |
+| FL-M8 local files: DPO pairs and logs (`data/interim/dpo/`), DPO adapters including the two out-of-memory attempts (`data/interim/adapters/dpo-*`), the demo run folders and `/answer` counter (`data/interim/demo/`); MLflow experiment `fl-m8-dpo` in the local MLflow | `train.dpo_data`, `train.dpo`, `scripts/fl_m8_demo.sh` (FL-M8 T3, T8) | Local disk | `rm -rf data/interim/dpo data/interim/demo data/interim/adapters/dpo-*`; the MLflow row above |
+| jq 1.8.1 (system package) | `sudo apt-get install -y jq` (FL-M8 T2) | Local | `sudo apt-get remove -y jq` |
 | Local Jaeger (`compose.yaml`; traces in memory, gone when it stops) and its image `jaegertracing/jaeger:2.23.0` | `docker compose up -d jaeger` (FL-M7 T10) | Local | `docker compose rm -sf jaeger && docker image rm jaegertracing/jaeger:2.23.0` |
 | Evidently venv `~/venvs/fl-evidently` | `uv venv` + `uv pip install` (FL-M7 T6) | Local | `rm -rf ~/venvs/fl-evidently` |
 | Judge model link `data/interim/serve/qwen3-4b-awq` (points into the Hugging Face cache; `Qwen3-4B-AWQ` was already cached in FL-M2) | `ln -s` (FL-M7 T8) | Local disk | `rm data/interim/serve/qwen3-4b-awq` |
