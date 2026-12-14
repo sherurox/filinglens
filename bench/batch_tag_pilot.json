@@ -1,0 +1,167 @@
+{
+  "command": "uv run python -m filinglens.app.batch_tag run --limit 2000 --note 'AC power, Best performance'",
+  "run_dir": "data/interim/app/risk_tags/gptq-w4a16-522c963b11da",
+  "runs": [
+    {
+      "command": "uv run python -m filinglens.app.batch_tag run --limit 2000 --note 'AC power, Best performance'",
+      "started_utc": "2026-12-14T18:20:13+00:00",
+      "finished_utc": "2026-12-14T18:21:44+00:00",
+      "note": "AC power, Best performance",
+      "interrupted": true,
+      "server": "http://127.0.0.1:58000",
+      "build": "gptq-w4a16",
+      "concurrency": 16,
+      "already_done_at_start": 0,
+      "this_run": {
+        "completion_tokens": 40694,
+        "invalid_json": 0,
+        "ok": 878,
+        "prompt_tokens": 1417654,
+        "sent": 894,
+        "valid": 878
+      },
+      "records_written": 878,
+      "wall_s": 89.3,
+      "requests_per_s": 10.01,
+      "completion_tokens_per_s": 455.6,
+      "gpu": {
+        "samples": 2,
+        "temperature_c_max": 63.2,
+        "first": {
+          "temperature_c": 43.6,
+          "power_w": 27.81,
+          "memory_used_mib": 7539.0
+        },
+        "last": {
+          "temperature_c": 63.2,
+          "power_w": 79.24,
+          "memory_used_mib": 7556.0
+        }
+      }
+    },
+    {
+      "command": "uv run python -m filinglens.app.batch_tag run --limit 2000 --note 'AC power, Best performance'",
+      "started_utc": "2026-12-14T18:21:46+00:00",
+      "finished_utc": "2026-12-14T18:23:09+00:00",
+      "note": "AC power, Best performance",
+      "interrupted": true,
+      "server": "http://127.0.0.1:58000",
+      "build": "gptq-w4a16",
+      "concurrency": 16,
+      "already_done_at_start": 878,
+      "this_run": {
+        "completion_tokens": 31570,
+        "invalid_json": 0,
+        "ok": 687,
+        "prompt_tokens": 1212780,
+        "sent": 703,
+        "valid": 687
+      },
+      "records_written": 687,
+      "wall_s": 80.8,
+      "requests_per_s": 8.704,
+      "completion_tokens_per_s": 390.9,
+      "gpu": {
+        "samples": 2,
+        "temperature_c_max": 66.0,
+        "first": {
+          "temperature_c": 54.2,
+          "power_w": 21.55,
+          "memory_used_mib": 7539.0
+        },
+        "last": {
+          "temperature_c": 66.0,
+          "power_w": 79.58,
+          "memory_used_mib": 7505.0
+        }
+      }
+    },
+    {
+      "command": "uv run python -m filinglens.app.batch_tag run --limit 2000 --note 'AC power, Best performance'",
+      "started_utc": "2026-12-14T18:23:11+00:00",
+      "finished_utc": "2026-12-14T18:24:01+00:00",
+      "note": "AC power, Best performance",
+      "interrupted": false,
+      "server": "http://127.0.0.1:58000",
+      "build": "gptq-w4a16",
+      "concurrency": 16,
+      "already_done_at_start": 1565,
+      "this_run": {
+        "completion_tokens": 20226,
+        "invalid_json": 0,
+        "ok": 435,
+        "prompt_tokens": 750416,
+        "sent": 435,
+        "valid": 435
+      },
+      "records_written": 435,
+      "wall_s": 48.1,
+      "requests_per_s": 9.04,
+      "completion_tokens_per_s": 420.3,
+      "gpu": {
+        "samples": 1,
+        "temperature_c_max": 55.6,
+        "first": {
+          "temperature_c": 55.6,
+          "power_w": 21.86,
+          "memory_used_mib": 7530.0
+        },
+        "last": {
+          "temperature_c": 55.6,
+          "power_w": 21.86,
+          "memory_used_mib": 7530.0
+        }
+      }
+    },
+    {
+      "command": "uv run python -m filinglens.app.batch_tag run --limit 2000 --note 'AC power, Best performance'",
+      "started_utc": "2026-12-14T18:25:02+00:00",
+      "finished_utc": "2026-12-14T18:25:04+00:00",
+      "note": "AC power, Best performance",
+      "interrupted": false,
+      "server": "http://127.0.0.1:58000",
+      "build": "gptq-w4a16",
+      "concurrency": 16,
+      "already_done_at_start": 2000,
+      "this_run": {},
+      "records_written": 0,
+      "wall_s": 0.1,
+      "requests_per_s": 0.0,
+      "completion_tokens_per_s": 0.0,
+      "gpu": {
+        "samples": 0,
+        "temperature_c_max": null,
+        "first": null,
+        "last": null
+      }
+    }
+  ],
+  "totals": {
+    "paragraphs": 2000,
+    "unique_keys": 2000,
+    "done": 2000,
+    "failed_pending": 0,
+    "not_sent": 0,
+    "valid": 2000,
+    "invalid": 0,
+    "invalid_json": 0,
+    "invalid_problems": {},
+    "finish_reasons": {
+      "stop": 2000
+    },
+    "categories_valid": {
+      "regulatory_legal": 474,
+      "operations_supply": 336,
+      "financial_capital": 283,
+      "macro_market": 218,
+      "competition_demand": 201,
+      "strategy_corporate": 150,
+      "technology_cyber": 114,
+      "geopolitical_international": 75,
+      "climate_environment": 59,
+      "health_pandemic": 58,
+      "people": 32
+    },
+    "shards": 5
+  }
+}
