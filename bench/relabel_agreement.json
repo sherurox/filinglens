@@ -1,0 +1,290 @@
+{
+  "rule": "bench/m8_relabel_rule.json",
+  "command": "python -m filinglens.eval.relabel_report ",
+  "finished_utc": "2026-12-14T17:42:30+00:00",
+  "guide_version": "1.0",
+  "sample_rows": 33,
+  "passes": {
+    "pass1": {
+      "rows": 33,
+      "unsure": 18,
+      "guide_versions": [
+        "1.0"
+      ],
+      "median_seconds": 20.3
+    },
+    "pass2": {
+      "rows": 33,
+      "unsure": 25,
+      "guide_versions": [
+        "1.0"
+      ],
+      "median_seconds": 15.1
+    },
+    "pass1_last_utc": "2026-12-05T23:03:11+00:00",
+    "pass2_first_utc": "2026-12-14T17:10:31+00:00",
+    "gap_hours": 210.12
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261205,
+    "method": "95% percentile bootstrap over paragraphs; the same resamples for every statistic of one comparison; resamples with undefined kappa skipped and counted"
+  },
+  "intra_rater_pass1_vs_pass2": {
+    "rows": 33,
+    "category": {
+      "observed_agreement": {
+        "value": 0.8788,
+        "ci95": [
+          0.7576,
+          0.9697
+        ],
+        "resamples_used": 2000,
+        "resamples_skipped_undefined": 0
+      },
+      "kappa": {
+        "value": 0.8565,
+        "ci95": [
+          0.7118,
+          0.9637
+        ],
+        "resamples_used": 2000,
+        "resamples_skipped_undefined": 0
+      }
+    },
+    "severity": {
+      "rows_with_both": 32,
+      "observed_agreement": {
+        "value": 0.8438,
+        "ci95": [
+          0.7188,
+          0.9688
+        ],
+        "resamples_used": 2000,
+        "resamples_skipped_undefined": 0
+      },
+      "kappa": {
+        "value": 0.7492,
+        "ci95": [
+          0.5325,
+          0.9458
+        ],
+        "resamples_used": 2000,
+        "resamples_skipped_undefined": 0
+      },
+      "kappa_quadratic": {
+        "value": 0.8406,
+        "ci95": [
+          0.6762,
+          0.9619
+        ],
+        "resamples_used": 2000,
+        "resamples_skipped_undefined": 0
+      }
+    }
+  },
+  "hand_vs_silver": {
+    "silver": "ibm-granite/granite-4.1-3b (FL-M2 silver labels)",
+    "primary_pass1_vs_silver": {
+      "rows": 33,
+      "category": {
+        "observed_agreement": {
+          "value": 0.7576,
+          "ci95": [
+            0.6061,
+            0.9091
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa": {
+          "value": 0.7173,
+          "ci95": [
+            0.5382,
+            0.8894
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        }
+      },
+      "severity": {
+        "rows_with_both": 33,
+        "observed_agreement": {
+          "value": 0.4848,
+          "ci95": [
+            0.303,
+            0.6667
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa": {
+          "value": 0.1422,
+          "ci95": [
+            -0.0834,
+            0.3698
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa_quadratic": {
+          "value": 0.2715,
+          "ci95": [
+            -0.0001,
+            0.5075
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        }
+      }
+    },
+    "confusion_pass1_rows_x_silver_columns": {
+      "macro_market": {
+        "macro_market": 1
+      },
+      "competition_demand": {
+        "competition_demand": 3,
+        "operations_supply": 1
+      },
+      "regulatory_legal": {
+        "macro_market": 1,
+        "regulatory_legal": 8,
+        "operations_supply": 2
+      },
+      "operations_supply": {
+        "operations_supply": 3
+      },
+      "financial_capital": {
+        "macro_market": 2,
+        "financial_capital": 2
+      },
+      "people": {
+        "people": 1
+      },
+      "health_pandemic": {
+        "health_pandemic": 3
+      },
+      "climate_environment": {
+        "climate_environment": 2,
+        "geopolitical_international": 1
+      },
+      "geopolitical_international": {
+        "competition_demand": 1,
+        "geopolitical_international": 1
+      },
+      "strategy_corporate": {
+        "strategy_corporate": 1
+      }
+    },
+    "secondary_pass2_vs_silver": {
+      "rows": 33,
+      "category": {
+        "observed_agreement": {
+          "value": 0.7273,
+          "ci95": [
+            0.5758,
+            0.8788
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa": {
+          "value": 0.686,
+          "ci95": [
+            0.5043,
+            0.8559
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        }
+      },
+      "severity": {
+        "rows_with_both": 32,
+        "observed_agreement": {
+          "value": 0.6562,
+          "ci95": [
+            0.5,
+            0.8125
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa": {
+          "value": 0.3358,
+          "ci95": [
+            0.0512,
+            0.6084
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa_quadratic": {
+          "value": 0.3412,
+          "ci95": [
+            -0.04,
+            0.6639
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        }
+      }
+    },
+    "secondary_pass1_vs_check_labeler": {
+      "check_model": [
+        "Qwen/Qwen3-4B-AWQ"
+      ],
+      "rows_valid": 33,
+      "rows": 33,
+      "category": {
+        "observed_agreement": {
+          "value": 0.7879,
+          "ci95": [
+            0.6364,
+            0.9091
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa": {
+          "value": 0.7473,
+          "ci95": [
+            0.5709,
+            0.8934
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        }
+      },
+      "severity": {
+        "rows_with_both": 33,
+        "observed_agreement": {
+          "value": 0.5758,
+          "ci95": [
+            0.3939,
+            0.7576
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa": {
+          "value": 0.2979,
+          "ci95": [
+            0.0628,
+            0.5378
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        },
+        "kappa_quadratic": {
+          "value": 0.3974,
+          "ci95": [
+            0.1081,
+            0.6358
+          ],
+          "resamples_used": 2000,
+          "resamples_skipped_undefined": 0
+        }
+      }
+    }
+  }
+}

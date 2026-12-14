@@ -2,7 +2,7 @@
 
 Reads US public-company filings from SEC EDGAR and answers analyst questions about them with cited numbers. Full specification: [docs/SPEC.md](docs/SPEC.md).
 
-**Status:** seven of the spec's ten milestones are complete: **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)**, **FL-M6 (agents and MCP)** and **FL-M7 (evaluation, monitoring and responsible AI)**. **FL-M8 (close the spec)** is in progress: the demo video, the entity hand-check and DPO are done; the human re-label's second pass is due 12 Dec 2026. Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
+**Status:** eight of the spec's ten milestones are complete: **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)**, **FL-M6 (agents and MCP)**, **FL-M7 (evaluation, monitoring and responsible AI)** and **FL-M8 (close the spec)**. Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
 
 ## FL-M1 results
 
@@ -43,7 +43,7 @@ Labels in FL-M2 are **silver**: written by local open-weight models following th
 
 **"Done when" (spec §4 M2):**
 - [x] **D1:** silver set exported with train/dev/test splits; the test split is never used for prompts or training (deviation: silver, not hand-labeled).
-- [x] **D2:** kappa reported, between two model labelers rather than a human re-label (deviation); the labeling guide was committed before any label. FL-M8 adds the human re-label (in progress).
+- [x] **D2:** kappa reported, between two model labelers rather than a human re-label (deviation); the labeling guide was committed before any label. FL-M8 adds the human re-label: category kappa 0.8565 between one volunteer's two passes, 0.7173 against the silver labels.
 - [x] **D3:** table-extraction accuracy and baseline extraction F1 are in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 - [x] **D4:** entity-resolution precision on 100 pairs, checked against SEC CIKs rather than by hand (deviation). FL-M8 adds the hand check (FL-M8 results).
 
@@ -188,15 +188,15 @@ Closing the spec: the items the earlier milestones left open. Every holdout or t
 | **Cloud Run demo video (D1)** | A 21.6 s screen recording of the FL-M5 API on Cloud Run (`/health`, `/companies`, `/search`, `/answer`, `/costs`), made after a $0 check (trial open with 83 days and $300.00 left, $0.00 after credits, at most 1 instance, budget alert present); 1 Gemini call. Release asset [`fl-m5-cloudrun-demo.mp4`](https://github.com/sherurox/filinglens/releases/download/fl-m5-cloudrun-demo/fl-m5-cloudrun-demo.mp4) | [docs/CLOUD_RUN_DEMO.md](docs/CLOUD_RUN_DEMO.md), `bench/m8_cloudrun_freecheck.txt`, `bench/m8_cloudrun_demo/` |
 | Deployment finding | The API keeps one database connection and never reconnects: once Neon suspends (5 idle minutes) and closes it, every database route returns 500 until Cloud Run replaces the instance. The video was recorded from a cold start; the fix is in LATER for FL-M9 | Cloud Run log lines in [docs/CLOUD_RUN_DEMO.md](docs/CLOUD_RUN_DEMO.md) |
 | **Entity hand-check (D2)** | The 100 committed pairs checked by hand on EDGAR, the automatic verdict hidden: same registrant 97 / 100 (0.97, Wilson 95% CI 0.9155–0.9897), agreeing with the CIK check on all 100; **same company 100 / 100** (1.0, 0.963–1.0): the CIK check's 3 errors are successor registrants after an acquisition or merger | `bench/entity_hand_precision.json`, `gold/human/entity_hand.jsonl`, rule `bench/m8_entity_hand_rule.json` |
-| **Human re-label (D2)** | 33 of the 327 silver paragraphs (10%, rounded up; seed 20261205) labeled by a volunteer labeler (not the author), blind to the silver labels. Pass 1 done 5 Dec 2026; pass 2 from 12 Dec. Intra-rater Cohen's kappa (category) [N]; hand-vs-silver kappa (category) [N] | `gold/human/relabel_sample.json`, `gold/human/relabel_pass1.jsonl`, rule `bench/m8_relabel_rule.json` |
+| **Human re-label (D2)** | 33 of the 327 silver paragraphs (10%, rounded up; seed 20261205) labeled by a volunteer labeler (not the author), blind to the silver labels. Two passes 8.8 days apart (5 and 14 Dec 2026). Category: **intra-rater Cohen's kappa 0.8565** (95% CI 0.7118–0.9637), **hand vs silver 0.7173** (0.5382–0.8894). Severity: intra-rater 0.7492 (quadratic 0.8406), but hand vs silver only **0.1422** (−0.0834–0.3698): the silver severity labels barely agree with the human | `bench/relabel_agreement.json`, `gold/human/relabel_pass{1,2}.jsonl`, rule `bench/m8_relabel_rule.json` |
 | **DPO (D3)** | 200 preference pairs from the train split (44 silver + 156 teacher rows; rejected = the student's own wrong answer), DPO on the shipped student with a frozen copy of its adapter as the reference (TRL 1.18.2; 8 GB GPU, peak 6,028 MiB allocated, 1,692.5 s). Dev (71 rows): category macro-F1 0.6239 vs 0.7414, difference −0.1175 [−0.2004, −0.0243]. **Test (65 rows, once): 0.7128 vs 0.7948, difference −0.082 [−0.1961, 0.0209]: no detectable difference by the committed rule, so the shipped model stays the FL-M4 student.** On dev, DPO learned to avoid `regulatory_legal` (the rejected side of 70 of the 200 pairs; 23 → 9 predictions) rather than finer distinctions | `bench/dpo_data.json`, `bench/dpo_dpo-b0.1-lr5e-05-e2.json`, `bench/compare_dev_student-m8_vs_dpo-b0.1-lr5e-05-e2.json`, `bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json`, rules `bench/m8_dpo_data_rule.json`, `bench/m8_dpo_rule.json` |
 
 **"Done when" (spec §4 M8):**
 - [x] **D1:** the demo video is a release asset linked from the README.
-- [ ] **D2:** intra-rater kappa, hand-vs-silver agreement and hand-checked entity precision are in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md), each with its committed rule. The entity precision is in; the two kappas wait for pass 2 (12 Dec 2026).
+- [x] **D2:** intra-rater kappa, hand-vs-silver agreement and hand-checked entity precision are in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md), each with its committed rule.
 - [x] **D3:** the DPO dev and test comparison is committed with its rule.
 
-**Limits:** scores are still agreement with silver labels on 71 dev and 65 test rows. One DPO setting was trained and tested (no retuning after dev). One volunteer labels the re-label sample. The entity check is anchored by the visible CIKs for the "same registrant" question. The demo video shows one question for one company.
+**Limits:** scores are still agreement with silver labels on 71 dev and 65 test rows. One DPO setting was trained and tested (no retuning after dev). One volunteer labeled the re-label sample (33 paragraphs, unsure on 18 in pass 1 and 25 in pass 2) and remembered 3 of them in pass 2; the silver severity labels agree with that volunteer little better than chance. The entity check is anchored by the visible CIKs for the "same registrant" question. The demo video shows one question for one company.
 
 ## Layout
 
@@ -225,7 +225,7 @@ src/filinglens/
               red-team cases and report
   eval/       hallucination check, fairness slices (public float), drift inputs, test and Evidently
               report, RAGAS run with a record/replay judge cache, baseline and CI gate, agreement and
-              Cohen's kappa
+              Cohen's kappa, the re-label agreement report
   bench/      dbt run_results summary
 dagster_project/  Dagster assets and the backfill report
 dbt/              staging -> intermediate -> marts (DuckDB and BigQuery targets), tests, docs
@@ -537,6 +537,8 @@ bash scripts/fl_m8_demo.sh               # 1 Gemini call; refuses after 3 in tot
 # human re-label (pass 2 refuses to start < 7 days after pass 1) and entity hand-check
 uv run python -m filinglens.extract.hand_label sample
 uv run python -m filinglens.extract.hand_label label --pass 1
+uv run python -m filinglens.extract.hand_label label --pass 2   # 7 days later, same labeler
+uv run python -m filinglens.eval.relabel_report                 # bench/relabel_agreement.json
 uv run python -m filinglens.extract.entity_hand check --checker author
 uv run python -m filinglens.extract.entity_hand score
 # DPO: pairs, dry run, training (MLflow up: docker compose up -d --wait mlflow)

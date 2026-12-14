@@ -13,7 +13,7 @@ The spec asks for a hand-labeled gold set and a human test-retest kappa. This mi
 - Extraction F1 against these labels measures agreement with the silver labeler, not correctness.
 - The table ground truth is not affected: it comes from the HTML each page image is rendered from.
 
-**FL-M8 update:** a human re-label of 10% of the set now exists (rule committed first; pass 1 by a volunteer on 5 Dec 2026, pass 2 from 12 Dec); its intra-rater and hand-vs-silver kappas are in the FL-M8 section. The silver labels themselves are unchanged.
+**FL-M8 update:** a human re-label of 10% of the set now exists (rule committed first; one volunteer, pass 1 on 5 Dec and pass 2 on 14 Dec 2026): category kappa 0.8565 between the two passes and 0.7173 between the hand labels and the silver labels; severity kappa against silver only 0.1422. Details in the FL-M8 section. The silver labels themselves are unchanged.
 
 ### Silver labels and labeler agreement
 
@@ -85,7 +85,7 @@ Runs (`bench/fields_*_run.json`): 45.7 s for the 65 test paragraphs including mo
 
 Findings:
 - The few-shot examples improved severity and first-seen year on dev but lowered category F1, so the pre-set rule chose zero-shot; M4 can revisit examples per field.
-- Severity is weak for every model here (labeler kappa 0.303, baseline macro-F1 0.28): the labels themselves carry little signal.
+- Severity is weak for every model here (labeler kappa 0.303, baseline macro-F1 0.28): the labels themselves carry little signal. (FL-M8: a human's severity agrees with the silver severity at kappa 0.1422.)
 - On the agreed subset, accuracy rises (0.729) while macro-F1 falls (0.600): with 48 rows and 11 classes, a few rare classes move macro-F1 a lot; the wide CIs say the same.
 - These are the numbers M4's fine-tuned student must beat, on the same test split and the same silver labels.
 
@@ -753,9 +753,22 @@ The 102 committed pairs (`bench/entity_pairs_100.csv`: the 100 random matches of
 
 Rule `bench/m8_relabel_rule.json`: 33 of the 327 silver paragraphs (ceil(10%); sha256 of seed 20261205 and the paragraph id; 17 train, 10 dev, 6 test; `gold/human/relabel_sample.json`), labeled by hand for category and severity following `docs/LABELING_GUIDE.md` v1.0, blind to the silver labels: `src/filinglens/extract/hand_label.py` reduces every row to company, sector, fiscal year, heading and text when it reads it, so no silver field reaches the screen or the label files (a test with sentinel values checks it). Pass 2 shows the same 33 in a different order and refuses to start until 7 days after pass 1's last label.
 
-- Pass 1: 33 / 33 on 5 Dec 2026 by a volunteer labeler (`gold/human/relabel_pass1.jsonl`, `48ce292`); pass 2 opens 2026-12-12 23:03:11 UTC.
-- The statistics use `src/filinglens/eval/agreement.py` (hand-written in FL-M8; 3,000 random comparisons with scikit-learn's `cohen_kappa_score`, 0 mismatches).
-- Intra-rater Cohen's kappa, category: [N]. Severity: [N] (quadratic [N]). Hand (pass 1) vs silver, category: [N].
+- Pass 1: 33 / 33 on 5 Dec 2026, 22:36–23:03 UTC (`gold/human/relabel_pass1.jsonl`, `48ce292`). Pass 2: 33 / 33 on 14 Dec 2026, 17:10–17:42 UTC, by the same volunteer (`gold/human/relabel_pass2.jsonl`); 210.12 hours after pass 1's last label.
+- The statistics use `src/filinglens/eval/agreement.py` (hand-written in FL-M8; 3,000 random comparisons with scikit-learn's `cohen_kappa_score`, 0 mismatches), through `src/filinglens/eval/relabel_report.py`, which was committed before pass 2 existed (`1f2380d`) and tested on made-up rows only. Label sets are fixed (12 categories; severity 1 < 2 < 3). 95% percentile bootstrap over paragraphs, 2,000 resamples, seed 20261205; no resample had an undefined kappa.
+
+Results (`bench/relabel_agreement.json`):
+
+| Comparison | Rows | Category agreement | **Category kappa** (95% CI) | Severity rows | Severity agreement | Severity kappa (95% CI) | Quadratic (95% CI) |
+|---|---|---|---|---|---|---|---|
+| **Intra-rater: pass 1 vs pass 2** | 33 | 0.8788 | **0.8565** (0.7118–0.9637) | 32 | 0.8438 | 0.7492 (0.5325–0.9458) | 0.8406 (0.6762–0.9619) |
+| **Hand (pass 1) vs silver (Granite)** | 33 | 0.7576 | **0.7173** (0.5382–0.8894) | 33 | 0.4848 | 0.1422 (−0.0834–0.3698) | 0.2715 (−0.0001–0.5075) |
+| Hand (pass 2) vs silver | 33 | 0.7273 | 0.686 (0.5043–0.8559) | 32 | 0.6562 | 0.3358 (0.0512–0.6084) | 0.3412 (−0.04–0.6639) |
+| Hand (pass 1) vs check labeler (Qwen3-4B-AWQ; 33 / 33 valid) | 33 | 0.7879 | 0.7473 (0.5709–0.8934) | 33 | 0.5758 | 0.2979 (0.0628–0.5378) | 0.3974 (0.1081–0.6358) |
+
+Reading:
+- **Category.** The volunteer agrees with themself on 29 of 33 categories and with the silver labeler on 25 of 33. Pass 1's 8 disagreements with silver: the volunteer's `regulatory_legal` was silver's `operations_supply` (2) or `macro_market` (1); `financial_capital` was `macro_market` (2); and one each of `competition_demand` / `operations_supply`, `climate_environment` / `geopolitical_international`, `geopolitical_international` / `competition_demand`. The 4 categories that changed between passes: `climate_environment` → `geopolitical_international`, `financial_capital` → `not_a_risk`, `competition_demand` → `strategy_corporate`, `regulatory_legal` → `strategy_corporate`.
+- **Severity.** The volunteer is fairly consistent (quadratic kappa 0.8406), but agrees with the silver severity little better than chance (kappa 0.1422; the interval contains 0). Pass 1 used severity 1 for 11 paragraphs, 2 for 15 and 3 for 7, while the silver labeler answered 2 for 268 of its 327 paragraphs (FL-M2). That fits the FL-M2 finding that severity labels carry little signal; it now has a human measurement. Every severity score in this repo is agreement with those labels. The 6 severity changes between passes all go up (1 → 2 four times, 2 → 3 once, 1 → `not_a_risk` once).
+- **Unsure and memory.** The volunteer marked 18 of 33 paragraphs unsure in pass 1 and 25 in pass 2 (median 20.3 s and 15.1 s per paragraph). In pass 2 they wrote `recalled` in the note for 3 paragraphs: they remembered the paragraph and their answer (a note option added on the day of pass 2; it is not in the rule and changes no statistic). All 3 got the same category and severity in both passes; on the other 30, the category matched 26 times. Memory raises the intra-rater numbers; the rule states that limit.
 
 ### DPO (D3)
 
@@ -794,5 +807,6 @@ Rows only the student gets right: 12; only DPO: 5. On test DPO predicts `regulat
 
 - Silver labels: every DPO score is agreement with Granite 4.1 3B, on 71 dev and 65 test rows.
 - One DPO setting, decided before dev and not retuned; class-balanced pairs, silver-only pairs or a lower learning rate are in LATER.
-- The re-label measures one volunteer; the entity check was done by the author with both CIKs visible.
+- The re-label measures one volunteer on 33 paragraphs, who was often unsure and remembered 3 paragraphs; the intervals are wide. First-seen year was not hand-labeled (rule). The entity check was done by the author with both CIKs visible.
+- Severity: the silver severity labels agree with the human little better than chance, so severity scores here and in FL-M2 / FL-M4 say little about correctness.
 - The demo video shows one question for one company, and the deployed image still has the stale-connection bug.

@@ -510,7 +510,8 @@ Results are in [EXPERIMENTS.md](EXPERIMENTS.md#fl-m8-close-the-spec). This secti
 ### Human re-label: `gold/human/relabel_*.jsonl` (committed)
 
 - `relabel_sample.json`: the 33 sampled paragraphs (`para_id`, split, `text_sha256` only; 17 train, 10 dev, 6 test), drawn by `python -m filinglens.extract.hand_label sample` under `bench/m8_relabel_rule.json`.
-- `relabel_pass1.jsonl` (5 Dec 2026) and `relabel_pass2.jsonl` (from 12 Dec): one row per paragraph with category, severity, unsure, note, `labeled_utc`, seconds spent and the guide version. Labeled by one volunteer labeler (not the author), blind to the silver labels. Hand labels are never used for prompts, training or model selection.
+- `relabel_pass1.jsonl` (5 Dec 2026) and `relabel_pass2.jsonl` (14 Dec 2026; 3 of its notes say `recalled`): one row per paragraph with category, severity, unsure, note, `labeled_utc`, seconds spent and the guide version. Labeled by one volunteer labeler (not the author), blind to the silver labels. Hand labels are never used for prompts, training or model selection.
+- `bench/relabel_agreement.json`: the agreement report (`python -m filinglens.eval.relabel_report`): intra-rater and hand-vs-silver agreement and kappa with bootstrap intervals, and the pass-1 x silver confusion table. No paragraph text.
 
 ### Entity verdicts: `gold/human/entity_hand.jsonl` (committed)
 
