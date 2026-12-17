@@ -1,0 +1,110 @@
+{
+  "command": "uv run python -m filinglens.app.batch_tag run --note 'AC power, Best performance'",
+  "run_dir": "data/interim/app/risk_tags/gptq-w4a16-522c963b11da",
+  "runs": [
+    {
+      "command": "uv run python -m filinglens.app.batch_tag run --note 'AC power, Best performance'",
+      "started_utc": "2026-12-16T19:14:28+00:00",
+      "finished_utc": "2026-12-17T00:29:36+00:00",
+      "note": "AC power, Best performance",
+      "interrupted": false,
+      "server": "http://127.0.0.1:58000",
+      "build": "gptq-w4a16",
+      "concurrency": 16,
+      "already_done_at_start": 2000,
+      "this_run": {
+        "completion_tokens": 9240060,
+        "invalid": 198,
+        "invalid_json": 6,
+        "ok": 199516,
+        "prompt_tokens": 340990880,
+        "sent": 199516,
+        "valid": 199318
+      },
+      "records_written": 199516,
+      "wall_s": 18906.3,
+      "requests_per_s": 10.553,
+      "completion_tokens_per_s": 488.7,
+      "gpu": {
+        "samples": 315,
+        "temperature_c_max": 68.0,
+        "first": {
+          "temperature_c": 44.6,
+          "power_w": 20.53,
+          "memory_used_mib": 7308.0
+        },
+        "last": {
+          "temperature_c": 59.4,
+          "power_w": 86.66,
+          "memory_used_mib": 7461.0
+        }
+      }
+    },
+    {
+      "command": "uv run python -m filinglens.app.batch_tag run --note 'AC power, Best performance'",
+      "started_utc": "2026-12-17T00:34:17+00:00",
+      "finished_utc": "2026-12-17T00:34:23+00:00",
+      "note": "AC power, Best performance",
+      "interrupted": false,
+      "server": "http://127.0.0.1:58000",
+      "build": "gptq-w4a16",
+      "concurrency": 16,
+      "already_done_at_start": 201516,
+      "this_run": {},
+      "records_written": 0,
+      "wall_s": 3.9,
+      "requests_per_s": 0.0,
+      "completion_tokens_per_s": 0.0,
+      "gpu": {
+        "samples": 1,
+        "temperature_c_max": 46.5,
+        "first": {
+          "temperature_c": 46.5,
+          "power_w": 30.65,
+          "memory_used_mib": 7446.0
+        },
+        "last": {
+          "temperature_c": 46.5,
+          "power_w": 30.65,
+          "memory_used_mib": 7446.0
+        }
+      }
+    }
+  ],
+  "totals": {
+    "paragraphs": 201516,
+    "unique_keys": 201516,
+    "done": 201516,
+    "failed_pending": 0,
+    "not_sent": 0,
+    "valid": 201318,
+    "invalid": 198,
+    "invalid_json": 6,
+    "invalid_problems": {
+      "not_a_risk with severity or year": 189,
+      "first_seen_year after the paragraph's year": 3,
+      "invalid JSON: Expecting ',' delimiter: line 1 column 457 (char 456)": 3,
+      "invalid JSON: Expecting ',' delimiter: line 1 column 429 (char 428)": 1,
+      "invalid JSON: Expecting ',' delimiter: line 1 column 521 (char 520)": 1,
+      "invalid JSON: Expecting value: line 1 column 228 (char 227)": 1
+    },
+    "finish_reasons": {
+      "stop": 201510,
+      "length": 6
+    },
+    "categories_valid": {
+      "regulatory_legal": 54745,
+      "strategy_corporate": 25915,
+      "financial_capital": 25666,
+      "operations_supply": 19850,
+      "competition_demand": 19737,
+      "macro_market": 18038,
+      "technology_cyber": 12939,
+      "geopolitical_international": 7672,
+      "climate_environment": 7136,
+      "health_pandemic": 4818,
+      "people": 4802
+    },
+    "shards": 405
+  }
+}
