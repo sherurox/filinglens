@@ -1,0 +1,229 @@
+{
+ "cik": 1955520,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0001955520-24-000007",
+   "fiscal_year": 2023,
+   "report_date": "2023-12-31",
+   "risk_paragraphs": 108,
+   "url": "https://www.sec.gov/Archives/edgar/data/1955520/000195552024000007/0001955520-24-000007-index.htm"
+  },
+  {
+   "accession": "0001955520-25-000010",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 109,
+   "url": "https://www.sec.gov/Archives/edgar/data/1955520/000195552025000010/0001955520-25-000010-index.htm"
+  },
+  {
+   "accession": "0001955520-26-000003",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 85,
+   "url": "https://www.sec.gov/Archives/edgar/data/1955520/000195552026000003/0001955520-26-000003-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": 2181824000,
+    "assets_growth": null,
+    "equity": 952844000,
+    "equity_multiplier": 2.289802,
+    "fiscal_year": 2021,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 129755000,
+    "net_margin": 0.058214,
+    "operating_income": 191077000,
+    "operating_margin": 0.085726,
+    "revenue": 2228930000,
+    "revenue_growth": null,
+    "value_date": "2021-12-31"
+   },
+   {
+    "assets": 2294319000,
+    "assets_growth": 0.05156,
+    "equity": 1028589000,
+    "equity_multiplier": 2.23055,
+    "fiscal_year": 2022,
+    "liabilities": 1265730000,
+    "liabilities_to_equity": 1.23055,
+    "net_income": 116220000,
+    "net_margin": 0.045851,
+    "operating_income": 194295000,
+    "operating_margin": 0.076653,
+    "revenue": 2534729000,
+    "revenue_growth": 0.137195,
+    "value_date": "2022-12-31"
+   },
+   {
+    "assets": 2599813000,
+    "assets_growth": 0.133152,
+    "equity": 1266012000,
+    "equity_multiplier": 2.053545,
+    "fiscal_year": 2023,
+    "liabilities": 1333801000,
+    "liabilities_to_equity": 1.053545,
+    "net_income": 182872000,
+    "net_margin": 0.064611,
+    "operating_income": 296397000,
+    "operating_margin": 0.104721,
+    "revenue": 2830350000,
+    "revenue_growth": 0.116628,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 2851202000,
+    "assets_growth": 0.096695,
+    "equity": 1476085000,
+    "equity_multiplier": 1.931597,
+    "fiscal_year": 2024,
+    "liabilities": 1375117000,
+    "liabilities_to_equity": 0.931597,
+    "net_income": 201678000,
+    "net_margin": 0.069568,
+    "operating_income": 316194000,
+    "operating_margin": 0.10907,
+    "revenue": 2899005000,
+    "revenue_growth": 0.024257,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 3650113000,
+    "assets_growth": 0.280201,
+    "equity": 1640940000,
+    "equity_multiplier": 2.224404,
+    "fiscal_year": 2025,
+    "liabilities": 2009173000,
+    "liabilities_to_equity": 1.224404,
+    "net_income": 157074000,
+    "net_margin": 0.049928,
+    "operating_income": 285874000,
+    "operating_margin": 0.090869,
+    "revenue": 3146012000,
+    "revenue_growth": 0.085204,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "Knife River Corp",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1067701,
+    "name": "UNITED RENTALS, INC.",
+    "score": 1.3899,
+    "sector": "services",
+    "ticker": "URI"
+   },
+   {
+    "cik": 916076,
+    "name": "MARTIN MARIETTA MATERIALS INC",
+    "score": 1.3627,
+    "sector": "mining_energy",
+    "ticker": "MLM"
+   },
+   {
+    "cik": 1584509,
+    "name": "Aramark",
+    "score": 1.3146,
+    "sector": "retail",
+    "ticker": "ARMK"
+   },
+   {
+    "cik": 18230,
+    "name": "CATERPILLAR INC",
+    "score": 1.2955,
+    "sector": "manufacturing",
+    "ticker": "CAT"
+   },
+   {
+    "cik": 73756,
+    "name": "OCEANEERING INTERNATIONAL INC",
+    "score": 1.2572,
+    "sector": "mining_energy",
+    "ticker": "OII"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 9,
+     "competition_demand": 4,
+     "financial_capital": 15,
+     "geopolitical_international": 1,
+     "health_pandemic": 2,
+     "macro_market": 11,
+     "operations_supply": 3,
+     "people": 4,
+     "regulatory_legal": 24,
+     "strategy_corporate": 26,
+     "technology_cyber": 9
+    },
+    "fiscal_year": 2023,
+    "invalid": 0,
+    "labeled": 108,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 108
+   },
+   {
+    "categories": {
+     "climate_environment": 9,
+     "competition_demand": 3,
+     "financial_capital": 18,
+     "geopolitical_international": 2,
+     "health_pandemic": 2,
+     "macro_market": 9,
+     "operations_supply": 4,
+     "people": 3,
+     "regulatory_legal": 17,
+     "strategy_corporate": 35,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 109,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 109
+   },
+   {
+    "categories": {
+     "climate_environment": 9,
+     "competition_demand": 5,
+     "financial_capital": 10,
+     "geopolitical_international": 1,
+     "health_pandemic": 3,
+     "macro_market": 9,
+     "operations_supply": 5,
+     "people": 3,
+     "regulatory_legal": 12,
+     "strategy_corporate": 20,
+     "technology_cyber": 8
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 85,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 85
+   }
+  ]
+ },
+ "sector": "mining_energy",
+ "sic": 1400,
+ "sic_description": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+ "slug": "knf",
+ "ticker": "KNF",
+ "universe_rank": 1769
+}

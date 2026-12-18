@@ -1,0 +1,170 @@
+{
+ "cik": 1937926,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0001937926-25-000007",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 174,
+   "url": "https://www.sec.gov/Archives/edgar/data/1937926/000193792625000007/0001937926-25-000007-index.htm"
+  },
+  {
+   "accession": "0001628280-26-013098",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 183,
+   "url": "https://www.sec.gov/Archives/edgar/data/1937926/000162828026013098/0001628280-26-013098-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": 3205000000,
+    "assets_growth": null,
+    "equity": 2076000000,
+    "equity_multiplier": 1.543834,
+    "fiscal_year": 2023,
+    "liabilities": 1120000000,
+    "liabilities_to_equity": 0.539499,
+    "net_income": 2137000000,
+    "net_margin": 0.526096,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 4062000000,
+    "revenue_growth": null,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 14157000000,
+    "assets_growth": 3.417161,
+    "equity": 8752000000,
+    "equity_multiplier": 1.617573,
+    "fiscal_year": 2024,
+    "liabilities": 2966000000,
+    "liabilities_to_equity": 0.338894,
+    "net_income": 2108000000,
+    "net_margin": 0.529648,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 3980000000,
+    "revenue_growth": -0.020187,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 17047000000,
+    "assets_growth": 0.204139,
+    "equity": null,
+    "equity_multiplier": null,
+    "fiscal_year": 2025,
+    "liabilities": 6737000000,
+    "liabilities_to_equity": null,
+    "net_income": 2398000000,
+    "net_margin": 0.49782,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 4817000000,
+    "revenue_growth": 0.210302,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "Brookfield Asset Management Ltd.",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1393818,
+    "name": "Blackstone Inc.",
+    "score": 1.4613,
+    "sector": "finance",
+    "ticker": "BX"
+   },
+   {
+    "cik": 1858681,
+    "name": "Apollo Global Management, Inc.",
+    "score": 1.429,
+    "sector": "finance",
+    "ticker": "APO"
+   },
+   {
+    "cik": 315293,
+    "name": "Aon plc",
+    "score": 1.3158,
+    "sector": "finance",
+    "ticker": "AON"
+   },
+   {
+    "cik": 886982,
+    "name": "GOLDMAN SACHS GROUP INC",
+    "score": 1.2646,
+    "sector": "finance",
+    "ticker": "GS"
+   },
+   {
+    "cik": 726728,
+    "name": "REALTY INCOME CORP",
+    "score": 1.2439,
+    "sector": "finance",
+    "ticker": "O"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 13,
+     "competition_demand": 9,
+     "financial_capital": 27,
+     "geopolitical_international": 6,
+     "health_pandemic": 3,
+     "macro_market": 13,
+     "operations_supply": 10,
+     "people": 8,
+     "regulatory_legal": 49,
+     "strategy_corporate": 30,
+     "technology_cyber": 6
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 174,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 174
+   },
+   {
+    "categories": {
+     "climate_environment": 13,
+     "competition_demand": 12,
+     "financial_capital": 25,
+     "geopolitical_international": 6,
+     "health_pandemic": 3,
+     "macro_market": 18,
+     "operations_supply": 11,
+     "people": 7,
+     "regulatory_legal": 45,
+     "strategy_corporate": 34,
+     "technology_cyber": 9
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 183,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 183
+   }
+  ]
+ },
+ "sector": "finance",
+ "sic": 6282,
+ "sic_description": "Investment Advice",
+ "slug": "bam",
+ "ticker": "BAM",
+ "universe_rank": 219
+}

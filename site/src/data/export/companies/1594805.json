@@ -1,0 +1,182 @@
+{
+ "cik": 1594805,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0001594805-25-000012",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 151,
+   "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480525000012/0001594805-25-000012-index.htm"
+  },
+  {
+   "accession": "0001594805-26-000007",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 140,
+   "url": "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/0001594805-26-000007-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": 8239000000,
+    "equity_multiplier": null,
+    "fiscal_year": 2022,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": -3460000000,
+    "net_margin": -0.617857,
+    "operating_income": -822000000,
+    "operating_margin": -0.146786,
+    "revenue": 5600000000,
+    "revenue_growth": null,
+    "value_date": "2022-12-31"
+   },
+   {
+    "assets": 11299000000,
+    "assets_growth": null,
+    "equity": 9066000000,
+    "equity_multiplier": 1.246305,
+    "fiscal_year": 2023,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 132000000,
+    "net_margin": 0.018697,
+    "operating_income": -1418000000,
+    "operating_margin": -0.20085,
+    "revenue": 7060000000,
+    "revenue_growth": 0.260714,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 13924000000,
+    "assets_growth": 0.232321,
+    "equity": 11558000000,
+    "equity_multiplier": 1.204707,
+    "fiscal_year": 2024,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 2019000000,
+    "net_margin": 0.227365,
+    "operating_income": 1075000000,
+    "operating_margin": 0.121059,
+    "revenue": 8880000000,
+    "revenue_growth": 0.25779,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 15189000000,
+    "assets_growth": 0.09085,
+    "equity": 13473000000,
+    "equity_multiplier": 1.127366,
+    "fiscal_year": 2025,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 1231000000,
+    "net_margin": 0.106525,
+    "operating_income": 1468000000,
+    "operating_margin": 0.127034,
+    "revenue": 11556000000,
+    "revenue_growth": 0.301351,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "SHOPIFY INC.",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1561550,
+    "name": "Datadog, Inc.",
+    "score": 1.5211,
+    "sector": "services",
+    "ticker": "DDOG"
+   },
+   {
+    "cik": 1792789,
+    "name": "DoorDash, Inc.",
+    "score": 1.5196,
+    "sector": "services",
+    "ticker": "DASH"
+   },
+   {
+    "cik": 1512673,
+    "name": "Block, Inc.",
+    "score": 1.3938,
+    "sector": "services",
+    "ticker": "XYZ"
+   },
+   {
+    "cik": 1447669,
+    "name": "TWILIO INC",
+    "score": 1.3815,
+    "sector": "services",
+    "ticker": "TWLO"
+   },
+   {
+    "cik": 1108524,
+    "name": "Salesforce, Inc.",
+    "score": 1.3688,
+    "sector": "services",
+    "ticker": "CRM"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "competition_demand": 11,
+     "financial_capital": 13,
+     "geopolitical_international": 6,
+     "macro_market": 9,
+     "operations_supply": 8,
+     "people": 5,
+     "regulatory_legal": 52,
+     "strategy_corporate": 33,
+     "technology_cyber": 14
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 151,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 151
+   },
+   {
+    "categories": {
+     "competition_demand": 9,
+     "financial_capital": 10,
+     "geopolitical_international": 6,
+     "macro_market": 7,
+     "operations_supply": 10,
+     "people": 5,
+     "regulatory_legal": 45,
+     "strategy_corporate": 31,
+     "technology_cyber": 17
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 140,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 140
+   }
+  ]
+ },
+ "sector": "services",
+ "sic": 7372,
+ "sic_description": "Services-Prepackaged Software",
+ "slug": "shop",
+ "ticker": "SHOP",
+ "universe_rank": 80
+}

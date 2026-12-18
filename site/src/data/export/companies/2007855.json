@@ -1,0 +1,170 @@
+{
+ "cik": 2007855,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0002007855-25-000010",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 331,
+   "url": "https://www.sec.gov/Archives/edgar/data/2007855/000200785525000010/0002007855-25-000010-index.htm"
+  },
+  {
+   "accession": "0002007855-26-000013",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 324,
+   "url": "https://www.sec.gov/Archives/edgar/data/2007855/000200785526000013/0002007855-26-000013-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": null,
+    "equity_multiplier": null,
+    "fiscal_year": 2023,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 4850000000,
+    "operating_margin": 0.614157,
+    "revenue": 7897000000,
+    "revenue_growth": null,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 43491000000,
+    "assets_growth": null,
+    "equity": 2897000000,
+    "equity_multiplier": 15.012427,
+    "fiscal_year": 2024,
+    "liabilities": 35595000000,
+    "liabilities_to_equity": 12.286848,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 1763000000,
+    "operating_margin": 0.354586,
+    "revenue": 4972000000,
+    "revenue_growth": -0.370394,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 53446000000,
+    "assets_growth": 0.228898,
+    "equity": 6743000000,
+    "equity_multiplier": 7.926146,
+    "fiscal_year": 2025,
+    "liabilities": 41450000000,
+    "liabilities_to_equity": 6.147116,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 5156000000,
+    "operating_margin": 0.374464,
+    "revenue": 13769000000,
+    "revenue_growth": 1.769308,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "Venture Global, Inc.",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 3570,
+    "name": "Cheniere Energy, Inc.",
+    "score": 1.6393,
+    "sector": "transport_utilities",
+    "ticker": "LNG"
+   },
+   {
+    "cik": 1039684,
+    "name": "ONEOK INC /NEW/",
+    "score": 1.2043,
+    "sector": "transport_utilities",
+    "ticker": "OKE"
+   },
+   {
+    "cik": 1866175,
+    "name": "Crescent Energy Co",
+    "score": 1.1886,
+    "sector": "mining_energy",
+    "ticker": "CRGY"
+   },
+   {
+    "cik": 2064947,
+    "name": "WaterBridge Infrastructure LLC",
+    "score": 1.1648,
+    "sector": "mining_energy",
+    "ticker": "WBI"
+   },
+   {
+    "cik": 1389170,
+    "name": "Targa Resources Corp.",
+    "score": 1.163,
+    "sector": "transport_utilities",
+    "ticker": "TRGP"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 9,
+     "competition_demand": 19,
+     "financial_capital": 52,
+     "geopolitical_international": 8,
+     "health_pandemic": 3,
+     "macro_market": 34,
+     "operations_supply": 58,
+     "people": 8,
+     "regulatory_legal": 86,
+     "strategy_corporate": 45,
+     "technology_cyber": 9
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 331,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 331
+   },
+   {
+    "categories": {
+     "climate_environment": 10,
+     "competition_demand": 16,
+     "financial_capital": 51,
+     "geopolitical_international": 14,
+     "health_pandemic": 3,
+     "macro_market": 33,
+     "operations_supply": 58,
+     "people": 9,
+     "regulatory_legal": 73,
+     "strategy_corporate": 50,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 324,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 324
+   }
+  ]
+ },
+ "sector": "transport_utilities",
+ "sic": 4924,
+ "sic_description": "Natural Gas Distribution",
+ "slug": "vg",
+ "ticker": "VG",
+ "universe_rank": 453
+}

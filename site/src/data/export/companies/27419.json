@@ -1,0 +1,449 @@
+{
+ "cik": 27419,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0000027419-18-000010",
+   "fiscal_year": 2018,
+   "report_date": "2018-02-03",
+   "risk_paragraphs": 28,
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741918000010/0000027419-18-000010-index.htm"
+  },
+  {
+   "accession": "0000027419-19-000006",
+   "fiscal_year": 2019,
+   "report_date": "2019-02-02",
+   "risk_paragraphs": 27,
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741919000006/0000027419-19-000006-index.htm"
+  },
+  {
+   "accession": "0000027419-20-000008",
+   "fiscal_year": 2020,
+   "report_date": "2020-02-01",
+   "risk_paragraphs": 28,
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741920000008/0000027419-20-000008-index.htm"
+  },
+  {
+   "accession": "0000027419-21-000010",
+   "fiscal_year": 2021,
+   "report_date": "2021-01-30",
+   "risk_paragraphs": 33,
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741921000010/0000027419-21-000010-index.htm"
+  },
+  {
+   "accession": "0000027419-22-000007",
+   "fiscal_year": 2022,
+   "report_date": "2022-01-29",
+   "risk_paragraphs": 31,
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741922000007/0000027419-22-000007-index.htm"
+  },
+  {
+   "accession": "0000027419-23-000015",
+   "fiscal_year": 2023,
+   "report_date": "2023-01-28",
+   "risk_paragraphs": 30,
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741923000015/0000027419-23-000015-index.htm"
+  },
+  {
+   "accession": "0000027419-24-000032",
+   "fiscal_year": 2024,
+   "report_date": "2024-02-03",
+   "risk_paragraphs": 31,
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741924000032/0000027419-24-000032-index.htm"
+  },
+  {
+   "accession": "0000027419-25-000018",
+   "fiscal_year": 2025,
+   "report_date": "2025-02-01",
+   "risk_paragraphs": 36,
+   "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741925000018/0000027419-25-000018-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": 12965000000,
+    "equity_multiplier": null,
+    "fiscal_year": 2016,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 73785000000,
+    "revenue_growth": null,
+    "value_date": "2016-01-31"
+   },
+   {
+    "assets": 37431000000,
+    "assets_growth": null,
+    "equity": 10915000000,
+    "equity_multiplier": 3.429317,
+    "fiscal_year": 2017,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 4864000000,
+    "operating_margin": 0.069218,
+    "revenue": 70271000000,
+    "revenue_growth": -0.047625,
+    "value_date": "2017-01-31"
+   },
+   {
+    "assets": 40303000000,
+    "assets_growth": 0.076728,
+    "equity": 11651000000,
+    "equity_multiplier": 3.459188,
+    "fiscal_year": 2018,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 4224000000,
+    "operating_margin": 0.058091,
+    "revenue": 72714000000,
+    "revenue_growth": 0.034765,
+    "value_date": "2018-01-31"
+   },
+   {
+    "assets": 41290000000,
+    "assets_growth": 0.024489,
+    "equity": 11297000000,
+    "equity_multiplier": 3.654953,
+    "fiscal_year": 2019,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 4110000000,
+    "operating_margin": 0.054541,
+    "revenue": 75356000000,
+    "revenue_growth": 0.036334,
+    "value_date": "2019-01-31"
+   },
+   {
+    "assets": 42779000000,
+    "assets_growth": 0.036062,
+    "equity": 11833000000,
+    "equity_multiplier": 3.615229,
+    "fiscal_year": 2020,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 4658000000,
+    "operating_margin": 0.059632,
+    "revenue": 78112000000,
+    "revenue_growth": 0.036573,
+    "value_date": "2020-01-31"
+   },
+   {
+    "assets": 51248000000,
+    "assets_growth": 0.197971,
+    "equity": 14440000000,
+    "equity_multiplier": 3.54903,
+    "fiscal_year": 2021,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 4368000000,
+    "net_margin": 0.046686,
+    "operating_income": 6539000000,
+    "operating_margin": 0.06989,
+    "revenue": 93561000000,
+    "revenue_growth": 0.19778,
+    "value_date": "2021-01-31"
+   },
+   {
+    "assets": 53811000000,
+    "assets_growth": 0.050012,
+    "equity": 12827000000,
+    "equity_multiplier": 4.195135,
+    "fiscal_year": 2022,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 6946000000,
+    "net_margin": 0.065525,
+    "operating_income": 8946000000,
+    "operating_margin": 0.084392,
+    "revenue": 106005000000,
+    "revenue_growth": 0.133004,
+    "value_date": "2022-01-31"
+   },
+   {
+    "assets": 53335000000,
+    "assets_growth": -0.008846,
+    "equity": 11232000000,
+    "equity_multiplier": 4.748486,
+    "fiscal_year": 2023,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 2780000000,
+    "net_margin": 0.025477,
+    "operating_income": 3848000000,
+    "operating_margin": 0.035264,
+    "revenue": 109120000000,
+    "revenue_growth": 0.029385,
+    "value_date": "2023-01-31"
+   },
+   {
+    "assets": 55356000000,
+    "assets_growth": 0.037893,
+    "equity": 13432000000,
+    "equity_multiplier": 4.121203,
+    "fiscal_year": 2024,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 4138000000,
+    "net_margin": 0.038525,
+    "operating_income": 5707000000,
+    "operating_margin": 0.053132,
+    "revenue": 107412000000,
+    "revenue_growth": -0.015652,
+    "value_date": "2024-01-31"
+   },
+   {
+    "assets": 57769000000,
+    "assets_growth": 0.043591,
+    "equity": 14666000000,
+    "equity_multiplier": 3.938974,
+    "fiscal_year": 2025,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 4091000000,
+    "net_margin": 0.038389,
+    "operating_income": 5566000000,
+    "operating_margin": 0.052231,
+    "revenue": 106566000000,
+    "revenue_growth": -0.007876,
+    "value_date": "2025-01-31"
+   },
+   {
+    "assets": 59490000000,
+    "assets_growth": 0.029791,
+    "equity": 16165000000,
+    "equity_multiplier": 3.680173,
+    "fiscal_year": 2026,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 3705000000,
+    "net_margin": 0.03536,
+    "operating_income": 5117000000,
+    "operating_margin": 0.048836,
+    "revenue": 104780000000,
+    "revenue_growth": -0.01676,
+    "value_date": "2026-01-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "TARGET CORP",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 29534,
+    "name": "DOLLAR GENERAL CORP",
+    "score": 1.554,
+    "sector": "retail",
+    "ticker": "DG"
+   },
+   {
+    "cik": 916365,
+    "name": "TRACTOR SUPPLY CO /DE/",
+    "score": 1.5122,
+    "sector": "retail",
+    "ticker": "TSCO"
+   },
+   {
+    "cik": 719955,
+    "name": "WILLIAMS SONOMA INC",
+    "score": 1.4618,
+    "sector": "retail",
+    "ticker": "WSM"
+   },
+   {
+    "cik": 39911,
+    "name": "GAP INC",
+    "score": 1.4306,
+    "sector": "retail",
+    "ticker": "GAP"
+   },
+   {
+    "cik": 109198,
+    "name": "TJX COMPANIES INC /DE/",
+    "score": 1.4281,
+    "sector": "retail",
+    "ticker": "TJX"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "competition_demand": 5,
+     "financial_capital": 3,
+     "macro_market": 3,
+     "operations_supply": 8,
+     "people": 1,
+     "regulatory_legal": 3,
+     "strategy_corporate": 2,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2018,
+    "invalid": 0,
+    "labeled": 28,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 28
+   },
+   {
+    "categories": {
+     "competition_demand": 6,
+     "financial_capital": 3,
+     "macro_market": 3,
+     "operations_supply": 5,
+     "people": 1,
+     "regulatory_legal": 4,
+     "strategy_corporate": 2,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2019,
+    "invalid": 0,
+    "labeled": 27,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 27
+   },
+   {
+    "categories": {
+     "competition_demand": 6,
+     "financial_capital": 3,
+     "geopolitical_international": 1,
+     "macro_market": 2,
+     "operations_supply": 5,
+     "people": 1,
+     "regulatory_legal": 5,
+     "strategy_corporate": 2,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2020,
+    "invalid": 0,
+    "labeled": 28,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 28
+   },
+   {
+    "categories": {
+     "competition_demand": 5,
+     "financial_capital": 3,
+     "health_pandemic": 5,
+     "macro_market": 3,
+     "operations_supply": 6,
+     "people": 1,
+     "regulatory_legal": 6,
+     "strategy_corporate": 2,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2021,
+    "invalid": 0,
+    "labeled": 33,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 33
+   },
+   {
+    "categories": {
+     "climate_environment": 1,
+     "competition_demand": 5,
+     "financial_capital": 3,
+     "geopolitical_international": 1,
+     "health_pandemic": 3,
+     "macro_market": 2,
+     "operations_supply": 4,
+     "people": 1,
+     "regulatory_legal": 6,
+     "strategy_corporate": 1,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2022,
+    "invalid": 1,
+    "labeled": 30,
+    "not_a_risk_attempts": 1,
+    "paragraphs": 31
+   },
+   {
+    "categories": {
+     "climate_environment": 2,
+     "competition_demand": 4,
+     "financial_capital": 4,
+     "geopolitical_international": 1,
+     "health_pandemic": 2,
+     "macro_market": 2,
+     "operations_supply": 4,
+     "people": 1,
+     "regulatory_legal": 5,
+     "strategy_corporate": 1,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2023,
+    "invalid": 1,
+    "labeled": 29,
+    "not_a_risk_attempts": 1,
+    "paragraphs": 30
+   },
+   {
+    "categories": {
+     "climate_environment": 2,
+     "competition_demand": 5,
+     "financial_capital": 3,
+     "geopolitical_international": 1,
+     "health_pandemic": 1,
+     "macro_market": 2,
+     "operations_supply": 4,
+     "people": 1,
+     "regulatory_legal": 6,
+     "strategy_corporate": 3,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2024,
+    "invalid": 1,
+    "labeled": 30,
+    "not_a_risk_attempts": 1,
+    "paragraphs": 31
+   },
+   {
+    "categories": {
+     "climate_environment": 2,
+     "competition_demand": 7,
+     "financial_capital": 3,
+     "geopolitical_international": 2,
+     "macro_market": 2,
+     "operations_supply": 5,
+     "people": 1,
+     "regulatory_legal": 7,
+     "strategy_corporate": 3,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2025,
+    "invalid": 1,
+    "labeled": 35,
+    "not_a_risk_attempts": 1,
+    "paragraphs": 36
+   }
+  ]
+ },
+ "sector": "retail",
+ "sic": 5331,
+ "sic_description": "Retail-Variety Stores",
+ "slug": "tgt",
+ "ticker": "TGT",
+ "universe_rank": 248
+}

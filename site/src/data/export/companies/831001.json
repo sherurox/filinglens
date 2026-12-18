@@ -1,0 +1,269 @@
+{
+ "cik": 831001,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0000831001-19-000027",
+   "fiscal_year": 2018,
+   "report_date": "2018-12-31",
+   "risk_paragraphs": 1320,
+   "url": "https://www.sec.gov/Archives/edgar/data/831001/000083100119000027/0000831001-19-000027-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": null,
+    "equity_multiplier": null,
+    "fiscal_year": 2015,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 17242000000,
+    "net_margin": 0.225817,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 76354000000,
+    "revenue_growth": null,
+    "value_date": "2015-12-31"
+   },
+   {
+    "assets": 1792077000000,
+    "assets_growth": null,
+    "equity": 225120000000,
+    "equity_multiplier": 7.960541,
+    "fiscal_year": 2016,
+    "liabilities": 1565934000000,
+    "liabilities_to_equity": 6.955997,
+    "net_income": 14912000000,
+    "net_margin": 0.21063,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 70797000000,
+    "revenue_growth": -0.072779,
+    "value_date": "2016-12-31"
+   },
+   {
+    "assets": 1842465000000,
+    "assets_growth": 0.028117,
+    "equity": 200740000000,
+    "equity_multiplier": 9.178365,
+    "fiscal_year": 2017,
+    "liabilities": 1640793000000,
+    "liabilities_to_equity": 8.173722,
+    "net_income": -6798000000,
+    "net_margin": -0.093838,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 72444000000,
+    "revenue_growth": 0.023264,
+    "value_date": "2017-12-31"
+   },
+   {
+    "assets": 1917383000000,
+    "assets_growth": 0.040662,
+    "equity": 196220000000,
+    "equity_multiplier": 9.771598,
+    "fiscal_year": 2018,
+    "liabilities": 1720309000000,
+    "liabilities_to_equity": 8.767246,
+    "net_income": 18045000000,
+    "net_margin": 0.247687,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 72854000000,
+    "revenue_growth": 0.00566,
+    "value_date": "2018-12-31"
+   },
+   {
+    "assets": 1951158000000,
+    "assets_growth": 0.017615,
+    "equity": 193242000000,
+    "equity_multiplier": 10.096966,
+    "fiscal_year": 2019,
+    "liabilities": 1757212000000,
+    "liabilities_to_equity": 9.093323,
+    "net_income": 19401000000,
+    "net_margin": 0.258449,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 75067000000,
+    "revenue_growth": 0.030376,
+    "value_date": "2019-12-31"
+   },
+   {
+    "assets": 2260000000000,
+    "assets_growth": 0.158287,
+    "equity": 199442000000,
+    "equity_multiplier": 11.331615,
+    "fiscal_year": 2020,
+    "liabilities": 2059890000000,
+    "liabilities_to_equity": 10.328266,
+    "net_income": 11047000000,
+    "net_margin": 0.146316,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 75501000000,
+    "revenue_growth": 0.005782,
+    "value_date": "2020-12-31"
+   },
+   {
+    "assets": 2291000000000,
+    "assets_growth": 0.013717,
+    "equity": 201972000000,
+    "equity_multiplier": 11.343156,
+    "fiscal_year": 2021,
+    "liabilities": 2088741000000,
+    "liabilities_to_equity": 10.341735,
+    "net_income": 21952000000,
+    "net_margin": 0.305381,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 71884000000,
+    "revenue_growth": -0.047907,
+    "value_date": "2021-12-31"
+   },
+   {
+    "assets": 2417000000000,
+    "assets_growth": 0.054998,
+    "equity": 201189000000,
+    "equity_multiplier": 12.013579,
+    "fiscal_year": 2022,
+    "liabilities": 2214838000000,
+    "liabilities_to_equity": 11.008743,
+    "net_income": 14845000000,
+    "net_margin": 0.197045,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 75338000000,
+    "revenue_growth": 0.04805,
+    "value_date": "2022-12-31"
+   },
+   {
+    "assets": 2412000000000,
+    "assets_growth": -0.002069,
+    "equity": 205453000000,
+    "equity_multiplier": 11.739911,
+    "fiscal_year": 2023,
+    "liabilities": 2205583000000,
+    "liabilities_to_equity": 10.735219,
+    "net_income": 9228000000,
+    "net_margin": 0.118208,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 78066000000,
+    "revenue_growth": 0.03621,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 2352945000000,
+    "assets_growth": -0.024484,
+    "equity": 208598000000,
+    "equity_multiplier": 11.279806,
+    "fiscal_year": 2024,
+    "liabilities": 2143579000000,
+    "liabilities_to_equity": 10.276124,
+    "net_income": 12682000000,
+    "net_margin": 0.157107,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 80722000000,
+    "revenue_growth": 0.034022,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 2657202000000,
+    "assets_growth": 0.129309,
+    "equity": 212291000000,
+    "equity_multiplier": 12.516791,
+    "fiscal_year": 2025,
+    "liabilities": 2443380000000,
+    "liabilities_to_equity": 11.509579,
+    "net_income": 14306000000,
+    "net_margin": 0.167862,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 85225000000,
+    "revenue_growth": 0.055784,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "CITIGROUP INC",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1404912,
+    "name": "KKR & Co. Inc.",
+    "score": -0.2151,
+    "sector": "finance",
+    "ticker": "KKR"
+   },
+   {
+    "cik": 896159,
+    "name": "Chubb Ltd",
+    "score": -0.2488,
+    "sector": "finance",
+    "ticker": "CB"
+   },
+   {
+    "cik": 1393818,
+    "name": "Blackstone Inc.",
+    "score": -0.52,
+    "sector": "finance",
+    "ticker": "BX"
+   },
+   {
+    "cik": 1858681,
+    "name": "Apollo Global Management, Inc.",
+    "score": -0.5412,
+    "sector": "finance",
+    "ticker": "APO"
+   },
+   {
+    "cik": 316709,
+    "name": "SCHWAB CHARLES CORP",
+    "score": -0.7019,
+    "sector": "finance",
+    "ticker": "SCHW"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "competition_demand": 13,
+     "financial_capital": 802,
+     "geopolitical_international": 11,
+     "macro_market": 48,
+     "operations_supply": 35,
+     "people": 9,
+     "regulatory_legal": 220,
+     "strategy_corporate": 158,
+     "technology_cyber": 12
+    },
+    "fiscal_year": 2018,
+    "invalid": 12,
+    "labeled": 1308,
+    "not_a_risk_attempts": 12,
+    "paragraphs": 1320
+   }
+  ]
+ },
+ "sector": "finance",
+ "sic": 6021,
+ "sic_description": "National Commercial Banks",
+ "slug": "c",
+ "ticker": "C",
+ "universe_rank": 68
+}

@@ -1,0 +1,290 @@
+{
+ "cik": 40545,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0000040545-19-000014",
+   "fiscal_year": 2018,
+   "report_date": "2018-12-31",
+   "risk_paragraphs": 27,
+   "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054519000014/0000040545-19-000014-index.htm"
+  },
+  {
+   "accession": "0000040545-20-000009",
+   "fiscal_year": 2019,
+   "report_date": "2019-12-31",
+   "risk_paragraphs": 26,
+   "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054520000009/0000040545-20-000009-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": 493071000000,
+    "assets_growth": null,
+    "equity": 98274000000,
+    "equity_multiplier": 5.017309,
+    "fiscal_year": 2015,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": -6126000000,
+    "net_margin": -0.052187,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 117386000000,
+    "revenue_growth": null,
+    "value_date": "2015-12-31"
+   },
+   {
+    "assets": 359122000000,
+    "assets_growth": -0.271663,
+    "equity": 70162000000,
+    "equity_multiplier": 5.118469,
+    "fiscal_year": 2016,
+    "liabilities": 284668000000,
+    "liabilities_to_equity": 4.057296,
+    "net_income": 7500000000,
+    "net_margin": 0.062778,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 119469000000,
+    "revenue_growth": 0.017745,
+    "value_date": "2016-12-31"
+   },
+   {
+    "assets": 369245000000,
+    "assets_growth": 0.028188,
+    "equity": 56031000000,
+    "equity_multiplier": 6.590013,
+    "fiscal_year": 2017,
+    "liabilities": 292355000000,
+    "liabilities_to_equity": 5.217737,
+    "net_income": -8484000000,
+    "net_margin": -0.085456,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 99279000000,
+    "revenue_growth": -0.168998,
+    "value_date": "2017-12-31"
+   },
+   {
+    "assets": 311072000000,
+    "assets_growth": -0.157546,
+    "equity": 30981000000,
+    "equity_multiplier": 10.040735,
+    "fiscal_year": 2018,
+    "liabilities": 259591000000,
+    "liabilities_to_equity": 8.379039,
+    "net_income": -22355000000,
+    "net_margin": -0.230435,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 97012000000,
+    "revenue_growth": -0.022835,
+    "value_date": "2018-12-31"
+   },
+   {
+    "assets": 265177000000,
+    "assets_growth": -0.147538,
+    "equity": 28316000000,
+    "equity_multiplier": 9.364917,
+    "fiscal_year": 2019,
+    "liabilities": 235316000000,
+    "liabilities_to_equity": 8.310355,
+    "net_income": -4979000000,
+    "net_margin": -0.055187,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 90221000000,
+    "revenue_growth": -0.070002,
+    "value_date": "2019-12-31"
+   },
+   {
+    "assets": 256211000000,
+    "assets_growth": -0.033811,
+    "equity": 35552000000,
+    "equity_multiplier": 7.206655,
+    "fiscal_year": 2020,
+    "liabilities": 219138000000,
+    "liabilities_to_equity": 6.163873,
+    "net_income": 5704000000,
+    "net_margin": 0.075218,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 75833000000,
+    "revenue_growth": -0.159475,
+    "value_date": "2020-12-31"
+   },
+   {
+    "assets": 198874000000,
+    "assets_growth": -0.223788,
+    "equity": 40310000000,
+    "equity_multiplier": 4.933614,
+    "fiscal_year": 2021,
+    "liabilities": 157262000000,
+    "liabilities_to_equity": 3.901315,
+    "net_income": -6337000000,
+    "net_margin": -0.112221,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 56469000000,
+    "revenue_growth": -0.255351,
+    "value_date": "2021-12-31"
+   },
+   {
+    "assets": 188851000000,
+    "assets_growth": -0.050399,
+    "equity": 33696000000,
+    "equity_multiplier": 5.604552,
+    "fiscal_year": 2022,
+    "liabilities": 153938000000,
+    "liabilities_to_equity": 4.568435,
+    "net_income": 336000000,
+    "net_margin": 0.011531,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 29139000000,
+    "revenue_growth": -0.483982,
+    "value_date": "2022-12-31"
+   },
+   {
+    "assets": 173300000000,
+    "assets_growth": -0.082345,
+    "equity": 27403000000,
+    "equity_multiplier": 6.324125,
+    "fiscal_year": 2023,
+    "liabilities": 144695000000,
+    "liabilities_to_equity": 5.280261,
+    "net_income": 9482000000,
+    "net_margin": 0.268247,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 35348000000,
+    "revenue_growth": 0.213082,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 123140000000,
+    "assets_growth": -0.28944,
+    "equity": 19342000000,
+    "equity_multiplier": 6.366456,
+    "fiscal_year": 2024,
+    "liabilities": 103576000000,
+    "liabilities_to_equity": 5.354979,
+    "net_income": 6556000000,
+    "net_margin": 0.169397,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 38702000000,
+    "revenue_growth": 0.094885,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 130169000000,
+    "assets_growth": 0.057081,
+    "equity": 18677000000,
+    "equity_multiplier": 6.969481,
+    "fiscal_year": 2025,
+    "liabilities": 111271000000,
+    "liabilities_to_equity": 5.957648,
+    "net_income": 8704000000,
+    "net_margin": 0.189816,
+    "operating_income": null,
+    "operating_margin": null,
+    "revenue": 45855000000,
+    "revenue_growth": 0.184822,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "GENERAL ELECTRIC CO",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 319201,
+    "name": "KLA CORP",
+    "score": 1.0535,
+    "sector": "manufacturing",
+    "ticker": "KLAC"
+   },
+   {
+    "cik": 315293,
+    "name": "Aon plc",
+    "score": 1.0384,
+    "sector": "finance",
+    "ticker": "AON"
+   },
+   {
+    "cik": 1067701,
+    "name": "UNITED RENTALS, INC.",
+    "score": 0.9439,
+    "sector": "services",
+    "ticker": "URI"
+   },
+   {
+    "cik": 936468,
+    "name": "LOCKHEED MARTIN CORP",
+    "score": 0.9134,
+    "sector": "manufacturing",
+    "ticker": "LMT"
+   },
+   {
+    "cik": 1571949,
+    "name": "Intercontinental Exchange, Inc.",
+    "score": 0.9095,
+    "sector": "finance",
+    "ticker": "ICE"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "competition_demand": 1,
+     "financial_capital": 8,
+     "macro_market": 2,
+     "operations_supply": 5,
+     "regulatory_legal": 5,
+     "strategy_corporate": 5,
+     "technology_cyber": 1
+    },
+    "fiscal_year": 2018,
+    "invalid": 0,
+    "labeled": 27,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 27
+   },
+   {
+    "categories": {
+     "competition_demand": 2,
+     "financial_capital": 8,
+     "macro_market": 2,
+     "operations_supply": 4,
+     "regulatory_legal": 4,
+     "strategy_corporate": 5,
+     "technology_cyber": 1
+    },
+    "fiscal_year": 2019,
+    "invalid": 0,
+    "labeled": 26,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 26
+   }
+  ]
+ },
+ "sector": "manufacturing",
+ "sic": 3600,
+ "sic_description": "Electronic & Other Electrical Equipment (No Computer Equip)",
+ "slug": "ge",
+ "ticker": "GE",
+ "universe_rank": 33
+}

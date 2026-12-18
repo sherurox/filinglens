@@ -1,0 +1,442 @@
+{
+ "cik": 719413,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0001437749-19-003108",
+   "fiscal_year": 2018,
+   "report_date": "2018-12-31",
+   "risk_paragraphs": 116,
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000143774919003108/0001437749-19-003108-index.htm"
+  },
+  {
+   "accession": "0001437749-20-002109",
+   "fiscal_year": 2019,
+   "report_date": "2019-12-31",
+   "risk_paragraphs": 130,
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000143774920002109/0001437749-20-002109-index.htm"
+  },
+  {
+   "accession": "0001437749-21-003217",
+   "fiscal_year": 2020,
+   "report_date": "2020-12-31",
+   "risk_paragraphs": 125,
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000143774921003217/0001437749-21-003217-index.htm"
+  },
+  {
+   "accession": "0001437749-22-004164",
+   "fiscal_year": 2021,
+   "report_date": "2021-12-31",
+   "risk_paragraphs": 130,
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000143774922004164/0001437749-22-004164-index.htm"
+  },
+  {
+   "accession": "0000950170-23-003174",
+   "fiscal_year": 2022,
+   "report_date": "2022-12-31",
+   "risk_paragraphs": 131,
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000095017023003174/0000950170-23-003174-index.htm"
+  },
+  {
+   "accession": "0000950170-24-015673",
+   "fiscal_year": 2023,
+   "report_date": "2023-12-31",
+   "risk_paragraphs": 128,
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000095017024015673/0000950170-24-015673-index.htm"
+  },
+  {
+   "accession": "0000950170-25-019955",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 126,
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000095017025019955/0000950170-25-019955-index.htm"
+  },
+  {
+   "accession": "0001193125-26-055059",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 134,
+   "url": "https://www.sec.gov/Archives/edgar/data/719413/000119312526055059/0001193125-26-055059-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": 2355795000,
+    "assets_growth": null,
+    "equity": 1462240000,
+    "equity_multiplier": 1.611086,
+    "fiscal_year": 2016,
+    "liabilities": 891833000,
+    "liabilities_to_equity": 0.609909,
+    "net_income": 61569000,
+    "net_margin": 0.095314,
+    "operating_income": 109439000,
+    "operating_margin": 0.169421,
+    "revenue": 645957000,
+    "revenue_growth": null,
+    "value_date": "2016-12-31"
+   },
+   {
+    "assets": 2345158000,
+    "assets_growth": -0.004515,
+    "equity": 1461277000,
+    "equity_multiplier": 1.604869,
+    "fiscal_year": 2017,
+    "liabilities": 883881000,
+    "liabilities_to_equity": 0.604869,
+    "net_income": -28520000,
+    "net_margin": -0.049362,
+    "operating_income": 60106000,
+    "operating_margin": 0.10403,
+    "revenue": 577775000,
+    "revenue_growth": -0.105552,
+    "value_date": "2017-12-31"
+   },
+   {
+    "assets": 2703944000,
+    "assets_growth": 0.15299,
+    "equity": 1690426000,
+    "equity_multiplier": 1.599564,
+    "fiscal_year": 2018,
+    "liabilities": 1012981000,
+    "liabilities_to_equity": 0.599246,
+    "net_income": -26751000,
+    "net_margin": -0.047168,
+    "operating_income": -35058000,
+    "operating_margin": -0.061816,
+    "revenue": 567137000,
+    "revenue_growth": -0.018412,
+    "value_date": "2018-12-31"
+   },
+   {
+    "assets": 2660774000,
+    "assets_growth": -0.015966,
+    "equity": 1696534000,
+    "equity_multiplier": 1.568359,
+    "fiscal_year": 2019,
+    "liabilities": 964240000,
+    "liabilities_to_equity": 0.568359,
+    "net_income": -94909000,
+    "net_margin": -0.140968,
+    "operating_income": -46678000,
+    "operating_margin": -0.069331,
+    "revenue": 673266000,
+    "revenue_growth": 0.187131,
+    "value_date": "2019-12-31"
+   },
+   {
+    "assets": 2700210000,
+    "assets_growth": 0.014821,
+    "equity": 1713785000,
+    "equity_multiplier": 1.575583,
+    "fiscal_year": 2020,
+    "liabilities": 986425000,
+    "liabilities_to_equity": 0.575583,
+    "net_income": -9457000,
+    "net_margin": -0.013669,
+    "operating_income": 66978000,
+    "operating_margin": 0.096807,
+    "revenue": 691873000,
+    "revenue_growth": 0.027637,
+    "value_date": "2020-12-31"
+   },
+   {
+    "assets": 2728808000,
+    "assets_growth": 0.010591,
+    "equity": 1760787000,
+    "equity_multiplier": 1.549766,
+    "fiscal_year": 2021,
+    "liabilities": 968021000,
+    "liabilities_to_equity": 0.549766,
+    "net_income": 35095000,
+    "net_margin": 0.043463,
+    "operating_income": 83420000,
+    "operating_margin": 0.10331,
+    "revenue": 807473000,
+    "revenue_growth": 0.167083,
+    "value_date": "2021-12-31"
+   },
+   {
+    "assets": 2927172000,
+    "assets_growth": 0.072693,
+    "equity": 1978967000,
+    "equity_multiplier": 1.479141,
+    "fiscal_year": 2022,
+    "liabilities": 948205000,
+    "liabilities_to_equity": 0.479141,
+    "net_income": -37348000,
+    "net_margin": -0.051951,
+    "operating_income": -12438000,
+    "operating_margin": -0.017301,
+    "revenue": 718905000,
+    "revenue_growth": -0.109685,
+    "value_date": "2022-12-31"
+   },
+   {
+    "assets": 3011104000,
+    "assets_growth": 0.028673,
+    "equity": 1968104000,
+    "equity_multiplier": 1.529952,
+    "fiscal_year": 2023,
+    "liabilities": 1043000000,
+    "liabilities_to_equity": 0.529952,
+    "net_income": -84217000,
+    "net_margin": -0.116931,
+    "operating_income": -44674000,
+    "operating_margin": -0.062028,
+    "revenue": 720227000,
+    "revenue_growth": 0.001839,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 2981060000,
+    "assets_growth": -0.009978,
+    "equity": 2039514000,
+    "equity_multiplier": 1.461652,
+    "fiscal_year": 2024,
+    "liabilities": 941546000,
+    "liabilities_to_equity": 0.461652,
+    "net_income": 35802000,
+    "net_margin": 0.0385,
+    "operating_income": 106276000,
+    "operating_margin": 0.114284,
+    "revenue": 929925000,
+    "revenue_growth": 0.291155,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 3560645000,
+    "assets_growth": 0.194422,
+    "equity": 2591646000,
+    "equity_multiplier": 1.373893,
+    "fiscal_year": 2025,
+    "liabilities": 968999000,
+    "liabilities_to_equity": 0.373893,
+    "net_income": 321712000,
+    "net_margin": 0.226077,
+    "operating_income": 514795000,
+    "operating_margin": 0.361763,
+    "revenue": 1423019000,
+    "revenue_growth": 0.530251,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "HECLA MINING CO/DE/",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 215466,
+    "name": "Coeur Mining, Inc.",
+    "score": 1.6926,
+    "sector": "mining_energy",
+    "ticker": "CDE"
+   },
+   {
+    "cik": 831259,
+    "name": "FREEPORT-MCMORAN INC",
+    "score": 1.1308,
+    "sector": "mining_energy",
+    "ticker": "FCX"
+   },
+   {
+    "cik": 1433270,
+    "name": "ANTERO RESOURCES Corp",
+    "score": 1.0875,
+    "sector": "mining_energy",
+    "ticker": "AR"
+   },
+   {
+    "cik": 1001838,
+    "name": "SOUTHERN COPPER CORP/",
+    "score": 1.0358,
+    "sector": "mining_energy",
+    "ticker": "SCCO"
+   },
+   {
+    "cik": 1801368,
+    "name": "MP Materials Corp. / DE",
+    "score": 1.0111,
+    "sector": "mining_energy",
+    "ticker": "MP"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 2,
+     "competition_demand": 3,
+     "financial_capital": 30,
+     "geopolitical_international": 5,
+     "macro_market": 10,
+     "operations_supply": 15,
+     "people": 1,
+     "regulatory_legal": 36,
+     "strategy_corporate": 13,
+     "technology_cyber": 1
+    },
+    "fiscal_year": 2018,
+    "invalid": 0,
+    "labeled": 116,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 116
+   },
+   {
+    "categories": {
+     "climate_environment": 3,
+     "competition_demand": 4,
+     "financial_capital": 37,
+     "geopolitical_international": 8,
+     "macro_market": 7,
+     "operations_supply": 19,
+     "people": 2,
+     "regulatory_legal": 39,
+     "strategy_corporate": 10,
+     "technology_cyber": 1
+    },
+    "fiscal_year": 2019,
+    "invalid": 0,
+    "labeled": 130,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 130
+   },
+   {
+    "categories": {
+     "climate_environment": 3,
+     "competition_demand": 3,
+     "financial_capital": 32,
+     "geopolitical_international": 6,
+     "health_pandemic": 5,
+     "macro_market": 8,
+     "operations_supply": 16,
+     "people": 2,
+     "regulatory_legal": 35,
+     "strategy_corporate": 14,
+     "technology_cyber": 1
+    },
+    "fiscal_year": 2020,
+    "invalid": 0,
+    "labeled": 125,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 125
+   },
+   {
+    "categories": {
+     "climate_environment": 5,
+     "competition_demand": 3,
+     "financial_capital": 30,
+     "geopolitical_international": 6,
+     "health_pandemic": 5,
+     "macro_market": 7,
+     "operations_supply": 17,
+     "people": 2,
+     "regulatory_legal": 38,
+     "strategy_corporate": 16,
+     "technology_cyber": 1
+    },
+    "fiscal_year": 2021,
+    "invalid": 0,
+    "labeled": 130,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 130
+   },
+   {
+    "categories": {
+     "climate_environment": 10,
+     "competition_demand": 2,
+     "financial_capital": 26,
+     "geopolitical_international": 7,
+     "health_pandemic": 5,
+     "macro_market": 10,
+     "operations_supply": 16,
+     "people": 3,
+     "regulatory_legal": 34,
+     "strategy_corporate": 16,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2022,
+    "invalid": 0,
+    "labeled": 131,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 131
+   },
+   {
+    "categories": {
+     "climate_environment": 11,
+     "competition_demand": 2,
+     "financial_capital": 26,
+     "geopolitical_international": 7,
+     "health_pandemic": 1,
+     "macro_market": 9,
+     "operations_supply": 19,
+     "people": 2,
+     "regulatory_legal": 36,
+     "strategy_corporate": 12,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2023,
+    "invalid": 1,
+    "labeled": 127,
+    "not_a_risk_attempts": 1,
+    "paragraphs": 128
+   },
+   {
+    "categories": {
+     "climate_environment": 10,
+     "competition_demand": 1,
+     "financial_capital": 24,
+     "geopolitical_international": 6,
+     "health_pandemic": 1,
+     "macro_market": 8,
+     "operations_supply": 19,
+     "people": 3,
+     "regulatory_legal": 35,
+     "strategy_corporate": 17,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 126,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 126
+   },
+   {
+    "categories": {
+     "climate_environment": 10,
+     "competition_demand": 2,
+     "financial_capital": 29,
+     "geopolitical_international": 7,
+     "health_pandemic": 1,
+     "macro_market": 10,
+     "operations_supply": 21,
+     "people": 2,
+     "regulatory_legal": 30,
+     "strategy_corporate": 20,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 134,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 134
+   }
+  ]
+ },
+ "sector": "mining_energy",
+ "sic": 1400,
+ "sic_description": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+ "slug": "hl",
+ "ticker": "HL",
+ "universe_rank": 1034
+}

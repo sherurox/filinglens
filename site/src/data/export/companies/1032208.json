@@ -1,0 +1,279 @@
+{
+ "cik": 1032208,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0000086521-19-000014",
+   "fiscal_year": 2018,
+   "report_date": "2018-12-31",
+   "risk_paragraphs": 189,
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000008652119000014/0000086521-19-000014-index.htm"
+  },
+  {
+   "accession": "0001032208-20-000006",
+   "fiscal_year": 2019,
+   "report_date": "2019-12-31",
+   "risk_paragraphs": 147,
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220820000006/0001032208-20-000006-index.htm"
+  },
+  {
+   "accession": "0001032208-21-000007",
+   "fiscal_year": 2020,
+   "report_date": "2020-12-31",
+   "risk_paragraphs": 163,
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220821000007/0001032208-21-000007-index.htm"
+  },
+  {
+   "accession": "0001032208-22-000007",
+   "fiscal_year": 2021,
+   "report_date": "2021-12-31",
+   "risk_paragraphs": 137,
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220822000007/0001032208-22-000007-index.htm"
+  },
+  {
+   "accession": "0001032208-23-000008",
+   "fiscal_year": 2022,
+   "report_date": "2022-12-31",
+   "risk_paragraphs": 135,
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220823000008/0001032208-23-000008-index.htm"
+  },
+  {
+   "accession": "0001032208-24-000007",
+   "fiscal_year": 2023,
+   "report_date": "2023-12-31",
+   "risk_paragraphs": 126,
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220824000007/0001032208-24-000007-index.htm"
+  },
+  {
+   "accession": "0001032208-25-000012",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 139,
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220825000012/0001032208-25-000012-index.htm"
+  },
+  {
+   "accession": "0001032208-26-000010",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 135,
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000010/0001032208-26-000010-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": "no row in annual_ratios: none of FL-M1's revenue tags is reported (mostly banks)",
+  "rows": [],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "SEMPRA",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1276187,
+    "name": "Energy Transfer LP",
+    "score": 1.0717,
+    "sector": "transport_utilities",
+    "ticker": "ET"
+   },
+   {
+    "cik": 783325,
+    "name": "WEC ENERGY GROUP, INC.",
+    "score": 1.0716,
+    "sector": "transport_utilities",
+    "ticker": "WEC"
+   },
+   {
+    "cik": 1868275,
+    "name": "Constellation Energy Corp",
+    "score": 1.037,
+    "sector": "transport_utilities",
+    "ticker": "CEG"
+   },
+   {
+    "cik": 2007855,
+    "name": "Venture Global, Inc.",
+    "score": 1.0205,
+    "sector": "transport_utilities",
+    "ticker": "VG"
+   },
+   {
+    "cik": 1090012,
+    "name": "DEVON ENERGY CORP/DE",
+    "score": 1.004,
+    "sector": "mining_energy",
+    "ticker": "DVN"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 6,
+     "competition_demand": 4,
+     "financial_capital": 34,
+     "geopolitical_international": 4,
+     "macro_market": 11,
+     "operations_supply": 20,
+     "people": 1,
+     "regulatory_legal": 78,
+     "strategy_corporate": 28,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2018,
+    "invalid": 0,
+    "labeled": 189,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 189
+   },
+   {
+    "categories": {
+     "climate_environment": 7,
+     "competition_demand": 4,
+     "financial_capital": 20,
+     "geopolitical_international": 5,
+     "health_pandemic": 1,
+     "macro_market": 12,
+     "operations_supply": 15,
+     "people": 1,
+     "regulatory_legal": 59,
+     "strategy_corporate": 20,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2019,
+    "invalid": 0,
+    "labeled": 147,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 147
+   },
+   {
+    "categories": {
+     "climate_environment": 7,
+     "competition_demand": 4,
+     "financial_capital": 25,
+     "geopolitical_international": 6,
+     "health_pandemic": 4,
+     "macro_market": 12,
+     "operations_supply": 24,
+     "people": 1,
+     "regulatory_legal": 50,
+     "strategy_corporate": 26,
+     "technology_cyber": 4
+    },
+    "fiscal_year": 2020,
+    "invalid": 0,
+    "labeled": 163,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 163
+   },
+   {
+    "categories": {
+     "climate_environment": 8,
+     "competition_demand": 3,
+     "financial_capital": 16,
+     "geopolitical_international": 8,
+     "health_pandemic": 6,
+     "macro_market": 9,
+     "operations_supply": 20,
+     "people": 1,
+     "regulatory_legal": 46,
+     "strategy_corporate": 18,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2021,
+    "invalid": 0,
+    "labeled": 137,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 137
+   },
+   {
+    "categories": {
+     "climate_environment": 11,
+     "competition_demand": 4,
+     "financial_capital": 18,
+     "geopolitical_international": 9,
+     "health_pandemic": 3,
+     "macro_market": 8,
+     "operations_supply": 18,
+     "people": 1,
+     "regulatory_legal": 48,
+     "strategy_corporate": 14,
+     "technology_cyber": 1
+    },
+    "fiscal_year": 2022,
+    "invalid": 0,
+    "labeled": 135,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 135
+   },
+   {
+    "categories": {
+     "climate_environment": 10,
+     "competition_demand": 4,
+     "financial_capital": 20,
+     "geopolitical_international": 6,
+     "macro_market": 6,
+     "operations_supply": 17,
+     "people": 1,
+     "regulatory_legal": 42,
+     "strategy_corporate": 17,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2023,
+    "invalid": 0,
+    "labeled": 126,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 126
+   },
+   {
+    "categories": {
+     "climate_environment": 10,
+     "competition_demand": 5,
+     "financial_capital": 27,
+     "geopolitical_international": 7,
+     "macro_market": 9,
+     "operations_supply": 13,
+     "people": 1,
+     "regulatory_legal": 48,
+     "strategy_corporate": 16,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 139,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 139
+   },
+   {
+    "categories": {
+     "climate_environment": 7,
+     "competition_demand": 4,
+     "financial_capital": 21,
+     "geopolitical_international": 8,
+     "macro_market": 7,
+     "operations_supply": 15,
+     "people": 1,
+     "regulatory_legal": 50,
+     "strategy_corporate": 19,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 135,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 135
+   }
+  ]
+ },
+ "sector": "transport_utilities",
+ "sic": 4932,
+ "sic_description": "Gas & Other Services Combined",
+ "slug": "sre",
+ "ticker": "SRE",
+ "universe_rank": 327
+}

@@ -1,0 +1,338 @@
+{
+ "cik": 72903,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0000072903-19-000010",
+   "fiscal_year": 2018,
+   "report_date": "2018-12-31",
+   "risk_paragraphs": 61,
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290319000010/0000072903-19-000010-index.htm"
+  },
+  {
+   "accession": "0000072903-20-000011",
+   "fiscal_year": 2019,
+   "report_date": "2019-12-31",
+   "risk_paragraphs": 72,
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290320000011/0000072903-20-000011-index.htm"
+  },
+  {
+   "accession": "0000072903-21-000012",
+   "fiscal_year": 2020,
+   "report_date": "2020-12-31",
+   "risk_paragraphs": 83,
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290321000012/0000072903-21-000012-index.htm"
+  },
+  {
+   "accession": "0000072903-22-000010",
+   "fiscal_year": 2021,
+   "report_date": "2021-12-31",
+   "risk_paragraphs": 97,
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290322000010/0000072903-22-000010-index.htm"
+  },
+  {
+   "accession": "0000072903-23-000007",
+   "fiscal_year": 2022,
+   "report_date": "2022-12-31",
+   "risk_paragraphs": 101,
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290323000007/0000072903-23-000007-index.htm"
+  },
+  {
+   "accession": "0000072903-24-000034",
+   "fiscal_year": 2023,
+   "report_date": "2023-12-31",
+   "risk_paragraphs": 103,
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290324000034/0000072903-24-000034-index.htm"
+  },
+  {
+   "accession": "0000072903-25-000029",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 99,
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290325000029/0000072903-25-000029-index.htm"
+  },
+  {
+   "accession": "0000072903-26-000009",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 92,
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000009/0000072903-26-000009-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": null,
+    "equity_multiplier": null,
+    "fiscal_year": 2015,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 984000000,
+    "net_margin": 0.08926,
+    "operating_income": 2000000000,
+    "operating_margin": 0.181422,
+    "revenue": 11024000000,
+    "revenue_growth": null,
+    "value_date": "2015-12-31"
+   },
+   {
+    "assets": 41155000000,
+    "assets_growth": null,
+    "equity": 11021000000,
+    "equity_multiplier": 3.734235,
+    "fiscal_year": 2016,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 1123000000,
+    "net_margin": 0.101107,
+    "operating_income": 2240000000,
+    "operating_margin": 0.201675,
+    "revenue": 11107000000,
+    "revenue_growth": 0.007529,
+    "value_date": "2016-12-31"
+   },
+   {
+    "assets": 43030000000,
+    "assets_growth": 0.045559,
+    "equity": 11455000000,
+    "equity_multiplier": 3.756438,
+    "fiscal_year": 2017,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 1148000000,
+    "net_margin": 0.100666,
+    "operating_income": 2223000000,
+    "operating_margin": 0.194932,
+    "revenue": 11404000000,
+    "revenue_growth": 0.02674,
+    "value_date": "2017-12-31"
+   },
+   {
+    "assets": 45987000000,
+    "assets_growth": 0.068719,
+    "equity": 12222000000,
+    "equity_multiplier": 3.762641,
+    "fiscal_year": 2018,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": 1261000000,
+    "net_margin": 0.109301,
+    "operating_income": 1965000000,
+    "operating_margin": 0.170322,
+    "revenue": 11537000000,
+    "revenue_growth": 0.011663,
+    "value_date": "2018-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "XCEL ENERGY INC",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1868275,
+    "name": "Constellation Energy Corp",
+    "score": 1.5035,
+    "sector": "transport_utilities",
+    "ticker": "CEG"
+   },
+   {
+    "cik": 895728,
+    "name": "ENBRIDGE INC",
+    "score": 1.4747,
+    "sector": "transport_utilities",
+    "ticker": "ENB"
+   },
+   {
+    "cik": 783325,
+    "name": "WEC ENERGY GROUP, INC.",
+    "score": 1.3026,
+    "sector": "transport_utilities",
+    "ticker": "WEC"
+   },
+   {
+    "cik": 1692819,
+    "name": "Vistra Corp.",
+    "score": 1.2646,
+    "sector": "transport_utilities",
+    "ticker": "VST"
+   },
+   {
+    "cik": 788784,
+    "name": "PUBLIC SERVICE ENTERPRISE GROUP INC",
+    "score": 1.2359,
+    "sector": "transport_utilities",
+    "ticker": "PEG"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 9,
+     "financial_capital": 9,
+     "geopolitical_international": 3,
+     "macro_market": 8,
+     "operations_supply": 2,
+     "regulatory_legal": 15,
+     "strategy_corporate": 8,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2018,
+    "invalid": 0,
+    "labeled": 61,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 61
+   },
+   {
+    "categories": {
+     "climate_environment": 10,
+     "financial_capital": 9,
+     "geopolitical_international": 5,
+     "macro_market": 8,
+     "operations_supply": 4,
+     "people": 1,
+     "regulatory_legal": 17,
+     "strategy_corporate": 10,
+     "technology_cyber": 8
+    },
+    "fiscal_year": 2019,
+    "invalid": 0,
+    "labeled": 72,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 72
+   },
+   {
+    "categories": {
+     "climate_environment": 13,
+     "financial_capital": 10,
+     "geopolitical_international": 6,
+     "health_pandemic": 2,
+     "macro_market": 10,
+     "operations_supply": 4,
+     "people": 1,
+     "regulatory_legal": 17,
+     "strategy_corporate": 11,
+     "technology_cyber": 9
+    },
+    "fiscal_year": 2020,
+    "invalid": 0,
+    "labeled": 83,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 83
+   },
+   {
+    "categories": {
+     "climate_environment": 17,
+     "financial_capital": 12,
+     "geopolitical_international": 6,
+     "health_pandemic": 4,
+     "macro_market": 11,
+     "operations_supply": 8,
+     "people": 3,
+     "regulatory_legal": 15,
+     "strategy_corporate": 12,
+     "technology_cyber": 9
+    },
+    "fiscal_year": 2021,
+    "invalid": 0,
+    "labeled": 97,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 97
+   },
+   {
+    "categories": {
+     "climate_environment": 21,
+     "financial_capital": 13,
+     "geopolitical_international": 5,
+     "health_pandemic": 2,
+     "macro_market": 14,
+     "operations_supply": 8,
+     "people": 4,
+     "regulatory_legal": 13,
+     "strategy_corporate": 11,
+     "technology_cyber": 10
+    },
+    "fiscal_year": 2022,
+    "invalid": 0,
+    "labeled": 101,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 101
+   },
+   {
+    "categories": {
+     "climate_environment": 21,
+     "financial_capital": 13,
+     "geopolitical_international": 5,
+     "health_pandemic": 2,
+     "macro_market": 12,
+     "operations_supply": 8,
+     "people": 5,
+     "regulatory_legal": 13,
+     "strategy_corporate": 12,
+     "technology_cyber": 11
+    },
+    "fiscal_year": 2023,
+    "invalid": 1,
+    "labeled": 102,
+    "not_a_risk_attempts": 1,
+    "paragraphs": 103
+   },
+   {
+    "categories": {
+     "climate_environment": 18,
+     "financial_capital": 13,
+     "geopolitical_international": 5,
+     "health_pandemic": 2,
+     "macro_market": 13,
+     "operations_supply": 8,
+     "people": 5,
+     "regulatory_legal": 12,
+     "strategy_corporate": 12,
+     "technology_cyber": 11
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 99,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 99
+   },
+   {
+    "categories": {
+     "climate_environment": 17,
+     "competition_demand": 1,
+     "financial_capital": 12,
+     "geopolitical_international": 5,
+     "health_pandemic": 3,
+     "macro_market": 12,
+     "operations_supply": 10,
+     "people": 4,
+     "regulatory_legal": 14,
+     "strategy_corporate": 3,
+     "technology_cyber": 11
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 92,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 92
+   }
+  ]
+ },
+ "sector": "transport_utilities",
+ "sic": 4931,
+ "sic_description": "Electric & Other Services Combined",
+ "slug": "xel",
+ "ticker": "XEL",
+ "universe_rank": 324
+}

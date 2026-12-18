@@ -1,0 +1,29 @@
+{
+ "cik": 72971,
+ "export_version": 1,
+ "filings": [],
+ "financials": {
+  "missing_reason": "no row in annual_ratios: none of FL-M1's revenue tags is reported (mostly banks)",
+  "rows": [],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "WELLS FARGO & COMPANY/MN",
+ "peers": {
+  "alpha": 0.9,
+  "items": [],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": "no Item 1A text, so the recommender has no text vector for this company"
+ },
+ "risk": {
+  "missing_reason": "no Item 1A paragraph of at least 30 words was extracted from this company's 10-Ks (FL-M2 risk corpus; see docs/DATA.md)",
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": []
+ },
+ "sector": "finance",
+ "sic": 6021,
+ "sic_description": "National Commercial Banks",
+ "slug": "wfc",
+ "ticker": "WFC",
+ "universe_rank": 53
+}

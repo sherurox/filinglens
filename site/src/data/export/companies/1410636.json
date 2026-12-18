@@ -1,0 +1,269 @@
+{
+ "cik": 1410636,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0001410636-19-000041",
+   "fiscal_year": 2018,
+   "report_date": "2018-12-31",
+   "risk_paragraphs": 91,
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063619000041/0001410636-19-000041-index.htm"
+  },
+  {
+   "accession": "0001410636-20-000040",
+   "fiscal_year": 2019,
+   "report_date": "2019-12-31",
+   "risk_paragraphs": 90,
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063620000040/0001410636-20-000040-index.htm"
+  },
+  {
+   "accession": "0001410636-21-000101",
+   "fiscal_year": 2020,
+   "report_date": "2020-12-31",
+   "risk_paragraphs": 89,
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063621000101/0001410636-21-000101-index.htm"
+  },
+  {
+   "accession": "0001410636-22-000048",
+   "fiscal_year": 2021,
+   "report_date": "2021-12-31",
+   "risk_paragraphs": 88,
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063622000048/0001410636-22-000048-index.htm"
+  },
+  {
+   "accession": "0001410636-23-000020",
+   "fiscal_year": 2022,
+   "report_date": "2022-12-31",
+   "risk_paragraphs": 82,
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063623000020/0001410636-23-000020-index.htm"
+  },
+  {
+   "accession": "0001410636-24-000050",
+   "fiscal_year": 2023,
+   "report_date": "2023-12-31",
+   "risk_paragraphs": 83,
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063624000050/0001410636-24-000050-index.htm"
+  },
+  {
+   "accession": "0001410636-25-000022",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 81,
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063625000022/0001410636-25-000022-index.htm"
+  },
+  {
+   "accession": "0001410636-26-000034",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 139,
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/0001410636-26-000034-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": "no row in annual_ratios: none of FL-M1's revenue tags is reported (mostly banks)",
+  "rows": [],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "American Water Works Company, Inc.",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1067701,
+    "name": "UNITED RENTALS, INC.",
+    "score": 1.2999,
+    "sector": "services",
+    "ticker": "URI"
+   },
+   {
+    "cik": 2064947,
+    "name": "WaterBridge Infrastructure LLC",
+    "score": 1.2478,
+    "sector": "mining_energy",
+    "ticker": "WBI"
+   },
+   {
+    "cik": 1955520,
+    "name": "Knife River Corp",
+    "score": 1.2458,
+    "sector": "mining_energy",
+    "ticker": "KNF"
+   },
+   {
+    "cik": 1584509,
+    "name": "Aramark",
+    "score": 1.1975,
+    "sector": "retail",
+    "ticker": "ARMK"
+   },
+   {
+    "cik": 1389170,
+    "name": "Targa Resources Corp.",
+    "score": 1.1779,
+    "sector": "transport_utilities",
+    "ticker": "TRGP"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 3,
+     "competition_demand": 7,
+     "financial_capital": 24,
+     "health_pandemic": 1,
+     "macro_market": 5,
+     "operations_supply": 8,
+     "people": 3,
+     "regulatory_legal": 32,
+     "technology_cyber": 8
+    },
+    "fiscal_year": 2018,
+    "invalid": 0,
+    "labeled": 91,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 91
+   },
+   {
+    "categories": {
+     "climate_environment": 3,
+     "competition_demand": 6,
+     "financial_capital": 25,
+     "macro_market": 3,
+     "operations_supply": 10,
+     "people": 3,
+     "regulatory_legal": 30,
+     "strategy_corporate": 1,
+     "technology_cyber": 9
+    },
+    "fiscal_year": 2019,
+    "invalid": 0,
+    "labeled": 90,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 90
+   },
+   {
+    "categories": {
+     "climate_environment": 6,
+     "competition_demand": 6,
+     "financial_capital": 23,
+     "health_pandemic": 1,
+     "macro_market": 3,
+     "operations_supply": 8,
+     "people": 3,
+     "regulatory_legal": 31,
+     "technology_cyber": 8
+    },
+    "fiscal_year": 2020,
+    "invalid": 0,
+    "labeled": 89,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 89
+   },
+   {
+    "categories": {
+     "climate_environment": 4,
+     "competition_demand": 5,
+     "financial_capital": 18,
+     "health_pandemic": 1,
+     "macro_market": 4,
+     "operations_supply": 11,
+     "people": 4,
+     "regulatory_legal": 32,
+     "strategy_corporate": 2,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2021,
+    "invalid": 0,
+    "labeled": 88,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 88
+   },
+   {
+    "categories": {
+     "climate_environment": 4,
+     "competition_demand": 5,
+     "financial_capital": 14,
+     "geopolitical_international": 1,
+     "macro_market": 4,
+     "operations_supply": 12,
+     "people": 3,
+     "regulatory_legal": 30,
+     "strategy_corporate": 2,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2022,
+    "invalid": 0,
+    "labeled": 82,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 82
+   },
+   {
+    "categories": {
+     "climate_environment": 6,
+     "competition_demand": 3,
+     "financial_capital": 16,
+     "macro_market": 4,
+     "operations_supply": 12,
+     "people": 3,
+     "regulatory_legal": 30,
+     "strategy_corporate": 3,
+     "technology_cyber": 6
+    },
+    "fiscal_year": 2023,
+    "invalid": 0,
+    "labeled": 83,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 83
+   },
+   {
+    "categories": {
+     "climate_environment": 5,
+     "competition_demand": 4,
+     "financial_capital": 16,
+     "macro_market": 4,
+     "operations_supply": 12,
+     "people": 3,
+     "regulatory_legal": 28,
+     "strategy_corporate": 3,
+     "technology_cyber": 6
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 81,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 81
+   },
+   {
+    "categories": {
+     "climate_environment": 6,
+     "competition_demand": 4,
+     "financial_capital": 32,
+     "macro_market": 5,
+     "operations_supply": 17,
+     "people": 3,
+     "regulatory_legal": 42,
+     "strategy_corporate": 23,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 139,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 139
+   }
+  ]
+ },
+ "sector": "transport_utilities",
+ "sic": 4941,
+ "sic_description": "Water Supply",
+ "slug": "awk",
+ "ticker": "AWK",
+ "universe_rank": 493
+}

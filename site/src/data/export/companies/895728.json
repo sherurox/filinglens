@@ -1,0 +1,280 @@
+{
+ "cik": 895728,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0000895728-19-000033",
+   "fiscal_year": 2018,
+   "report_date": "2018-12-31",
+   "risk_paragraphs": 49,
+   "url": "https://www.sec.gov/Archives/edgar/data/895728/000089572819000033/0000895728-19-000033-index.htm"
+  },
+  {
+   "accession": "0000895728-20-000009",
+   "fiscal_year": 2019,
+   "report_date": "2019-12-31",
+   "risk_paragraphs": 47,
+   "url": "https://www.sec.gov/Archives/edgar/data/895728/000089572820000009/0000895728-20-000009-index.htm"
+  },
+  {
+   "accession": "0000895728-21-000010",
+   "fiscal_year": 2020,
+   "report_date": "2020-12-31",
+   "risk_paragraphs": 65,
+   "url": "https://www.sec.gov/Archives/edgar/data/895728/000089572821000010/0000895728-21-000010-index.htm"
+  },
+  {
+   "accession": "0000895728-22-000011",
+   "fiscal_year": 2021,
+   "report_date": "2021-12-31",
+   "risk_paragraphs": 63,
+   "url": "https://www.sec.gov/Archives/edgar/data/895728/000089572822000011/0000895728-22-000011-index.htm"
+  },
+  {
+   "accession": "0000895728-23-000008",
+   "fiscal_year": 2022,
+   "report_date": "2022-12-31",
+   "risk_paragraphs": 70,
+   "url": "https://www.sec.gov/Archives/edgar/data/895728/000089572823000008/0000895728-23-000008-index.htm"
+  },
+  {
+   "accession": "0000895728-24-000007",
+   "fiscal_year": 2023,
+   "report_date": "2023-12-31",
+   "risk_paragraphs": 70,
+   "url": "https://www.sec.gov/Archives/edgar/data/895728/000089572824000007/0000895728-24-000007-index.htm"
+  },
+  {
+   "accession": "0000895728-25-000006",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 73,
+   "url": "https://www.sec.gov/Archives/edgar/data/895728/000089572825000006/0000895728-25-000006-index.htm"
+  },
+  {
+   "accession": "0001193125-26-049810",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 81,
+   "url": "https://www.sec.gov/Archives/edgar/data/895728/000119312526049810/0001193125-26-049810-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": "no row in annual_ratios: none of FL-M1's revenue tags is reported (mostly banks)",
+  "rows": [],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "ENBRIDGE INC",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1506307,
+    "name": "KINDER MORGAN, INC.",
+    "score": 1.5008,
+    "sector": "transport_utilities",
+    "ticker": "KMI"
+   },
+   {
+    "cik": 72903,
+    "name": "XCEL ENERGY INC",
+    "score": 1.4747,
+    "sector": "transport_utilities",
+    "ticker": "XEL"
+   },
+   {
+    "cik": 1090012,
+    "name": "DEVON ENERGY CORP/DE",
+    "score": 1.4605,
+    "sector": "mining_energy",
+    "ticker": "DVN"
+   },
+   {
+    "cik": 73756,
+    "name": "OCEANEERING INTERNATIONAL INC",
+    "score": 1.4283,
+    "sector": "mining_energy",
+    "ticker": "OII"
+   },
+   {
+    "cik": 1792580,
+    "name": "Ovintiv Inc.",
+    "score": 1.3586,
+    "sector": "mining_energy",
+    "ticker": "OVV"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 1,
+     "competition_demand": 2,
+     "financial_capital": 8,
+     "geopolitical_international": 2,
+     "macro_market": 8,
+     "operations_supply": 10,
+     "people": 1,
+     "regulatory_legal": 13,
+     "strategy_corporate": 2,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2018,
+    "invalid": 0,
+    "labeled": 49,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 49
+   },
+   {
+    "categories": {
+     "climate_environment": 3,
+     "competition_demand": 1,
+     "financial_capital": 5,
+     "geopolitical_international": 2,
+     "macro_market": 7,
+     "operations_supply": 9,
+     "people": 1,
+     "regulatory_legal": 13,
+     "strategy_corporate": 4,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2019,
+    "invalid": 0,
+    "labeled": 47,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 47
+   },
+   {
+    "categories": {
+     "climate_environment": 8,
+     "competition_demand": 1,
+     "financial_capital": 6,
+     "geopolitical_international": 1,
+     "health_pandemic": 8,
+     "macro_market": 15,
+     "operations_supply": 9,
+     "people": 1,
+     "regulatory_legal": 10,
+     "strategy_corporate": 3,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2020,
+    "invalid": 0,
+    "labeled": 65,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 65
+   },
+   {
+    "categories": {
+     "climate_environment": 20,
+     "competition_demand": 1,
+     "financial_capital": 5,
+     "geopolitical_international": 1,
+     "health_pandemic": 3,
+     "macro_market": 7,
+     "operations_supply": 8,
+     "people": 1,
+     "regulatory_legal": 10,
+     "strategy_corporate": 4,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2021,
+    "invalid": 0,
+    "labeled": 63,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 63
+   },
+   {
+    "categories": {
+     "climate_environment": 20,
+     "competition_demand": 1,
+     "financial_capital": 5,
+     "geopolitical_international": 1,
+     "health_pandemic": 1,
+     "macro_market": 10,
+     "operations_supply": 8,
+     "people": 1,
+     "regulatory_legal": 15,
+     "strategy_corporate": 3,
+     "technology_cyber": 5
+    },
+    "fiscal_year": 2022,
+    "invalid": 0,
+    "labeled": 70,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 70
+   },
+   {
+    "categories": {
+     "climate_environment": 17,
+     "competition_demand": 1,
+     "financial_capital": 5,
+     "geopolitical_international": 1,
+     "health_pandemic": 1,
+     "macro_market": 9,
+     "operations_supply": 8,
+     "people": 1,
+     "regulatory_legal": 15,
+     "strategy_corporate": 5,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2023,
+    "invalid": 0,
+    "labeled": 70,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 70
+   },
+   {
+    "categories": {
+     "climate_environment": 16,
+     "competition_demand": 1,
+     "financial_capital": 7,
+     "geopolitical_international": 2,
+     "health_pandemic": 1,
+     "macro_market": 8,
+     "operations_supply": 9,
+     "people": 1,
+     "regulatory_legal": 17,
+     "strategy_corporate": 4,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 73,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 73
+   },
+   {
+    "categories": {
+     "climate_environment": 14,
+     "competition_demand": 2,
+     "financial_capital": 6,
+     "geopolitical_international": 4,
+     "macro_market": 9,
+     "operations_supply": 9,
+     "people": 1,
+     "regulatory_legal": 23,
+     "strategy_corporate": 4,
+     "technology_cyber": 9
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 81,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 81
+   }
+  ]
+ },
+ "sector": "transport_utilities",
+ "sic": 4610,
+ "sic_description": "Pipe Lines (No Natural Gas)",
+ "slug": "enb",
+ "ticker": "ENB",
+ "universe_rank": 157
+}

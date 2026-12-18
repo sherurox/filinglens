@@ -1,0 +1,124 @@
+{
+ "cik": 2041610,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0002041610-26-000011",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 60,
+   "url": "https://www.sec.gov/Archives/edgar/data/2041610/000204161026000011/0002041610-26-000011-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": null,
+    "equity_multiplier": null,
+    "fiscal_year": 2023,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": -608000000,
+    "net_margin": -0.020505,
+    "operating_income": -451000000,
+    "operating_margin": -0.01521,
+    "revenue": 29652000000,
+    "revenue_growth": null,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 46172000000,
+    "assets_growth": null,
+    "equity": 16320000000,
+    "equity_multiplier": 2.829167,
+    "fiscal_year": 2024,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": -6190000000,
+    "net_margin": -0.211892,
+    "operating_income": -5269000000,
+    "operating_margin": -0.180365,
+    "revenue": 29213000000,
+    "revenue_growth": -0.014805,
+    "value_date": "2024-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "Skydance Corp",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1973266,
+    "name": "TKO Group Holdings, Inc.",
+    "score": 1.2614,
+    "sector": "services",
+    "ticker": "TKO"
+   },
+   {
+    "cik": 1166691,
+    "name": "COMCAST CORP",
+    "score": 1.25,
+    "sector": "transport_utilities",
+    "ticker": "CMCSA"
+   },
+   {
+    "cik": 1616707,
+    "name": "Wayfair Inc.",
+    "score": 1.246,
+    "sector": "retail",
+    "ticker": "W"
+   },
+   {
+    "cik": 1754301,
+    "name": "Fox Corp",
+    "score": 1.2392,
+    "sector": "transport_utilities",
+    "ticker": "FOXA"
+   },
+   {
+    "cik": 1065280,
+    "name": "NETFLIX INC",
+    "score": 1.1757,
+    "sector": "services",
+    "ticker": "NFLX"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 1,
+     "competition_demand": 20,
+     "financial_capital": 2,
+     "macro_market": 2,
+     "people": 1,
+     "regulatory_legal": 13,
+     "strategy_corporate": 18,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2025,
+    "invalid": 1,
+    "labeled": 59,
+    "not_a_risk_attempts": 1,
+    "paragraphs": 60
+   }
+  ]
+ },
+ "sector": "transport_utilities",
+ "sic": 4833,
+ "sic_description": "Television Broadcasting Stations",
+ "slug": "skyd",
+ "ticker": "SKYD",
+ "universe_rank": 409
+}

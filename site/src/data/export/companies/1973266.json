@@ -1,0 +1,229 @@
+{
+ "cik": 1973266,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0001562762-24-000038",
+   "fiscal_year": 2023,
+   "report_date": "2023-12-31",
+   "risk_paragraphs": 153,
+   "url": "https://www.sec.gov/Archives/edgar/data/1973266/000156276224000038/0001562762-24-000038-index.htm"
+  },
+  {
+   "accession": "0000950170-25-027778",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 165,
+   "url": "https://www.sec.gov/Archives/edgar/data/1973266/000095017025027778/0000950170-25-027778-index.htm"
+  },
+  {
+   "accession": "0001193125-26-071651",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 153,
+   "url": "https://www.sec.gov/Archives/edgar/data/1973266/000119312526071651/0001193125-26-071651-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": null,
+    "equity_multiplier": null,
+    "fiscal_year": 2021,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 391137000,
+    "operating_margin": 0.379029,
+    "revenue": 1031944000,
+    "revenue_growth": null,
+    "value_date": "2021-12-31"
+   },
+   {
+    "assets": 3580730000,
+    "assets_growth": null,
+    "equity": 568916000,
+    "equity_multiplier": 6.293952,
+    "fiscal_year": 2022,
+    "liabilities": 3001906000,
+    "liabilities_to_equity": 5.276536,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 544387000,
+    "operating_margin": 0.477471,
+    "revenue": 1140147000,
+    "revenue_growth": 0.104854,
+    "value_date": "2022-12-31"
+   },
+   {
+    "assets": 12690739000,
+    "assets_growth": 2.544176,
+    "equity": 4108980000,
+    "equity_multiplier": 3.088538,
+    "fiscal_year": 2023,
+    "liabilities": 3840193000,
+    "liabilities_to_equity": 0.934585,
+    "net_income": -35227000,
+    "net_margin": -0.010924,
+    "operating_income": 375780000,
+    "operating_margin": 0.116528,
+    "revenue": 3224796000,
+    "revenue_growth": 1.828404,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 15111782000,
+    "assets_growth": 0.190772,
+    "equity": 4091023000,
+    "equity_multiplier": 3.693888,
+    "fiscal_year": 2024,
+    "liabilities": 4968918000,
+    "liabilities_to_equity": 1.214591,
+    "net_income": 9408000,
+    "net_margin": 0.001926,
+    "operating_income": 30946000,
+    "operating_margin": 0.006336,
+    "revenue": 4884241000,
+    "revenue_growth": 0.514589,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 15495821000,
+    "assets_growth": 0.025413,
+    "equity": 3737381000,
+    "equity_multiplier": 4.146171,
+    "fiscal_year": 2025,
+    "liabilities": 6245742000,
+    "liabilities_to_equity": 1.671155,
+    "net_income": 195403000,
+    "net_margin": 0.041266,
+    "operating_income": 835015000,
+    "operating_margin": 0.176344,
+    "revenue": 4735151000,
+    "revenue_growth": -0.030525,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "TKO Group Holdings, Inc.",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1584509,
+    "name": "Aramark",
+    "score": 1.2822,
+    "sector": "retail",
+    "ticker": "ARMK"
+   },
+   {
+    "cik": 2041610,
+    "name": "Skydance Corp",
+    "score": 1.2614,
+    "sector": "transport_utilities",
+    "ticker": "SKYD"
+   },
+   {
+    "cik": 1766502,
+    "name": "Chewy, Inc.",
+    "score": 1.2479,
+    "sector": "retail",
+    "ticker": "CHWY"
+   },
+   {
+    "cik": 1640147,
+    "name": "Snowflake Inc.",
+    "score": 1.243,
+    "sector": "services",
+    "ticker": "SNOW"
+   },
+   {
+    "cik": 1327811,
+    "name": "Workday, Inc.",
+    "score": 1.2381,
+    "sector": "services",
+    "ticker": "WDAY"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 1,
+     "competition_demand": 12,
+     "financial_capital": 25,
+     "geopolitical_international": 5,
+     "health_pandemic": 1,
+     "macro_market": 5,
+     "operations_supply": 9,
+     "people": 5,
+     "regulatory_legal": 53,
+     "strategy_corporate": 32,
+     "technology_cyber": 5
+    },
+    "fiscal_year": 2023,
+    "invalid": 0,
+    "labeled": 153,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 153
+   },
+   {
+    "categories": {
+     "climate_environment": 2,
+     "competition_demand": 15,
+     "financial_capital": 20,
+     "geopolitical_international": 7,
+     "health_pandemic": 2,
+     "macro_market": 4,
+     "operations_supply": 8,
+     "people": 4,
+     "regulatory_legal": 57,
+     "strategy_corporate": 41,
+     "technology_cyber": 5
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 165,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 165
+   },
+   {
+    "categories": {
+     "climate_environment": 2,
+     "competition_demand": 14,
+     "financial_capital": 22,
+     "geopolitical_international": 6,
+     "health_pandemic": 1,
+     "macro_market": 3,
+     "operations_supply": 5,
+     "people": 5,
+     "regulatory_legal": 57,
+     "strategy_corporate": 31,
+     "technology_cyber": 7
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 153,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 153
+   }
+  ]
+ },
+ "sector": "services",
+ "sic": 7900,
+ "sic_description": "Services-Amusement & Recreation Services",
+ "slug": "tko",
+ "ticker": "TKO",
+ "universe_rank": 426
+}

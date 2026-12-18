@@ -1,0 +1,143 @@
+{
+ "cik": 2064947,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0001193125-26-106541",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 163,
+   "url": "https://www.sec.gov/Archives/edgar/data/2064947/000119312526106541/0001193125-26-106541-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": null,
+    "equity_multiplier": null,
+    "fiscal_year": 2023,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 40491000,
+    "operating_margin": 0.201682,
+    "revenue": 200767000,
+    "revenue_growth": null,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 1350587000,
+    "assets_growth": null,
+    "equity": 0,
+    "equity_multiplier": null,
+    "fiscal_year": 2024,
+    "liabilities": 687538000,
+    "liabilities_to_equity": null,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 56417000,
+    "operating_margin": 0.178368,
+    "revenue": 316296000,
+    "revenue_growth": 0.575438,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 3700020000,
+    "assets_growth": 1.739564,
+    "equity": 602306000,
+    "equity_multiplier": 6.14309,
+    "fiscal_year": 2025,
+    "liabilities": 1852411000,
+    "liabilities_to_equity": 3.075531,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 78862000,
+    "operating_margin": 0.150055,
+    "revenue": 525553000,
+    "revenue_growth": 0.661586,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "WaterBridge Infrastructure LLC",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 1866175,
+    "name": "Crescent Energy Co",
+    "score": 1.2806,
+    "sector": "mining_energy",
+    "ticker": "CRGY"
+   },
+   {
+    "cik": 2074176,
+    "name": "Viper Energy, Inc.",
+    "score": 1.2604,
+    "sector": "mining_energy",
+    "ticker": "VNOM"
+   },
+   {
+    "cik": 1410636,
+    "name": "American Water Works Company, Inc.",
+    "score": 1.2478,
+    "sector": "transport_utilities",
+    "ticker": "AWK"
+   },
+   {
+    "cik": 1433270,
+    "name": "ANTERO RESOURCES Corp",
+    "score": 1.2331,
+    "sector": "mining_energy",
+    "ticker": "AR"
+   },
+   {
+    "cik": 1039684,
+    "name": "ONEOK INC /NEW/",
+    "score": 1.2267,
+    "sector": "transport_utilities",
+    "ticker": "OKE"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 8,
+     "competition_demand": 14,
+     "financial_capital": 30,
+     "geopolitical_international": 2,
+     "health_pandemic": 1,
+     "macro_market": 11,
+     "operations_supply": 13,
+     "people": 3,
+     "regulatory_legal": 34,
+     "strategy_corporate": 42,
+     "technology_cyber": 5
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 163,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 163
+   }
+  ]
+ },
+ "sector": "mining_energy",
+ "sic": 1389,
+ "sic_description": "Oil & Gas Field Services, NEC",
+ "slug": "wbi",
+ "ticker": "WBI",
+ "universe_rank": 1727
+}

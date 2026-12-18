@@ -1,0 +1,94 @@
+{
+ "cik": 1996810,
+ "export_version": 1,
+ "filings": [],
+ "financials": {
+  "missing_reason": null,
+  "rows": [
+   {
+    "assets": null,
+    "assets_growth": null,
+    "equity": null,
+    "equity_multiplier": null,
+    "fiscal_year": 2022,
+    "liabilities": null,
+    "liabilities_to_equity": null,
+    "net_income": -2736000000,
+    "net_margin": -0.092264,
+    "operating_income": -2881000000,
+    "operating_margin": -0.097154,
+    "revenue": 29654000000,
+    "revenue_growth": null,
+    "value_date": "2022-12-31"
+   },
+   {
+    "assets": 46121000000,
+    "assets_growth": null,
+    "equity": 7416000000,
+    "equity_multiplier": 6.219121,
+    "fiscal_year": 2023,
+    "liabilities": 37741000000,
+    "liabilities_to_equity": 5.089132,
+    "net_income": -438000000,
+    "net_margin": -0.013177,
+    "operating_income": -923000000,
+    "operating_margin": -0.027769,
+    "revenue": 33239000000,
+    "revenue_growth": 0.120894,
+    "value_date": "2023-12-31"
+   },
+   {
+    "assets": 51485000000,
+    "assets_growth": 0.116303,
+    "equity": 9546000000,
+    "equity_multiplier": 5.393358,
+    "fiscal_year": 2024,
+    "liabilities": 40892000000,
+    "liabilities_to_equity": 4.283679,
+    "net_income": 1552000000,
+    "net_margin": 0.044425,
+    "operating_income": 471000000,
+    "operating_margin": 0.013482,
+    "revenue": 34935000000,
+    "revenue_growth": 0.051024,
+    "value_date": "2024-12-31"
+   },
+   {
+    "assets": 63016000000,
+    "assets_growth": 0.223968,
+    "equity": 11178000000,
+    "equity_multiplier": 5.637502,
+    "fiscal_year": 2025,
+    "liabilities": 50720000000,
+    "liabilities_to_equity": 4.537484,
+    "net_income": 4884000000,
+    "net_margin": 0.128297,
+    "operating_income": 1388000000,
+    "operating_margin": 0.036461,
+    "revenue": 38068000000,
+    "revenue_growth": 0.089681,
+    "value_date": "2025-12-31"
+   }
+  ],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "GE Vernova Inc.",
+ "peers": {
+  "alpha": 0.9,
+  "items": [],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": "no Item 1A text, so the recommender has no text vector for this company"
+ },
+ "risk": {
+  "missing_reason": "no Item 1A paragraph of at least 30 words was extracted from this company's 10-Ks (FL-M2 risk corpus; see docs/DATA.md)",
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": []
+ },
+ "sector": "manufacturing",
+ "sic": 3600,
+ "sic_description": "Electronic & Other Electrical Equipment (No Computer Equip)",
+ "slug": "gev",
+ "ticker": "GEV",
+ "universe_rank": 63
+}

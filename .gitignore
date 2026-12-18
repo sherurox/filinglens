@@ -50,3 +50,6 @@ override.tf.json
 logs/
 redteam/node_modules/
 redteam/.promptfoo/
+
+# FL-M9 T4: the explorer export is committed (built from git-ignored data/, so CI can't rebuild it)
+!site/src/data/

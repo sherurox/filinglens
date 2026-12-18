@@ -1,0 +1,197 @@
+{
+ "cik": 1841666,
+ "export_version": 1,
+ "filings": [
+  {
+   "accession": "0001784031-22-000009",
+   "fiscal_year": 2021,
+   "report_date": "2021-12-31",
+   "risk_paragraphs": 82,
+   "url": "https://www.sec.gov/Archives/edgar/data/1841666/000178403122000009/0001784031-22-000009-index.htm"
+  },
+  {
+   "accession": "0001784031-23-000007",
+   "fiscal_year": 2022,
+   "report_date": "2022-12-31",
+   "risk_paragraphs": 83,
+   "url": "https://www.sec.gov/Archives/edgar/data/1841666/000178403123000007/0001784031-23-000007-index.htm"
+  },
+  {
+   "accession": "0001784031-24-000003",
+   "fiscal_year": 2023,
+   "report_date": "2023-12-31",
+   "risk_paragraphs": 68,
+   "url": "https://www.sec.gov/Archives/edgar/data/1841666/000178403124000003/0001784031-24-000003-index.htm"
+  },
+  {
+   "accession": "0002040266-25-000007",
+   "fiscal_year": 2024,
+   "report_date": "2024-12-31",
+   "risk_paragraphs": 58,
+   "url": "https://www.sec.gov/Archives/edgar/data/1841666/000204026625000007/0002040266-25-000007-index.htm"
+  },
+  {
+   "accession": "0001841666-26-000015",
+   "fiscal_year": 2025,
+   "report_date": "2025-12-31",
+   "risk_paragraphs": 66,
+   "url": "https://www.sec.gov/Archives/edgar/data/1841666/000184166626000015/0001841666-26-000015-index.htm"
+  }
+ ],
+ "financials": {
+  "missing_reason": "no row in annual_ratios: none of FL-M1's revenue tags is reported (mostly banks)",
+  "rows": [],
+  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+ },
+ "name": "APA Corp",
+ "peers": {
+  "alpha": 0.9,
+  "items": [
+   {
+    "cik": 797468,
+    "name": "OCCIDENTAL PETROLEUM CORP /DE/",
+    "score": 1.5933,
+    "sector": "mining_energy",
+    "ticker": "OXY"
+   },
+   {
+    "cik": 1539838,
+    "name": "Diamondback Energy, Inc.",
+    "score": 1.3251,
+    "sector": "mining_energy",
+    "ticker": "FANG"
+   },
+   {
+    "cik": 1090012,
+    "name": "DEVON ENERGY CORP/DE",
+    "score": 1.2968,
+    "sector": "mining_energy",
+    "ticker": "DVN"
+   },
+   {
+    "cik": 1433270,
+    "name": "ANTERO RESOURCES Corp",
+    "score": 1.2584,
+    "sector": "mining_energy",
+    "ticker": "AR"
+   },
+   {
+    "cik": 1520006,
+    "name": "Matador Resources Co",
+    "score": 1.2517,
+    "sector": "mining_energy",
+    "ticker": "MTDR"
+   }
+  ],
+  "method": "FL-M3 recommender: alpha * z(text cosine of latest-10-K Item 1A embeddings) + (1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus companies",
+  "missing_reason": null
+ },
+ "risk": {
+  "missing_reason": null,
+  "model": "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run (bench/batch_tag.json); labels are agreement with the silver labeler, not checked by hand",
+  "note": "Counts of valid category labels per fiscal year. The student almost never labels a paragraph not_a_risk validly, so intro and summary paragraphs are counted under a risk category; not_a_risk attempts that broke the label rules are counted separately.",
+  "years": [
+   {
+    "categories": {
+     "climate_environment": 6,
+     "competition_demand": 4,
+     "financial_capital": 9,
+     "geopolitical_international": 8,
+     "health_pandemic": 4,
+     "macro_market": 12,
+     "operations_supply": 13,
+     "regulatory_legal": 18,
+     "strategy_corporate": 5,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2021,
+    "invalid": 0,
+    "labeled": 82,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 82
+   },
+   {
+    "categories": {
+     "climate_environment": 10,
+     "competition_demand": 2,
+     "financial_capital": 9,
+     "geopolitical_international": 8,
+     "health_pandemic": 3,
+     "macro_market": 10,
+     "operations_supply": 14,
+     "regulatory_legal": 20,
+     "strategy_corporate": 4,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2022,
+    "invalid": 0,
+    "labeled": 83,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 83
+   },
+   {
+    "categories": {
+     "climate_environment": 7,
+     "competition_demand": 1,
+     "financial_capital": 7,
+     "geopolitical_international": 6,
+     "health_pandemic": 1,
+     "macro_market": 7,
+     "operations_supply": 8,
+     "regulatory_legal": 18,
+     "strategy_corporate": 11,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2023,
+    "invalid": 0,
+    "labeled": 68,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 68
+   },
+   {
+    "categories": {
+     "climate_environment": 8,
+     "competition_demand": 1,
+     "financial_capital": 7,
+     "geopolitical_international": 5,
+     "health_pandemic": 1,
+     "macro_market": 8,
+     "operations_supply": 7,
+     "regulatory_legal": 14,
+     "strategy_corporate": 5,
+     "technology_cyber": 2
+    },
+    "fiscal_year": 2024,
+    "invalid": 0,
+    "labeled": 58,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 58
+   },
+   {
+    "categories": {
+     "climate_environment": 8,
+     "competition_demand": 1,
+     "financial_capital": 8,
+     "geopolitical_international": 7,
+     "health_pandemic": 1,
+     "macro_market": 5,
+     "operations_supply": 10,
+     "regulatory_legal": 18,
+     "strategy_corporate": 5,
+     "technology_cyber": 3
+    },
+    "fiscal_year": 2025,
+    "invalid": 0,
+    "labeled": 66,
+    "not_a_risk_attempts": 0,
+    "paragraphs": 66
+   }
+  ]
+ },
+ "sector": "mining_energy",
+ "sic": 1311,
+ "sic_description": "Crude Petroleum & Natural Gas",
+ "slug": "apa",
+ "ticker": "APA",
+ "universe_rank": 717
+}
