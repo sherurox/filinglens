@@ -9,12 +9,18 @@ Routes:
                     Neon's compute awake or fail while Neon resumes)
 - GET  /ready       the database answers through the pool (503 if not): for deploy checks
 - GET  /companies   the tickers the demo database holds
-- POST /search      {ticker, question, k}: int8 bge-base query vector, then FL-M3's per-company
+- POST /search      {ticker, question, k} (T7: RATE_SEARCH_PER_MIN a minute per client address):
+                    int8 bge-base query vector, then FL-M3's per-company
                     exact inner-product search (api.demo_db.SEARCH_SQL); each hit links to its
                     SEC filing
 - POST /answer      {ticker, question}: /search, then Gemini answers from the top 5 excerpts with
                     numbered citations; metered (serve.cost_meter, route "answer") per user
                     (header X-User, default "anonymous"; a demo label, not authentication)
+                    FL-M9 T7: per client address at most RATE_ANSWER_PER_MIN a minute (429 +
+                    Retry-After), and one global daily cap taken just before the Gemini call
+                    (api.quota): 503 + Retry-After (seconds to Pacific midnight) when reached,
+                    503 when the counter can't be reached (fails closed). Either way the
+                    excerpts found are returned, so a caller can still show them.
 - GET  /costs       requests, tokens, p95 latency and list-price cost per route and backend from
                     serve.requests; actual spend is $0 (Gemini free tier)
 - POST /crew        {question}: the FL-M6 analyst crew (FL-M7 T10, decision M7-3). Local only: it
@@ -42,8 +48,9 @@ after DB_POOL_MAX_IDLE_S (240 s, under Neon's 5 minutes), and none is held while
 
 Public-API hardening (FL-M9 T6, api.hardening): CORS for ALLOWED_ORIGINS only (none = no browser
 access), MAX_BODY_BYTES (413), one JSON log line per request (client as a salted hash),
-TRUSTED_PROXY_HOPS for the client address behind Render's proxy. The per-IP limit and the global
-Gemini cap follow in T7.
+TRUSTED_PROXY_HOPS for the client address behind Render's proxy. T7: the per-IP limits
+(api.ratelimit, the author's SlidingWindowLimiter, keyed on that address) and the global daily
+Gemini cap in Postgres (api.quota.PgDailyCap, on the same pool).
 
 Only Gemini runs in the cloud; the local GPU / CPU backends are demo-only on the laptop (spec).
 Settings, all from the environment: DATABASE_URL (or POSTGRES_PASSWORD for the local compose
@@ -52,12 +59,14 @@ EMBED_MODEL / EMBED_TOKENIZER (ONNX graph + tokenizer.json), ROUTER_INPUTS (list
 OTEL_CONSOLE=1 to print spans as JSON lines (Cloud Run sends stdout to Cloud Logging),
 OTEL_EXPORTER_OTLP_ENDPOINT, FILINGLENS_CREW, CREW_MAX_GEMINI_CALLS, CREW_BUDGET, CREW_SEARCH_K,
 and (T6) ALLOWED_ORIGINS, MAX_BODY_BYTES, TRUSTED_PROXY_HOPS, DB_POOL_MIN, DB_POOL_MAX,
-DB_POOL_MAX_IDLE_S, DB_POOL_TIMEOUT_S (api.hardening.Settings).
+DB_POOL_MAX_IDLE_S, DB_POOL_TIMEOUT_S and (T7) RATE_ANSWER_PER_MIN, RATE_SEARCH_PER_MIN,
+GEMINI_DAILY_CAP (api.hardening.Settings).
 """
 
 from __future__ import annotations
 
 import json
+import math
 import os
 import threading
 from contextlib import asynccontextmanager
@@ -65,7 +74,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Protocol
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from opentelemetry import trace
@@ -82,6 +91,8 @@ from filinglens.api.logic import (
     hit_json,
     http_status_for,
 )
+from filinglens.api.quota import CapReached, CapUnavailable, seconds_to_pacific_midnight
+from filinglens.api.ratelimit import SlidingWindowLimiter
 
 ONNX_DIR = Path("data/interim/serve/onnx")
 COSTS_SQL = (
@@ -196,6 +207,7 @@ class Deps:
     llm: Any  # serve.cost_meter.MeteredBackend (or a fake with the same chat())
     prices: Any  # serve.cost_meter.Prices
     pool: Any = None  # the connection pool, opened and closed by the app's lifespan
+    cap: Any = None  # api.quota.PgDailyCap (or a fake with take()); None = no global cap
 
 
 TRACER_NAME = "filinglens.api"
@@ -244,9 +256,12 @@ def default_deps(provider, settings: Settings) -> Deps:
     prices = Prices.from_inputs(
         json.loads(Path(env.get("ROUTER_INPUTS", "bench/router_inputs.json")).read_text())
     )
+    from filinglens.api.quota import PgDailyCap
+
     pool = make_pool(settings)
     llm = MeteredBackend(gemini, prices, [PoolSink(pool)], provider.get_tracer(TRACER_NAME))
-    return Deps(PgStore(pool), embedder, llm, prices, pool)
+    cap = PgDailyCap(pool, settings.gemini_daily_cap)  # always on in the real app
+    return Deps(PgStore(pool), embedder, llm, prices, pool, cap)
 
 
 class SearchIn(BaseModel):
@@ -273,11 +288,36 @@ def create_app(
     tracer_provider: Any = None,
     settings: Settings | None = None,
     log_emit: Any = None,
+    limiters: dict[str, Any] | None = None,
 ) -> FastAPI:
-    """`deps`, `crew`, `tracer_provider`, `settings` and `log_emit` (where request log lines
-    go) for tests; None = build the real ones (settings from the environment)."""
+    """`deps`, `crew`, `tracer_provider`, `settings`, `log_emit` (where request log lines go)
+    and `limiters` ({"answer": ..., "search": ...}, e.g. on a fake clock) for tests; None =
+    build the real ones (settings from the environment)."""
     with_crew = crew_enabled(crew)
     settings = settings or Settings.from_env()  # validated now: a bad value fails at startup
+    limiters = limiters or {
+        "answer": SlidingWindowLimiter(settings.answer_per_min, 60.0),
+        "search": SlidingWindowLimiter(settings.search_per_min, 60.0),
+    }
+
+    def rate_limited(name: str):
+        """A dependency that spends one request of the client's allowance for route `name`."""
+
+        def check(request: Request) -> None:
+            ip = getattr(request.state, "client_ip", None) or "unknown"  # set by RequestLog
+            decision = limiters[name].check(ip)
+            if not decision.allowed:
+                retry = max(1, math.ceil(decision.retry_after_s))
+                raise HTTPException(
+                    429,
+                    {
+                        "error": f"too many {name} requests from this address",
+                        "retry_after_s": retry,
+                    },
+                    headers={"Retry-After": str(retry)},
+                )
+
+        return Depends(check)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -351,7 +391,7 @@ def create_app(
         rows = app.state.deps.store.companies()
         return {"companies": rows, "count": len(rows)}
 
-    @app.post("/search")
+    @app.post("/search", dependencies=[rate_limited("search")])
     def search_route(body: SearchIn) -> dict:
         company, hits = search(app.state.deps, body, body.k)
         return {
@@ -361,12 +401,27 @@ def create_app(
             "method": "bge-base int8 query vector; exact inner product within the company",
         }
 
-    @app.post("/answer")
+    @app.post("/answer", dependencies=[rate_limited("answer")])
     async def answer_route(body: AnswerIn, x_user: str = Header("anonymous")) -> dict:
         d: Deps = app.state.deps
         company, hits = await run_in_threadpool(search, d, body, ANSWER_CONTEXT_CHUNKS)
         if not hits:
             raise HTTPException(404, f"no excerpts for {company['ticker']}")
+        if d.cap is not None:  # taken after the search, so a 404 doesn't spend an answer
+            found = [hit_json(h, company["cik"]) for h in hits]
+            try:
+                await run_in_threadpool(d.cap.take)
+            except CapReached as reached:
+                retry = seconds_to_pacific_midnight()
+                raise HTTPException(
+                    503,
+                    {"error": str(reached), "retry_after_s": retry, "hits": found},
+                    headers={"Retry-After": str(retry)},
+                ) from None
+            except CapUnavailable as error:
+                raise HTTPException(
+                    503, {"error": f"answer cap unavailable ({error})", "hits": found}
+                ) from None
         conv = answer_messages(company["ticker"], body.question, hits)
         reply = await d.llm.chat(
             conv, None, ANSWER_MAX_TOKENS, route="answer", user=x_user[:64] or "anonymous"

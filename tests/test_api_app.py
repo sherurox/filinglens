@@ -1,7 +1,8 @@
 """API routes with a fake store, encoder and model (test client; no database, no network).
 
 FL-M9 T6 adds: /health without the database, /ready, the CORS allowlist, the request-body cap
-and the request log line.
+and the request log line. T7: the per-address limits (the author's SlidingWindowLimiter on a fake
+clock) and the global daily cap (a fake PgDailyCap).
 """
 
 import asyncio
@@ -16,6 +17,8 @@ from fastapi.testclient import TestClient  # noqa: E402
 from filinglens.api.app import Deps, create_app  # noqa: E402
 from filinglens.api.hardening import Settings  # noqa: E402
 from filinglens.api.logic import Hit  # noqa: E402
+from filinglens.api.quota import CapReached, CapUnavailable  # noqa: E402
+from filinglens.api.ratelimit import SlidingWindowLimiter  # noqa: E402
 from filinglens.serve.backends import Reply  # noqa: E402
 from filinglens.serve.cost_meter import Prices  # noqa: E402
 
@@ -69,14 +72,51 @@ class DownStore(FakeStore):
         raise ConnectionError("server closed the connection")
 
 
+class FakeCap:
+    """PgDailyCap's interface: take() counts one call or raises."""
+
+    def __init__(self, cap=100, fail=None):
+        self.cap, self.fail, self.taken = cap, fail, 0
+
+    def take(self):
+        if self.fail:
+            raise self.fail
+        if self.taken >= self.cap:
+            raise CapReached(self.cap, "2026-12-19")
+        self.taken += 1
+        return self.taken
+
+
+class FakeClock:
+    def __init__(self):
+        self.now = 1000.0
+
+    def __call__(self):
+        return self.now
+
+
 def client(
-    reply: Reply | None = None, store=None, settings: Settings = SETTINGS, logs=None
+    reply: Reply | None = None,
+    store=None,
+    settings: Settings = SETTINGS,
+    logs=None,
+    cap=None,
+    limiters=None,
 ) -> tuple[TestClient, FakeStore, FakeLLM]:
     store = store or FakeStore()
     llm = FakeLLM(reply or Reply("gemini", "m", "Fuel is volatile [1].", 400, 20, 0, 1.2, "STOP"))
     emit = logs.append if logs is not None else (lambda record: None)
-    app = create_app(Deps(store, FakeEmbedder(), llm, PRICES), settings=settings, log_emit=emit)
+    deps = Deps(store, FakeEmbedder(), llm, PRICES, cap=cap)
+    app = create_app(deps, settings=settings, log_emit=emit, limiters=limiters)
     return TestClient(app), store, llm
+
+
+def limiters_on(clock, answer=2, search=3):
+    return {"answer": SlidingWindowLimiter(answer, 60.0, clock=clock),
+            "search": SlidingWindowLimiter(search, 60.0, clock=clock)}  # fmt: skip
+
+
+ASK = {"ticker": "DAL", "question": "fuel risk?"}
 
 
 def test_health_and_companies():
@@ -207,3 +247,79 @@ def test_costs():
 def test_fake_llm_is_async():  # guards the fake against drifting from MeteredBackend.chat
     llm = FakeLLM(Reply("gemini", "m", "x", 1, 1, 0, 0.1, "STOP"))
     assert asyncio.run(llm.chat([], route="r", user="u")).text == "x"
+
+
+def test_answer_is_limited_per_address_with_retry_after():
+    clock = FakeClock()
+    c, _, llm = client(limiters=limiters_on(clock, answer=2))
+    with c:
+        assert [c.post("/answer", json=ASK).status_code for _ in range(2)] == [200, 200]
+        r = c.post("/answer", json=ASK)
+        clock.now += 60  # the oldest of the two expires
+        again = c.post("/answer", json=ASK)
+    assert r.status_code == 429 and r.headers["retry-after"] == "60"
+    assert r.json()["detail"]["retry_after_s"] == 60
+    assert again.status_code == 200 and len(llm.calls) == 3  # the refused one never reached it
+
+
+def test_search_has_its_own_allowance():
+    clock = FakeClock()
+    c, _, _ = client(limiters=limiters_on(clock, answer=1, search=2))
+    body = {"ticker": "DAL", "question": "fuel price risk?", "k": 1}
+    with c:
+        assert c.post("/answer", json=ASK).status_code == 200
+        assert c.post("/answer", json=ASK).status_code == 429  # answers used up ...
+        codes = [c.post("/search", json=body).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]  # ... searches counted separately
+
+
+def test_limits_are_per_client_address_behind_the_proxy():
+    clock = FakeClock()
+    settings = Settings(allowed_origins=(SITE,), trusted_proxy_hops=1)
+    c, _, _ = client(settings=settings, limiters=limiters_on(clock, answer=1))
+    a = {"X-Forwarded-For": "203.0.113.7"}
+    b = {"X-Forwarded-For": "6.6.6.6, 198.51.100.2"}  # a forged left entry: the client is .2
+    with c:
+        assert c.post("/answer", json=ASK, headers=a).status_code == 200
+        assert c.post("/answer", json=ASK, headers=a).status_code == 429
+        assert c.post("/answer", json=ASK, headers=b).status_code == 200
+        forged = {"X-Forwarded-For": "1.1.1.1, 203.0.113.7"}  # can't escape by forging the left
+        assert c.post("/answer", json=ASK, headers=forged).status_code == 429
+
+
+def test_a_429_carries_cors_headers_so_the_site_can_show_it():
+    c, _, _ = client(limiters=limiters_on(FakeClock(), answer=1))
+    with c:
+        c.post("/answer", json=ASK, headers={"Origin": SITE})
+        r = c.post("/answer", json=ASK, headers={"Origin": SITE})
+    assert r.status_code == 429 and r.headers["access-control-allow-origin"] == SITE
+
+
+def test_each_answer_takes_one_from_the_daily_cap_after_the_search():
+    cap = FakeCap(cap=5)
+    c, _, _ = client(cap=cap)
+    with c:
+        assert c.post("/answer", json=ASK).status_code == 200
+        assert c.post("/answer", json={"ticker": "ZZZ", "question": "any risk?"}).status_code == 404
+        assert c.post("/search", json={"ticker": "DAL", "question": "fuel?"}).status_code == 200
+    assert cap.taken == 1  # the unknown ticker and the search didn't spend an answer
+
+
+def test_the_cap_reached_is_503_until_pacific_midnight_and_gemini_is_not_called():
+    c, _, llm = client(cap=FakeCap(cap=0))
+    with c:
+        r = c.post("/answer", json=ASK)
+    assert r.status_code == 503 and llm.calls == []
+    detail = r.json()["detail"]
+    assert detail["error"].startswith("daily cap of 0 answers reached")
+    assert int(r.headers["retry-after"]) == detail["retry_after_s"] >= 1
+    assert len(detail["hits"]) == 5  # the excerpts are still returned
+
+
+def test_an_unreachable_counter_refuses_instead_of_calling_gemini():
+    c, _, llm = client(cap=FakeCap(fail=CapUnavailable("PoolTimeout")))
+    with c:
+        r = c.post("/answer", json=ASK)
+    assert r.status_code == 503 and llm.calls == []
+    assert r.json()["detail"]["error"] == "answer cap unavailable (PoolTimeout)"
+    assert "retry-after" not in r.headers

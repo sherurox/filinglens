@@ -37,6 +37,10 @@ def test_settings_from_env_parse_and_default():
     assert (s.max_body_bytes, s.trusted_proxy_hops) == (2048, 1)
     assert Settings.from_env({}) == Settings()  # nothing set: no origins, 4096 B, peer address
     assert Settings().pool_min == 0 and Settings().pool_max_idle_s < 300  # under Neon's 5 min
+    limits = Settings.from_env({"RATE_ANSWER_PER_MIN": "3", "RATE_SEARCH_PER_MIN": "20",
+                                "GEMINI_DAILY_CAP": "50"})  # fmt: skip
+    assert (limits.answer_per_min, limits.search_per_min, limits.gemini_daily_cap) == (3, 20, 50)
+    assert (Settings().answer_per_min, Settings().gemini_daily_cap) == (5, 100)  # defaults
 
 
 @pytest.mark.parametrize(
@@ -51,6 +55,10 @@ def test_settings_from_env_parse_and_default():
         ({"TRUSTED_PROXY_HOPS": "-1"}, "TRUSTED_PROXY_HOPS must be >= 0"),
         ({"DB_POOL_MIN": "5", "DB_POOL_MAX": "4"}, "DB_POOL_MIN <= DB_POOL_MAX"),
         ({"DB_POOL_MAX_IDLE_S": "0"}, "must be > 0"),
+        ({"RATE_ANSWER_PER_MIN": "0"}, "RATE_ANSWER_PER_MIN must be >= 1"),
+        ({"RATE_SEARCH_PER_MIN": "-3"}, "RATE_SEARCH_PER_MIN must be >= 1"),
+        ({"GEMINI_DAILY_CAP": "0"}, "GEMINI_DAILY_CAP must be >= 1"),
+        ({"GEMINI_DAILY_CAP": "lots"}, "GEMINI_DAILY_CAP must be an integer"),
     ],
 )
 def test_bad_settings_stop_the_process(env, message):

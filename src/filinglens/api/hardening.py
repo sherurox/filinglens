@@ -16,7 +16,9 @@ routes:
   request state (request.state.client_ip) for the rate limiter.
 CORS itself is Starlette's CORSMiddleware, configured from ALLOWED_ORIGINS (see app.py). CORS is
 not access control: it only stops other sites' pages from calling the API through a visitor's
-browser; curl ignores it. The real limits are the per-IP limit and the global Gemini cap (T7).
+browser; curl ignores it. The real limits are the per-IP limits (api.ratelimit, T7:
+RATE_ANSWER_PER_MIN, RATE_SEARCH_PER_MIN) and the global daily Gemini cap (api.quota,
+GEMINI_DAILY_CAP), both wired in app.py.
 """
 
 from __future__ import annotations
@@ -49,6 +51,9 @@ class Settings:
     pool_max: int = 4  # as the Cloud Run --concurrency 4
     pool_max_idle_s: float = 240.0  # close idle connections before Neon's 5-minute suspend
     pool_timeout_s: float = 10.0  # wait at most this long for a free connection
+    answer_per_min: int = 5  # per client address: /answer (each may be a Gemini call)
+    search_per_min: int = 30  # per client address: /search (encoder + database only)
+    gemini_daily_cap: int = 100  # all clients together, per Pacific day (free tier: ~500)
 
     @classmethod
     def from_env(cls, env: Mapping[str, str] | None = None) -> Settings:
@@ -62,6 +67,9 @@ class Settings:
             pool_max=_int(env, "DB_POOL_MAX", cls.pool_max),
             pool_max_idle_s=_float(env, "DB_POOL_MAX_IDLE_S", cls.pool_max_idle_s),
             pool_timeout_s=_float(env, "DB_POOL_TIMEOUT_S", cls.pool_timeout_s),
+            answer_per_min=_int(env, "RATE_ANSWER_PER_MIN", cls.answer_per_min),
+            search_per_min=_int(env, "RATE_SEARCH_PER_MIN", cls.search_per_min),
+            gemini_daily_cap=_int(env, "GEMINI_DAILY_CAP", cls.gemini_daily_cap),
         )
         settings.validate()
         return settings
@@ -80,6 +88,11 @@ class Settings:
             )
         if self.pool_max_idle_s <= 0 or self.pool_timeout_s <= 0:
             raise ValueError("DB_POOL_MAX_IDLE_S and DB_POOL_TIMEOUT_S must be > 0")
+        for name, value in (("RATE_ANSWER_PER_MIN", self.answer_per_min),
+                            ("RATE_SEARCH_PER_MIN", self.search_per_min),
+                            ("GEMINI_DAILY_CAP", self.gemini_daily_cap)):  # fmt: skip
+            if value < 1:
+                raise ValueError(f"{name} must be >= 1, got {value}")
 
 
 def _int(env: Mapping[str, str], name: str, default: int) -> int:
