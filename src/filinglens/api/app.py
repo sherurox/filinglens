@@ -5,7 +5,9 @@ r"""FilingLens API (FastAPI): per-company search and cited answers (FL-M5 T12).
     curl -s localhost:8080/health
 
 Routes:
-- GET  /health      process up, encoder loaded, database reachable
+- GET  /health      process up (FL-M9 T6: no database call, so platform health probes don't keep
+                    Neon's compute awake or fail while Neon resumes)
+- GET  /ready       the database answers through the pool (503 if not): for deploy checks
 - GET  /companies   the tickers the demo database holds
 - POST /search      {ticker, question, k}: int8 bge-base query vector, then FL-M3's per-company
                     exact inner-product search (api.demo_db.SEARCH_SQL); each hit links to its
@@ -30,12 +32,27 @@ OTEL_CONSOLE=1 to stdout) is installed globally at startup, so all of them share
 metrics and logs are off (its logs would carry exception messages and stack traces), and so is its
 auto-configuration (it would add a second OTLP exporter and send every span twice).
 
+Database (FL-M9 T6, the FL-M8 carry-over): one psycopg_pool.ConnectionPool shared by the routes
+and the cost meter's writer. Every connection is checked (a round-trip) before it is handed out,
+so a connection the server closed while idle (Neon suspends its compute after 5 idle minutes and
+kills its connections; FL-M8 saw every database route return 500 until the instance was
+replaced) is discarded and replaced instead of failing the request. Idle connections are closed
+after DB_POOL_MAX_IDLE_S (240 s, under Neon's 5 minutes), and none is held while idle (DB_POOL_MIN
+0). Each new connection gets the pgvector adapter and the per-parameter plan setting.
+
+Public-API hardening (FL-M9 T6, api.hardening): CORS for ALLOWED_ORIGINS only (none = no browser
+access), MAX_BODY_BYTES (413), one JSON log line per request (client as a salted hash),
+TRUSTED_PROXY_HOPS for the client address behind Render's proxy. The per-IP limit and the global
+Gemini cap follow in T7.
+
 Only Gemini runs in the cloud; the local GPU / CPU backends are demo-only on the laptop (spec).
 Settings, all from the environment: DATABASE_URL (or POSTGRES_PASSWORD for the local compose
 database), GEMINI_API_KEY, GEMINI_RPM / GEMINI_RPD (AI Studio free-tier limits), GEMINI_QUOTA_FILE,
 EMBED_MODEL / EMBED_TOKENIZER (ONNX graph + tokenizer.json), ROUTER_INPUTS (list prices),
 OTEL_CONSOLE=1 to print spans as JSON lines (Cloud Run sends stdout to Cloud Logging),
-OTEL_EXPORTER_OTLP_ENDPOINT, FILINGLENS_CREW, CREW_MAX_GEMINI_CALLS, CREW_BUDGET, CREW_SEARCH_K.
+OTEL_EXPORTER_OTLP_ENDPOINT, FILINGLENS_CREW, CREW_MAX_GEMINI_CALLS, CREW_BUDGET, CREW_SEARCH_K,
+and (T6) ALLOWED_ORIGINS, MAX_BODY_BYTES, TRUSTED_PROXY_HOPS, DB_POOL_MIN, DB_POOL_MAX,
+DB_POOL_MAX_IDLE_S, DB_POOL_TIMEOUT_S (api.hardening.Settings).
 """
 
 from __future__ import annotations
@@ -50,9 +67,12 @@ from typing import Any, Protocol
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.concurrency import run_in_threadpool
+from fastapi.responses import JSONResponse
 from opentelemetry import trace
 from pydantic import BaseModel, Field
+from starlette.middleware.cors import CORSMiddleware
 
+from filinglens.api.hardening import BodyLimit, RequestLog, Settings, stdout_line
 from filinglens.api.logic import (
     ANSWER_CONTEXT_CHUNKS,
     ANSWER_MAX_TOKENS,
@@ -80,18 +100,45 @@ class Store(Protocol):
     def costs(self) -> list[dict]: ...
 
 
+def make_pool(settings: Settings, conninfo: str | None = None, configure: Any = None):
+    """The API's connection pool (not opened: the app's lifespan opens and closes it).
+
+    check_connection makes a round-trip before a connection is handed out and replaces it if the
+    server closed it; configure prepares every new connection as demo_db.connect did."""
+    from psycopg_pool import ConnectionPool
+
+    from filinglens.serve.cost_meter import pg_conninfo
+
+    def prepare(con) -> None:
+        from pgvector.psycopg import register_vector
+
+        register_vector(con)
+        # a plan per parameter set, as FL-M3 (a generic plan could skip the cik B-tree)
+        con.execute("SET plan_cache_mode = force_custom_plan")
+
+    return ConnectionPool(
+        conninfo or pg_conninfo(),
+        min_size=settings.pool_min,
+        max_size=settings.pool_max,
+        max_idle=settings.pool_max_idle_s,
+        timeout=settings.pool_timeout_s,
+        kwargs={"autocommit": True},
+        configure=configure or prepare,
+        check=ConnectionPool.check_connection,
+        open=False,
+        name="filinglens-api",
+    )
+
+
 class PgStore:
-    """The demo database over one psycopg connection (its lock serializes the threads)."""
+    """The demo database through the pool: each call borrows a checked connection."""
 
-    def __init__(self) -> None:
-        from filinglens.api.demo_db import connect
-
-        self.con = connect()
-        self.lock = threading.Lock()
+    def __init__(self, pool) -> None:
+        self.pool = pool
 
     def _all(self, sql: str, params: dict | None = None) -> list[tuple]:
-        with self.lock:
-            return self.con.execute(sql, params).fetchall()
+        with self.pool.connection() as con:
+            return con.execute(sql, params).fetchall()
 
     def ping(self) -> bool:
         return self._all("SELECT 1")[0][0] == 1
@@ -122,12 +169,33 @@ class PgStore:
         return [dict(zip(keys, r, strict=True)) for r in rows]
 
 
+class PoolSink:
+    """serve.cost_meter's request rows (same DDL, INSERT and columns as PostgresSink), written
+    through the pool, so a connection Neon closed can't fail the metering of an answer."""
+
+    def __init__(self, pool) -> None:
+        self.pool = pool
+        self._ready = False
+        self._lock = threading.Lock()
+
+    def write(self, record: dict) -> None:
+        from filinglens.serve.cost_meter import COLUMNS, DDL, INSERT
+
+        with self.pool.connection() as con:
+            with self._lock:
+                if not self._ready:  # CREATE ... IF NOT EXISTS, once per process
+                    con.execute(DDL)
+                    self._ready = True
+            con.execute(INSERT, {c: record[c] for c in COLUMNS})
+
+
 @dataclass
 class Deps:
     store: Store
     embedder: Any  # .embed_queries(list[str]) -> (n, 768) array
     llm: Any  # serve.cost_meter.MeteredBackend (or a fake with the same chat())
     prices: Any  # serve.cost_meter.Prices
+    pool: Any = None  # the connection pool, opened and closed by the app's lifespan
 
 
 TRACER_NAME = "filinglens.api"
@@ -155,10 +223,10 @@ def crew_from_env():
     return crew
 
 
-def default_deps(provider) -> Deps:
+def default_deps(provider, settings: Settings) -> Deps:
     from filinglens.api.embedder import OnnxEmbedder
     from filinglens.serve.backends import DailyQuota, GeminiBackend
-    from filinglens.serve.cost_meter import MeteredBackend, PostgresSink, Prices
+    from filinglens.serve.cost_meter import MeteredBackend, Prices
     from filinglens.serve.router_inputs import GEMINI_MODEL
 
     env = os.environ
@@ -176,8 +244,9 @@ def default_deps(provider) -> Deps:
     prices = Prices.from_inputs(
         json.loads(Path(env.get("ROUTER_INPUTS", "bench/router_inputs.json")).read_text())
     )
-    llm = MeteredBackend(gemini, prices, [PostgresSink()], provider.get_tracer(TRACER_NAME))
-    return Deps(PgStore(), embedder, llm, prices)
+    pool = make_pool(settings)
+    llm = MeteredBackend(gemini, prices, [PoolSink(pool)], provider.get_tracer(TRACER_NAME))
+    return Deps(PgStore(pool), embedder, llm, prices, pool)
 
 
 class SearchIn(BaseModel):
@@ -198,9 +267,17 @@ class CrewIn(BaseModel):
 CREW_KEYS = ("status", "answer", "citations", "problems", "attempts", "plan_source", "seconds")
 
 
-def create_app(deps: Deps | None = None, crew: Any = None, tracer_provider: Any = None) -> FastAPI:
-    """`deps`, `crew` and `tracer_provider` for tests; None = build the real ones at startup."""
+def create_app(
+    deps: Deps | None = None,
+    crew: Any = None,
+    tracer_provider: Any = None,
+    settings: Settings | None = None,
+    log_emit: Any = None,
+) -> FastAPI:
+    """`deps`, `crew`, `tracer_provider`, `settings` and `log_emit` (where request log lines
+    go) for tests; None = build the real ones (settings from the environment)."""
     with_crew = crew_enabled(crew)
+    settings = settings or Settings.from_env()  # validated now: a bad value fails at startup
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -208,9 +285,14 @@ def create_app(deps: Deps | None = None, crew: Any = None, tracer_provider: Any 
 
         fresh = None if tracer_provider else provider_from_env("filinglens-api")
         provider = tracer_provider or install(fresh)  # before the first request: FastAPI's
-        app.state.deps = deps or default_deps(provider)  # spans use the global provider
+        app.state.deps = deps or default_deps(provider, settings)  # spans: global provider
+        pool = app.state.deps.pool
+        if pool is not None:
+            pool.open(wait=False)  # min_size 0: nothing to wait for; connects on first use
         app.state.crew = crew or (crew_from_env() if with_crew else None)
         yield
+        if pool is not None:
+            pool.close()
         if provider is fresh:  # this app installed it: flush the batched spans
             fresh.shutdown()
 
@@ -218,6 +300,21 @@ def create_app(deps: Deps | None = None, crew: Any = None, tracer_provider: Any 
         {"tracer_provider": tracer_provider} if tracer_provider else {}
     )
     app = FastAPI(title="FilingLens", version="0.1.0", lifespan=lifespan, telemetry=telemetry)
+    # Starlette runs the last-added middleware first: RequestLog -> CORS -> BodyLimit -> routes,
+    # so refusals by CORS and BodyLimit are logged, and a 413 still carries the CORS headers.
+    app.add_middleware(BodyLimit, max_bytes=settings.max_body_bytes)
+    if settings.allowed_origins:  # none configured: no CORS headers, so browsers can't call it
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(settings.allowed_origins),
+            allow_methods=["GET", "POST"],
+            allow_headers=["content-type", "x-user"],
+            allow_credentials=False,
+            max_age=600,
+        )
+    app.add_middleware(
+        RequestLog, trusted_proxy_hops=settings.trusted_proxy_hops, emit=log_emit or stdout_line
+    )
 
     def company_or_404(d: Deps, ticker: str) -> dict:
         company = d.store.company(ticker)
@@ -232,8 +329,22 @@ def create_app(deps: Deps | None = None, crew: Any = None, tracer_provider: Any 
 
     @app.get("/health")
     def health() -> dict:
-        d: Deps = app.state.deps
-        return {"status": "ok", "database": d.store.ping(), "spend_usd": 0}
+        """Liveness only: no database call (see the module docstring)."""
+        return {"status": "ok", "spend_usd": 0}
+
+    @app.get("/ready")
+    def ready():
+        """The database answers through the pool, or 503 with the error type (no message: it
+        could carry connection details)."""
+        try:
+            ok = app.state.deps.store.ping()
+        except Exception as error:  # any failure means not ready; the type says which
+            ok, kind = False, type(error).__name__
+        else:
+            kind = None if ok else "ping returned no row"
+        if ok:
+            return {"status": "ready", "database": True}
+        return JSONResponse({"status": "not ready", "database": False, "error": kind}, 503)
 
     @app.get("/companies")
     def companies() -> dict:

@@ -1,4 +1,8 @@
-"""API routes with a fake store, encoder and model (test client; no database, no network)."""
+"""API routes with a fake store, encoder and model (test client; no database, no network).
+
+FL-M9 T6 adds: /health without the database, /ready, the CORS allowlist, the request-body cap
+and the request log line.
+"""
 
 import asyncio
 
@@ -10,12 +14,15 @@ pytest.importorskip("fastapi")  # the `api` dependency group: uv run --group api
 from fastapi.testclient import TestClient  # noqa: E402
 
 from filinglens.api.app import Deps, create_app  # noqa: E402
+from filinglens.api.hardening import Settings  # noqa: E402
 from filinglens.api.logic import Hit  # noqa: E402
 from filinglens.serve.backends import Reply  # noqa: E402
 from filinglens.serve.cost_meter import Prices  # noqa: E402
 
 PRICES = Prices(0.25, 1.50, 0.1817, {"vllm": 64.1, "gguf": 75.0})
 DAL = {"cik": 27904, "ticker": "DAL", "sector": "transport_utilities", "chunks": 3}
+SITE = "https://sherurox.github.io"
+SETTINGS = Settings(allowed_origins=(SITE,))
 
 
 class FakeStore:
@@ -57,19 +64,85 @@ class FakeLLM:
         return self.reply
 
 
-def client(reply: Reply | None = None) -> tuple[TestClient, FakeStore, FakeLLM]:
-    store = FakeStore()
+class DownStore(FakeStore):
+    def ping(self):
+        raise ConnectionError("server closed the connection")
+
+
+def client(
+    reply: Reply | None = None, store=None, settings: Settings = SETTINGS, logs=None
+) -> tuple[TestClient, FakeStore, FakeLLM]:
+    store = store or FakeStore()
     llm = FakeLLM(reply or Reply("gemini", "m", "Fuel is volatile [1].", 400, 20, 0, 1.2, "STOP"))
-    app = create_app(Deps(store, FakeEmbedder(), llm, PRICES))
+    emit = logs.append if logs is not None else (lambda record: None)
+    app = create_app(Deps(store, FakeEmbedder(), llm, PRICES), settings=settings, log_emit=emit)
     return TestClient(app), store, llm
 
 
 def test_health_and_companies():
     c, _, _ = client()
     with c:
-        assert c.get("/health").json() == {"status": "ok", "database": True, "spend_usd": 0}
+        assert c.get("/health").json() == {"status": "ok", "spend_usd": 0}
         body = c.get("/companies").json()
         assert body["count"] == 1 and body["companies"][0]["ticker"] == "DAL"
+
+
+def test_health_never_touches_the_database_but_ready_does():
+    c, _, _ = client(store=DownStore())
+    with c:
+        assert c.get("/health").status_code == 200  # a probe must not depend on Neon
+        r = c.get("/ready")
+    assert r.status_code == 503
+    assert r.json() == {"status": "not ready", "database": False, "error": "ConnectionError"}
+    c, _, _ = client()
+    with c:
+        assert c.get("/ready").json() == {"status": "ready", "database": True}
+
+
+def test_cors_allows_only_the_site_origin():
+    c, _, _ = client()
+    preflight = {"Access-Control-Request-Method": "POST",
+                 "Access-Control-Request-Headers": "content-type"}  # fmt: skip
+    with c:
+        ok = c.options("/answer", headers={"Origin": SITE} | preflight)
+        bad = c.options("/answer", headers={"Origin": "https://evil.example"} | preflight)
+        simple_ok = c.get("/companies", headers={"Origin": SITE})
+        simple_bad = c.get("/companies", headers={"Origin": "https://evil.example"})
+    assert ok.status_code == 200 and ok.headers["access-control-allow-origin"] == SITE
+    assert "POST" in ok.headers["access-control-allow-methods"]
+    assert bad.status_code == 400 and "access-control-allow-origin" not in bad.headers
+    assert simple_ok.headers["access-control-allow-origin"] == SITE
+    assert "access-control-allow-origin" not in simple_bad.headers  # the browser blocks it
+
+
+def test_no_allowed_origins_means_no_browser_access():
+    c, _, _ = client(settings=Settings())
+    with c:
+        r = c.get("/companies", headers={"Origin": SITE})
+    assert r.status_code == 200 and "access-control-allow-origin" not in r.headers
+
+
+def test_oversized_body_is_413_before_validation_and_keeps_cors_headers():
+    c, _, llm = client()
+    big = {"ticker": "DAL", "question": "x" * 5000}  # also too long for the model (422)
+    with c:
+        r = c.post("/answer", json=big, headers={"Origin": SITE})
+    assert r.status_code == 413 and r.json()["max_bytes"] == 4096
+    assert r.headers["access-control-allow-origin"] == SITE  # the page can read the error
+    assert llm.calls == []
+
+
+def test_each_request_is_logged_once_without_body_or_address():
+    logs = []
+    c, _, _ = client(logs=logs)
+    with c:
+        r = c.post("/answer?debug=1", json={"ticker": "DAL", "question": "secret fuel plan?"})
+    [line] = logs
+    assert line["event"] == "request" and line["method"] == "POST" and line["status"] == 200
+    assert line["path"] == "/answer"  # no query string
+    assert line["request_id"] == r.headers["x-request-id"]
+    assert len(line["client"]) == 12 and line["client"] != "testclient"
+    assert "secret" not in str(line) and line["ms"] >= 0
 
 
 def test_search_is_per_company_and_links_filings():
