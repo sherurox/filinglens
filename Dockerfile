@@ -3,7 +3,9 @@
 #   uv export --only-group api --no-emit-project --format requirements-txt -o requirements-api.txt
 #   docker build -t filinglens-api:local .
 # The base is pinned by digest (python:3.12-slim's multi-arch index), so every build uses the same bytes.
-# Runs as a non-root user and listens on $PORT (Cloud Run sets it; 8080 by default).
+# Runs as a non-root user and listens on $PORT (Cloud Run and Render set it; 8080 by default).
+# FL-M9 T8: built by .github/workflows/api-image.yml and pushed to ghcr.io/sherurox/filinglens-api;
+# the two model files come from the release fl-m9-api-model (hashes in api-model.sha256).
 FROM python:3.12-slim@sha256:191083cdf6c7bda8c76158983163ead5d5cf7b77cf3033e805bb0f5296f51b4b
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -33,4 +35,8 @@ ENV PYTHONPATH=/app/src \
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 USER app
 EXPOSE 8080
-CMD ["sh", "-c", "exec uvicorn filinglens.api.app:app --host 0.0.0.0 --port ${PORT}"]
+# --no-access-log: the app's RequestLog (api.hardening) is the only request log, and it never
+#   writes a raw client address; uvicorn's own access log would ("INFO: 172.21.0.1:34760 - ...").
+# --no-proxy-headers: uvicorn doesn't rewrite the client address from X-Forwarded-For itself;
+#   api.hardening.client_ip (TRUSTED_PROXY_HOPS) is the one place that decides which entry to trust.
+CMD ["sh", "-c", "exec uvicorn filinglens.api.app:app --host 0.0.0.0 --port ${PORT} --no-access-log --no-proxy-headers"]
