@@ -1,0 +1,2 @@
+d522fabb823212031e93807369d7f30812e9b2112c4e7f305b653db7bb6d9f2e  data/interim/serve/onnx/bge-base.eager-opt-int8.onnx
+d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66  data/interim/serve/onnx/bge-base.tokenizer.json

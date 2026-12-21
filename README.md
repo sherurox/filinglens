@@ -589,6 +589,9 @@ done
 | Judge model link `data/interim/serve/qwen3-4b-awq` (points into the Hugging Face cache; `Qwen3-4B-AWQ` was already cached in FL-M2) | `ln -s` (FL-M7 T8) | Local disk | `rm data/interim/serve/qwen3-4b-awq` |
 | GitHub branch `m7-gate-red` (the red gate run; never merged) | `git push` (FL-M7 T9) | Branches on a public repository are free | Keep while the run is cited; then `git push origin --delete m7-gate-red` |
 | Local `.env` entries `GEMINI_API_KEY`, `NEON_DATABASE_URL`, `GCP_PROJECT`, `GCP_REGION`, `GCP_BILLING` | by hand | Local | Delete the lines after the cloud teardown |
+| GitHub release `fl-m9-api-model` (the API image's model files: `bge-base.eager-opt-int8.onnx`, the int8 ONNX export of `BAAI/bge-base-en-v1.5` (MIT), and `bge-base.tokenizer.json`; hashes in `api-model.sha256`) | `gh release create` (FL-M9 T8) | Release assets on a public repository are free | `gh release delete fl-m9-api-model --cleanup-tag --yes` (the image workflow then can't rebuild) |
+| GHCR package `ghcr.io/sherurox/filinglens-api` (public container image, one tag per build: the short commit SHA) | workflow `.github/workflows/api-image.yml`, run by hand (FL-M9 T8) | Public packages on GitHub Container Registry are free, and Actions minutes on a public repository are free | GitHub → your profile → Packages → `filinglens-api` → Package settings → Delete this package (or delete single versions there) |
+| Local Docker image `filinglens-api:local` and the smoke-test container `fl-api-smoke` | `docker build`, `docker run` (FL-M9 T8) | Local | `docker rm -f fl-api-smoke; docker image rm filinglens-api:local` |
 
 ## Provenance and license
 

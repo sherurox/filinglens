@@ -1,0 +1,72 @@
+name: api-image
+
+# Builds the public API image and pushes it to GHCR (FL-M9 T8, spec M9.4). Run by hand:
+#   gh workflow run api-image.yml && gh run watch
+# The int8 ONNX query encoder and its tokenizer are git-ignored (109 MB), so the job downloads
+# them from the release fl-m9-api-model and refuses to build unless they match the hashes
+# committed in api-model.sha256. Plain docker and the job's own GITHUB_TOKEN (packages: write):
+# no third-party Docker actions to pin, no personal token.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read  # checkout and the release download
+  packages: write  # push to ghcr.io/<owner>/filinglens-api
+
+concurrency:
+  group: api-image
+  cancel-in-progress: false  # never cut a push in half
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/filinglens-api
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Model files from the release, checked against api-model.sha256
+        run: |
+          mkdir -p data/interim/serve/onnx
+          gh release download fl-m9-api-model --dir data/interim/serve/onnx \
+            --pattern bge-base.eager-opt-int8.onnx --pattern bge-base.tokenizer.json
+          sha256sum -c api-model.sha256
+
+      - name: Build
+        run: |
+          TAG="${GITHUB_SHA::7}"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.licenses=Apache-2.0" \
+            --label "org.opencontainers.image.description=FilingLens public API (FastAPI + int8 ONNX bge-base)" \
+            -t "$IMAGE:$TAG" .
+
+      - name: Smoke test (the process starts and /health answers; no database is needed for it)
+        run: |
+          docker run -d --name api -p 127.0.0.1:8080:8080 \
+            -e DATABASE_URL=postgresql://nobody@127.0.0.1:1/none -e GEMINI_API_KEY=unused \
+            "$IMAGE:$TAG"
+          for _ in $(seq 60); do curl -fsS 127.0.0.1:8080/health && break; sleep 1; done
+          curl -fsS 127.0.0.1:8080/health | tee health.json
+          docker logs api 2>&1 | tail -n 20
+          docker rm -f api
+          grep -q '"status":"ok"' health.json
+
+      - name: Push and record the digest
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$TAG"
+          DIGEST=$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$TAG")
+          SIZE=$(docker image inspect --format '{{.Size}}' "$IMAGE:$TAG")
+          docker logout ghcr.io
+          {
+            echo "### filinglens-api"
+            echo "- tag: \`$IMAGE:$TAG\`"
+            echo "- digest: \`$DIGEST\`"
+            echo "- unpacked size: $SIZE bytes"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
