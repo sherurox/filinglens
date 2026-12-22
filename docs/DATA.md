@@ -542,3 +542,39 @@ Results are in [EXPERIMENTS.md](EXPERIMENTS.md#fl-m8-close-the-spec). This secti
 | SEC EDGAR company pages | sec.gov | SEC terms (above) | the entity hand-check's evidence |
 
 TRL, PEFT, transformers and torch versions were printed from the training venv on 6 Dec 2026; TRL's license is its installed package metadata.
+
+## FL-M9: site data and the public API's tables
+
+Results are in [EXPERIMENTS.md](EXPERIMENTS.md#fl-m9-product). This section describes the files.
+
+### Batch tags: `data/interim/app/risk_tags/` (git-ignored), summary in `bench/batch_tag.json`
+
+- One folder per setup (model build and a hash of prompt, corpus and decoding), with a `MANIFEST.json` that refuses a mismatch and append-only JSONL parts: key, paragraph id, the student's answer, its problems if invalid, tokens. The labels are agreement with the silver labeler, not checked by hand.
+
+### Site data: `site/src/data/` (committed, because its inputs are git-ignored and CI can't rebuild it)
+
+- `export/companies/<cik>.json` (300) and `export/index.json`, from `python -m filinglens.app.export build`; format in `src/filinglens/app/export_schema.json`. Financials are FL-M1's annual facts and ratios, risk categories the batch tags, peers the FL-M3 recommender, filings the EDGAR index pages. `bench/export.json` holds each file's SHA-256.
+- `gallery.json`, from `python -m filinglens.app.gallery`: the 30 FL-M6 test questions with the recorded answers, cited passages, filing links and rubric scores. The build stops if the answers, the scored sheet and the run's totals disagree. Test-split questions: published for reading, never used for tuning.
+- `ask_recorded.json`, from `python -m filinglens.app.record_ask`: the deployed API's answers to ten fixed questions (22 Dec 2026), kept as they came, and its 77 companies. Written by `gemini-3.1-flash-lite`; never used for training.
+
+### The public API's tables on Neon
+
+- `api.gemini_daily`: one row per Pacific day with the number of answers taken. `serve.requests` (FL-M5): route, model, tokens, latency, list price and error per model call; no question text and no address.
+- The request log goes to Render's log only: method, path, status, duration, a request id, and the client as a hash with a salt that changes on every start.
+
+### Libraries, actions and services added in FL-M9
+
+| Name | Version | License / terms | Used for |
+|---|---|---|---|
+| psycopg-pool | 3.3.4 | LGPL-3.0-only | the API's connection pool |
+| jsonschema | >= 4.26 (`uv.lock`) | MIT | validating the export |
+| Astro, Starlight, `@astrojs/react` | 7.5.3, 0.43.4, 7.1.11 | MIT | the site |
+| React, React DOM, react-is | 19.3.1 | MIT | interactive parts |
+| Recharts | 3.11.3 | MIT (its dependencies: MIT, ISC, BSD-3-Clause) | charts |
+| `@playwright/test` | 1.63.0 | Apache-2.0 | browser tests and the live check (not shipped) |
+| sharp's libvips, lightningcss | through Astro | LGPL-3.0-or-later, MPL-2.0 | build time only |
+| GitHub actions checkout, setup-node, upload-pages-artifact, deploy-pages, upload-artifact | 7.0.1, 7.1.0, 5.0.0, 5.0.1, 7.0.2 | MIT | CI and Pages |
+| `BAAI/bge-base-en-v1.5`, int8 ONNX export | release `fl-m9-api-model`, hashes in `api-model.sha256` | MIT | the API's query encoder |
+| GitHub Pages, GHCR, Render, Neon, Gemini API | free plans | the providers' terms; on Gemini's free plan Google may use inputs, which the Ask page says | hosting, image, API, database, answers |
+
+`npm audit` reports 7 moderate issues, all from `css-what` through Astro's `svgo`: build time only, on the project's own files.

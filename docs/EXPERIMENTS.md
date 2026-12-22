@@ -810,3 +810,94 @@ Rows only the student gets right: 12; only DPO: 5. On test DPO predicts `regulat
 - The re-label measures one volunteer on 33 paragraphs, who was often unsure and remembered 3 paragraphs; the intervals are wide. First-seen year was not hand-labeled (rule). The entity check was done by the author with both CIKs visible.
 - Severity: the silver severity labels agree with the human little better than chance, so severity scores here and in FL-M2 / FL-M4 say little about correctness.
 - The demo video shows one question for one company, and the deployed image still has the stale-connection bug.
+
+## FL-M9: product
+
+The website, the public API and the checks on them. The batch tags and the category mix are descriptive; nothing here is a new model evaluation.
+
+### Batch tagging of every Item 1A paragraph (`bench/batch_tag.json`)
+
+The FL-M4 student as served in FL-M6 and FL-M7 (GPTQ-W4A16 on vLLM, greedy, JSON schema, 400 tokens, 16 at a time) over all 201,516 paragraphs. A record's key is the hash of the paragraph's id and text; finished records are skipped.
+
+| | |
+|---|---|
+| Pilot (`bench/batch_tag_pilot.json`) | 2,000 paragraphs, interrupted twice and resumed: 2,000 valid; a further run sent 0 |
+| Full run, 16–17 Dec 2026 | 199,516 sent in 18,906.3 s: 10.553 requests/s, 488.7 output tokens/s, at most 68.0 °C |
+| Totals | 201,516 done, 0 failed; 201,318 valid, 198 invalid |
+| Invalid | 189 `not_a_risk` with a severity or year; 6 not JSON (cut off at 400 tokens); 3 with a first-seen year after the paragraph's year |
+| Rerun | 0 records written |
+
+**Finding:** not one valid `not_a_risk` label. Introductions and summaries therefore count under a risk category in every mix the site shows. Decoding was batched, so a rerun may differ on near-ties (FL-M4).
+
+### Explorer export (`bench/export.json`)
+
+300 company files and an index, 3,398,544 bytes, 0 schema errors; the pipeline runs twice per build and both passes must be byte-identical. Financials: 283 companies (the 17 without are 10 financial companies and AWK, DUK, NEE, SRE, APA, ENB, CP, which report none of FL-M1's revenue tags). Risk categories and peers: 294 (without: BNS, BNY, GEV, NEM, USB, WFC). Severity isn't exported: FL-M8 measured the silver severity labels against a human at κ 0.1422.
+
+### Category mix by fiscal year (the site's drift page)
+
+Computed when the site is built (`site/src/lib/riskMix.ts`) from the committed export: the average of each company's own shares, over the 246 companies with labels in every year from 2018 to 2025. A fixed set of companies, each counted once, so a change can't come from who is in the sample or from who writes most. No test was run on it. Health and pandemic goes from 0.4% (2019) to 6.8% (2020) and back to 1.0% (2025). FL-M7's test compared only 2019 with 2025 and didn't detect a change there (corrected p 0.177); both are true at once.
+
+### Go/no-go for Render's free instance (`bench/render_gonogo.json`)
+
+Rule `bench/m9_render_rule.json`, committed (`ec5ab6e`) before the one run (`a68fe01`). The published image with 512 MiB, no swap and 0.1 CPU, against Neon:
+
+| Gate | Threshold | Measured |
+|---|---|---|
+| Memory (`docker stats`), not killed | at most 460 MiB | 204.9 MiB |
+| Ready after start | at most 180 s | 11.75 s |
+| `/search` p95, 20 requests | at most 10 s | 0.26 s |
+| `/answer` | 200 | 200 in 1.093 s |
+
+**GO.** The CPU limit held (at most 10.11 % over 44 samples). The cgroup's own peak was 445.7 MiB, which includes the file cache of the 109 MB encoder. A laptop core isn't Render's: this was a screen, not a forecast.
+
+### The deployed API (`bench/render_check.json`)
+
+11 of 11 outside checks on 22 Dec 2026: `/ready` in 0.717 s, 77 companies, 10 searches at p50 0.197 s and p95 0.316 s, `/answer` in 1.365 s, CORS for the site's origin only, 413 for an oversized body. After 420 s without a request (Neon suspends after 300), `/ready` and `/search` answered in 0.801 s and 0.353 s: the connection pool fixes FL-M8's stale connection on the real host. The first `/health` took 0.14 s because the service was already awake; the real wake-up time is below.
+
+**Which address is the client?** The per-address limit needs the right entry of `X-Forwarded-For`. The request log's salted client tags showed (from Render's log, not in a bench file):
+
+| Trusted hops | Requests from one laptop | Reading |
+|---|---|---|
+| 1 | tags rotate among 3 values, whatever the headers | Render's own load balancers |
+| 2 | 7 requests, 5 different tags | a larger proxy pool, probably Cloudflare's |
+| **3** | **7 requests (3 plain, 4 with forged headers), one tag; a phone gets another** | the client |
+
+The count depends on a proxy chain that Render doesn't document. If it's wrong, visitors share a limit; the daily cap still holds.
+
+### Ask, live (`bench/ask_live_check*.json`, `bench/ask_stall_probe.json`)
+
+A real browser on the published page. The checks were committed before the first run (`982adf3`) and never changed.
+
+| Run (22 Dec, UTC) | Ready after 17 idle min | First answer | Second answer | Checks |
+|---|---|---|---|---|
+| 1, ended 18:11 | 22.058 s | 2.404 s | none: the page gave up at 60 s | 12 of 13 |
+| 2, ended 18:38 | 22.087 s | 2.379 s | none: the page gave up at 20 s | 12 of 13 |
+| **3, ended 19:29** | **27.058 s** | **2.438 s** | **2.413 s** | **13 of 13** |
+
+In all three: five requests got through and the next two got 429; the page fell back to a recorded answer on the 429 and on the daily cap's 503; the counter showed exactly 2 model calls and was put back.
+
+**Diagnosis.** The API's request table (`serve.requests`, read by hand) shows run 1's missing answer as a model call that ended at 60.00 s with `transport: Timeout`. After the second failure at the same place, an experiment (`scripts/fl_m9_stall_probe.py`, decision rule in the script, committed `0ea0d2d` before the run) crossed two suspects: a second call right after the first, which can reuse the open connection to Gemini, and the question itself.
+
+| 32 calls | Stalled |
+|---|---|
+| Second call at once | 1 of 8 |
+| Second call after 10 s | 0 of 8 |
+| First calls | 0 of 16 |
+| By question | 1 of 16 and 0 of 16 |
+
+**Verdict by the rule: not explained by either.** Over the two live runs and the probe, 3 of 10 quick second calls stalled. That hints at a higher risk, but two of the three are what raised the idea. The cause is unknown.
+
+**Fix** (`a4df996`): a model attempt gets 8 s and is retried once if it times out. A test on a real local socket shows that the retry opens a new connection. The API ends every model call within 24 s, below the page's 30 s, so the page can show the API's reason. Run 3 used the new image, but neither of its answers was slow, so **the retry itself is shown by tests, not by that run**.
+
+### Three live answers checked by hand
+
+Three questions asked on the published page (CVS, CMCSA, UEC), compared with the five passages each was built from (fetched through `/search`; checked by Claude, not in a bench file). CVS and UEC are supported. CMCSA has one phrase cited to the wrong passages, and it applies a statement about competitors in general to streaming services.
+
+The five passages are often one paragraph repeated over the years: counting passages with less than 0.8 word overlap, CVS, UEC and PFE have 1 distinct passage, JPM, WMT, MCD and DAL 2, CMCSA, LMT and DELL 3, MSFT and FCX 4, CRWD 5. Answers can be right and still narrow. The fix is in LATER.
+
+### Limits
+
+- The free host sleeps, and the free model sometimes stalls or refuses. The page covers both with recorded answers, but only for ten questions.
+- `/answer` hasn't been evaluated beyond the three answers above; the gallery's scores belong to the FL-M6 crew.
+- One live pass on one afternoon from one laptop. The two earlier runs are kept next to it.
+- The browser tests fake the API, so a change in the real one shows up only in the live check, which is run by hand.

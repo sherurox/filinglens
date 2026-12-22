@@ -2,7 +2,7 @@
 
 Reads US public-company filings from SEC EDGAR and answers analyst questions about them with cited numbers. Full specification: [docs/SPEC.md](docs/SPEC.md).
 
-**Status:** eight of the spec's ten milestones are complete: **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)**, **FL-M6 (agents and MCP)**, **FL-M7 (evaluation, monitoring and responsible AI)** and **FL-M8 (close the spec)**. Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). A live demo runs on Cloud Run: [Live demo](#live-demo-fl-m5-cloud-run).
+**Status:** nine of the spec's ten milestones are complete: **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)**, **FL-M6 (agents and MCP)**, **FL-M7 (evaluation, monitoring and responsible AI)**, **FL-M8 (close the spec)** and **FL-M9 (product)**. **Website:** https://sherurox.github.io/filinglens/ (company explorer, comparison, drift, question gallery and a live Ask page). Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). The FL-M5 demo also runs on Cloud Run until the trial ends: [Live demo](#live-demo-fl-m5-cloud-run).
 
 ## FL-M1 results
 
@@ -198,6 +198,27 @@ Closing the spec: the items the earlier milestones left open. Every holdout or t
 
 **Limits:** scores are still agreement with silver labels on 71 dev and 65 test rows. One DPO setting was trained and tested (no retuning after dev). One volunteer labeled the re-label sample (33 paragraphs, unsure on 18 in pass 1 and 25 in pass 2) and remembered 3 of them in pass 2; the silver severity labels agree with that volunteer little better than chance. The entity check is anchored by the visible CIKs for the "same registrant" question. The demo video shows one question for one company.
 
+## FL-M9 results
+
+The product: a website over the pipeline's outputs, and a public API behind its Ask page, at $0 with no payment card. Site: https://sherurox.github.io/filinglens/. Details: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#fl-m9-product).
+
+| Part | Result | Evidence |
+|---|---|---|
+| Batch risk tagging | The served FL-M4 student (GPTQ-W4A16 on vLLM) over every Item 1A paragraph: 201,516 of 201,516 done, 201,318 valid, 198 invalid (189 of them `not_a_risk` with a severity or year), 0 failed. The full run sent 199,516 in 18,906.3 s (10.553 requests/s, at most 68.0 °C); a rerun wrote 0 records | `bench/batch_tag.json`, pilot with two interruptions `bench/batch_tag_pilot.json` |
+| **Explorer export (D1)** | One schema-checked JSON file per universe company (300) and a search index: 3,398,544 bytes, 0 schema errors, a second build byte-identical. Financials for 283 companies, risk categories and peers for 294; the others say why | `bench/export.json`, `site/src/data/export/` |
+| **Website (D1)** | Astro Starlight on GitHub Pages, 307 HTML pages: 300 company pages (charts, risk mix by year, peers), comparison, drift, the 30 FL-M6 test questions with their recorded answers (2 withheld), Ask. The build fails if a page or a gallery entry is missing | `site/scripts/check-build.mjs`, workflow `site-pages.yml` |
+| Go/no-go for the free host | Rule committed first. The API image under 512 MiB and 0.1 CPU against Neon: peak 204.9 MiB (limit 460), ready in 11.75 s, search p95 0.26 s, `/answer` 200: **GO** | `bench/render_gonogo.json`, rule `bench/m9_render_rule.json` |
+| **Public API (D3)** | Render free web service, image on GHCR. From outside: 11 of 11 checks, `/search` p50 0.197 s and p95 0.316 s (10 requests), and database routes still answer after 420 idle seconds, the case that broke FL-M8's deployment | `bench/render_check.json`, `bench/ghcr_image_t15.json` |
+| **Ask, live and fallback (D2)** | A real browser on the published page: after 17 idle minutes the service was ready in 27.058 s and answered 2.438 s later; 5 answers a minute per address, then 429; at the daily cap, 503; both refusals fall back to recorded answers. **13 of 13 checks on the third run.** Runs 1 and 2 passed 12: the second answer stalled in the model call, which led to a retry after 8 s | `bench/ask_live_check.json`, `bench/ask_live_check_run1.json`, `bench/ask_live_check_run2.json`, `bench/ask_stall_probe.json` |
+| **Browser tests (D3)** | 16 Playwright tests at desktop and phone size (32), run on every site change before the deploy; any console error or outside request fails them | `site/e2e/`, [first green run](https://github.com/sherurox/filinglens/actions/runs/51125890146) |
+
+**"Done when" (spec §4 M9):**
+- [x] **D1:** explorer pages exist for every universe company, generated from the export (300 in the export's log, 300 built).
+- [x] **D2:** Ask works against the live API and falls back when it's down; the API's limits are tested, also live.
+- [x] **D3:** Playwright E2E is green in CI, and the Render URL works.
+
+**Limits:** the free service sleeps after 15 idle minutes, so a first question waits about half a minute. `/answer` uses one search and one Gemini call, not the FL-M6 crew, and its five passages are often the same paragraph from several years, so answers can be narrow; its faithfulness hasn't been evaluated. Risk categories are the student's labels: it almost never answers `not_a_risk` validly, so introductions are counted under a category. The per-address limit depends on counting Render's undocumented proxies.
+
 ## Layout
 
 ```
@@ -218,8 +239,10 @@ src/filinglens/
               monitor, ONNX reranker and query encoder, backends (OpenAI-compatible, Gemini), router
               inputs, LP router and greedy baseline, cost meter (Postgres + OpenTelemetry),
               tracing setup (OTLP), Jaeger trace checker
-  api/        FastAPI app (/health, /companies, /search, /answer, /costs; /crew local only),
-              int8 query encoder, demo database, outside check of the deployed URL
+  api/        FastAPI app (/health, /ready, /companies, /search, /answer, /costs; /crew local only),
+              int8 query encoder, demo database, public-API hardening (CORS, body cap, request log),
+              per-address rate limiter, daily Gemini cap, go/no-go and outside checks, live Ask check
+  app/        batch risk tagging, explorer export and its JSON Schema, gallery and recorded answers
   agents/     analyst crew (Workflows), questions, tools and their tables, reranker sidecar,
               context builder, numbers checker, scoring, budget sweep, MCP server, guardrails,
               red-team cases and report
@@ -227,6 +250,7 @@ src/filinglens/
               report, RAGAS run with a record/replay judge cache, baseline and CI gate, agreement and
               Cohen's kappa, the re-label agreement report
   bench/      dbt run_results summary
+site/             the website (Astro Starlight, React islands); data in src/data, browser tests in e2e/
 dagster_project/  Dagster assets and the backfill report
 dbt/              staging -> intermediate -> marts (DuckDB and BigQuery targets), tests, docs
 gold/             silver risk-paragraph splits, table pages with truth, master company table,
@@ -239,7 +263,7 @@ notebooks/        data profiling; the Databricks notebook; the Kaggle teacher dr
 scripts/          FL-M4 ablation runner, FL-M3 environment record, FL-M5 GGUF build, serving benchmark,
                   image measurement, FL-M6 MCP launcher, red-team runner, hand-scoring helper,
                   FL-M7 eval environment record, judge spot-check, red gate run, FL-M8 Cloud Run
-                  free check and demo walk-through
+                  free check and demo walk-through, FL-M9 stall probe
 redteam/          promptfoo package lock, generated configs, the Python provider that runs the crew
 Dockerfile        the API image (python:3.12-slim by digest, hash-pinned requirements-api.txt)
 bench/            committed benchmark outputs (each records the command that made it)
@@ -558,6 +582,32 @@ for s in dev test; do
 done
 ```
 
+## Running FL-M9
+
+vLLM and the FL-M4 student for the tagging; Neon, a Gemini free-tier key and Docker for the API; Node 22.23.4 or newer for the site. The go/no-go rule is committed before the measurement.
+
+```bash
+set -a; source .env; set +a
+# batch tags (server in its own terminal), resumable; then the export
+~/venvs/fl-gpu/bin/python -m filinglens.serve.vllm_server --build gptq-w4a16
+uv run python -m filinglens.app.batch_tag run --note "AC power, Best performance"
+uv run python -m filinglens.app.export build
+# API image: built and pushed by hand from the current commit
+gh workflow run api-image.yml
+# go/no-go on the image, then (after the Render deploy) the outside check
+DATABASE_URL="$NEON_DATABASE_URL" uv run --group api python -m filinglens.api.gonogo run --note "AC power, Best performance"
+uv run python -m filinglens.api.render_check --url https://filinglens-api-832c.onrender.com --image <image>
+# site data: gallery (from the FL-M6 test run) and recorded answers (10 to 20 Gemini calls)
+uv run python -m filinglens.app.gallery
+uv run python -m filinglens.app.record_ask --url https://filinglens-api-832c.onrender.com --overwrite
+# site: unit tests, build with its count check, browser tests, preview
+cd site && npm ci && npx playwright install --with-deps --only-shell chromium
+npm test && npm run build && npm run e2e
+npm run preview; cd ..
+# live check of the published Ask page (about 20 min, 2 Gemini calls; raises today's count for a few seconds)
+DATABASE_URL="$NEON_DATABASE_URL" uv run --group api python -m filinglens.api.ask_live_check
+```
+
 ## Resources and teardown ($0)
 
 | Resource | Created by | Free because | Teardown |
@@ -592,10 +642,11 @@ done
 | GitHub release `fl-m9-api-model` (the API image's model files: `bge-base.eager-opt-int8.onnx`, the int8 ONNX export of `BAAI/bge-base-en-v1.5` (MIT), and `bge-base.tokenizer.json`; hashes in `api-model.sha256`) | `gh release create` (FL-M9 T8) | Release assets on a public repository are free | `gh release delete fl-m9-api-model --cleanup-tag --yes` (the image workflow then can't rebuild) |
 | GHCR package `ghcr.io/sherurox/filinglens-api` (public container image, one tag per build: the short commit SHA) | workflow `.github/workflows/api-image.yml`, run by hand (FL-M9 T8) | Public packages on GitHub Container Registry are free, and Actions minutes on a public repository are free | GitHub → your profile → Packages → `filinglens-api` → Package settings → Delete this package (or delete single versions there) |
 | Local Docker image `filinglens-api:local` and the smoke-test container `fl-api-smoke` | `docker build`, `docker run` (FL-M9 T8) | Local | `docker rm -f fl-api-smoke; docker image rm filinglens-api:local` |
-| Render free web service `filinglens-api` (image `ghcr.io/sherurox/filinglens-api:933a32f`; its environment variables and the secrets `DATABASE_URL` and `GEMINI_API_KEY` live in Render's dashboard) and the Render account | Render Dashboard (FL-M9 T10) | Render Free instance type: 512 MB, 0.1 CPU, 750 free instance hours per workspace a month, spins down after 15 idle minutes. No payment method on file, so an overage suspends the service instead of billing | Render Dashboard → `filinglens-api` → Settings → Delete Web Service; optionally Account Settings → delete the account |
+| Render free web service `filinglens-api` (image `ghcr.io/sherurox/filinglens-api:a4df996`; `933a32f` until FL-M9 T15; its environment variables and the secrets `DATABASE_URL` and `GEMINI_API_KEY` live in Render's dashboard) and the Render account | Render Dashboard (FL-M9 T10) | Render Free instance type: 512 MB, 0.1 CPU, 750 free instance hours per workspace a month, spins down after 15 idle minutes. No payment method on file, so an overage suspends the service instead of billing | Render Dashboard → `filinglens-api` → Settings → Delete Web Service; optionally Account Settings → delete the account |
 | Neon schema `api` (table `api.gemini_daily`, the public API's daily Gemini counter) and the public API's rows in `serve.requests`, in the Neon project `filinglens-demo` | the API on first use (FL-M9 T7, T9, T10) | Neon Free plan (as above) | `DROP SCHEMA api CASCADE` on Neon, or delete the Neon project (row above) |
 | Local go/no-go container `fl-render-gonogo` (removed by the script after each run) | `python -m filinglens.api.gonogo run` (FL-M9 T9) | Local | `docker rm -f fl-render-gonogo` if a run was interrupted |
 | GitHub Pages site `https://sherurox.github.io/filinglens/` (environment `github-pages`, built from `site/`) | `gh api -X POST repos/sherurox/filinglens/pages -f build_type=workflow` (FL-M9 T11), then the workflow `.github/workflows/site-pages.yml` on every push to `site/**` | GitHub Pages on a public repository is free | `gh api -X DELETE repos/sherurox/filinglens/pages` (unpublishes the site), then delete `.github/workflows/site-pages.yml` |
+| Playwright's Chromium for the site tests (`~/.cache/ms-playwright`) and the system libraries it installs | `npx playwright install --with-deps --only-shell chromium` (FL-M9 T14) | Local | `rm -rf ~/.cache/ms-playwright` |
 | Site dependencies and build output: `site/node_modules`, `site/dist`, `site/.astro` (Node 22.23.5 from nvm, as for promptfoo) | `npm ci`, `npm run build` in `site/` (FL-M9 T11) | Local | `rm -rf site/node_modules site/dist site/.astro` |
 
 ## Provenance and license
