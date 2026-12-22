@@ -1,0 +1,47 @@
+{
+  "rule": "FL-M9 T9 Render go/no-go (spec M9.5)",
+  "written": "2026-12-21, before any measurement; committed before `python -m filinglens.api.gonogo run`, which refuses to run unless this file is committed and unchanged",
+  "question": "Can the public API image run within Render's free web service (512 MB RAM, 0.1 CPU) well enough to back the site's Ask page?",
+  "image": "the GHCR image of T8, pulled by digest (bench/ghcr_image.json digests[0])",
+  "environment": {
+    "docker_run_limits": ["--memory=512m", "--memory-swap=512m", "--cpus=0.1"],
+    "note": "no swap (Render gives none); --cpus=0.1 is a CFS quota of 10 ms per 100 ms, the closest local stand-in for Render's 0.1 CPU; Render's hardware and network differ, so this is a go/no-go screen, not a forecast of Render latency",
+    "database": "Neon (the database Render will use), DATABASE_URL from .env NEON_DATABASE_URL, passed by name",
+    "gemini": "the free-tier key from .env, passed by name; at most 1 Gemini call in the run (counted by the API's own daily cap)",
+    "env": {
+      "EMBED_THREADS": "1",
+      "GEMINI_RPM": "15",
+      "GEMINI_RPD": "500",
+      "GEMINI_DAILY_CAP": "100",
+      "TRUSTED_PROXY_HOPS": "0",
+      "ALLOWED_ORIGINS": "https://sherurox.github.io"
+    }
+  },
+  "workload": {
+    "order": ["start the container", "poll GET /health every 0.5 s until 200", "GET /ready", "GET /companies", "20 x POST /search", "1 x POST /answer", "wait 5 s", "read memory.peak and the container state"],
+    "search": {
+      "companies": "the first 4 tickers of GET /companies, sorted",
+      "k": 10,
+      "questions": [
+        "What risks affect the company's supply chain?",
+        "How could interest rates or inflation affect results?",
+        "What regulatory risks does the company describe?",
+        "What cybersecurity risks are mentioned?",
+        "What competition risks does the company face?"
+      ],
+      "sequential": true
+    },
+    "answer": {"ticker": "AEP", "question": "What affects the ability to build generation capacity?"},
+    "memory_sampling": "docker stats from outside the container (its MemUsage = usage minus inactive file cache, the figure Docker reports); sampling inside would spend the container's own 0.1 CPU"
+  },
+  "gates": {
+    "G1_memory": {"oom_killed": false, "running_at_end": true, "peak_mib_max": 460, "why": "512 MiB limit minus about 10% headroom for Render's own overhead and traffic bursts"},
+    "G2_cold_start": {"seconds_max": 180, "why": "the Ask page shows a waking-up state and falls back to recorded answers; Render's free instances sleep after 15 idle minutes, so every first visit pays this"},
+    "G3_search": {"p95_seconds_max": 10.0, "of": "the 20 /search latencies, linear-interpolation percentile"},
+    "G4_answer": {"status": 200, "seconds_max": 60.0},
+    "G5_errors": {"unexpected_non_2xx_max": 0, "of": "every request in the workload after /health first answers"}
+  },
+  "decision": "GO if and only if G1-G5 all pass; otherwise NO-GO, and the site runs gallery-only after the Cloud Run trial (spec M9.5). Thresholds are not changed after seeing results.",
+  "reruns": "one rerun is allowed, only when the failure is outside the image (Neon or Gemini unreachable or 5xx from Gemini, a Docker Desktop failure); both runs are kept in bench/render_gonogo.json and the reason is written down",
+  "recorded": "bench/render_gonogo.json: image digest, limits, Docker server and kernel, cold start, memory samples (at healthy, max, final), memory.peak, OOM-killed flag, every latency and status, gate values, verdict"
+}
