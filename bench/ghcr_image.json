@@ -1,0 +1,27 @@
+{
+  "image": [
+    "ghcr.io/sherurox/filinglens-api:933a32f"
+  ],
+  "digests": [
+    "ghcr.io/sherurox/filinglens-api@sha256:9b0a95513b88fc29e6e75fd5ea859ebd25ae593198be5186ca42d32c008d20f1"
+  ],
+  "local_image_size_bytes": 671699765,
+  "size_note": "docker image inspect .Size on Docker Desktop (containerd store); not comparable to FL-M5 bench/api_image.json",
+  "created": "2026-12-22T00:50:20.976155736Z",
+  "user": "app",
+  "labels": {
+    "org.opencontainers.image.description": "FilingLens public API (FastAPI + int8 ONNX bge-base)",
+    "org.opencontainers.image.licenses": "Apache-2.0",
+    "org.opencontainers.image.revision": "933a32ff1776633620c734c2fd7efbd584182fa4",
+    "org.opencontainers.image.source": "https://github.com/sherurox/filinglens"
+  },
+  "workflow_run": {
+    "conclusion": "success",
+    "createdAt": "2026-12-22T00:49:53Z",
+    "databaseId": 50938809218,
+    "headSha": "933a32ff1776633620c734c2fd7efbd584182fa4",
+    "url": "https://github.com/sherurox/filinglens/actions/runs/50938809218"
+  },
+  "pulled_without_login": true,
+  "recorded_by": "docker logout ghcr.io; docker pull; docker image inspect (FL-M9 T8)"
+}
