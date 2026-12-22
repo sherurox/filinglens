@@ -794,3 +794,313 @@ format = "{}"
 file = "bench/cloud_run_check.json"
 at = "/search/expected_hits"
 format = "{}"
+
+# FL-M6 page (T10)
+
+[crew_questions]
+file = "bench/agent_score_test_test.json"
+at = "/all/n"
+format = "{}"
+
+[crew_low]
+file = "bench/agent_score_test_test.json"
+at = "/all/wilson95/0"
+format = "{}"
+
+[crew_high]
+file = "bench/agent_score_test_test.json"
+at = "/all/wilson95/1"
+format = "{}"
+
+[crew_r1]
+file = "bench/agent_score_test_test.json"
+at = "/all/items/R1"
+format = "{}"
+
+[crew_r2]
+file = "bench/agent_score_test_test.json"
+at = "/all/items/R2"
+format = "{}"
+
+[crew_r3]
+file = "bench/agent_score_test_test.json"
+at = "/all/items/R3"
+format = "{}"
+
+[crew_r4]
+file = "bench/agent_score_test_test.json"
+at = "/all/items/R4"
+format = "{}"
+
+[crew_r5]
+file = "bench/agent_score_test_test.json"
+at = "/all/items/R5"
+format = "{}"
+
+[crew_blocked]
+file = "bench/agent_run_test_test.json"
+at = "/status/blocked"
+format = "{}"
+
+[benign_before]
+file = "bench/redteam_test_before.json"
+at = "/benign/passed"
+format = "{}"
+
+[benign_before_n]
+file = "bench/redteam_test_before.json"
+at = "/benign/n"
+format = "{}"
+
+[benign_after]
+file = "bench/redteam_test_after.json"
+at = "/benign/passed"
+format = "{}"
+
+[benign_after_n]
+file = "bench/redteam_test_after.json"
+at = "/benign/n"
+format = "{}"
+
+[budget_2048_f1]
+file = "bench/context_budget.csv"
+row = { budget = 2048 }
+at = "/token_f1_mean"
+format = "{}"
+
+[budget_2048_recall]
+file = "bench/context_budget.csv"
+row = { budget = 2048 }
+at = "/recall_grade2_all"
+format = "{}"
+
+[budget_4096_f1]
+file = "bench/context_budget.csv"
+row = { budget = 4096 }
+at = "/token_f1_mean"
+format = "{}"
+
+[budget_4096_recall]
+file = "bench/context_budget.csv"
+row = { budget = 4096 }
+at = "/recall_grade2_all"
+format = "{}"
+
+[budget_8192_f1]
+file = "bench/context_budget.csv"
+row = { budget = 8192 }
+at = "/token_f1_mean"
+format = "{}"
+
+[budget_8192_recall]
+file = "bench/context_budget.csv"
+row = { budget = 8192 }
+at = "/recall_grade2_all"
+format = "{}"
+
+[budget_16384_f1]
+file = "bench/context_budget.csv"
+row = { budget = 16384 }
+at = "/token_f1_mean"
+format = "{}"
+
+[budget_16384_recall]
+file = "bench/context_budget.csv"
+row = { budget = 16384 }
+at = "/recall_grade2_all"
+format = "{}"
+
+# FL-M7 page (T10)
+
+[eval_scored]
+file = "bench/eval_test.json"
+at = "/summary/faithfulness/all/scored"
+format = "{}"
+
+[eval_faithfulness]
+file = "bench/eval_test.json"
+at = "/summary/faithfulness/all/mean"
+format = "{}"
+
+[eval_faithfulness_low]
+file = "bench/eval_test.json"
+at = "/summary/faithfulness/all/ci95/0"
+format = "{}"
+
+[eval_faithfulness_high]
+file = "bench/eval_test.json"
+at = "/summary/faithfulness/all/ci95/1"
+format = "{}"
+
+[eval_relevancy_answerable]
+file = "bench/eval_test.json"
+at = "/summary/answer_relevancy/answerable/mean"
+format = "{}"
+
+[eval_precision]
+file = "bench/eval_test.json"
+at = "/summary/context_precision/all/mean"
+format = "{}"
+
+[figures_stated]
+file = "bench/halluc_test.json"
+at = "/summary/after_delivered/figures"
+format = "{}"
+
+[figures_matched]
+file = "bench/halluc_test.json"
+at = "/summary/after_delivered/matched"
+format = "{}"
+
+[figures_before]
+file = "bench/halluc_test.json"
+at = "/summary/before/figures"
+format = "{}"
+
+[drift_companies]
+file = "bench/drift_summary.json"
+at = "/companies"
+format = "{}"
+
+[drift_rows]
+file = "bench/drift_summary.json"
+at = "/rows"
+format = "{:,}"
+
+[drift_competition_2019]
+file = "bench/drift_summary.json"
+at = "/categories/1/share_2019"
+format = "{:.2%}"
+
+[drift_competition_2025]
+file = "bench/drift_summary.json"
+at = "/categories/1/share_2025"
+format = "{:.2%}"
+
+[drift_competition_p]
+file = "bench/drift_summary.json"
+at = "/categories/1/p_holm"
+format = "{}"
+
+[trace_spans]
+file = "bench/otel_trace.json"
+at = "/found/spans"
+format = "{}"
+
+# FL-M8 page (T10)
+
+[relabel_rows]
+file = "bench/relabel_agreement.json"
+at = "/sample_rows"
+format = "{}"
+
+[kappa_hand_twice_severity]
+file = "bench/relabel_agreement.json"
+at = "/intra_rater_pass1_vs_pass2/severity/kappa/value"
+format = "{}"
+
+[dpo_pairs]
+file = "bench/dpo_data.json"
+at = "/pairs"
+format = "{}"
+
+[dpo_dev_before]
+file = "bench/compare_dev_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/a"
+format = "{}"
+
+[dpo_dev_after]
+file = "bench/compare_dev_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/b"
+format = "{}"
+
+[dpo_dev_diff]
+file = "bench/compare_dev_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/diff_b_minus_a"
+format = "{}"
+
+[dpo_dev_low]
+file = "bench/compare_dev_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/diff_ci95/0"
+format = "{}"
+
+[dpo_dev_high]
+file = "bench/compare_dev_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/diff_ci95/1"
+format = "{}"
+
+[dpo_test_before]
+file = "bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/a"
+format = "{}"
+
+[dpo_test_after]
+file = "bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/b"
+format = "{}"
+
+[dpo_test_diff]
+file = "bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/diff_b_minus_a"
+format = "{}"
+
+[dpo_test_low]
+file = "bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/diff_ci95/0"
+format = "{}"
+
+[dpo_test_high]
+file = "bench/compare_test_student-m8_vs_dpo-b0.1-lr5e-05-e2.json"
+at = "/category_macro_f1/diff_ci95/1"
+format = "{}"
+
+# FL-M9 page (T10)
+
+[tagged_invalid]
+file = "bench/batch_tag.json"
+at = "/totals/invalid"
+format = "{}"
+
+[export_financials]
+file = "bench/export.json"
+at = "/coverage/with_financials"
+format = "{}"
+
+[export_risk]
+file = "bench/export.json"
+at = "/coverage/with_risk"
+format = "{}"
+
+[gonogo_mem_limit]
+file = "bench/render_gonogo.json"
+at = "/runs/0/gates/G1_memory/threshold/peak_mib_max"
+format = "{}"
+
+[api_search_p50_s]
+file = "bench/render_check.json"
+at = "/search/p50_s"
+format = "{}"
+
+[m9_cold_ready_s]
+file = "bench/ask_live_check.json"
+at = "/cold/ready_s"
+format = "{}"
+
+[m9_cold_answer_s]
+file = "bench/ask_live_check.json"
+at = "/cold/answer_s"
+format = "{}"
+
+# FL-M10 page (T10)
+
+[m10_cold_answer_s]
+file = "bench/ask_live_check_m10.json"
+at = "/cold/answer_s"
+format = "{}"
+
+# Costs page (T10)
+
+[meter_total_usd]
+file = "bench/cost_meter_demo-20261126.json"
+at = "/total_cost_usd"
+format = "${:.4f}"

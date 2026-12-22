@@ -1,7 +1,7 @@
 // The document pages' text work (FL-M10 T8). Run: npm test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { documentPages, fillNumbers, rewriteLinks, segments, toPage } from "../scripts/docs-lib.mjs";
+import { documentPages, fillNumbers, includeSections, rewriteLinks, segments, toPage } from "../scripts/docs-lib.mjs";
 
 const NUMBERS = { f1: { text: "0.7948", file: "bench/x.json" } };
 const slugOf = { "SECURITY.md": "security", "docs/adr/README.md": "decisions", "docs/ARCHITECTURE.md": "architecture" };
@@ -25,6 +25,13 @@ test("relative links go to the page if there is one, otherwise to the file on Gi
   assert.equal(link("../LATER.md", "docs/adr/0005-a.md"), `[x](${blob}/docs/LATER.md)`);
   assert.equal(link("docs/LATER.md", "SECURITY.md"), `[x](${blob}/docs/LATER.md)`);
   for (const same of ["https://a.example/b.md", "#part", "/filinglens/ask/"]) assert.equal(link(same, "SECURITY.md"), `[x](${same})`);
+});
+
+test("a section of another file is copied in, with links that fit its own folder", () => {
+  const read = () => "# R\n\n## A\n\nno\n\n## Costs ($0)\n\nSee [x](docs/LATER.md).\n\n## B\n\nno\n";
+  const text = "Before.\n\n<!--section:README.md|Costs ($0)-->\n";
+  assert.equal(includeSections(text, "docs/a.md", slugOf, read), `Before.\n\nSee [x](${blob}/docs/LATER.md).\n`);
+  assert.throws(() => includeSections("<!--section:README.md|Gone-->", "docs/a.md", slugOf, read), /docs\/a\.md: README\.md has no section "Gone"/);
 });
 
 test("code blocks are left alone, and only mermaid blocks are drawn", async () => {

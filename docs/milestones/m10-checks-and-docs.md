@@ -1,0 +1,46 @@
+# M10: Checks, documentation and release
+
+Make the project easy to check, read and run for someone who has never seen it. **This milestone is still in progress;** the parts below are done.
+
+## What
+
+- Checks on every push: types, a floor under test coverage, known vulnerabilities, and secrets in the git history.
+- A number checker: a marked number in the documents must equal the value in its measurement file.
+- Architecture, design and security documents, and eleven decision records.
+- These pages, built from the same files that are in the repository.
+
+## Why
+
+Numbers in documentation go stale without anyone noticing. Here a wrong number stops the build. The pages come from the repository's own documents, so there is no second copy that can disagree.
+
+## Results
+
+| Check | What it found or enforces |
+|---|---|
+| Vulnerable packages | The first run failed on known vulnerabilities. Packages with a fix were updated. The rest are accepted, each with a reason and a review date |
+| Secrets | No secret found in the whole git history. A self-test plants three fake ones and requires that they are found |
+| Types | All of `src/` passes mypy in its default mode |
+| Coverage | The tests must keep running at least 69% of lines and branches |
+| Numbers | Every marked number is compared with its file on each push, and links to that file on this site |
+| API rebuilt with one vulnerable package fixed | The live check passed again: ready after <!--n:ask_cold_ready_s-->22.078<!--/n--> s from sleep, answer <!--n:m10_cold_answer_s-->3.885<!--/n--> s later |
+
+## Limits
+
+- Only marked numbers are checked. The check also can't tell whether the sentence around a number is right.
+- Coverage counts code that ran, not results that were checked. Code that needs a GPU, a model server or a database is mostly outside it.
+- mypy's default mode skips functions without annotations.
+- Known security gaps are listed in the [security document](../../SECURITY.md).
+
+## Reproduce
+
+These run without a GPU or any account. pip-audit downloads its list of known vulnerabilities.
+
+```bash
+uv sync --all-groups
+uv run ruff format --check . && uv run ruff check .
+uv run --all-groups mypy
+uv run --group agents --group api pytest --cov
+uv run --no-project python scripts/audit_deps.py
+PYTHONPATH=src python3 -m filinglens.bench.numbers check README.md SECURITY.md docs/*.md docs/*/*.md   # Python 3.11 or newer
+bash scripts/gitleaks_selftest.sh "$(command -v gitleaks)" && gitleaks git --no-banner --redact .   # needs gitleaks 8.30.1
+```

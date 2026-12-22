@@ -11,6 +11,13 @@ const names = (folder) => readdirSync(new URL(`../docs/${folder}/`, import.meta.
 const documents = documentPages(names("milestones"), names("adr"));
 const pagesUnder = (folder) => documents.filter((d) => d.slug.startsWith(`${folder}/`)).map(({ slug }) => ({ slug }));
 
+// A table wider than the screen scrolls sideways; tabindex lets the keyboard do it too.
+const focusWideTables = `
+  const mark = () => document.querySelectorAll(".sl-markdown-content table").forEach((t) =>
+    t.scrollWidth > t.clientWidth ? t.setAttribute("tabindex", "0") : t.removeAttribute("tabindex"));
+  addEventListener("load", mark);
+  addEventListener("resize", mark);`;
+
 export default defineConfig({
   site: "https://sherurox.github.io",
   base: "/filinglens",
@@ -37,13 +44,26 @@ export default defineConfig({
             { slug: "architecture" },
             { label: "Failure and growth", slug: "system-design" },
             { slug: "security" },
-            { label: "Milestones", items: pagesUnder("milestones") },
+            { label: "Milestones", collapsed: true, items: pagesUnder("milestones") },
             { label: "Decisions", collapsed: true, items: [{ label: "All records", slug: "decisions" }, ...pagesUnder("decisions")] },
+          ],
+        },
+        {
+          label: "Evidence",
+          items: [
+            { label: "Demo videos", slug: "demo" },
+            { slug: "experiments" },
+            { label: "Model card", slug: "model-card" },
+            { label: "Data and licenses", slug: "data" },
+            { slug: "reproduce" },
+            { slug: "costs" },
+            { slug: "provenance" },
           ],
         },
       ],
       customCss: ["./src/styles/viz.css", "./src/styles/docs.css"],
       lastUpdated: false,
+      head: [{ tag: "script", content: focusWideTables }],
     }),
     react(),
   ],

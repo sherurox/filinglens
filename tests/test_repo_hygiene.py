@@ -27,11 +27,11 @@ def test_the_hook_and_ci_use_the_same_gitleaks():
 
 ADRS = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/adr/0*.md"))
 MILESTONES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/milestones/m*.md"))
+OTHERS = ["ARCHITECTURE", "SYSTEM_DESIGN", "DEMO", "COSTS", "REPRODUCE"]
+NAMING = ["SECURITY.md", *(f"docs/{n}.md" for n in OTHERS), *MILESTONES, *ADRS]
 
 
-@pytest.mark.parametrize(
-    "doc", ["SECURITY.md", "docs/ARCHITECTURE.md", "docs/SYSTEM_DESIGN.md", *MILESTONES, *ADRS]
-)
+@pytest.mark.parametrize("doc", NAMING)
 def test_every_file_a_document_names_exists(doc):
     text = read(doc)
     named = re.findall(r"`((?:src|site|docs|bench|gold|scripts|tests|dbt|\.github)/[^`\s]*)`", text)
@@ -39,6 +39,11 @@ def test_every_file_a_document_names_exists(doc):
     linked = re.findall(r"\]\((?!https?:)([^)#]+)", text)
     missing += [n for n in linked if not (ROOT / doc).parent.joinpath(n).exists()]
     assert (named or linked) and missing == []
+
+
+def test_there_is_a_page_for_each_of_the_ten_milestones():
+    numbers = [int(re.match(r"m([0-9]+)-", Path(doc).name)[1]) for doc in MILESTONES]
+    assert sorted(numbers) == list(range(1, 11))
 
 
 @pytest.mark.parametrize("doc", MILESTONES)

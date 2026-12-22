@@ -105,8 +105,16 @@ test("a milestone page: results linked to bench files, commands to reproduce, li
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^M2: /);
 });
 
+test("costs: the teardown table comes from the README", async ({ page }) => {
+  await page.goto("costs/");
+  await expect(page.getByRole("main").getByRole("row", { name: /^Render free web service/ })).toHaveCount(1);
+  // every table that scrolls sideways can be reached with the keyboard
+  const unreachable = () => page.locator(".sl-markdown-content table").evaluateAll((all) => all.filter((t) => t.scrollWidth > t.clientWidth && t.getAttribute("tabindex") !== "0").length);
+  await expect.poll(unreachable).toBe(0);
+});
+
 test("about renders, and no page type is wider than the screen", async ({ page }) => {
-  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/", "architecture/", "system-design/", "security/", "milestones/m1-data-foundation/", "milestones/m5-serving/", "decisions/", "decisions/0006-distilled-student/"]) {
+  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/", "architecture/", "system-design/", "security/", "milestones/m1-data-foundation/", "milestones/m5-serving/", "decisions/", "decisions/0006-distilled-student/", "demo/", "experiments/", "model-card/", "data/", "reproduce/", "costs/", "provenance/"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);

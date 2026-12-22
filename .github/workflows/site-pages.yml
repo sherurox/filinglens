@@ -17,6 +17,8 @@ on:
       - "bench/**"  # the drift page, the gallery's count and the cited numbers read from it
       - "docs/**"  # documents that are also pages, and docs/numbers.toml
       - "SECURITY.md"
+      - "PROVENANCE.md"
+      - "README.md"  # the costs page shows its teardown table
       - "src/filinglens/bench/numbers.py"
       - ".github/workflows/site-pages.yml"
   workflow_dispatch:

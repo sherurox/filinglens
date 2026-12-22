@@ -48,15 +48,15 @@ async function painter() {
 
 const pages = documentPages(readdirSync(join(root, "docs/milestones")), readdirSync(join(root, "docs/adr")));
 const slugOf = Object.fromEntries(pages.map((p) => [p.source, p.slug]));
+const read = (file) => readFileSync(join(root, file), "utf8");
 const numbers = citedNumbers();
 const { draw, close } = await painter();
 try {
   rmSync(out, { recursive: true, force: true });
   for (const p of pages) {
-    const text = readFileSync(join(root, p.source), "utf8");
     const file = join(out, `${p.slug}.md`);
     mkdirSync(dirname(file), { recursive: true });
-    writeFileSync(file, await toPage(p, text, { numbers, slugOf, draw }));
+    writeFileSync(file, await toPage(p, read(p.source), { numbers, slugOf, draw, read }));
   }
 } finally {
   await close();

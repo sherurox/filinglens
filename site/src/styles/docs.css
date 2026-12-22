@@ -7,6 +7,9 @@
   .diagram svg { min-width: 36rem; } /* readable text; the figure scrolls sideways */
   .sl-markdown-content :is(th, td) { padding-inline: 0 0.6rem; }
 }
+@media (min-width: 50rem) {
+  .sl-markdown-content td :is(code, a) { overflow-wrap: anywhere; } /* long file names in tables */
+}
 .diagram__dark { display: none; }
 :root[data-theme="dark"] .diagram__dark { display: block; }
 :root[data-theme="dark"] .diagram__light { display: none; }

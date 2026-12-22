@@ -16,6 +16,13 @@ export function documentPages(milestoneFiles, adrFiles) {
   return [
     { source: "docs/ARCHITECTURE.md", slug: "architecture", description: "How FilingLens is built: a batch half on one laptop and a small public half." },
     { source: "docs/SYSTEM_DESIGN.md", slug: "system-design", description: "What happens when a part fails, and what would change with more traffic or data." },
+    { source: "docs/EXPERIMENTS.md", slug: "experiments", description: "The full record: every measurement, decision and failed run, by milestone." },
+    { source: "docs/MODEL_CARD.md", slug: "model-card", description: "Intended use, data, scores, limits and risks of the classifier and the analyst crew." },
+    { source: "docs/DATA.md", slug: "data", description: "Where the data comes from, its terms, and the license of every model and library." },
+    { source: "docs/REPRODUCE.md", slug: "reproduce" },
+    { source: "docs/DEMO.md", slug: "demo" },
+    { source: "docs/COSTS.md", slug: "costs" },
+    { source: "PROVENANCE.md", slug: "provenance", description: "Which files were written by hand, with AI assistance, or generated." },
     { source: "SECURITY.md", slug: "security", description: "Threats, controls and known gaps of the public site and API." },
     ...milestones.map((name) => ({ source: `docs/milestones/${name}`, slug: `milestones/${name.replace(/\.md$/, "")}` })),
     { source: "docs/adr/README.md", slug: "decisions", description: "One page per major choice: options, decision and what it costs." },
@@ -69,8 +76,21 @@ export function rewriteLinks(text, source, slugOf) {
   });
 }
 
+const SECTION = /^<!--section:([^|\n]+)\|([^\n]+)-->$/gm;
+
+/** `<!--section:FILE|HEADING-->` becomes that part of the other file, so a table is kept once. */
+export function includeSections(text, source, slugOf, read) {
+  return text.replace(SECTION, (_, file, heading) => {
+    const start = `\n## ${heading}\n`;
+    const [, after] = read(file).split(start);
+    if (after === undefined) throw new Error(`${source}: ${file} has no section "${heading}"`);
+    return rewriteLinks(after.split("\n## ")[0].trim(), file, slugOf);
+  });
+}
+
 /** One document as a Starlight page. `draw(code, id)` returns the HTML of a diagram. */
-export async function toPage({ source, slug, description }, text, { numbers, slugOf, draw }) {
+export async function toPage({ source, slug, description }, document, { numbers, slugOf, draw, read }) {
+  const text = includeSections(document, source, slugOf, read);
   const title = /^# (.+)\n/.exec(text);
   if (!title) throw new Error(`${source}: no first heading`);
   const out = [];
