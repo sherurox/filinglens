@@ -201,3 +201,55 @@ The checker is ordinary code, not a model: every figure in the draft must match 
 | `.github/workflows/site-pages.yml` | site unit tests, build with page counts, browser tests, then the deploy |
 
 Each workflow starts only for the paths it covers, except `security.yml`. The API image is built by hand with `.github/workflows/api-image.yml`, and the image tag is changed by hand in Render.
+
+## Where things are in the repository
+
+```
+src/filinglens/
+  ingest/     EDGAR client (asyncio + httpx, token bucket), universe, 10-K and FSDS downloaders, BigQuery load
+  spark/      FSDS -> Iceberg (local) or Delta (Databricks), partitioned by fiscal year
+  sql/        copy of the marts to Postgres; EXPLAIN before/after runner
+  features/   ratio features (pandas apply, NumPy, Numba) and their benchmark
+  extract/    Item 1A splitter, sampling, silver labels, kappa, table pages, OCR and VLM table
+              extraction, prompted baseline, entity resolution, synthetic Q&A, blind hand-labeling
+              tool, entity hand-check tool
+  kg/         Exhibit 21 download, EX-21 and signature parsers, graph build (NetworkX, Postgres)
+  train/      teacher inputs and Kaggle driver helpers, confidence, filter, SFT data, QLoRA trainer,
+              MLflow helpers, dev evaluation, paired bootstrap, Optuna search, DPO pairs and trainer
+  retrieval/  chunks, graded queries, embeddings, FAISS / pgvector / Qdrant stores and benchmark,
+              ranking metrics, reranker, offline A/B (power analysis, cluster bootstrap), peers
+  serve/      merge, quantization (llm-compressor), GGUF client, vLLM wrapper, load generator, GPU
+              monitor, ONNX reranker and query encoder, backends (OpenAI-compatible, Gemini), router
+              inputs, LP router and greedy baseline, cost meter (Postgres + OpenTelemetry),
+              tracing setup (OTLP), Jaeger trace checker
+  api/        FastAPI app (/health, /ready, /companies, /search, /answer, /costs; /crew local only),
+              int8 query encoder, demo database, public-API hardening (CORS, body cap, request log),
+              per-address rate limiter, daily Gemini cap, go/no-go and outside checks, live Ask check
+  app/        batch risk tagging, explorer export and its JSON Schema, gallery and recorded answers
+  agents/     analyst crew (Workflows), questions, tools and their tables, reranker sidecar,
+              context builder, numbers checker, scoring, budget sweep, MCP server, guardrails,
+              red-team cases and report
+  eval/       hallucination check, fairness slices (public float), drift inputs, test and Evidently
+              report, RAGAS run with a record/replay judge cache, baseline and CI gate, agreement and
+              Cohen's kappa, the re-label agreement report
+  bench/      dbt run_results summary
+site/             the website (Astro Starlight, React islands); data in src/data, browser tests in e2e/
+dagster_project/  Dagster assets and the backfill report
+dbt/              staging -> intermediate -> marts (DuckDB and BigQuery targets), tests, docs
+gold/             silver risk-paragraph splits, table pages with truth, master company table,
+                  synthetic Q&A, retrieval queries, analyst questions, red-team cases, human labels and
+                  verdicts in gold/human/ (all committed; "gold" is the spec's directory name)
+eval_cache/       RAGAS samples and the recorded judge replies and vectors (replayed by the CI gate)
+sql/              8 hand-written queries, their index changes, plans, RESULTS.md
+infra/terraform/gcp/  BigQuery datasets (state in HCP Terraform)
+notebooks/        data profiling; the Databricks notebook; the Kaggle teacher driver; the FL-M5 router
+scripts/          FL-M4 ablation runner, FL-M3 environment record, FL-M5 GGUF build, serving benchmark,
+                  image measurement, FL-M6 MCP launcher, red-team runner, hand-scoring helper,
+                  FL-M7 eval environment record, judge spot-check, red gate run, FL-M8 Cloud Run
+                  free check and demo walk-through, FL-M9 stall probe
+redteam/          promptfoo package lock, generated configs, the Python provider that runs the crew
+Dockerfile        the API image (python:3.12-slim by digest, hash-pinned requirements-api.txt)
+bench/            committed benchmark outputs (each records the command that made it)
+docs/             milestones/ and adr/ (decision records), ARCHITECTURE, SYSTEM_DESIGN, RESULTS, REPRODUCE, COSTS, DEMO, SPEC, DATA, EXPERIMENTS, MODEL_CARD, LABELING_GUIDE, LATER, labeling prompts, dbt docs site
+data/             git-ignored: downloads, Iceberg warehouse, DuckDB file
+```

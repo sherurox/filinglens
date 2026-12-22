@@ -27,8 +27,8 @@ def test_the_hook_and_ci_use_the_same_gitleaks():
 
 ADRS = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/adr/0*.md"))
 MILESTONES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/milestones/m*.md"))
-OTHERS = ["ARCHITECTURE", "SYSTEM_DESIGN", "DEMO", "COSTS", "REPRODUCE"]
-NAMING = ["SECURITY.md", *(f"docs/{n}.md" for n in OTHERS), *MILESTONES, *ADRS]
+OTHERS = ["ARCHITECTURE", "SYSTEM_DESIGN", "RESULTS", "DEMO", "COSTS", "REPRODUCE"]
+NAMING = ["README.md", "SECURITY.md", *(f"docs/{n}.md" for n in OTHERS), *MILESTONES, *ADRS]
 
 
 @pytest.mark.parametrize("doc", NAMING)
@@ -37,6 +37,7 @@ def test_every_file_a_document_names_exists(doc):
     named = re.findall(r"`((?:src|site|docs|bench|gold|scripts|tests|dbt|\.github)/[^`\s]*)`", text)
     missing = [n for n in named if not list(ROOT.glob(n.rstrip("/")))]
     linked = re.findall(r"\]\((?!https?:)([^)#]+)", text)
+    linked += re.findall(r'(?:src|srcset)="(?!https?:)([^"]+)"', text)
     missing += [n for n in linked if not (ROOT / doc).parent.joinpath(n).exists()]
     assert (named or linked) and missing == []
 
@@ -53,6 +54,21 @@ def test_milestone_pages_have_the_same_parts(doc):
     parts = re.findall(r"^## (.+)$", re.sub(r"```.*?```", "", text, flags=re.S), flags=re.M)
     assert parts == ["What", "Why", "Results", "Limits", "Reproduce"]
     assert "```bash\n" in text.split("## Reproduce")[1]
+
+
+def test_every_number_in_the_readme_links_to_the_file_it_was_measured_in():
+    text, registry = read("README.md"), tomllib.loads(read("docs/numbers.toml"))
+    linked = re.findall(r"\[<!--n:(\w+)-->[^<]*<!--/n-->\]\(([^)]+)\)", text)
+    assert linked and len(linked) == text.count("<!--/n-->")
+    assert [(n, f) for n, f in linked if registry[n]["file"] != f] == []
+
+
+def test_the_readme_shows_the_architecture_documents_first_diagram():
+    first = [
+        re.search(r"```mermaid\n.*?```", read(d), re.S)[0]
+        for d in ("README.md", "docs/ARCHITECTURE.md")
+    ]
+    assert first[0] == first[1]
 
 
 def test_every_registered_number_is_used():

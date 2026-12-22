@@ -65,6 +65,7 @@ export default defineConfig({
           label: "Evidence",
           items: [
             { label: "Demo videos", slug: "demo" },
+            { slug: "results" },
             { slug: "experiments" },
             { label: "Model card", slug: "model-card" },
             { label: "Data and licenses", slug: "data" },
