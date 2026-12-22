@@ -22,7 +22,7 @@ function why(reason: Reason, retryAfterS: number | null): string {
     case "stopped":
       return "Stopped.";
     case "failed":
-      return "The live service couldn't answer this time.";
+      return "The live service couldn't answer this time. The free language model behind it is sometimes too busy; asking again often works.";
   }
 }
 

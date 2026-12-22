@@ -70,6 +70,19 @@ test("a failed POST is not repeated", async () => {
   }
 });
 
+test("a stalled model is given up on at the time limit, without a second POST", async () => {
+  const f = fake();
+  const send = f.options.fetch;
+  const stall = (url, init) =>
+    url.endsWith("/health") ? send(url, init) : (send(url, init), new Promise((_, no) => init.signal.addEventListener("abort", () => no(init.signal.reason))));
+  // Node lets the process end while only an AbortSignal timer is pending, so hold it open.
+  const hold = setTimeout(() => {}, 5000);
+  const out = await ask("MSFT", "Q?", { ...f.options, fetch: stall, answerTimeoutMs: 20 });
+  clearTimeout(hold);
+  assert.deepEqual(out, { kind: "none", reason: "failed", retryAfterS: null });
+  assert.equal(f.calls.answer, 1);
+});
+
 test("limits are told apart, with the wait from the body", () => {
   assert.deepEqual(refusal(429, { detail: { error: "x", retry_after_s: 40 } }), { reason: "too_many", retryAfterS: 40 });
   assert.deepEqual(refusal(503, { detail: { error: "x", retry_after_s: 3600, hits: [] } }), { reason: "daily_limit", retryAfterS: 3600 });
