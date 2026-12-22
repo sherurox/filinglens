@@ -31,6 +31,7 @@ import sys
 from collections.abc import Callable, Hashable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from filinglens.eval.agreement import cohen_kappa, observed_agreement
 from filinglens.extract.gold_set import GOLD, SPLITS, load_split
@@ -149,7 +150,7 @@ def compare(a: list[dict], b: list[dict], n: int = N_BOOT, seed: int = SEED) -> 
         for x, y in zip(a, b, strict=True)
         if x["severity"] is not None and y["severity"] is not None
     ]
-    result = {
+    result: dict[str, Any] = {
         "rows": len(a),
         "category": {
             "observed_agreement": bootstrap(cat_a, cat_b, observed_agreement, n, seed),

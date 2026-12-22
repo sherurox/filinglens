@@ -289,7 +289,7 @@ def main() -> None:
     hard = [r for r in test if r["method"] in ("compact", "fuzzy")]
     non_exact = sample_pairs(hard, t, m, 100, "non_exact_matches", SEED + 1)
 
-    report = {
+    report: dict[str, Any] = {
         "command": "python -m filinglens.extract.entity_eval",
         "created": datetime.now(UTC).isoformat(timespec="seconds"),
         "reference": {"source": str(args.tickers), "ciks": len(reference_ciks)},

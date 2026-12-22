@@ -78,7 +78,7 @@ def cohen_kappa(
 
     seen = set(a) | set(b)
     if labels is None:
-        labels = sorted(seen)
+        labels = sorted(seen)  # type: ignore[type-var]  # labels of one sortable kind
     else:
         labels = list(labels)
         if len(set(labels)) != len(labels):

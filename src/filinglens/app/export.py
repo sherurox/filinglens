@@ -41,6 +41,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from filinglens.api.logic import sec_filing_url
 
@@ -183,8 +184,8 @@ def filing_lists(paragraphs) -> dict[int, list[dict]]:
 @dataclass
 class PeerInputs:
     order: list[int]  # CIKs, row/column order of the score matrices
-    z_text: object  # numpy (n, n)
-    z_ratio: object  # numpy (n, n)
+    z_text: Any  # numpy (n, n)
+    z_ratio: Any  # numpy (n, n)
     alpha: float
 
 
@@ -210,9 +211,9 @@ def peer_lists(p: PeerInputs, universe: dict[int, dict], k: int = K) -> dict[int
 
 @dataclass
 class Inputs:
-    universe: object  # DataFrame: rank, cik, ticker, name, sic, sic_description, sector
-    ratios: object  # DataFrame: annual_ratios
-    paragraphs: object  # DataFrame: cik, period_year, accession, report_date
+    universe: Any  # DataFrame: rank, cik, ticker, name, sic, sic_description, sector
+    ratios: Any  # DataFrame: annual_ratios
+    paragraphs: Any  # DataFrame: cik, period_year, accession, report_date
     records: list[dict]  # batch_tag records, one per paragraph (latest_by_key)
     peers: PeerInputs
 

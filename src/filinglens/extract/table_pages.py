@@ -94,7 +94,8 @@ def row_cells(tr) -> list[str]:
 def to_logical(cells: list[str]) -> dict | None:
     """{"label": cells before the first number, "values": the numbers}, or None if empty.
     Text cells after the first number (notes, "N/A") are ignored."""
-    label_parts, values = [], []
+    label_parts: list[str] = []
+    values: list[str] = []
     for cell in merge_cells(cells):
         number = canonical(cell)
         if number is None and not values:
@@ -209,7 +210,8 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     rng = random.Random(args.seed)
-    pages, scanned = [], 0
+    pages: list[dict] = []
+    scanned = 0
     for filing in choose_filings(args.manifest, rng):
         if len(pages) == args.pages:
             break

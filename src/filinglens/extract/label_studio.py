@@ -110,7 +110,7 @@ def setup_project(ls: LabelStudio, title: str, config: str, tasks: list[dict]) -
     """Create the project if missing; import tasks only if it has none."""
     project = ls.find_project(title)
     created = project is None
-    if created:
+    if project is None:
         project = ls.create_project(title, config)
     existing = ls.task_count(project["id"])
     imported = 0

@@ -74,7 +74,10 @@ def differences(rows: Sequence[dict], metric: str) -> np.ndarray:
 
 
 def bootstrap_means(
-    d: np.ndarray, n_boot: int = N_BOOT, seed: int = SEED, clusters: Sequence | None = None
+    d: np.ndarray,
+    n_boot: int = N_BOOT,
+    seed: int = SEED,
+    clusters: Sequence | np.ndarray | None = None,
 ) -> np.ndarray:
     """Means of n_boot resamples of the per-query differences.
 
@@ -94,7 +97,10 @@ def bootstrap_means(
 
 
 def paired_bootstrap(
-    d: Sequence[float], n_boot: int = N_BOOT, seed: int = SEED, clusters: Sequence | None = None
+    d: Sequence[float] | np.ndarray,
+    n_boot: int = N_BOOT,
+    seed: int = SEED,
+    clusters: Sequence | np.ndarray | None = None,
 ) -> dict:
     """Observed mean difference, 95% percentile CI, share of resamples <= 0, effect size d_z."""
     arr = np.asarray(d, dtype=float)
@@ -116,7 +122,7 @@ def paired_bootstrap(
     }
 
 
-def icc_oneway(d: Sequence[float], clusters: Sequence) -> float:
+def icc_oneway(d: Sequence[float] | np.ndarray, clusters: Sequence | np.ndarray) -> float:
     """Intra-cluster correlation of d (one-way ANOVA estimator, unequal sizes), clipped at 0."""
     arr = np.asarray(d, dtype=float)
     labels, inverse = np.unique(np.asarray(clusters), return_inverse=True)
@@ -227,7 +233,7 @@ def simulated_power(
     for _ in range(n_sim):
         sample = shifted[rng.integers(0, len(shifted), n)]
         means = sample[rng.integers(0, n, size=(n_boot, n))].mean(axis=1)
-        ships += np.percentile(means, 2.5) > 0
+        ships += int(np.percentile(means, 2.5) > 0)
     return ships / n_sim
 
 
@@ -245,7 +251,7 @@ def simulated_power_clustered(
         u = rng.normal(0, math.sqrt(icc) * sd, n_clusters)[clusters]
         d = effect + u + rng.normal(0, math.sqrt(1 - icc) * sd, len(clusters))
         means = bootstrap_means(d, n_boot, seed + i + 1, clusters)
-        ships += np.percentile(means, 2.5) > 0
+        ships += int(np.percentile(means, 2.5) > 0)
     return ships / n_sim
 
 

@@ -90,11 +90,12 @@ def contexts(rec: dict) -> list[str]:
 def build_samples(questions: list[dict], answers: list[dict]) -> tuple[list[dict], dict]:
     """One sample per delivered answer, in question order; the rest counted by status."""
     by_qid = {a["qid"]: a for a in answers}
-    samples, skipped = [], {}
+    samples: list[dict] = []
+    skipped: dict[str, int] = {}
     for q in questions:
         rec = by_qid.get(q["qid"])
         status = rec["status"] if rec else "missing"
-        if status != "answered" or not rec.get("answer"):
+        if rec is None or status != "answered" or not rec.get("answer"):
             skipped[status] = skipped.get(status, 0) + 1
             continue
         samples.append(
@@ -192,7 +193,7 @@ def make_llm(transport: CachingTransport, replay: bool, mode: str):
         api_key="unused",
         max_retries=0 if replay else 2,
         timeout=600,
-        http_client=httpx.AsyncClient(transport=transport, timeout=600),
+        http_client=httpx.AsyncClient(transport=transport, timeout=600),  # type: ignore[arg-type]
     )
     modes = {"json_schema": instructor.Mode.JSON_SCHEMA, "json": instructor.Mode.JSON}
     mode_ = modes[mode]

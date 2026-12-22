@@ -28,7 +28,9 @@ def log_run(
             mlflow.log_params({k: str(v) for k, v in params.items()})
             mlflow.log_metrics({k: float(v) for k, v in metrics.items()})
             mlflow.log_dict(record, f"{run_name}.json")
-            return mlflow.active_run().info.run_id
+            run = mlflow.active_run()
+            assert run is not None  # inside start_run
+            return run.info.run_id
     except Exception as error:  # side channel: record it, keep the work
         record["mlflow_error"] = f"{type(error).__name__}: {error}"
         return None

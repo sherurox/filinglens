@@ -176,7 +176,7 @@ def main(argv: list[str] | None = None) -> None:
     if len(ids) != len(set(ids)):
         raise SystemExit("duplicate para_id across the pool shards")
 
-    reasons = Counter()
+    reasons: Counter[str] = Counter()
     kept = []
     for record in pool:
         reason = drop_reason(record)

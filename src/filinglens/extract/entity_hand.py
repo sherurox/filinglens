@@ -19,7 +19,7 @@ import hashlib
 import json
 import math
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from statistics import NormalDist
@@ -90,7 +90,7 @@ def render(v: dict, i: int, n: int, width: int = 100) -> str:
     ])  # fmt: skip
 
 
-def _choose(ask: Callable[[str], str], prompt: str, valid: dict[str, object]):
+def _choose(ask: Callable[[str], str], prompt: str, valid: Mapping[str, object]):
     while True:
         answer = ask(prompt).strip().lower()
         if answer == "q":

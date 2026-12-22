@@ -91,7 +91,8 @@ def teacher_examples(
     rows: list[dict], system_prompt: str, drop_not_a_risk: bool = True
 ) -> tuple[list[dict], Counter]:
     """One example per filtered teacher row; rows that break the labeling rules raise."""
-    examples, dropped = [], Counter()
+    examples: list[dict] = []
+    dropped: Counter[str] = Counter()
     for row in rows:
         task, answer = row["task"], row["answer"]
         problems = check(answer, int(task["period_year"]))

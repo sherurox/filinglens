@@ -63,6 +63,7 @@ def self_check(store, ids: Sequence[str], vectors: np.ndarray, ciks: np.ndarray)
 
 
 def build_one(name: str, ids, vectors, ciks, args: argparse.Namespace) -> dict:
+    store: FaissStore | PgVectorStore | QdrantStore
     if name.startswith("faiss-"):
         kind = name.removeprefix("faiss-")
         store = FaissStore(kind)

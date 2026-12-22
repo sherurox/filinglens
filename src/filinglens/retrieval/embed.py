@@ -192,7 +192,9 @@ def log_mlflow(run_name: str, result: dict, data_manifest: Path, note: str) -> s
             mlflow.log_params({k: v for k, v in result.items() if k in PARAM_KEYS})
             mlflow.log_metrics({k: float(v) for k, v in result.items() if k in METRIC_KEYS})
             mlflow.log_dict(result, f"{run_name}.json")
-            return mlflow.active_run().info.run_id
+            run = mlflow.active_run()
+            assert run is not None  # inside start_run
+            return run.info.run_id
     except Exception as error:  # tracking is a side channel: record the failure, keep the work
         result["mlflow_error"] = f"{type(error).__name__}: {error}"
         return None

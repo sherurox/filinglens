@@ -182,7 +182,8 @@ def find_risk_section(blocks: list[Block], min_chars: int = 2000) -> tuple[int, 
 
 def risk_paragraphs(blocks: list[Block], min_words: int = 30) -> list[Paragraph]:
     """Body paragraphs of a section, each with the latest emphasized block above it."""
-    heading, out = "", []
+    heading = ""
+    out: list[Paragraph] = []
     for block in blocks:
         words = len(block.text.split())
         if block.emphasized and words >= 3 and not NOT_A_HEADING.fullmatch(block.text.lower()):

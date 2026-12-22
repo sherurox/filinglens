@@ -113,7 +113,9 @@ def prepare_image(path: Path, max_pixels: int = MAX_PIXELS) -> bytes:
         )
     scale = math.sqrt(max_pixels / (image.width * image.height))
     if scale < 1:
-        image = image.resize((int(image.width * scale), int(image.height * scale)), Image.LANCZOS)
+        image = image.resize(
+            (int(image.width * scale), int(image.height * scale)), Image.Resampling.LANCZOS
+        )
     buffer = io.BytesIO()
     image.save(buffer, format="PNG")
     return buffer.getvalue()

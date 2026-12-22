@@ -159,6 +159,7 @@ def confidence_by_category(rows: Sequence[dict], n_boot: int = N_BOOT, seed: int
         line = {"category": k, "rows_2019": int(n[0]), "rows_2025": int(n[1])}
         if min(n) >= MIN_CONF_ROWS:
             m19, m25 = year_means(usable, k)
+            assert m19 is not None and m25 is not None  # both years have rows
             t, c = total[picks].sum(axis=1), count[picks].sum(axis=1)  # (n_boot, 2)
             ok = (c > 0).all(axis=1)
             diffs = t[ok, 1] / c[ok, 1] - t[ok, 0] / c[ok, 0]

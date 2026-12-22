@@ -377,8 +377,8 @@ def main(argv: list[str] | None = None) -> None:
 
     tasks = read_jsonl(TASKS)
     raw_path = WORK / f"qa_raw_{slug(args.model)}.jsonl"
-    raws = {r["task_no"]: r["raw"] for r in read_jsonl(raw_path)}
-    kept, checked = build_rows(tasks, raws, args.model)
+    raw_by_task = {r["task_no"]: r["raw"] for r in read_jsonl(raw_path)}
+    kept, checked = build_rows(tasks, raw_by_task, args.model)
     splits = pd.read_csv(args.splits)
     corpus = pd.read_parquet(args.corpus, columns=["cik", "text"])
     held = set(splits.loc[splits["split"] != "train", "cik"].astype(int))

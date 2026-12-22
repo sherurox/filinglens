@@ -130,7 +130,7 @@ class StepLog:
     position, not by step, because the Trainer logs its final summary at the last step again.
     """
 
-    def __init__(self, path: Path, send: Callable[[dict[str, float], int], None]) -> None:
+    def __init__(self, path: Path, send: Callable[[dict[str, float], int], object]) -> None:
         self.path = path
         self.send = send
         self.rows = 0  # rows written to the JSONL

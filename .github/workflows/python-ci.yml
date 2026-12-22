@@ -41,3 +41,16 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run ruff check .
       - run: uv run --group agents pytest -v
+
+  # Types (FL-M10 T3, spec M10.2). Its own job: mypy needs the api and eval groups' packages to
+  # check the calls into them, and the test job stays without those on purpose.
+  types:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+      - run: uv sync --locked --all-groups
+      - run: uv run --all-groups mypy

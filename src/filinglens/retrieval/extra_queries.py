@@ -222,13 +222,13 @@ def main(argv: list[str] | None = None) -> None:
     from filinglens.extract.silver_label import slug
 
     tasks = sq.read_jsonl(TASKS)
-    raws = {
+    raw_by_task = {
         r["task_no"]: r["raw"] for r in sq.read_jsonl(WORK / f"qa_raw_{slug(args.model)}.jsonl")
     }
     test_ciks = {int(q["cik"]) for q in sq.read_jsonl(TEST_QUERIES)}
     kept, checked, leaks = finalize_rows(
         tasks,
-        raws,
+        raw_by_task,
         args.model,
         pd.read_csv(args.splits),
         pd.read_parquet(args.corpus, columns=["para_id", "cik", "text"]),

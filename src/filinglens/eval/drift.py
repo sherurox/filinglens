@@ -43,6 +43,7 @@ from collections import Counter
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from filinglens.agents.questions import THEMES
 from filinglens.extract.silver_label import messages, schema
@@ -262,7 +263,7 @@ def cmd_sample(args: argparse.Namespace) -> dict:
     }
     tasks = []
     for task_no, r in enumerate(picked, start=1):  # silver_label.parse needs a task number
-        task = {"task_no": task_no}
+        task: dict[str, Any] = {"task_no": task_no}
         task |= {k: (int(r[k]) if k in ("cik", "period_year", "n_words") else r[k]) for k in cols}
         task["first_seen"] = first_seen(task, by_cik[r["cik"]])
         tasks.append(task)

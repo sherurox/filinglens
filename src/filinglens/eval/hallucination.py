@@ -218,9 +218,10 @@ def crew_texts(rec: dict) -> dict:
 def score_question(q: dict, allowed: list[Allowed], before: dict | None, crew: dict | None) -> dict:
     """The three classifications of one question; None where that system has no text."""
     row: dict = {"qid": q["qid"], "template": q["template"], "answerable": q["answerable"]}
-    ok_before = before is not None and before["status"] == "answered"
     row["before_status"] = before["status"] if before else "missing"
-    row["before"] = classify(before["answer"], allowed, before["inputs"]) if ok_before else None
+    row["before"] = None
+    if before is not None and before["status"] == "answered":
+        row["before"] = classify(before["answer"], allowed, before["inputs"])
     row["after_status"] = crew["status"] if crew else "missing"
     if crew is None:
         row["after_delivered"] = row["after_last_draft"] = None
@@ -265,7 +266,7 @@ def summarize(rows: list[dict]) -> dict:
     out = {}
     for system in SYSTEMS:
         scored = [r[system] for r in rows if r[system] is not None]
-        totals = Counter()
+        totals: Counter[str] = Counter()
         for s in scored:
             totals.update({k: s[k] for k in ("figures", "failing", *CLASSES)})
         out[system] = {

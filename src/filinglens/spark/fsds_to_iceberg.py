@@ -206,7 +206,7 @@ def build_tables(
 
     spark.sql(f"CREATE NAMESPACE IF NOT EXISTS {namespace}")
     stats: dict[str, dict[str, Any]] = {}
-    sub_fy = None
+    sub_fy: Any = None
     for name in ("sub", "tag", "num", "pre"):  # sub first: num and pre join to it
         started = time.perf_counter()
         table = f"{namespace}.{name}"

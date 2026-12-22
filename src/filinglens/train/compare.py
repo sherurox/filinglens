@@ -20,6 +20,7 @@ import json
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from filinglens.extract.fields import OUT_DIR, RISK_CATEGORIES, load_rows, macro_f1
 
@@ -31,7 +32,7 @@ def predicted_categories(rows: list[dict], preds: dict[str, dict]) -> list[str]:
     out = []
     for r in rows:
         p = preds.get(r["para_id"], {})
-        out.append(p.get("category") if p.get("valid") else "invalid")
+        out.append(p["category"] if p.get("valid") else "invalid")
     return out
 
 
@@ -47,7 +48,7 @@ def paired_bootstrap(
 
     rng = np.random.default_rng(seed)
     g, pa, pb = (np.asarray(x, dtype=object) for x in (gold, a, b))
-    result = {}
+    result: dict[str, Any] = {}
     for name, metric in (
         ("category_macro_f1", lambda gg, pp: macro_f1(gg, pp, RISK_CATEGORIES)),
         ("category_accuracy", accuracy),

@@ -34,7 +34,7 @@ import re
 import time
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Protocol
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -116,7 +116,7 @@ class FaissStore:
         self.faiss = faiss
         self.kind = kind
         self.name = f"faiss-{kind}"
-        self.index = None
+        self.index: Any = None  # a faiss index after build() or load()
         self.ids: list[str] = []
         self.rows: dict[int, np.ndarray] = {}
         self._params: dict[int | None, object] = {}  # keeps selectors referenced (see search)
@@ -327,6 +327,8 @@ class PgVectorStore:
         }
 
     def params(self) -> dict:
+        scan_limit = self.conn.execute("SHOW hnsw.max_scan_tuples").fetchone()
+        assert scan_limit is not None  # SHOW returns one row
         return {
             "index": "hnsw vector_ip_ops",
             "M": HNSW_M,
@@ -335,7 +337,7 @@ class PgVectorStore:
             "iterative_scan": "strict_order",
             "plan_cache_mode": "force_custom_plan",
             # where an iterative scan gives up (pgvector's default 20,000), read from the server
-            "max_scan_tuples": int(self.conn.execute("SHOW hnsw.max_scan_tuples").fetchone()[0]),
+            "max_scan_tuples": int(scan_limit[0]),
         }
 
     def sizes(self) -> dict:
@@ -347,6 +349,7 @@ class PgVectorStore:
             " WHERE extname = 'vector')",
             (qualified, f"{self.schema}.{hnsw_idx}", f"{self.schema}.{cik_idx}"),
         ).fetchone()
+        assert row is not None  # a SELECT without FROM returns one row
         return {
             "total_bytes": row[0],
             "hnsw_index_bytes": row[1],
@@ -365,6 +368,7 @@ class PgVectorStore:
     def explain(self, query: np.ndarray, k: int, cik: int | None = None) -> list[str]:
         """The plan Postgres picks for this search (EXPLAIN, costs off), one line per node."""
         vec = np.asarray(query, dtype=np.float32)
+        args: tuple
         with self.psycopg.ClientCursor(self.conn) as cur:  # EXPLAIN takes literals, not $n
             if cik is None:
                 stmt, args = self._q_all, (vec, k)
@@ -547,7 +551,7 @@ class QdrantStore:
             with_payload=False,
             with_vectors=False,
         )
-        return [self.ids[point.id] for point in result.points]
+        return [self.ids[int(point.id)] for point in result.points]
 
     def drop(self) -> None:
         if self.client.collection_exists(self.collection):

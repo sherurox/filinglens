@@ -100,7 +100,7 @@ def pick(pool: pd.DataFrame, n: int, rng: random.Random, used: set, per_company:
     order = sorted(pool["para_id"])
     rng.shuffle(order)
     rows = pool.set_index("para_id")
-    chosen = []
+    chosen: list[str] = []
     for para_id in order:
         if len(chosen) == n:
             break

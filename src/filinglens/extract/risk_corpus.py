@@ -25,6 +25,7 @@ from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import lxml
 import pandas as pd
@@ -44,7 +45,7 @@ def read_manifest(path: Path) -> list[dict[str, str]]:
 
 def process_filing(row: dict[str, str]) -> tuple[dict, list[dict]]:
     """(filing record, paragraph records) for one 10-K. Runs in a worker process."""
-    filing = {key: row[key] for key in FILING_FIELDS}
+    filing: dict[str, Any] = {key: row[key] for key in FILING_FIELDS}
     try:
         section = split_risk_factors(Path(row["path"]).read_bytes())
     except (etree.LxmlError, UnicodeDecodeError, RecursionError) as exc:

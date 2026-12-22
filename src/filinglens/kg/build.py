@@ -209,7 +209,7 @@ def build(args: argparse.Namespace) -> dict[str, Any]:
     tickers = ticker_rows(json.loads(args.tickers.read_text()))
     resolver = Resolver((r["cik"], r["name"]) for r in tickers)
     graph = Graph()
-    coverage = Counter()
+    coverage: Counter[str] = Counter()
     samples = []
     for i, row in enumerate(read_csv(args.ex21_manifest)):
         cik = int(row["cik"])
@@ -282,6 +282,12 @@ SELECT count(*) FROM (
 """
 
 
+def scalar(cur: Any, sql: str) -> Any:
+    """The single value of a query that always returns one row."""
+    cur.execute(sql)
+    return cur.fetchone()[0]
+
+
 def load(args: argparse.Namespace) -> dict[str, Any]:
     import psycopg
 
@@ -300,14 +306,12 @@ def load(args: argparse.Namespace) -> dict[str, Any]:
                 for r in rows:
                     copy.write_row([r[k] for k in fields])
         cur.execute("ANALYZE kg.nodes; ANALYZE kg.edges")
-        counts = {}
+        counts: dict[str, dict] = {}
         for table in ("nodes", "edges"):
             cur.execute(f"SELECT kind, count(*) FROM kg.{table} GROUP BY kind ORDER BY 2 DESC")
             counts[table] = dict(cur.fetchall())
-        cur.execute(INTERLOCKS_SQL)
-        sql_interlocks = cur.fetchone()[0]
-        cur.execute("SHOW server_version")
-        version = cur.fetchone()[0]
+        sql_interlocks = scalar(cur, INTERLOCKS_SQL)
+        version = scalar(cur, "SHOW server_version")
     graph_stats = json.loads(args.stats.read_text())
     result = {
         "command": "uv run python -m filinglens.kg.build load",

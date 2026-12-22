@@ -89,19 +89,6 @@ python_version = "3.12"
 ignore_missing_imports = true
 show_error_codes = true
 
-[[tool.mypy.overrides]]
-# Not checked yet: FL-M10 T3 empties this list.
-module = [
-    "filinglens.app.*",
-    "filinglens.eval.*",
-    "filinglens.extract.*",
-    "filinglens.kg.*",
-    "filinglens.retrieval.*",
-    "filinglens.spark.*",
-    "filinglens.train.*",
-]
-ignore_errors = true
-
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
