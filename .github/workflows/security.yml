@@ -1,0 +1,31 @@
+name: security
+
+# FL-M10 T1 (spec M10.2). Fails on a known vulnerability in the locked dependencies unless
+# audit-exceptions.toml accepts it, with a reason and a review date (scripts/audit_deps.py).
+# No path filter, and a weekly run: advisories are published without a push to this repository.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 11 * * 1"  # Mondays, 11:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+      - run: uv run --no-project python scripts/audit_deps.py

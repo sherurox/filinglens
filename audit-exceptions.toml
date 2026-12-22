@@ -1,0 +1,34 @@
+# Known advisories accepted for now, read by scripts/audit_deps.py (FL-M10 T1, spec M10.2).
+# An entry needs a package, one advisory ID or alias, a reason and a review date. The audit fails
+# when an advisory is missing here, when a review date has passed, or when an entry no longer
+# matches anything, so this list can't quietly go stale.
+
+[[exception]]
+package = "orjson"
+id = "CVE-2026-111182"  # loads(): two keys with the same hash are treated as one key
+review_by = 2027-03-31
+reason = "No fixed release. Not in the API image; here dagster-dbt parses this project's own dbt output."
+
+[[exception]]
+package = "orjson"
+id = "CVE-2026-111186"  # dumps(): heap overflow on a list of strings followed by numbers
+review_by = 2027-03-31
+reason = "No fixed release. Not in the API image; no visitor's data reaches it."
+
+[[exception]]
+package = "orjson"
+id = "CVE-2026-111189"  # loads(): reads a released memoryview
+review_by = 2027-03-31
+reason = "No fixed release. Not in the API image; this project never passes a memoryview to it."
+
+[[exception]]
+package = "orjson"
+id = "CVE-2026-120506"  # dumps(): out-of-bounds write on nested arrays
+review_by = 2027-03-31
+reason = "No fixed release. Not in the API image; no visitor's data reaches it."
+
+[[exception]]
+package = "pillow"
+id = "CVE-2026-137940"  # ImageMath divide or modulo by -1 crashes on a crafted TIFF
+review_by = 2027-03-31
+reason = "No fixed release. Not in the API image; nothing here calls ImageMath."
