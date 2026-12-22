@@ -1,0 +1,258 @@
+{
+  "command": "python scripts/fl_m9_stall_probe.py --url https://filinglens-api-832c.onrender.com",
+  "finished_utc": "2026-12-22T18:53:54+00:00",
+  "slow_gap_s": 10.0,
+  "rest_s": 30.0,
+  "stalls": {
+    "second_quick": 1,
+    "second_slow": 0,
+    "first": 0
+  },
+  "stalls_by_question": {
+    "CVS": 0,
+    "CMCSA": 1
+  },
+  "verdict": "not explained by either",
+  "pairs": [
+    {
+      "gap": "quick",
+      "first": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 1.49,
+        "error": null
+      },
+      "second": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 5.88,
+        "error": null
+      }
+    },
+    {
+      "gap": "quick",
+      "first": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 4.42,
+        "error": null
+      },
+      "second": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 1.85,
+        "error": null
+      }
+    },
+    {
+      "gap": "slow",
+      "first": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 1.13,
+        "error": null
+      },
+      "second": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 1.16,
+        "error": null
+      }
+    },
+    {
+      "gap": "quick",
+      "first": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 1.03,
+        "error": null
+      },
+      "second": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 4.42,
+        "error": null
+      }
+    },
+    {
+      "gap": "quick",
+      "first": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 3.2,
+        "error": null
+      },
+      "second": {
+        "ticker": "CMCSA",
+        "status": 502,
+        "s": 61.46,
+        "error": "transport: Timeout"
+      }
+    },
+    {
+      "gap": "slow",
+      "first": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 1.36,
+        "error": null
+      },
+      "second": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 7.13,
+        "error": null
+      }
+    },
+    {
+      "gap": "quick",
+      "first": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 3.48,
+        "error": null
+      },
+      "second": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 14.75,
+        "error": null
+      }
+    },
+    {
+      "gap": "slow",
+      "first": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 1.07,
+        "error": null
+      },
+      "second": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 1.04,
+        "error": null
+      }
+    },
+    {
+      "gap": "slow",
+      "first": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 1.17,
+        "error": null
+      },
+      "second": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 0.94,
+        "error": null
+      }
+    },
+    {
+      "gap": "slow",
+      "first": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 3.49,
+        "error": null
+      },
+      "second": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 0.88,
+        "error": null
+      }
+    },
+    {
+      "gap": "quick",
+      "first": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 5.07,
+        "error": null
+      },
+      "second": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 2.76,
+        "error": null
+      }
+    },
+    {
+      "gap": "quick",
+      "first": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 1.37,
+        "error": null
+      },
+      "second": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 4.12,
+        "error": null
+      }
+    },
+    {
+      "gap": "quick",
+      "first": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 1.11,
+        "error": null
+      },
+      "second": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 4.57,
+        "error": null
+      }
+    },
+    {
+      "gap": "slow",
+      "first": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 1.1,
+        "error": null
+      },
+      "second": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 1.42,
+        "error": null
+      }
+    },
+    {
+      "gap": "slow",
+      "first": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 1.22,
+        "error": null
+      },
+      "second": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 3.57,
+        "error": null
+      }
+    },
+    {
+      "gap": "slow",
+      "first": {
+        "ticker": "CMCSA",
+        "status": 200,
+        "s": 1.29,
+        "error": null
+      },
+      "second": {
+        "ticker": "CVS",
+        "status": 200,
+        "s": 1.09,
+        "error": null
+      }
+    }
+  ]
+}
