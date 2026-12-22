@@ -1,0 +1,193 @@
+# Architecture
+
+FilingLens turns SEC 10-K filings into a company explorer and cited answers. It has two halves:
+
+- **A batch half on one laptop:** downloads, Spark, dbt, model training, and labeling every risk paragraph. It writes files.
+- **A small public half on free hosting:** a static website built from those files, and an API that does one search and one hosted model call per question.
+
+The split is the main design decision. Everything that needs a GPU, much memory or much time happens before a visitor arrives, so the public half fits a free instance with 512 MB of memory.
+
+The diagrams follow the [C4 model](https://c4model.com) (context, then containers), drawn as flowcharts. Threats and controls are in [SECURITY.md](../SECURITY.md); measured results are in [EXPERIMENTS.md](EXPERIMENTS.md).
+
+## Context
+
+```mermaid
+flowchart LR
+  visitor(["Visitor<br/>reads the explorer, asks questions"])
+  analyst(["Analyst<br/>uses an MCP client on the laptop"])
+  subgraph fl [FilingLens]
+    live["Public site and API"]
+    local["Laptop: pipeline, models,<br/>analyst crew, MCP server"]
+  end
+  sec["SEC EDGAR<br/>filings and financial data sets"]
+  gemini["Gemini API, free tier<br/>hosted language model"]
+  kaggle["Kaggle<br/>GPU for the teacher model"]
+
+  visitor -->|HTTPS| live
+  analyst -->|MCP over stdio| local
+  local -->|"at most 8 requests a second"| sec
+  local -->|"exported files, in git"| live
+  local -->|"teacher labels, once"| kaggle
+  local --> gemini
+  live --> gemini
+  live -.->|links to filings| sec
+```
+
+## Containers: the batch pipeline
+
+Runs on the laptop. Each step writes files or tables that the next one reads, and records its counts in `bench/`. Training runs and the model registry are in a local MLflow.
+
+```mermaid
+flowchart TB
+  sec["SEC EDGAR"]
+  subgraph ingest ["Data foundation, orchestrated by Dagster"]
+    dl["Downloader<br/>asyncio, token bucket"]
+    spark["PySpark job, writes<br/>Iceberg tables by fiscal year"]
+    marts[("dbt star schema in DuckDB,<br/>BigQuery and Postgres")]
+  end
+  subgraph text [Text and labels]
+    corpus[("Item 1A risk paragraphs,<br/>chunks and embeddings")]
+    kg["Knowledge graph"]
+  end
+  subgraph models [Models]
+    teacher["Teacher, 8B<br/>on Kaggle"]
+    student["Student, 1.7B<br/>QLoRA, served by vLLM"]
+  end
+  tag["Batch risk tagging"]
+  export["Explorer export<br/>checked against a JSON Schema"]
+  site["site/src/data, in git"]
+
+  sec --> dl --> spark --> marts
+  dl --> corpus
+  dl --> kg
+  corpus --> teacher -->|filtered labels| student
+  corpus --> tag
+  student --> tag
+  tag --> export
+  marts --> export
+  corpus -->|peers| export
+  export --> site
+```
+
+| Step | Code | Size |
+|---|---|---|
+| Financial data to Iceberg | `src/filinglens/spark/fsds_to_iceberg.py` | <!--n:fsds_num_rows-->113,996,783<!--/n--> numeric facts |
+| Star schema | `dbt/` | `fct_financials`, `dim_company`, `dim_period`, `dim_tag` |
+| Risk paragraphs | `src/filinglens/extract/sections.py`, `src/filinglens/extract/risk_corpus.py` | from 10-Ks of <!--n:corpus_companies-->295<!--/n--> companies |
+| Risk tags | `src/filinglens/app/batch_tag.py` | <!--n:tagged_paragraphs-->201,516<!--/n--> paragraphs |
+| Explorer export | `src/filinglens/app/export.py`, `src/filinglens/app/export_schema.json` | one file for each of <!--n:export_companies-->300<!--/n--> companies |
+
+## Containers: the public product
+
+```mermaid
+flowchart LR
+  browser["Browser"]
+  subgraph gh [GitHub]
+    pages["Website<br/>Astro Starlight, React islands<br/>GitHub Pages"]
+    ghcr[("API image<br/>GHCR")]
+  end
+  subgraph render [Render, free web service]
+    api["API<br/>FastAPI, 1 process"]
+    enc["Query encoder<br/>bge-base, int8 ONNX, CPU"]
+  end
+  subgraph neon [Neon, free Postgres]
+    demo[("demo: chunks and vectors")]
+    cap[("api: daily model counter")]
+    cost[("serve: one row per model call")]
+  end
+  gemini["Gemini API"]
+
+  browser -->|"pages, company data"| pages
+  browser -->|"POST /answer, CORS"| api
+  ghcr -.->|deployed by tag| api
+  api --- enc
+  api --> demo & cap & cost
+  api -->|"8 s limit, one retry"| gemini
+```
+
+- **The website never needs the API to show data.** Company pages, comparison, drift and the question gallery are static files. Only Ask calls the API, and it falls back to recorded answers.
+- **The API holds no state of its own** beyond the per-address request windows and a second, per-process model counter. Losing the instance loses only those.
+- **The database holds a subset:** <!--n:demo_companies-->77<!--/n--> companies and <!--n:demo_chunks-->59,263<!--/n--> chunks, to fit the free plan. Search is exact within one company (an index on the company, no approximate vector index).
+- **Memory:** the image peaked at <!--n:api_mem_peak_mib-->204.9<!--/n--> MiB under a 512 MiB limit (`bench/render_gonogo.json`).
+
+### One question, step by step
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant A as API
+  participant N as Neon
+  participant G as Gemini
+  B->>A: GET /health, repeated until the instance is awake
+  B->>A: POST /answer {ticker, question}
+  A->>A: body size, address limit, input checks
+  A->>A: encode the question (ONNX)
+  A->>N: exact search within the company, top 5
+  A->>N: take one of today's answers
+  alt cap reached, or the counter can't be reached
+    A-->>B: 503 with the passages found
+  else counted
+    A->>G: rules, question and 5 numbered passages
+    opt no answer in 8 s, or an overload error
+      A->>G: one retry
+    end
+    A->>N: tokens, latency, list-price cost
+    A-->>B: answer, citations with SEC links
+  end
+  Note over B: any refusal or error shows a recorded answer
+```
+
+The count is taken **before** the model call and never given back, so a failure can only make the cap stricter (`src/filinglens/api/quota.py`).
+
+## Containers: the analyst crew and the MCP server
+
+These run on the laptop only. They need the vLLM student, the reranker and the full local index.
+
+```mermaid
+flowchart LR
+  q(["Question"]) --> plan["Planner<br/>student on vLLM"]
+  plan --> ret["Retriever"]
+  ret --> ctx["Context builder<br/>token budget"]
+  ctx --> write["Writer<br/>Gemini"]
+  write --> check{"Numbers and<br/>citations correct?"}
+  check -->|yes| ans(["Cited answer"])
+  check -->|"no, first time"| write
+  check -->|"no, again"| block(["Answer withheld"])
+  mcp["MCP server, read-only"] --> tools
+  ret --> tools["Tools: search_filings, get_financials,<br/>compare_peers, extract_risks"]
+  tools --> pg[("Local Postgres<br/>marts, chunks, peers")]
+```
+
+The checker is ordinary code, not a model: every figure in the draft must match a value from the filings' financial data (`src/filinglens/agents/numbers.py`). The public `/answer` route does **not** use the crew.
+
+## Where state lives
+
+| State | Place | If it is lost |
+|---|---|---|
+| Raw filings, Iceberg tables, embeddings | `data/` on the laptop, not in git | Download and rebuild |
+| Model registry and adapters | Local MLflow volume | Retrain; configurations and scores are in `bench/` |
+| Labels, splits, human verdicts | `gold/`, in git | – |
+| Measurements | `bench/`, in git | – |
+| Explorer data | `site/src/data/`, in git | – |
+| Demo index, daily counter, cost rows | Neon | Rebuild with `src/filinglens/api/demo_db.py`; the counter starts again at 0 |
+| Encoder model files | GitHub release, hashes in `api-model.sha256` | Export again |
+
+## Rules the code follows
+
+- **Pure logic is kept apart from input and output.** Ranking metrics, the numbers checker, the rate limiter and the router's constraints take values and return values, so most tests need no database, GPU or network.
+- **Heavy libraries are imported inside the function that needs them.** The same package runs in the API image, which has no PyTorch, and in the separate GPU environments.
+- **The rule for a test run is committed before the run** (`bench/*_rule.json`), and each test split is used once.
+- **Every cited number has a source.** `docs/numbers.toml` maps names to bench files, and CI fails if a document disagrees (`src/filinglens/bench/numbers.py`).
+
+## What runs on every push
+
+| Workflow | Checks |
+|---|---|
+| `.github/workflows/python-ci.yml` | ruff, tests with a coverage floor, mypy |
+| `.github/workflows/security.yml` | known vulnerabilities, secrets in the whole history (also weekly) |
+| `.github/workflows/docs-ci.yml` | cited numbers against `bench/` |
+| `.github/workflows/eval-gate.yml` | recorded judge verdicts: faithfulness may not drop more than 3 points |
+| `.github/workflows/dbt-ci.yml` | the dbt project parses for DuckDB and BigQuery |
+| `.github/workflows/site-pages.yml` | site unit tests, build with page counts, browser tests, then the deploy |
+
+Each workflow starts only for the paths it covers, except `security.yml`. The API image is built by hand with `.github/workflows/api-image.yml`, and the image tag is changed by hand in Render.

@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths: &docs_paths
       - "README.md"
+      - "SECURITY.md"
       - "docs/**"
       - "bench/**"
       - "src/filinglens/bench/numbers.py"
@@ -35,4 +36,4 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version-file: .python-version
-      - run: python -m filinglens.bench.numbers check README.md
+      - run: python -m filinglens.bench.numbers check README.md SECURITY.md docs/ARCHITECTURE.md

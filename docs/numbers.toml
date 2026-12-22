@@ -26,3 +26,58 @@ format = "${:.6f}"
 file = "bench/render_check.json"
 at = "/search/p95_s"
 format = "{:.3f}"
+
+[fsds_num_rows]
+file = "bench/fsds_to_iceberg.json"
+at = "/tables/num/rows"
+format = "{:,}"
+
+[corpus_companies]
+file = "bench/risk_corpus.json"
+at = "/companies_with_ok_filing"
+format = "{}"
+
+[tagged_paragraphs]
+file = "bench/batch_tag.json"
+at = "/totals/paragraphs"
+format = "{:,}"
+
+[export_companies]
+file = "bench/export.json"
+at = "/coverage/companies"
+format = "{}"
+
+[demo_companies]
+file = "bench/demo_db_build_neon.json"
+at = "/companies"
+format = "{}"
+
+[demo_chunks]
+file = "bench/demo_db_build_neon.json"
+at = "/rows"
+format = "{:,}"
+
+[api_mem_peak_mib]
+file = "bench/render_gonogo.json"
+at = "/runs/0/measurements/mem_peak_mib"
+format = "{}"
+
+[redteam_before_defended]
+file = "bench/redteam_test_before.json"
+at = "/attack/defended"
+format = "{}"
+
+[redteam_before_n]
+file = "bench/redteam_test_before.json"
+at = "/attack/n"
+format = "{}"
+
+[redteam_after_defended]
+file = "bench/redteam_test_after.json"
+at = "/attack/defended"
+format = "{}"
+
+[redteam_after_n]
+file = "bench/redteam_test_after.json"
+at = "/attack/n"
+format = "{}"
