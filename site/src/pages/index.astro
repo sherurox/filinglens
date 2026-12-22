@@ -1,0 +1,52 @@
+---
+// Home: the company search (React island) and a plain list of every company (works without JS).
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import CompanySearch, { type SearchItem } from "../components/CompanySearch";
+import { explorerExport, SECTOR_LABELS, type Sector } from "../lib/export";
+import { href } from "../lib/url";
+
+const { index } = explorerExport();
+const items: SearchItem[] = index.companies.map((e) => ({
+  ticker: e.ticker,
+  name: e.name,
+  sector: e.sector,
+  sectorLabel: SECTOR_LABELS[e.sector],
+  href: href(`/companies/${e.slug}/`),
+}));
+const sectors = (Object.keys(SECTOR_LABELS) as Sector[]).map((s) => ({ value: s, label: SECTOR_LABELS[s] }));
+const bySector = sectors.map((s) => ({ ...s, rows: items.filter((i) => i.sector === s.value) }));
+---
+
+<StarlightPage frontmatter={{ title: "Companies", description: "Search the 10-K filings of the FilingLens universe." }}>
+  <p>
+    Financials, risk categories and peers for the {index.companies.length} companies in the FilingLens
+    universe, generated from the project's explorer export.
+  </p>
+  <CompanySearch client:load items={items} sectors={sectors} />
+  <details>
+    <summary>All companies by sector</summary>
+    {
+      bySector.map((s) => (
+        <section>
+          <h3>{s.label} ({s.rows.length})</h3>
+          <p class="company-list">
+            {s.rows.map((c) => (
+              <a href={c.href} title={c.name}>
+                {c.ticker}
+              </a>
+            ))}
+          </p>
+        </section>
+      ))
+    }
+  </details>
+</StarlightPage>
+
+<style is:global>
+  .company-search__controls { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .company-search__controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--sl-text-sm); }
+  .company-search__controls input, .company-search__controls select { padding: 0.4rem 0.6rem; min-width: 14rem; }
+  .company-search__results { list-style: none; padding-left: 0; }
+  .company-search__sector { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+  .company-list { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
+</style>

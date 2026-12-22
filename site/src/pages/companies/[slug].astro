@@ -1,0 +1,123 @@
+---
+// One page per company in the export (FL-M9 T11). Charts, peer compare and drift come in T12.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { CATEGORY_LABELS, explorerExport, SECTOR_LABELS, type Company } from "../../lib/export";
+import { pct, ratio, usd } from "../../lib/format";
+import { href } from "../../lib/url";
+
+export function getStaticPaths() {
+  const { index, bySlug } = explorerExport();
+  return index.companies.map((e) => ({ params: { slug: e.slug }, props: { company: bySlug.get(e.slug)! } }));
+}
+
+const { company: c } = Astro.props as { company: Company };
+const { bySlug } = explorerExport();
+const byCik = new Map([...bySlug.values()].map((d) => [d.cik, d]));
+const rows = [...c.financials.rows].sort((a, b) => b.fiscal_year - a.fiscal_year);
+const latestRisk = [...c.risk.years].sort((a, b) => b.fiscal_year - a.fiscal_year)[0];
+const topCategories = latestRisk
+  ? Object.entries(latestRisk.categories)
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+      .map(([k, n]) => ({ label: CATEGORY_LABELS[k] ?? k, n, share: n / latestRisk.labeled }))
+  : [];
+const filings = [...c.filings].sort((a, b) => b.fiscal_year - a.fiscal_year || b.accession.localeCompare(a.accession));
+---
+
+<StarlightPage
+  frontmatter={{ title: `${c.ticker}: ${c.name}`, description: `${c.name}: financials, risk categories, peers and 10-K filings.` }}
+>
+  <dl class="facts" data-testid="company-facts">
+    <div><dt>Sector</dt><dd>{SECTOR_LABELS[c.sector]}</dd></div>
+    <div><dt>Industry (SIC {c.sic})</dt><dd>{c.sic_description || "–"}</dd></div>
+    <div><dt>CIK</dt><dd>{c.cik}</dd></div>
+    <div><dt>10-K filings</dt><dd>{c.filings.length}</dd></div>
+  </dl>
+
+  <h2 id="financials">Financials</h2>
+  {
+    rows.length === 0 ? (
+      <p data-testid="financials-missing">No financial series: {c.financials.missing_reason}.</p>
+    ) : (
+      <div class="table-wrap">
+        <table data-testid="financials-table">
+          <thead>
+            <tr><th>Fiscal year</th><th>Revenue</th><th>Net income</th><th>Assets</th><th>Net margin</th><th>Liabilities / equity</th><th>Revenue growth</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td>{r.fiscal_year}</td><td>{usd(r.revenue)}</td><td>{usd(r.net_income)}</td><td>{usd(r.assets)}</td>
+                <td>{pct(r.net_margin)}</td><td>{ratio(r.liabilities_to_equity)}</td><td>{pct(r.revenue_growth)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+
+  <h2 id="risk">Risk categories</h2>
+  {
+    latestRisk ? (
+      <>
+        <p>
+          Item 1A of the fiscal {latestRisk.fiscal_year} 10-K: {latestRisk.paragraphs} paragraphs, {latestRisk.labeled} with a
+          valid label. The labels come from the project's small model, not a human review.
+        </p>
+        <ul data-testid="risk-categories">
+          {topCategories.map((t) => (
+            <li>{t.label}: {t.n} ({(t.share * 100).toFixed(0)}%)</li>
+          ))}
+        </ul>
+      </>
+    ) : (
+      <p data-testid="risk-missing">No risk categories: {c.risk.missing_reason}.</p>
+    )
+  }
+
+  <h2 id="peers">Peers</h2>
+  {
+    c.peers.items.length === 0 ? (
+      <p data-testid="peers-missing">No peers: {c.peers.missing_reason}.</p>
+    ) : (
+      <ol data-testid="peers">
+        {c.peers.items.map((p) => {
+          const page = byCik.get(p.cik);
+          return (
+            <li>
+              {page ? <a href={href(`/companies/${page.slug}/`)}>{p.ticker}</a> : p.ticker} {p.name}
+            </li>
+          );
+        })}
+      </ol>
+    )
+  }
+
+  <h2 id="filings">10-K filings</h2>
+  {
+    filings.length === 0 ? (
+      <p>No 10-K in the corpus.</p>
+    ) : (
+      <div class="table-wrap">
+        <table data-testid="filings-table">
+          <thead><tr><th>Fiscal year</th><th>Report date</th><th>Item 1A paragraphs</th><th>EDGAR</th></tr></thead>
+          <tbody>
+            {filings.map((f) => (
+              <tr>
+                <td>{f.fiscal_year}</td><td>{f.report_date}</td><td>{f.risk_paragraphs}</td>
+                <td><a href={f.url} rel="noopener">{f.accession}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+</StarlightPage>
+
+<style>
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
+  .facts dt { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+</style>
