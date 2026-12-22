@@ -74,6 +74,6 @@ Text that a model reads can contain instructions. Here that is the visitor's que
 1. **The old Cloud Run demo** (FL-M5) runs an earlier image without the per-address limit or the shared daily cap, and uses the same free model quota. It is limited to one instance and ends when its trial project is deleted (README, Resources and teardown).
 2. **The API's database role can write.** It creates its own counter and cost tables. A separate role with only the rights it needs would limit the harm of a leaked credential.
 3. **GitHub Actions are pinned by version tag, not by commit.** A moved tag would run different code.
-4. **The site's build tools** have moderate `npm audit` findings without a compatible fix ([docs/LATER.md](docs/LATER.md)). They run at build time only.
+4. **The site's build tools** have `npm audit` findings without a compatible fix, some rated high ([list for later](docs/LATER.md)). They run only at build time, on this repository's own files.
 5. **Three read-only routes have no rate limit** (see the first table).
 6. **The faithfulness of live answers hasn't been evaluated.** A citation shows which passage was cited, not that the passage supports the sentence.

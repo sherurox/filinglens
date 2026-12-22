@@ -14,8 +14,10 @@ on:
     branches: [main]
     paths:
       - "site/**"
-      - "bench/drift_summary.json"  # read by the drift page
-      - "bench/agent_run_test_test.json"  # the gallery's question count is checked against it
+      - "bench/**"  # the drift page, the gallery's count and the cited numbers read from it
+      - "docs/**"  # documents that are also pages, and docs/numbers.toml
+      - "SECURITY.md"
+      - "src/filinglens/bench/numbers.py"
       - ".github/workflows/site-pages.yml"
   workflow_dispatch:
 
@@ -42,8 +44,9 @@ jobs:
           cache-dependency-path: site/package-lock.json
       - run: npm ci
       - run: npm test
-      - run: npm run build
+      # Before the build: scripts/build-docs.mjs draws the diagrams in Chromium.
       - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm run build
       - run: npm run e2e
       - uses: actions/upload-artifact@v7.0.2
         if: failure()

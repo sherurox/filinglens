@@ -15,6 +15,7 @@ Pointer, RFC 6901) and how to print the value. For a CSV file, `row` picks the o
 
     PYTHONPATH=src python3 -m filinglens.bench.numbers check README.md   # exit 1 on any problem
     PYTHONPATH=src python3 -m filinglens.bench.numbers show              # every name and its text
+    PYTHONPATH=src python3 -m filinglens.bench.numbers sources           # ... and its bench file
 
 Standard library only, so the site's build can run it without installing the project.
 PROVENANCE.md says who wrote which part.
@@ -204,14 +205,19 @@ def main(argv: list[str] | None = None) -> int:
     check = sub.add_parser("check", help="compare the marked numbers in Markdown files")
     check.add_argument("files", nargs="+", type=Path)
     sub.add_parser("show", help="print every name and its text as JSON")
+    sub.add_parser("sources", help="the same, with the bench file of each (for the site's build)")
     args = parser.parse_args(argv)
     try:
-        expected = expected_texts(load_registry(REGISTRY))
+        entries = load_registry(REGISTRY)
+        expected = expected_texts(entries)
     except NumberCheckError as error:
         print(f"{REGISTRY}: {error}")
         return 1
     if args.command == "show":
         print(json.dumps(expected, indent=2, ensure_ascii=False))
+        return 0
+    if args.command == "sources":
+        print(json.dumps({n: {"text": t, "file": entries[n]["file"]} for n, t in expected.items()}))
         return 0
     failed = False
     for path in args.files:

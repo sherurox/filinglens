@@ -7,12 +7,14 @@ FilingLens turns SEC 10-K filings into a company explorer and cited answers. It 
 
 The split is the main design decision. Everything that needs a GPU, much memory or much time happens before a visitor arrives, so the public half fits a free instance with 512 MB of memory.
 
-The diagrams follow the [C4 model](https://c4model.com) (context, then containers), drawn as flowcharts. Why the parts were chosen is in the [decision records](adr/README.md); how the system fails and grows is in [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md); threats and controls are in [SECURITY.md](../SECURITY.md); measured results are in [EXPERIMENTS.md](EXPERIMENTS.md).
+The diagrams follow the [C4 model](https://c4model.com) (context, then containers), drawn as flowcharts. Why the parts were chosen is in the [decision records](adr/README.md); how the system fails and grows is in the [system design](SYSTEM_DESIGN.md); threats and controls are in the [security page](../SECURITY.md); measured results are in the [experiments log](EXPERIMENTS.md).
 
 ## Context
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: FilingLens and its surroundings
+  accDescr: Visitors use the public site and API over HTTPS. An analyst uses the MCP server on the laptop. The laptop downloads from SEC EDGAR, gets teacher labels from Kaggle and exports files to the public site. Both halves call the Gemini API.
   visitor(["Visitor<br/>reads the explorer, asks questions"])
   analyst(["Analyst<br/>uses an MCP client on the laptop"])
   subgraph fl [FilingLens]
@@ -39,6 +41,8 @@ Runs on the laptop. Each step writes files or tables that the next one reads, an
 
 ```mermaid
 flowchart TB
+  accTitle: The batch pipeline
+  accDescr: SEC filings are downloaded and split into two branches. Financial data goes through a PySpark job into a dbt star schema. Risk paragraphs go to the teacher, whose filtered labels train the student. The student tags every paragraph, and the export joins tags, financials and peers into files for the site.
   sec["SEC EDGAR"]
   subgraph ingest ["Data foundation, orchestrated by Dagster"]
     dl["Downloader<br/>asyncio, token bucket"]
@@ -80,7 +84,9 @@ flowchart TB
 ## Containers: the public product
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: The public product
+  accDescr: The browser loads pages from GitHub Pages and sends questions to the API on Render. The API encodes the question, reads three schemas in Neon Postgres and calls the Gemini API.
   browser["Browser"]
   subgraph gh [GitHub]
     pages["Website<br/>Astro Starlight, React islands<br/>GitHub Pages"]
@@ -114,6 +120,8 @@ flowchart LR
 
 ```mermaid
 sequenceDiagram
+  accTitle: One question, step by step
+  accDescr: The browser wakes the API and sends the question. The API checks limits, searches the company's passages and takes one of today's answers from the counter. If the cap is reached it returns the passages; otherwise it calls Gemini, retries once if needed, records the cost and returns a cited answer.
   participant B as Browser
   participant A as API
   participant N as Neon
@@ -144,7 +152,9 @@ The count is taken **before** the model call and never given back, so a failure 
 These run on the laptop only. They need the vLLM student, the reranker and the full local index.
 
 ```mermaid
-flowchart LR
+flowchart TB
+  accTitle: The analyst crew and the MCP server
+  accDescr: A question goes through planner, retriever, context builder and writer to a checker in code. A correct draft becomes the answer. A failed draft goes back to the writer once and is withheld the second time. The retriever and the MCP server use the same read-only tools on a local Postgres.
   q(["Question"]) --> plan["Planner<br/>student on vLLM"]
   plan --> ret["Retriever"]
   ret --> ctx["Context builder<br/>token budget"]

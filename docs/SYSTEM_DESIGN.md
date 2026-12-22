@@ -2,7 +2,7 @@
 
 > **This page is design, not measurement.** It says how the system is expected to behave under failure and growth. Where a statement was tested, the evidence is named. Numbers marked as estimates are arithmetic on measured values, and nobody has run the larger system.
 
-How the parts fit together is in [ARCHITECTURE.md](ARCHITECTURE.md); why they were chosen is in the [decision records](adr/README.md).
+How the parts fit together is in the [architecture](ARCHITECTURE.md); why they were chosen is in the [decision records](adr/README.md).
 
 ## What the system promises
 
@@ -54,7 +54,7 @@ Still one instance; mostly money and settings.
 - Move to a paid model quota with a budget limit at the provider, and raise the cap to match. The cap stays, because it is the only limit that covers everyone.
 - Use an instance that doesn't sleep.
 - **Cache answers** by company, normalized question and data version. The passages change only when a company files its next annual report. This is the cheapest improvement, and the only one that also lowers the load on the model.
-- Put a limit on the three read-only routes that have none ([SECURITY.md](../SECURITY.md)).
+- Put a limit on the three read-only routes that have none (see [security](../SECURITY.md)).
 
 ### Step 2: several instances
 

@@ -2,7 +2,7 @@ name: docs-ci
 
 # FL-M10 T5 (spec M10, Done when: the bench-number check passes in CI). Every marked number in the
 # docs must equal the value in its bench/ file, as docs/numbers.toml describes it. Standard
-# library only, so nothing is installed.
+# library only, so that step installs nothing. T8: the tests that every file the docs name exists.
 
 on:
   push:
@@ -13,6 +13,7 @@ on:
       - "docs/**"
       - "bench/**"
       - "src/filinglens/bench/numbers.py"
+      - "tests/test_repo_hygiene.py"
       - ".github/workflows/docs-ci.yml"
   pull_request:
     paths: *docs_paths
@@ -37,3 +38,5 @@ jobs:
         with:
           python-version-file: .python-version
       - run: python -m filinglens.bench.numbers check README.md SECURITY.md docs/ARCHITECTURE.md docs/SYSTEM_DESIGN.md docs/adr/*.md
+      - uses: astral-sh/setup-uv@v10.3.3
+      - run: uv run --no-project --with "pytest>=8" pytest tests/test_repo_hygiene.py

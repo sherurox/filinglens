@@ -3,3 +3,5 @@ dist/
 .astro/
 test-results/
 playwright-report/
+# generated from the repository's documents by scripts/build-docs.mjs
+src/content/docs/project/

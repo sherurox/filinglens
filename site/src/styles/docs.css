@@ -1,0 +1,27 @@
+/* Pages made from the repository's documents (FL-M10 T8). */
+
+/* A diagram is drawn once per theme; the other one is not displayed, also for screen readers. */
+.diagram { margin: 1.5rem 0; overflow-x: auto; }
+.diagram svg { display: block; margin-inline: auto; height: auto; }
+@media (max-width: 50rem) {
+  .diagram svg { min-width: 36rem; } /* readable text; the figure scrolls sideways */
+}
+.diagram__dark { display: none; }
+:root[data-theme="dark"] .diagram__dark { display: block; }
+:root[data-theme="dark"] .diagram__light { display: none; }
+
+/* A number that links to the bench file it was measured in: quiet until pointed at. */
+.sl-markdown-content a[title^="Measured in "] {
+  color: inherit;
+  text-decoration: underline dotted var(--sl-color-gray-3);
+  text-underline-offset: 0.2em;
+  font-variant-numeric: tabular-nums;
+}
+.sl-markdown-content a[title^="Measured in "]:hover { color: var(--sl-color-text-accent); text-decoration-style: solid; }
+
+/* Home: the four things to do, before the search. */
+.start { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.75rem; padding: 0; margin: 1.5rem 0; list-style: none; }
+.start li { margin: 0; }
+.start a { display: block; height: 100%; padding: 0.75rem 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; text-decoration: none; color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+.start a:hover { border-color: var(--sl-color-text-accent); }
+.start strong { display: block; color: var(--sl-color-text-accent); font-size: var(--sl-text-base); }

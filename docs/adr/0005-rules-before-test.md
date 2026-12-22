@@ -22,6 +22,6 @@ Settings are chosen on development data. Before a test split is used, a rule fil
 - **An example that passed:** the reranker had to improve ranking quality with a confidence interval above 0 and stay under 500 ms. It gained <!--n:ab_gain-->0.0888<!--/n--> in NDCG@10 over <!--n:ab_queries-->1,137<!--/n--> questions, with a 95th percentile of <!--n:rerank_p95_ms-->246.63<!--/n--> ms, so it is used.
 - **An example that didn't:** preference training (DPO) showed no detectable difference on the test, so the earlier model stayed.
 - Failed and repeated runs are kept in `bench/` beside the final ones.
-- A finding that appears only in the test data can't be acted on without new test data. Those ideas are in [LATER.md](../LATER.md).
+- A finding that appears only in the test data can't be acted on without new test data. Those ideas are in the [list for later](../LATER.md).
 
 **Evidence:** `bench/*_rule.json`, `bench/ab_test.json`, `bench/m8_dpo_rule.json`, `src/filinglens/retrieval/ab.py`.

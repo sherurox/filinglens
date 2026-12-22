@@ -1,5 +1,7 @@
 """Tests of the bench-number checker (FL-M10 T5). PROVENANCE.md says who wrote which part."""
 
+import json
+
 import pytest
 
 from filinglens.bench import numbers
@@ -183,3 +185,9 @@ def test_registry_problems_name_the_entry(tmp_path, entry, message):
 
 def test_the_committed_registry_resolves():
     assert numbers.expected_texts(numbers.load_registry(numbers.REGISTRY))
+
+
+def test_sources_gives_the_text_and_the_bench_file(capsys):
+    assert numbers.main(["sources"]) == 0
+    found = json.loads(capsys.readouterr().out)
+    assert found["student_test_f1"] == {"text": "0.7948", "file": "bench/m4_test_comparison.json"}

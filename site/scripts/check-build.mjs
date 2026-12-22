@@ -1,9 +1,11 @@
 // After `astro build`: one built page per company in the export, and nothing extra.
 // Also one compare file per company, and one gallery entry per question of the recorded test run
 // (bench/agent_run_test_test.json) and one entry per recorded Ask answer. Prints a JSON summary; exits 1 on any mismatch (FL-M9 T11-T13
-// checks, spec M9 Done-when D1).
+// checks, spec M9 Done-when D1). FL-M10 T8: every document page is built, with all its diagrams
+// and with every marked number linked to its bench file.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { documentPages } from "./docs-lib.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const index = JSON.parse(readFileSync(join(root, "src/data/export/index.json"), "utf8"));
@@ -38,6 +40,20 @@ const count = (text, page = gallery) => page.split(text).length - 1;
 const recorded = JSON.parse(readFileSync(join(root, "src/data/ask_recorded.json"), "utf8"));
 const appPagesMissing = ["ask", "compare", "drift", "gallery"].filter((p) => read(p) === "");
 
+const adrs = readdirSync(join(root, "../docs/adr")).filter((f) => /^\d{4}-.+\.md$/.test(f)).sort();
+const documents = documentPages(adrs).map((p) => {
+  const text = readFileSync(join(root, "..", p.source), "utf8");
+  const html = read(p.slug);
+  return {
+    slug: p.slug,
+    built: html !== "",
+    numbers: count("<!--/n-->", text) - count('title="Measured in bench/', html),
+    diagrams: count("```mermaid", text) - count('<figure class="diagram', html),
+    left: count("<!--n:", html),
+  };
+});
+const documentProblems = documents.filter((d) => !d.built || d.numbers !== 0 || d.diagrams !== 0 || d.left !== 0);
+
 const summary = {
   export_index_companies: index.companies.length,
   export_company_files: exportFiles.length,
@@ -53,6 +69,8 @@ const summary = {
   gallery_withheld_in_run: run.status.blocked ?? 0,
   ask_recorded_built: count('data-testid="recorded-answer"', read("ask")),
   ask_recorded_in_file: recorded.answers.length,
+  document_pages: documents.length,
+  document_problems: documentProblems,
 };
 const ok =
   missing.length === 0 &&
@@ -63,6 +81,7 @@ const ok =
   appPagesMissing.length === 0 &&
   summary.gallery_items_built === run.questions &&
   summary.ask_recorded_built === recorded.answers.length &&
-  summary.gallery_withheld_built === summary.gallery_withheld_in_run;
+  summary.gallery_withheld_built === summary.gallery_withheld_in_run &&
+  documentProblems.length === 0;
 console.log(JSON.stringify({ ...summary, ok }, null, 2));
 process.exit(ok ? 0 : 1);

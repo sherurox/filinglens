@@ -74,8 +74,30 @@ test("gallery: every question of the run; a citation opens its source", async ({
   await expect(target).toBeInViewport();
 });
 
+test("home: the introduction leads to the other pages", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator(".start a")).toHaveCount(4);
+  await page.locator(".start").getByRole("link", { name: /^Drift/ }).click();
+  await expect(page).toHaveURL(/\/filinglens\/drift\/$/);
+});
+
+test("architecture: diagrams in both themes, numbers linked to bench files, links between documents", async ({ page }) => {
+  await page.goto("architecture/");
+  for (const [scheme, shown, hidden] of [["light", "light", "dark"], ["dark", "dark", "light"]] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await expect(page.locator(`.diagram__${shown} svg`).first()).toBeVisible();
+    await expect(page.locator(`.diagram__${hidden} svg`).first()).toBeHidden();
+  }
+  await expect(page.locator("figure.diagram")).toHaveCount(5);
+  await expect(page.locator('a[title="Measured in bench/render_gonogo.json"]')).toHaveText("204.9");
+  await page.getByRole("main").getByRole("link", { name: "decision records" }).click();
+  await expect(page).toHaveURL(/\/filinglens\/decisions\/$/);
+  await page.getByRole("main").getByRole("link", { name: "0004" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^0004: /);
+});
+
 test("about renders, and no page type is wider than the screen", async ({ page }) => {
-  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/"]) {
+  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/", "architecture/", "system-design/", "security/", "decisions/", "decisions/0006-distilled-student/"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);

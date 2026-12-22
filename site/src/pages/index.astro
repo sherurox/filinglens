@@ -1,5 +1,6 @@
 ---
-// Home: the company search (React island) and a plain list of every company (works without JS).
+// Home: what the site is, the company search (React island) and a plain list of every company
+// (works without JS).
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import CompanySearch, { type SearchItem } from "../components/CompanySearch";
 import { explorerExport, SECTOR_LABELS, type Sector } from "../lib/export";
@@ -17,11 +18,31 @@ const sectors = (Object.keys(SECTOR_LABELS) as Sector[]).map((s) => ({ value: s,
 const bySector = sectors.map((s) => ({ ...s, rows: items.filter((i) => i.sector === s.value) }));
 ---
 
-<StarlightPage frontmatter={{ title: "Companies", description: "Search the 10-K filings of the FilingLens universe." }}>
+<StarlightPage
+  headings={[{ depth: 2, slug: "companies", text: "Find a company" }]}
+  frontmatter={{
+    title: "What companies say could go wrong",
+    description: `Risks, financials and peers of ${index.companies.length} companies, read from their annual reports to the SEC.`,
+  }}
+>
   <p>
-    Financials, risk categories and peers for the {index.companies.length} companies in the FilingLens
-    universe, generated from the project's explorer export.
+    Every year, companies that file with the SEC list the risks they face in their annual report, the 10-K.
+    FilingLens reads those reports for {index.companies.length} companies. It sorts each risk paragraph into a
+    category, puts the reported numbers next to it, and shows how both change over the years.
   </p>
+  <ul class="start">
+    <li><a href={href("/ask/")}><strong>Ask</strong>Get an answer that links to the filings it used</a></li>
+    <li><a href={href("/compare/")}><strong>Compare</strong>Put up to three companies side by side</a></li>
+    <li><a href={href("/drift/")}><strong>Drift</strong>See which risks grew or faded since 2018</a></li>
+    <li><a href={href("/gallery/")}><strong>Question gallery</strong>Read 30 test answers, the wrong ones included</a></li>
+  </ul>
+  <p>
+    The risk categories come from a small language model trained for this project, and they contain mistakes. How the
+    system works and what it gets wrong is part of the site:{" "}
+    <a href={href("/architecture/")}>see how it is built</a>.
+  </p>
+
+  <h2 id="companies">Find a company</h2>
   <CompanySearch client:load items={items} sectors={sectors} />
   <details>
     <summary>All companies by sector</summary>
@@ -44,7 +65,7 @@ const bySector = sectors.map((s) => ({ ...s, rows: items.filter((i) => i.sector 
 
 <style is:global>
   .company-search__controls { display: flex; flex-wrap: wrap; gap: 1rem; }
-  .company-search__controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--sl-text-sm); }
+  .company-search__controls label { margin: 0; display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--sl-text-sm); }
   .company-search__controls input, .company-search__controls select { padding: 0.4rem 0.6rem; min-width: 14rem; }
   .company-search__results { list-style: none; padding-left: 0; }
   .company-search__sector { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
