@@ -1,0 +1,24 @@
+# Secret scan of the whole git history (FL-M10 T1, spec M10.2). gitleaks reads this file by itself.
+# Every default rule stays on. The two allowlists cover false positives of one rule, each only
+# for one shape of value in named files; scripts/gitleaks_selftest.sh checks they stay narrow.
+title = "FilingLens"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "SHA-256 of model files (names like tokenizer.json) and keys of the eval cache"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexes = ['''^[0-9a-f]{64}$''']
+paths = [
+  '''^bench/(merge|student_fetch|quant_[\w-]+)\.json$''',
+  '''^eval_cache/(dev|test)/vectors\.jsonl$''',
+]
+
+[[allowlists]]
+description = "dbt test names in the generated docs page"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexes = ['''^test\.filinglens\.[\w.]+$''']
+paths = ['''^docs/dbt/index\.html$''']
