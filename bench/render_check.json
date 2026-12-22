@@ -1,0 +1,177 @@
+{
+  "command": "python -m filinglens.api.render_check --url https://filinglens-api-832c.onrender.com --image ghcr.io/sherurox/filinglens-api:933a32f",
+  "finished_utc": "2026-12-22T03:46:38+00:00",
+  "url": "https://filinglens-api-832c.onrender.com",
+  "image": "ghcr.io/sherurox/filinglens-api:933a32f",
+  "wake_s": 0.14,
+  "health": {
+    "status": "ok",
+    "spend_usd": 0
+  },
+  "request_id_header": true,
+  "ready_s": 0.717,
+  "ready": {
+    "status": "ready",
+    "database": true
+  },
+  "companies": 77,
+  "search": {
+    "n": 10,
+    "ok": 10,
+    "p50_s": 0.197,
+    "p95_s": 0.316,
+    "statuses": [
+      "200"
+    ]
+  },
+  "answer": {
+    "status": 200,
+    "s": 1.365,
+    "citations": 2
+  },
+  "cors": {
+    "allowed_origin": "https://sherurox.github.io",
+    "allowed_status": 200,
+    "allowed_acao": "https://sherurox.github.io",
+    "other_status": 400,
+    "other_acao": null
+  },
+  "oversized_body_status": 413,
+  "after_idle": {
+    "idle_s": 420.0,
+    "ready_status": 200,
+    "ready_s": 0.801,
+    "search_status": 200,
+    "search_s": 0.353
+  },
+  "checks": {
+    "woke": true,
+    "ready": true,
+    "companies_77": true,
+    "search_all_ok": true,
+    "answer_200": true,
+    "cors_allowed": true,
+    "cors_other_refused": true,
+    "body_cap_413": true,
+    "after_idle_ready_200": true,
+    "after_idle_search_200": true,
+    "request_id_header": true
+  },
+  "all_ok": true,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "s": 0.141
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "status": 200,
+      "s": 0.717
+    },
+    {
+      "method": "GET",
+      "path": "/companies",
+      "status": 200,
+      "s": 0.075
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.338
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.174
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.201
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.197
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.197
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.29
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.115
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.198
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.196
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.197
+    },
+    {
+      "method": "POST",
+      "path": "/answer",
+      "status": 200,
+      "s": 1.365
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/answer",
+      "status": 200,
+      "s": 0.036
+    },
+    {
+      "method": "OPTIONS",
+      "path": "/answer",
+      "status": 400,
+      "s": 0.039
+    },
+    {
+      "method": "POST",
+      "path": "/answer",
+      "status": 413,
+      "s": 0.07
+    },
+    {
+      "method": "GET",
+      "path": "/ready",
+      "status": 200,
+      "s": 0.801
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "status": 200,
+      "s": 0.353
+    }
+  ]
+}
