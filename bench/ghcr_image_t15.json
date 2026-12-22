@@ -1,0 +1,11 @@
+{
+  "image": [
+    "ghcr.io/sherurox/filinglens-api:a4df996"
+  ],
+  "digests": [
+    "ghcr.io/sherurox/filinglens-api@sha256:ef425c5aaee1649c7ef93797640c66ae44999a3ec1e5771d23f579b56ec99a24"
+  ],
+  "created": "2026-12-22T19:03:28.322176948Z",
+  "revision": "a4df99682184d6774fc5653f22f46ad46b5d96ac",
+  "workflow_run": 51143708574
+}
