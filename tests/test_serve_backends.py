@@ -353,3 +353,42 @@ def test_a_timeout_is_retried_only_when_the_caller_opts_in(tmp_path):
     )
     reply = asyncio.run(backend.chat([{"role": "user", "content": "hi"}]))
     assert reply.error == "transport: ConnectError" and len(transport.calls) == 1
+
+
+# ---------- FL-M9 T15: the public API's limits, and what a retry does to the connection ----------
+
+
+def test_a_stalled_call_is_retried_on_a_new_connection():
+    """A real local server that answers the first request of a connection and hangs on the next
+    one, as a dead kept-open connection does. The retry must not reuse it."""
+    connections = []
+
+    async def serve(reader, writer):
+        connections.append(0)
+        me = len(connections) - 1
+        try:
+            while head := await reader.readuntil(b"\r\n\r\n"):
+                length = int(head.lower().split(b"content-length:")[1].split(b"\r\n")[0])
+                await reader.readexactly(length)
+                connections[me] += 1
+                if connections[me] > 1:
+                    await asyncio.sleep(30)  # never answers
+                writer.write(b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\n\r\n{}")
+                await writer.drain()
+        except (asyncio.IncompleteReadError, ConnectionError, asyncio.CancelledError):
+            writer.close()
+
+    async def go():
+        server = await asyncio.start_server(serve, "127.0.0.1", 0)
+        url = f"http://127.0.0.1:{server.sockets[0].getsockname()[1]}/"
+        transport = HttpxTransport()
+        assert (await transport.post(url, {}, {}, timeout=5)).status == 200
+        with pytest.raises(TransportError, match="Timeout"):
+            await transport.post(url, {}, {}, timeout=0.2)  # reuses the connection and hangs
+        assert connections == [2]
+        assert (await transport.post(url, {}, {}, timeout=5)).status == 200
+        await transport.aclose()
+        server.close()
+
+    asyncio.run(go())
+    assert connections == [2, 1]

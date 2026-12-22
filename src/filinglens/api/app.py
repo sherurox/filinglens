@@ -21,6 +21,10 @@ Routes:
                     (api.quota): 503 + Retry-After (seconds to Pacific midnight) when reached,
                     503 when the counter can't be reached (fails closed). Either way the
                     excerpts found are returned, so a caller can still show them.
+                    T15: a stalled Gemini call is given up after 8 s and retried once (24 s in
+                    all, VISITOR_GEMINI). The daily cap counts answers, so one counted answer can
+                    use up to 4 requests of Gemini's own quota (one retry each for a 429, a 503
+                    and a timeout).
 - GET  /costs       requests, tokens, p95 latency and list-price cost per route and backend from
                     serve.requests; actual spend is $0 (Gemini free tier)
 - POST /crew        {question}: the FL-M6 analyst crew (FL-M7 T10, decision M7-3). Local only: it
@@ -211,6 +215,12 @@ class Deps:
 
 
 TRACER_NAME = "filinglens.api"
+# FL-M9 T15: a visitor is waiting. Gemini's free tier usually answers in a few seconds, but a call
+# sometimes hangs until its time limit (bench/ask_live_check_run1.json, _run2.json: 60 s; 1 of 32
+# calls in bench/ask_stall_probe.json). So an attempt gets 8 s, and one that times out is retried
+# once: cancelling it closes its connection, so the retry opens a new one. 24 s in all, below the
+# Ask page's 30 s (site/src/lib/ask.ts), so the page gets the API's reason instead of guessing.
+VISITOR_GEMINI = {"timeout_s": 8.0, "retries_on_timeout": 1, "deadline_s": 24.0}
 CREW_DEFAULTS = {"CREW_MAX_GEMINI_CALLS": "4", "CREW_BUDGET": "8192", "CREW_SEARCH_K": "20"}
 FASTAPI_TELEMETRY = {"tracing": True, "metrics": False, "logs": False, "auto_configure": False}
 
@@ -235,11 +245,18 @@ def crew_from_env():
     return crew
 
 
+def visitor_gemini(key: str, rpm: int, quota: Any, **kwargs):
+    """The public API's Gemini backend; `kwargs` (transport, clock, rng) are for tests."""
+    from filinglens.serve.backends import GeminiBackend
+    from filinglens.serve.router_inputs import GEMINI_MODEL
+
+    return GeminiBackend(GEMINI_MODEL, key, rpm, quota, **VISITOR_GEMINI, **kwargs)
+
+
 def default_deps(provider, settings: Settings) -> Deps:
     from filinglens.api.embedder import OnnxEmbedder
-    from filinglens.serve.backends import DailyQuota, GeminiBackend
+    from filinglens.serve.backends import DailyQuota
     from filinglens.serve.cost_meter import MeteredBackend, Prices
-    from filinglens.serve.router_inputs import GEMINI_MODEL
 
     env = os.environ
     embedder = OnnxEmbedder(
@@ -252,7 +269,7 @@ def default_deps(provider, settings: Settings) -> Deps:
         int(env.get("GEMINI_RPD", "500")),
         Path(env.get("GEMINI_QUOTA_FILE", "data/interim/serve/gemini_quota.json")),
     )
-    gemini = GeminiBackend(GEMINI_MODEL, key, int(env.get("GEMINI_RPM", "15")), quota)
+    gemini = visitor_gemini(key, int(env.get("GEMINI_RPM", "15")), quota)
     prices = Prices.from_inputs(
         json.loads(Path(env.get("ROUTER_INPUTS", "bench/router_inputs.json")).read_text())
     )

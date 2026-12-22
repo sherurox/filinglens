@@ -26,8 +26,9 @@ Time limits on Gemini (FL-M6 T3; FL-M5's measurements ran with a 120 s timeout a
 - each attempt gets at most GEMINI_TIMEOUT_S (60 s), enforced as a total by HttpxTransport;
 - a free-tier 503 ("high demand") is retried once after a full-jitter backoff, a random wait in
   [0, min(BACKOFF_CAP_S, BACKOFF_BASE_S * 2**retries)) so many callers don't retry in step;
-- a timed-out attempt is not retried: a call that already took 60 s is more likely the slow tail
-  than a blip, and retrying it would double the wait;
+- a timed-out attempt is not retried by default: a call that already took 60 s is more likely the
+  slow tail than a blip, and retrying it would double the wait. Callers with a shorter limit opt in
+  (retries_on_timeout; the public API: 8 s, one retry, FL-M9 T15);
 - one chat() call, rate-limiter wait, attempts and backoffs included, ends by GEMINI_DEADLINE_S
   (100 s, below Cloud Run's 120 s request timeout): an attempt gets at most the time left, and a
   retry is skipped when less than MIN_ATTEMPT_S would be left for it. deadline_s=None turns this
@@ -354,7 +355,7 @@ class GeminiBackend:
             raise ValueError("timeout_s must be > 0 and deadline_s >= MIN_ATTEMPT_S (or None)")
         self.model, self.thinking_level, self.retries = model, thinking_level, retries_on_429
         self.retries_503, self.timeout_s, self.deadline_s = retries_on_503, timeout_s, deadline_s
-        self.retries_timeout = retries_on_timeout  # 0 for the API (Cloud Run's 120 s limit)
+        self.retries_timeout = retries_on_timeout
         self.rng = rng
         self.quota = quota
         self.clock = clock or MonotonicClock()
@@ -406,8 +407,8 @@ class GeminiBackend:
                     and retried_timeout < self.retries_timeout
                     and self._left(deadline) >= MIN_ATTEMPT_S
                 ):
-                    retried_timeout += 1  # offline batch callers (the crew) opt in
-                    continue
+                    retried_timeout += 1  # opt-in: the crew (offline), the public API
+                    continue  # the cancelled attempt's connection is closed: this opens a new one
                 return self._failed(f"transport: {error}", self.clock.now() - started)
             latency = self.clock.now() - started
             wait = None

@@ -6,7 +6,10 @@ clock) and the global daily cap (a fake PgDailyCap).
 """
 
 import asyncio
+import re
+from pathlib import Path
 
+import fakes
 import numpy as np
 import pytest
 
@@ -14,12 +17,13 @@ pytest.importorskip("fastapi")  # the `api` dependency group: uv run --group api
 
 from fastapi.testclient import TestClient  # noqa: E402
 
+from filinglens.api import app as app_module  # noqa: E402
 from filinglens.api.app import Deps, create_app  # noqa: E402
 from filinglens.api.hardening import Settings  # noqa: E402
 from filinglens.api.logic import Hit  # noqa: E402
 from filinglens.api.quota import CapReached, CapUnavailable  # noqa: E402
 from filinglens.api.ratelimit import SlidingWindowLimiter  # noqa: E402
-from filinglens.serve.backends import Reply  # noqa: E402
+from filinglens.serve.backends import DailyQuota, HttpResult, Reply, TransportError  # noqa: E402
 from filinglens.serve.cost_meter import Prices  # noqa: E402
 
 PRICES = Prices(0.25, 1.50, 0.1817, {"vllm": 64.1, "gguf": 75.0})
@@ -323,3 +327,68 @@ def test_an_unreachable_counter_refuses_instead_of_calling_gemini():
     assert r.status_code == 503 and llm.calls == []
     assert r.json()["detail"]["error"] == "answer cap unavailable (PoolTimeout)"
     assert "retry-after" not in r.headers
+
+
+# ---------- FL-M9 T15: a stalled Gemini call ----------
+
+
+class StallingGemini:
+    """Each attempt takes its whole time limit and times out, or returns the queued result."""
+
+    def __init__(self, clock, results):
+        self.clock, self.results, self.limits = clock, list(results), []
+
+    async def post(self, url, headers, body, timeout):
+        self.limits.append(timeout)
+        result = self.results.pop(0)
+        if result == "stall":
+            await self.clock.sleep(timeout)
+            raise TransportError("Timeout")
+        await self.clock.sleep(result[1])
+        return result[0]
+
+
+def visitor_reply(tmp_path, results):
+    clock = fakes.FakeClock()
+    transport = StallingGemini(clock, results)
+    quota = DailyQuota(500, tmp_path / "quota.json")
+    backend = app_module.visitor_gemini(
+        "key", 15, quota, transport=transport, clock=clock, rng=lambda: 1.0
+    )
+
+    async def go():
+        await backend.bucket.acquire()  # another question just took the turn: this one waits first
+        started = clock.now()
+        reply = await backend.chat([{"role": "user", "content": "q"}])
+        return reply, transport, clock.now() - started
+
+    return asyncio.run(go())
+
+
+GEMINI_OK = HttpResult(
+    200, {"candidates": [{"content": {"parts": [{"text": "A [1]."}]}, "finishReason": "STOP"}]}
+)
+GEMINI_BUSY = HttpResult(503, {"error": {"message": "high demand"}})
+
+
+def test_a_stalled_gemini_call_is_retried_once_after_8_seconds(tmp_path):
+    reply, transport, _ = visitor_reply(tmp_path, ["stall", (GEMINI_OK, 2.0)])
+    assert reply.error is None and reply.text == "A [1]."
+    assert transport.limits[0] == 8.0 and len(transport.limits) == 2
+
+
+@pytest.mark.parametrize(
+    "results",
+    [
+        ["stall", "stall"],
+        [(GEMINI_BUSY, 1.0), "stall", "stall"],
+        [(GEMINI_BUSY, 7.9), (GEMINI_BUSY, 7.9)],
+        ["stall", (GEMINI_BUSY, 7.9), "stall"],
+    ],
+)
+def test_the_api_gives_its_reason_before_the_page_stops_waiting(tmp_path, results):
+    reply, _, seconds = visitor_reply(tmp_path, results)
+    assert reply.error is not None
+    page = Path("site/src/lib/ask.ts").read_text()
+    limit_s = int(re.search(r"ANSWER_TIMEOUT_MS = ([\d_]+);", page).group(1)) / 1000
+    assert seconds + 4 < limit_s  # 4 s left for the search, the database and the network
