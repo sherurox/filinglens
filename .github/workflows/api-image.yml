@@ -61,12 +61,16 @@ jobs:
         run: |
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE:$TAG"
-          DIGEST=$(docker image inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$TAG")
+          # The digest as the registry stores it (a local RepoDigests entry isn't always set
+          # after a push on newer Docker engines).
+          DIGEST=$(docker buildx imagetools inspect "$IMAGE:$TAG" --format '{{json .Manifest}}' \
+            | jq -r '.digest')
           SIZE=$(docker image inspect --format '{{.Size}}' "$IMAGE:$TAG")
           docker logout ghcr.io
+          test -n "$DIGEST" && test "$DIGEST" != null
           {
             echo "### filinglens-api"
             echo "- tag: \`$IMAGE:$TAG\`"
-            echo "- digest: \`$DIGEST\`"
+            echo "- digest: \`$IMAGE@$DIGEST\`"
             echo "- unpacked size: $SIZE bytes"
           } | tee -a "$GITHUB_STEP_SUMMARY"
