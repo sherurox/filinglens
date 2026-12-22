@@ -14,5 +14,10 @@ builds from its own outputs:
 - **Peers:** the closest companies by the project's peer method.
 - **Filings:** a link to each 10-K on SEC EDGAR.
 
+Three more pages build on the same data: [Compare](/filinglens/compare/) puts up to three companies
+side by side, [Drift](/filinglens/drift/) shows how the risk categories changed from year to year,
+and the [Question gallery](/filinglens/gallery/) holds the 30 test questions with the system's
+recorded answers, sources and scores, including the ones it got wrong.
+
 The source code, and the measurements behind every number, are at
 [github.com/sherurox/filinglens](https://github.com/sherurox/filinglens).

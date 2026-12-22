@@ -1,0 +1,92 @@
+---
+// Gallery (FL-M9 T12): the 30 FL-M6 test questions with the crew's recorded answers, sources and
+// scores. Failed and withheld answers are shown as they were recorded.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { galleryItems, galleryRun, paragraphs, RUBRIC, TEMPLATES } from "../lib/gallery";
+
+const unknown = galleryItems.filter((q) => !TEMPLATES.some(([t]) => t === q.template));
+if (unknown.length > 0) throw new Error(`gallery: no section for ${unknown.map((q) => q.qid).join(", ")}`);
+const sections = TEMPLATES.map(([key, title]) => ({ slug: key.replaceAll("_", "-"), title, items: galleryItems.filter((q) => q.template === key) }));
+const passed = galleryItems.filter((q) => q.success).length;
+const withheld = galleryItems.filter((q) => q.status !== "answered").length;
+const date = new Date(galleryRun.finished_utc).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+---
+
+<StarlightPage
+  headings={sections.map((s) => ({ depth: 2, slug: s.slug, text: s.title }))}
+  frontmatter={{ title: "Question gallery", description: "Test questions with the recorded answers, their sources and their scores." }}
+>
+  <p data-testid="gallery-summary">
+    {galleryItems.length} test questions, asked once on {date}, with the answers exactly as recorded. {passed} of {galleryItems.length} met
+    all five points of the scoring rubric; {withheld} were withheld by the system's own checker. Two of the five points
+    are scored by a program and three by hand, by one person. None of this is investment advice.
+  </p>
+  {sections.map((s) => (
+    <section>
+      <h2 id={s.slug}>{s.title}</h2>
+      {s.items.map((q) => (
+        <article class="qa" id={q.qid} data-testid="gallery-item" data-status={q.status}>
+          <h3>{q.question}</h3>
+          <p class="qa__status">
+            {q.status !== "answered" ? "✕ Withheld by the checker" : q.success ? "✓ Met all five points" : "△ Missed at least one point"}
+          </p>
+          {q.status !== "answered" && (
+            <div class="qa__withheld">
+              <p>The system didn't return this draft. The checker's reasons:</p>
+              <ul>{q.problems.map((p) => <li>{p}</li>)}</ul>
+            </div>
+          )}
+          <div class:list={["qa__answer", { "qa__answer--draft": q.status !== "answered" }]}>
+            {paragraphs(q.text).map((parts) => (
+              <p>{parts.map((x) => ("tag" in x ? <a class="qa__cite" href={`#${q.qid}-${x.tag}`}>[{x.tag}]</a> : x.text))}</p>
+            ))}
+          </div>
+          <details>
+            <summary>Sources ({q.citations.length})</summary>
+            <ul class="qa__sources">
+              {q.citations.map((c) => (
+                <li id={`${q.qid}-${c.tag}`}>
+                  <strong>[{c.tag}]</strong>{" "}
+                  {c.links.map((l) => <><a href={l.url} rel="noopener">FY{l.fiscal_year} 10-K</a>{" "}</>)}
+                  <span class="qa__source-text">{c.text}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <details>
+            <summary>Score</summary>
+            <ul>{RUBRIC.map(([k, label]) => <li>{q.rubric[k] ? "✓" : "✕"} {label}</li>)}</ul>
+            {q.note && <p>Scorer's note: {q.note}</p>}
+          </details>
+        </article>
+      ))}
+    </section>
+  ))}
+</StarlightPage>
+
+<script>
+  // A citation mark points into a closed <details>: open it, so the browser can scroll there.
+  function reveal() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id ? document.getElementById(id) : null;
+    const box = target?.closest("details");
+    if (box && !box.open) {
+      box.open = true;
+      target!.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", reveal);
+  reveal();
+</script>
+
+<style>
+  section { margin-top: 2.5rem; }
+  .qa { border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; padding: 1rem 1.25rem; }
+  .qa h3 { font-size: var(--sl-text-lg); }
+  .qa__status { font-weight: 600; font-size: var(--sl-text-sm); }
+  .qa__answer--draft { border-inline-start: 3px solid var(--sl-color-gray-4); padding-inline-start: 1rem; }
+  .qa__cite { text-decoration: none; font-size: var(--sl-text-sm); }
+  .qa__source-text { white-space: pre-line; font-size: var(--sl-text-sm); }
+  .qa__sources { overflow-wrap: anywhere; }
+  .qa__sources li { scroll-margin-top: 5rem; }
+</style>

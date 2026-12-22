@@ -1,0 +1,47 @@
+---
+// Peer comparison (FL-M9 T12): up to three companies, shareable as /compare/?c=aapl,jnj,aph.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import PeerCompare from "../components/PeerCompare";
+import { CATEGORY_LABELS, explorerExport } from "../lib/export";
+import { href } from "../lib/url";
+
+const { index, bySlug } = explorerExport();
+const companies = index.companies.map((e) => ({ slug: e.slug, label: `${e.ticker}: ${e.name}` }));
+const categories = index.categories.map((key) => ({ key, label: CATEGORY_LABELS[key] ?? key }));
+// Without a choice in the URL: the universe's first company and its two closest peers.
+const first = [...bySlug.values()].sort((a, b) => a.universe_rank - b.universe_rank)[0];
+const slugOf = new Map(index.companies.map((e) => [e.cik, e.slug]));
+const defaults = [first.slug, ...first.peers.items.map((p) => slugOf.get(p.cik) ?? "")].slice(0, 3);
+while (defaults.length < 3) defaults.push("");
+---
+
+<StarlightPage
+  frontmatter={{ title: "Compare companies", description: "Compare up to three companies on financials and risk categories." }}
+>
+  <p>
+    Pick up to three companies. Every company page links here with its closest peers already chosen, and the address
+    keeps your choice, so you can share it.
+  </p>
+  <div class="not-content">
+    <PeerCompare
+      client:load
+      companies={companies}
+      categories={categories}
+      defaults={defaults}
+      dataBase={href("/compare-data/")}
+      companyBase={href("/companies/")}
+    />
+  </div>
+  <noscript><p>The comparison needs JavaScript. Every company page shows the same numbers in tables.</p></noscript>
+</StarlightPage>
+
+<style is:global>
+  .compare__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .compare__controls label { display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--sl-text-sm); min-width: 0; }
+  .compare__controls select { padding: 0.4rem 0.6rem; width: 100%; }
+  .compare h2 { margin: 2rem 0 0.75rem; font-size: var(--sl-text-h3); color: var(--viz-ink); }
+  .compare__table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-size: var(--sl-text-sm); font-variant-numeric: tabular-nums; }
+  .compare__table th, .compare__table td { text-align: right; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--viz-grid); }
+  .compare__table a { color: var(--sl-color-text-accent); }
+  .compare__table th:first-child { text-align: left; }
+</style>

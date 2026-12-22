@@ -1,0 +1,47 @@
+/* Chart colors and frames (FL-M9 T12). Series colors are the first three slots of a palette checked
+   for color-blind separation in every pair, once per theme; text never uses a series color. */
+:root {
+  --viz-1: #338ced;
+  --viz-2: #e76624;
+  --viz-3: #00a888;
+  --viz-muted: #8b8e96;
+  --viz-ink: var(--sl-color-white);
+  --viz-ink-2: var(--sl-color-gray-2);
+  --viz-grid: var(--sl-color-gray-5);
+  --viz-surface: var(--sl-color-bg);
+}
+:root[data-theme="light"] {
+  --viz-1: #257de0;
+  --viz-2: #f47230;
+  --viz-3: #00b894;
+  --viz-muted: #85888f;
+  --viz-grid: var(--sl-color-gray-6);
+}
+
+.viz-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; }
+.viz { margin: 0; min-width: 0; }
+.viz figcaption { color: var(--viz-ink); font-weight: 600; font-size: var(--sl-text-base); }
+.viz figcaption small { display: block; font-weight: 400; color: var(--viz-ink-2); font-size: var(--sl-text-sm); }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0.35rem 0; padding: 0; list-style: none; font-size: var(--sl-text-sm); color: var(--viz-ink-2); }
+.viz-legend li { display: flex; align-items: center; gap: 0.4rem; }
+.viz-key { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; flex: none; }
+.viz-key--line { height: 3px; width: 1rem; border-radius: 2px; }
+.viz-plot { width: 100%; }
+.viz-plot text { font-size: 12px; fill: var(--viz-ink-2); }
+.viz-tip { background: var(--viz-surface); border: 1px solid var(--viz-grid); border-radius: 6px; padding: 0.4rem 0.6rem; font-size: var(--sl-text-sm); color: var(--viz-ink-2); }
+.viz-tip p { margin: 0; display: flex; align-items: center; gap: 0.4rem; }
+.viz-tip strong { color: var(--viz-ink); font-variant-numeric: tabular-nums; }
+
+/* Category mix: a table whose cells are shaded by share (one hue, more = stronger). */
+.mix { border-collapse: separate; border-spacing: 2px; font-size: var(--sl-text-sm); width: 100%; }
+.mix th { font-weight: 600; text-align: right; padding: 0.3rem 0.4rem; color: var(--viz-ink); white-space: nowrap; }
+.mix th[scope="row"], .mix thead th:first-child { text-align: left; font-weight: 400; }
+.mix th:first-child { position: sticky; left: 0; background: var(--viz-surface); }
+.mix td { text-align: right; padding: 0.3rem 0.4rem; font-variant-numeric: tabular-nums; color: var(--viz-ink); border-radius: 3px;
+  background: color-mix(in srgb, var(--viz-1) calc(var(--share, 0) * 55%), var(--viz-surface)); }
+.mix tfoot td { background: none; }
+.mix tfoot td, .mix tfoot th { color: var(--viz-ink-2); }
+@media (max-width: 40rem) {
+  .mix th:first-child { white-space: normal; min-width: 7rem; }
+}
+.table-wrap { overflow-x: auto; }

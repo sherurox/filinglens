@@ -9,7 +9,11 @@ name: site-pages
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/site-pages.yml"]
+    paths:
+      - "site/**"
+      - "bench/drift_summary.json"  # read by the drift page
+      - "bench/agent_run_test_test.json"  # the gallery's question count is checked against it
+      - ".github/workflows/site-pages.yml"
   workflow_dispatch:
 
 permissions:

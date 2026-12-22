@@ -1,0 +1,38 @@
+---
+// Category mix by fiscal year as a shaded table. Eleven categories are more than color can tell
+// apart, so position names the category, one hue shows the size, and every value is printed.
+import { CATEGORY_LABELS } from "../lib/export";
+import type { Mix } from "../lib/riskMix";
+
+interface Props {
+  mix: Mix;
+  labeled?: number[];
+  decimals?: number;
+  testid: string;
+}
+const { mix, labeled, decimals = 0, testid } = Astro.props;
+const max = Math.max(...mix.rows.flatMap((r) => r.shares));
+---
+
+<div class="table-wrap not-content">
+  <table class="mix" data-testid={testid}>
+    <thead>
+      <tr><th scope="col">Share of labeled paragraphs, %</th>{mix.years.map((y) => <th scope="col">{y}</th>)}</tr>
+    </thead>
+    <tbody>
+      {mix.rows.map((r) => (
+        <tr>
+          <th scope="row">{CATEGORY_LABELS[r.category] ?? r.category}</th>
+          {r.shares.map((s) => (
+            <td style={`--share:${(s / max).toFixed(3)}`}>{(s * 100).toFixed(decimals)}</td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+    {labeled && (
+      <tfoot>
+        <tr><th scope="row">Labeled paragraphs</th>{labeled.map((n) => <td>{n}</td>)}</tr>
+      </tfoot>
+    )}
+  </table>
+</div>

@@ -14,8 +14,12 @@ export default defineConfig({
       social: [{ icon: "github", label: "GitHub", href: "https://github.com/sherurox/filinglens" }],
       sidebar: [
         { label: "Companies", link: "/" },
+        { label: "Compare", link: "/compare/" },
+        { label: "Drift", link: "/drift/" },
+        { label: "Question gallery", link: "/gallery/" },
         { label: "About", slug: "about" },
       ],
+      customCss: ["./src/styles/viz.css"],
       lastUpdated: false,
     }),
     react(),

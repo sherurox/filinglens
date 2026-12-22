@@ -1,8 +1,11 @@
 ---
-// One page per company in the export (FL-M9 T11). Charts, peer compare and drift come in T12.
+// One page per company in the export (FL-M9 T11; charts, category mix and compare link T12).
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { CATEGORY_LABELS, explorerExport, SECTOR_LABELS, type Company } from "../../lib/export";
+import CompanyCharts from "../../components/CompanyCharts";
+import RiskMixTable from "../../components/RiskMixTable.astro";
+import { explorerExport, SECTOR_LABELS, type Company } from "../../lib/export";
 import { pct, ratio, usd } from "../../lib/format";
+import { companyMix } from "../../lib/riskMix";
 import { href } from "../../lib/url";
 
 export function getStaticPaths() {
@@ -11,22 +14,29 @@ export function getStaticPaths() {
 }
 
 const { company: c } = Astro.props as { company: Company };
-const { bySlug } = explorerExport();
+const { index, bySlug } = explorerExport();
 const byCik = new Map([...bySlug.values()].map((d) => [d.cik, d]));
 const rows = [...c.financials.rows].sort((a, b) => b.fiscal_year - a.fiscal_year);
-const latestRisk = [...c.risk.years].sort((a, b) => b.fiscal_year - a.fiscal_year)[0];
-const topCategories = latestRisk
-  ? Object.entries(latestRisk.categories)
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .map(([k, n]) => ({ label: CATEGORY_LABELS[k] ?? k, n, share: n / latestRisk.labeled }))
-  : [];
+const chartRows = c.financials.rows.map(({ fiscal_year, revenue, net_income, operating_margin, net_margin }) => ({
+  fiscal_year, revenue, net_income, operating_margin, net_margin,
+}));
+const mix = companyMix(c, index.categories);
+const invalid = c.risk.years.reduce((n, y) => n + y.invalid, 0);
+const compareSlugs = [c.slug, ...c.peers.items.map((p) => byCik.get(p.cik)?.slug).filter((x) => x !== undefined)].slice(0, 3);
 const filings = [...c.filings].sort((a, b) => b.fiscal_year - a.fiscal_year || b.accession.localeCompare(a.accession));
+const headings = [
+  { depth: 2, slug: "financials", text: "Financials" },
+  { depth: 2, slug: "risk", text: "Risk categories" },
+  { depth: 2, slug: "peers", text: "Peers" },
+  { depth: 2, slug: "filings", text: "10-K filings" },
+];
 ---
 
 <StarlightPage
+  headings={headings}
   frontmatter={{ title: `${c.ticker}: ${c.name}`, description: `${c.name}: financials, risk categories, peers and 10-K filings.` }}
 >
-  <dl class="facts" data-testid="company-facts">
+  <dl class="facts not-content" data-testid="company-facts">
     <div><dt>Sector</dt><dd>{SECTOR_LABELS[c.sector]}</dd></div>
     <div><dt>Industry (SIC {c.sic})</dt><dd>{c.sic_description || "–"}</dd></div>
     <div><dt>CIK</dt><dd>{c.cik}</dd></div>
@@ -38,37 +48,36 @@ const filings = [...c.filings].sort((a, b) => b.fiscal_year - a.fiscal_year || b
     rows.length === 0 ? (
       <p data-testid="financials-missing">No financial series: {c.financials.missing_reason}.</p>
     ) : (
+      <>
+      <div class="not-content"><CompanyCharts client:visible rows={chartRows} /></div>
       <div class="table-wrap">
         <table data-testid="financials-table">
           <thead>
-            <tr><th>Fiscal year</th><th>Revenue</th><th>Net income</th><th>Assets</th><th>Net margin</th><th>Liabilities / equity</th><th>Revenue growth</th></tr>
+            <tr><th>Fiscal year</th><th>Revenue</th><th>Net income</th><th>Assets</th><th>Operating margin</th><th>Net margin</th><th>Liabilities / equity</th><th>Revenue growth</th></tr>
           </thead>
           <tbody>
             {rows.map((r) => (
               <tr>
                 <td>{r.fiscal_year}</td><td>{usd(r.revenue)}</td><td>{usd(r.net_income)}</td><td>{usd(r.assets)}</td>
-                <td>{pct(r.net_margin)}</td><td>{ratio(r.liabilities_to_equity)}</td><td>{pct(r.revenue_growth)}</td>
+                <td>{pct(r.operating_margin)}</td><td>{pct(r.net_margin)}</td><td>{ratio(r.liabilities_to_equity)}</td><td>{pct(r.revenue_growth)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      </>
     )
   }
 
   <h2 id="risk">Risk categories</h2>
   {
-    latestRisk ? (
+    mix.years.length > 0 ? (
       <>
         <p>
-          Item 1A of the fiscal {latestRisk.fiscal_year} 10-K: {latestRisk.paragraphs} paragraphs, {latestRisk.labeled} with a
-          valid label. The labels come from the project's small model, not a human review.
+          What each year's Item 1A talks about, as the share of its paragraphs per category. The labels come from the
+          project's small model, not a human review. Paragraphs without a valid label are left out ({invalid} here).
         </p>
-        <ul data-testid="risk-categories">
-          {topCategories.map((t) => (
-            <li>{t.label}: {t.n} ({(t.share * 100).toFixed(0)}%)</li>
-          ))}
-        </ul>
+        <RiskMixTable mix={mix} labeled={mix.labeled} testid="risk-mix" />
       </>
     ) : (
       <p data-testid="risk-missing">No risk categories: {c.risk.missing_reason}.</p>
@@ -80,6 +89,7 @@ const filings = [...c.filings].sort((a, b) => b.fiscal_year - a.fiscal_year || b
     c.peers.items.length === 0 ? (
       <p data-testid="peers-missing">No peers: {c.peers.missing_reason}.</p>
     ) : (
+      <>
       <ol data-testid="peers">
         {c.peers.items.map((p) => {
           const page = byCik.get(p.cik);
@@ -90,6 +100,8 @@ const filings = [...c.filings].sort((a, b) => b.fiscal_year - a.fiscal_year || b
           );
         })}
       </ol>
+      <p><a href={href(`/compare/?c=${compareSlugs.join(",")}`)} data-testid="compare-link">Compare {c.ticker} with its closest peers</a></p>
+      </>
     )
   }
 
@@ -116,8 +128,11 @@ const filings = [...c.filings].sort((a, b) => b.fiscal_year - a.fiscal_year || b
 </StarlightPage>
 
 <style>
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.75rem; }
+  .facts { margin: 0; }
+  .table-wrap { font-size: var(--sl-text-sm); }
+  .table-wrap th, .table-wrap td { padding-inline: 0.4rem; }
+  .table-wrap td { white-space: nowrap; }
   .facts dt { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
   .facts dd { margin: 0; font-weight: 600; }
-  .table-wrap { overflow-x: auto; }
 </style>

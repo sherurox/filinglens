@@ -1,0 +1,80 @@
+---
+// Drift view (FL-M9 T12): the FL-M7 test (bench/drift_summary.json) next to the category mix of
+// every fiscal year from the FL-M9 batch tags. Only the first is a test; the second is descriptive.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { ShareChanges, Themes } from "../components/DriftCharts";
+import RiskMixTable from "../components/RiskMixTable.astro";
+import { drift } from "../lib/drift";
+import { explorerExport } from "../lib/export";
+import { pct, points } from "../lib/format";
+import { panelMix } from "../lib/riskMix";
+
+const { index, bySlug } = explorerExport();
+const mix = panelMix([...bySlug.values()], index.categories);
+const detected = drift.changes.filter((c) => c.drifted);
+const headings = [
+  { depth: 2, slug: "by-year", text: "Every year" },
+  { depth: 2, slug: "test", text: "FY2019 against FY2025" },
+  { depth: 2, slug: "themes", text: "Themes" },
+  { depth: 2, slug: "limits", text: "Limits" },
+];
+const report = "https://github.com/sherurox/filinglens/blob/main/docs/EXPERIMENTS.md";
+---
+
+<StarlightPage
+  headings={headings}
+  frontmatter={{ title: "How risk language changed", description: "Risk-factor categories and themes by fiscal year, and which changes hold up to a test." }}
+>
+  <p>
+    What companies call a risk changes over time. This page shows the mix of risk categories in each fiscal year, and
+    a separate test of which changes between FY2019 and FY2025 are larger than chance.
+  </p>
+
+  <h2 id="by-year">Every year</h2>
+  <p>
+    The average category mix of the {mix.companies} companies that have labeled Item 1A paragraphs in every fiscal year
+    from {mix.years[0]} to {mix.years[mix.years.length - 1]}. Each company counts equally. This table is descriptive: no
+    test was run on it.
+  </p>
+  <RiskMixTable mix={mix} decimals={1} testid="drift-mix" />
+
+  <h2 id="test">FY2019 against FY2025</h2>
+  <p>
+    A sample of {drift.perYear.toLocaleString("en-US")} paragraphs per year from {drift.companies} companies, tested with
+    a rule that was fixed before the numbers were seen. After correcting for {drift.changes.length} categories, the test
+    detected {detected.length === 0 ? "no change" : `a change in ${detected.map((c) => c.label.toLowerCase()).join(", ")}`}.
+    Not detected doesn't mean unchanged.
+  </p>
+  <div class="not-content"><ShareChanges client:visible changes={drift.changes} /></div>
+  <div class="table-wrap">
+    <table data-testid="drift-categories-table">
+      <thead><tr><th>Category</th><th>FY2019</th><th>FY2025</th><th>Change, points [95% interval]</th><th>Corrected p</th></tr></thead>
+      <tbody>
+        {drift.changes.map((c) => (
+          <tr>
+            <td>{c.label}</td><td>{pct(c.before)}</td><td>{pct(c.after)}</td>
+            <td>{points(c.change)} [{points(c.low)}, {points(c.high)}]</td>
+            <td>{c.drifted ? <strong>{c.p_holm.toFixed(4)}</strong> : c.p_holm.toFixed(3)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="themes">Themes</h2>
+  <p>Keywords found in the same sample. These counts don't use the model, and they weren't part of the test above.</p>
+  <div class="not-content"><Themes client:visible themes={drift.themes} /></div>
+  <div class="table-wrap">
+    <table data-testid="drift-themes-table">
+      <thead><tr><th>Theme</th><th>FY2019</th><th>FY2025</th></tr></thead>
+      <tbody>{drift.themes.map((t) => <tr><td>{t.label}</td><td>{pct(t.before)}</td><td>{pct(t.after)}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>The categories are the project's model output, so a change can come from the text or from how the model reads newer text.</li>
+    <li>The model almost never labels a paragraph as "not a risk", so introductions are counted under a category.</li>
+    <li>The method, the rule and the full results are in the <a href={report}>experiment log</a>, under FL-M7.</li>
+  </ul>
+</StarlightPage>
