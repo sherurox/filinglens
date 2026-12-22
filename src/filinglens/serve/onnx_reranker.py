@@ -91,7 +91,7 @@ def guard_split(split: str, allow_test: bool) -> None:
 
 def save_arrays(path: Path, arrays: dict[str, np.ndarray]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(path, **arrays)
+    np.savez(path, **arrays)  # type: ignore[arg-type]  # numpy's stub reads ** as allow_pickle
 
 
 def load_arrays(path: Path) -> dict[str, np.ndarray]:

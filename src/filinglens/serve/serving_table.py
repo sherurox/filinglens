@@ -63,12 +63,12 @@ def kv_tokens_from(facts: list[str]) -> int | None:
 def weights_bytes(build: str, missing: list[str]) -> int | None:
     if build == "merged-bf16":
         record = read("merge.json", missing)
-        return record and record.get("out_weights_bytes")
+        return record.get("out_weights_bytes") if record else None
     if build == "gguf-q4_k_m":
         record = read("gguf_build.json", missing)
-        return record and record.get("q4_k_m_gguf_bytes")
+        return record.get("q4_k_m_gguf_bytes") if record else None
     record = read(f"quant_{build}.json", missing)
-    return record and record.get("out_weights_bytes")
+    return record.get("out_weights_bytes") if record else None
 
 
 def test_label(diff_ci: list[float] | None) -> str:

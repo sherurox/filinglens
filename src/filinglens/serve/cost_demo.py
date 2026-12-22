@@ -141,12 +141,13 @@ def run_replay(args: argparse.Namespace) -> dict:
 
     async def go() -> dict:
         await preflight({k: LOCAL[k] for k in ("vllm", "gguf") if lanes[k]})
-        inner = {
+        gemini = GeminiBackend.from_env(GEMINI_MODEL, args.rpm, args.rpd)
+        inner: dict[str, OpenAICompatBackend | GeminiBackend] = {
             "vllm": OpenAICompatBackend("vllm", LOCAL["vllm"], VLLM_BUILD),
             "gguf": OpenAICompatBackend("gguf", LOCAL["gguf"], "gguf"),
-            "gemini": GeminiBackend.from_env(GEMINI_MODEL, args.rpm, args.rpd),
+            "gemini": gemini,
         }
-        require_budget(inner["gemini"].quota, len(lanes["gemini"]))
+        require_budget(gemini.quota, len(lanes["gemini"]))
         meters = {k: MeteredBackend(b, prices, [sink], tracer) for k, b in inner.items()}
         try:
             failed = await asyncio.gather(

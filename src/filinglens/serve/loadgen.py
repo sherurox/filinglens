@@ -169,7 +169,7 @@ def make_sender(client, url: str) -> Callable[[dict], Awaitable[dict]]:
                     event = parse_sse(line)
                     if event is None:
                         continue
-                    if event == DONE:
+                    if isinstance(event, str):  # DONE
                         break
                     if first is None and content_delta(event):
                         first = time.perf_counter()

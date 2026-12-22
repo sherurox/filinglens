@@ -60,8 +60,9 @@ import sys
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 from datetime import UTC, date, datetime, timedelta
+from functools import partial
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 from filinglens.api.logic import sec_filing_url
 from filinglens.retrieval.config import CHUNKS
@@ -367,7 +368,7 @@ def question(
     }
 
 
-def positive_revenue(fact: Fact | None) -> bool:
+def positive_revenue(fact: Fact | None) -> TypeGuard[Fact]:
     return fact is not None and fact["value"] > 0
 
 
@@ -381,13 +382,11 @@ def build_risk_change_metric(data: Data, cik: int) -> dict | None:
             continue
         r1, r2 = data.metric(cik, y1, "revenue"), data.metric(cik, y2, "revenue")
         o1, o2 = data.metric(cik, y1, "operating_income"), data.metric(cik, y2, "operating_income")
-        metrics = []
-        if positive_revenue(r1) and positive_revenue(r2):
-            metrics.append("revenue")
-            if o1 and o2:
-                metrics.append("operating_margin")
-        if not metrics:
+        if not (positive_revenue(r1) and positive_revenue(r2)):
             continue
+        metrics = ["revenue"]
+        if o1 and o2:
+            metrics.append("operating_margin")
         theme = ordered(themes, "risk_change_metric", cik, y1, y2)[0]
         metric = ordered(metrics, "risk_change_metric", cik, y1, y2, theme)[0]
         f_r1, f_r2 = figure(c, y1, r1), figure(c, y2, r2)
@@ -396,6 +395,7 @@ def build_risk_change_metric(data: Data, cik: int) -> dict | None:
             derived = [growth_of(f"{c['ticker']} revenue change FY{y1}-FY{y2}", f_r2, f_r1)]
             phrase = "revenue"
         else:
+            assert o1 and o2  # operating_margin is offered only when both exist
             f_o1, f_o2 = figure(c, y1, o1), figure(c, y2, o2)
             m1 = ratio(f"{c['ticker']} FY{y1} operating margin", f_o1, f_r1)
             m2 = ratio(f"{c['ticker']} FY{y2} operating margin", f_o2, f_r2)
@@ -567,7 +567,7 @@ def select_split(data: Data, ciks: list[int], counts: dict[str, int], split: str
             ]
         else:
             fn = globals()[f"build_{template}"]
-            builders = [lambda cik, fn=fn: fn(data, cik)]
+            builders = [partial(fn, data)]
         for build in builders:  # a fallback builder only fills what the first one couldn't
             for cik in round_robin(ciks, sector_of, template):
                 if len(chosen[template]) == need:
@@ -699,7 +699,7 @@ def summarize(questions: dict[str, list[dict]]) -> dict:
     """Counts only: no question text, company or year goes into the bench record."""
     out = {}
     for split, rows in questions.items():
-        by = defaultdict(lambda: defaultdict(int))
+        by: defaultdict[str, defaultdict[str, int]] = defaultdict(lambda: defaultdict(int))
         for q in rows:
             by["template"][q["template"]] += 1
             by["theme"][q["theme"]] += 1

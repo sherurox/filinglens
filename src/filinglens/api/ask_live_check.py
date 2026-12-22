@@ -34,6 +34,7 @@ import time
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from filinglens.api.quota import USED, pacific_day
 
@@ -142,7 +143,7 @@ def run(
     say(f"idle for {idle_s / 60:.0f} min: don't open the Ask page or call the API")
     sleep(idle_s)
     say("cold: waking the service through the page")
-    out = {"idle_s": idle_s, "cold": ask(*QUESTIONS[0])}
+    out: dict[str, Any] = {"idle_s": idle_s, "cold": ask(*QUESTIONS[0])}
     say("warm")
     out["warm"] = ask(*QUESTIONS[1])
     n["after_live"] = counter.used()

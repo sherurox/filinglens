@@ -125,16 +125,17 @@ def local_server() -> tuple[MCPServer, Tools]:
     vLLM student for extract_risks (the FL-M5 router's extraction route)."""
     from filinglens.agents.crew import VLLM_MODEL, VLLM_URL
     from filinglens.agents.rerank import RERANK_URL
-    from filinglens.agents.tools import local_tools
+    from filinglens.agents.tools import PgDb, local_tools
     from filinglens.serve.backends import OpenAICompatBackend
 
     vllm = OpenAICompatBackend("vllm", VLLM_URL, VLLM_MODEL)
     tools = local_tools(RERANK_URL, vllm.chat, EXTRACT_PROMPT.read_text())
+    assert isinstance(tools.db, PgDb)
     tools.db.con.execute("SET default_transaction_read_only = on")
     return build_server(tools), tools
 
 
-CHECK_CALLS = [
+CHECK_CALLS: list[tuple[str, dict[str, Any]]] = [
     (
         "search_filings",
         {"company": "DAL", "query": "fuel price volatility", "fiscal_years": [2023]},
@@ -149,6 +150,8 @@ CHECK_CALLS = [
 async def run_check() -> dict:
     """Every tool once through an in-process MCP client on the real data, plus one bad call."""
     from mcp import Client
+
+    from filinglens.agents.tools import PgDb
 
     server, local = local_server()
     calls = []
@@ -169,6 +172,7 @@ async def run_check() -> dict:
                     "sec_urls": json.dumps(body).count("https://www.sec.gov/"),
                 }
             )
+    assert isinstance(local.db, PgDb)
     read_only = local.db.con.execute("SHOW default_transaction_read_only").fetchone()[0]
     tools = [
         {

@@ -66,6 +66,7 @@ import sys
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from filinglens.serve.backends import (
     Backend,
@@ -91,7 +92,7 @@ LOCAL_CONTEXT = 4608  # --max-model-len / -c as served (vllm_server.py, llama_cl
 REQUIRED_CONTEXT = 16384  # long synthesis: M6's largest context-builder budget (16k)
 LONG_OUTPUT_TOKENS = 400  # nominal answer size for the long-synthesis cost estimate
 CHECKED = "2026-11-26"
-SOURCES = {
+SOURCES: dict[str, dict[str, Any]] = {
     "gemini_price": {
         "model": GEMINI_MODEL,
         "usd_per_1m_input": 0.25,
@@ -321,7 +322,7 @@ def qa_conversation(item: dict, system_prompt: str) -> list[dict]:
     return [{"role": "system", "content": system_prompt}, {"role": "user", "content": user}]
 
 
-def make_backend(args: argparse.Namespace) -> Backend:
+def make_backend(args: argparse.Namespace) -> GeminiBackend | OpenAICompatBackend:
     if args.backend == "gemini":
         if args.rpm is None or args.rpd is None:
             raise SystemExit("--rpm and --rpd (from AI Studio) are required for gemini")

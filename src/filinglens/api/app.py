@@ -220,9 +220,14 @@ TRACER_NAME = "filinglens.api"
 # calls in bench/ask_stall_probe.json). So an attempt gets 8 s, and one that times out is retried
 # once: cancelling it closes its connection, so the retry opens a new one. 24 s in all, below the
 # Ask page's 30 s (site/src/lib/ask.ts), so the page gets the API's reason instead of guessing.
-VISITOR_GEMINI = {"timeout_s": 8.0, "retries_on_timeout": 1, "deadline_s": 24.0}
+VISITOR_GEMINI: dict[str, Any] = {"timeout_s": 8.0, "retries_on_timeout": 1, "deadline_s": 24.0}
 CREW_DEFAULTS = {"CREW_MAX_GEMINI_CALLS": "4", "CREW_BUDGET": "8192", "CREW_SEARCH_K": "20"}
-FASTAPI_TELEMETRY = {"tracing": True, "metrics": False, "logs": False, "auto_configure": False}
+FASTAPI_TELEMETRY: dict[str, Any] = {
+    "tracing": True,
+    "metrics": False,
+    "logs": False,
+    "auto_configure": False,
+}
 
 
 def crew_enabled(crew: Any) -> bool:
@@ -341,8 +346,9 @@ def create_app(
         from filinglens.serve.tracing import install, provider_from_env
 
         fresh = None if tracer_provider else provider_from_env("filinglens-api")
-        provider = tracer_provider or install(fresh)  # before the first request: FastAPI's
-        app.state.deps = deps or default_deps(provider, settings)  # spans: global provider
+        # Before the first request: FastAPI's own spans go to the global provider.
+        provider = tracer_provider if fresh is None else install(fresh)
+        app.state.deps = deps or default_deps(provider, settings)
         pool = app.state.deps.pool
         if pool is not None:
             pool.open(wait=False)  # min_size 0: nothing to wait for; connects on first use
@@ -350,10 +356,11 @@ def create_app(
         yield
         if pool is not None:
             pool.close()
-        if provider is fresh:  # this app installed it: flush the batched spans
+        if fresh is not None and provider is fresh:
+            # this app installed it: flush the batched spans
             fresh.shutdown()
 
-    telemetry = FASTAPI_TELEMETRY | (
+    telemetry: Any = FASTAPI_TELEMETRY | (
         {"tracer_provider": tracer_provider} if tracer_provider else {}
     )
     app = FastAPI(title="FilingLens", version="0.1.0", lifespan=lifespan, telemetry=telemetry)

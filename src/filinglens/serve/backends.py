@@ -94,6 +94,8 @@ class Transport(Protocol):
         self, url: str, headers: dict[str, str], body: dict, timeout: float
     ) -> HttpResult: ...
 
+    async def aclose(self) -> None: ...
+
 
 class HttpxTransport:
     """The real transport. httpx is imported here, so the pure helpers need no network library.

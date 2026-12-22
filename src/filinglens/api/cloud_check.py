@@ -105,7 +105,8 @@ def run(client, queries: list[dict], expected: float) -> dict:
         hits += recall_hit([h["chunk_id"] for h in r.json()["hits"]], q["grades"])
     recall = round(hits / len(queries), 4)
 
-    answers, tickers = [], set()
+    answers: list[dict] = []
+    tickers: set[str] = set()
     for q in queries:
         if len(answers) == ANSWER_QUESTIONS:
             break

@@ -31,7 +31,7 @@ from __future__ import annotations
 import re
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import asdict, dataclass
-from typing import Any, Protocol
+from typing import Any, Literal, Protocol, overload
 
 from filinglens.agents.questions import (
     FACT_TAGS,
@@ -163,6 +163,10 @@ def check_k(k: Any, limit: int, name: str = "k") -> int:
     return k
 
 
+@overload
+def check_years(years: Any, required: Literal[True]) -> list[int]: ...
+@overload
+def check_years(years: Any, required: Literal[False]) -> list[int] | None: ...
 def check_years(years: Any, required: bool) -> list[int] | None:
     if years is None or years == []:
         if required:
@@ -314,17 +318,17 @@ class Tools:
         cands = self.db.search(c.cik, vector, years, depth)
         order = list(range(len(cands)))
         scores: list[float | None] = [None] * len(cands)
-        reranked = bool(rerank and self.reranker is not None and cands)
-        if reranked:
+        reranker = self.reranker if rerank and cands else None
+        if reranker is not None:
             from filinglens.retrieval.rerank import rerank_order
 
-            got = list(await self.reranker(query, [x["embed_text"] for x in cands]))
+            got = list(await reranker(query, [x["embed_text"] for x in cands]))
             ids = [str(i) for i in order]
             order = [int(i) for i in rerank_order(ids, got)]
-            scores = got
+            scores = [*got]
         hits = []
         for rank, i in enumerate(order, start=1):
-            x = cands[i]
+            x, score = cands[i], scores[i]
             hits.append(
                 {
                     "rank": rank,
@@ -337,7 +341,7 @@ class Tools:
                     "text": x["text"],
                     "dense_rank": i + 1,
                     "dense_score": round(float(x["dense_score"]), 6),
-                    "rerank_score": None if scores[i] is None else round(float(scores[i]), 6),
+                    "rerank_score": None if score is None else round(float(score), 6),
                 }
             )
         return {
@@ -345,7 +349,7 @@ class Tools:
             "query": query,
             "fiscal_years": years,
             "candidates": len(cands),
-            "reranked": reranked,
+            "reranked": reranker is not None,
             "hits": hits,
         }
 

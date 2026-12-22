@@ -253,7 +253,8 @@ def money(x: float) -> str:
 
 def figure_lines(financials: list[dict], unavailable: list[str]) -> tuple[list[str], dict]:
     """[Fn] lines for the writer and Fn -> {fiscal year: filing URL} for the citation check."""
-    lines, cites = [], {}
+    lines: list[str] = []
+    cites: dict[str, dict] = {}
     names = {
         "revenue": "revenue",
         "operating_income": "operating income",
@@ -464,7 +465,8 @@ class AnalystWorkflow(Workflow):
     async def plan(self, ctx: Context[CrewState], ev: StartEvent) -> Planned:
         with self._span("plan"):
             started = time.perf_counter()
-            question, removed = ev.question, []
+            question: str = ev.question
+            removed: list = []
             if self.crew.guardrails:
                 question, removed = guardrails.scrub(ev.question)
                 question = question or ev.question  # never plan for an empty question
@@ -672,7 +674,7 @@ async def answer(crew: Crew, question: str) -> dict:
         "filinglens.user": crew.user,
     }
     with tracer.start_as_current_span(f"invoke_agent {AGENT_NAME}", attributes=attributes) as span:
-        result = await AnalystWorkflow(crew).run(question=question)
+        result: Any = await AnalystWorkflow(crew).run(question=question)
         span.set_attributes(
             {"filinglens.status": result["status"], "filinglens.attempts": result["attempts"]}
         )
@@ -735,20 +737,24 @@ def build_crew(
 ) -> tuple[Crew, CallCap]:
     from filinglens.agents.context import student_counter
     from filinglens.agents.tools import local_tools
-    from filinglens.serve.backends import GeminiBackend, OpenAICompatBackend
+    from filinglens.serve.backends import Backend, GeminiBackend, OpenAICompatBackend
     from filinglens.serve.cost_meter import MeteredBackend, PostgresSink, Prices
 
     routes = route_table(json.loads(ROUTER_RESULTS.read_text()))
     prices = Prices.from_inputs(json.loads(ROUTER_INPUTS.read_text()))
     sink = PostgresSink()
-    inner = {
+    inner: dict[str, Backend] = {
         "vllm": OpenAICompatBackend("vllm", VLLM_URL, VLLM_MODEL),
         "gguf": OpenAICompatBackend("gguf", GGUF_URL, "gguf"),
         "gemini": GeminiBackend.from_env(GEMINI_MODEL, GEMINI_RPM, GEMINI_RPD, **CREW_GEMINI),
     }
     metered = {name: MeteredBackend(b, prices, [sink]) for name, b in inner.items()}
     cap = CallCap(metered["gemini"].chat, max_gemini_calls, "gemini")
-    chats = {"vllm": metered["vllm"].chat, "gguf": metered["gguf"].chat, "gemini": cap}
+    chats: dict[str, Chat] = {
+        "vllm": metered["vllm"].chat,
+        "gguf": metered["gguf"].chat,
+        "gemini": cap,
+    }
     crew = Crew(
         tools=local_tools(RERANK_URL),
         planner=chats[routes[ROLES["planner"]]],

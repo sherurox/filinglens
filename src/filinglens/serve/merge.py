@@ -78,14 +78,15 @@ def changed_tensors(base_files: list[Path], merged_files: list[Path]) -> dict:
     from safetensors import safe_open
 
     def index(files: list[Path]) -> dict[str, Path]:
-        out = {}
+        out: dict[str, Path] = {}
         for path in files:
             with safe_open(str(path), framework="pt") as f:
                 out |= dict.fromkeys(f.keys(), path)
         return out
 
     base, merged = index(base_files), index(merged_files)
-    changed, dtypes = [], Counter()
+    changed: list[str] = []
+    dtypes: Counter[str] = Counter()
     for name in sorted(base.keys() & merged.keys()):
         with safe_open(str(base[name]), framework="pt") as fb:
             b = fb.get_tensor(name)

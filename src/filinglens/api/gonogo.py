@@ -83,6 +83,12 @@ def percentile(values: list[float], q: float) -> float | None:
     return xs[lo] + (xs[hi] - xs[lo]) * (pos - lo)
 
 
+def percentile_ms(seconds: list[float], q: float) -> float | None:
+    """The percentile in seconds, rounded to the millisecond; None for no values."""
+    p = percentile(seconds, q)
+    return None if p is None else round(p, 3)
+
+
 def evaluate(rule: dict, m: dict) -> dict:
     """Each gate's value, threshold and pass flag, and the verdict (missing value = fail)."""
     g = rule["gates"]
@@ -149,13 +155,15 @@ class StatsSampler(threading.Thread):
 
     def __init__(self, name: str, t0: float) -> None:
         super().__init__(daemon=True)
-        self.name, self.t0, self.samples = name, t0, []
+        self.name, self.t0 = name, t0
+        self.samples: list[tuple[float, float, float | None]] = []  # seconds, MiB, CPU %
         self.proc = subprocess.Popen(
             ["docker", "stats", "--format", "{{json .}}", name],
             stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
         )  # fmt: skip
 
     def run(self) -> None:
+        assert self.proc.stdout is not None  # stdout=PIPE above
         for line in self.proc.stdout:
             for rec in stats_records(line):
                 try:
@@ -218,6 +226,8 @@ def cmd_run(args: argparse.Namespace) -> dict:
 
             def call(method: str, path: str, expect_ok: bool = True, **kw) -> httpx.Response | None:
                 started = time.monotonic()
+                r: httpx.Response | None
+                status: int | str
                 try:
                     r = client.request(method, path, **kw)
                     status = r.status_code
@@ -279,8 +289,8 @@ def cmd_run(args: argparse.Namespace) -> dict:
         "cgroup_memory_peak_mib": round(int(peak) / 2**20, 1) if peak.isdigit() else None,
         "mem_samples": len(samples),
         "search_n_ok": len(searches),
-        "search_p50_s": round(percentile(searches, 0.5), 3) if searches else None,
-        "search_p95_s": round(percentile(searches, 0.95), 3) if searches else None,
+        "search_p50_s": percentile_ms(searches, 0.5),
+        "search_p95_s": percentile_ms(searches, 0.95),
         "search_max_s": max(searches, default=None),
         "log_tracebacks": logs.count("Traceback"),
         "log_request_lines": logs.count('"event": "request"'),

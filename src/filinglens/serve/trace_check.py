@@ -98,7 +98,7 @@ def flatten(chunks: list[dict]) -> list[dict]:
 def check_chain(spans: list[dict], trace_id: str) -> dict:
     """Each check -> True/False, plus what was found."""
     by_id = {s["span_id"]: s for s in spans}
-    named = {}
+    named: dict[str, list[dict]] = {}
     for s in spans:
         named.setdefault(s["name"], []).append(s)
 

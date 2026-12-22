@@ -37,6 +37,7 @@ def compare_prompts(ids: list[str], a: list[dict], b: list[dict]) -> dict:
     if ids_diff:
         k = ids.index(ids_diff[0])
         at = first_diff(a[k]["ids"], b[k]["ids"])
+        assert at is not None  # these two differ
         example = {
             "para_id": ids_diff[0],
             "first_diff_token": at,

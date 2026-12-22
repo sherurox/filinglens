@@ -28,7 +28,6 @@ import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
-from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -162,7 +161,7 @@ def run_build(args: argparse.Namespace) -> dict:
     chunks["report_date"] = pd.to_datetime(chunks["report_date"]).dt.date
 
     alpha = find_alpha(json.loads(args.peers_select.read_text()))
-    ns = SimpleNamespace(
+    ns = argparse.Namespace(
         chunks=args.chunks,
         emb_dir=args.emb_dir,
         universe=peers.UNIVERSE,

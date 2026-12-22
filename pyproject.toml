@@ -58,6 +58,7 @@ api = [
     "uvicorn>=0.54.0",
 ]
 dev = [
+    "mypy>=2.5",
     "pytest>=8",
     "ruff>=0.8",
 ]
@@ -78,6 +79,28 @@ target-version = "py312"
 [tool.ruff.lint]
 # E/F: pycodestyle + pyflakes, I: import order, B: bugbear, UP: modern syntax
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+# FL-M10 T2 (spec M10.2). Default mode: functions with annotations are checked, others are not.
+files = ["src"]
+python_version = "3.12"
+# Many libraries here ship no types (dagster-dbt, vLLM, TRL, ...), and the GPU ones aren't
+# installed in this environment: their objects count as Any.
+ignore_missing_imports = true
+show_error_codes = true
+
+[[tool.mypy.overrides]]
+# Not checked yet: FL-M10 T3 empties this list.
+module = [
+    "filinglens.app.*",
+    "filinglens.eval.*",
+    "filinglens.extract.*",
+    "filinglens.kg.*",
+    "filinglens.retrieval.*",
+    "filinglens.spark.*",
+    "filinglens.train.*",
+]
+ignore_errors = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

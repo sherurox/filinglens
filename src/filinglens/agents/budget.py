@@ -169,18 +169,20 @@ async def retrieve(tools, queries: Sequence[dict], depth: int = DEPTH) -> list[d
 
 
 def run_retrieve(args) -> dict:
-    from filinglens.agents.rerank import RERANK_URL
+    from filinglens.agents.rerank import RERANK_URL, HttpReranker
     from filinglens.agents.tools import local_tools
 
     queries = read_jsonl(QUERIES)
     tools = local_tools(RERANK_URL)
+    reranker = tools.reranker
+    assert isinstance(reranker, HttpReranker)  # local_tools makes one when it gets a URL
 
     async def go() -> list[dict]:
-        await tools.reranker.health()  # fails fast if the sidecar isn't up
+        await reranker.health()  # fails fast if the sidecar isn't up
         try:
             return await retrieve(tools, queries)
         finally:
-            await tools.reranker.aclose()
+            await reranker.aclose()
 
     rows = asyncio.run(go())
     WORK.mkdir(parents=True, exist_ok=True)

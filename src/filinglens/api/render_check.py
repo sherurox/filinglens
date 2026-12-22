@@ -27,8 +27,9 @@ import time
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
-from filinglens.api.gonogo import percentile
+from filinglens.api.gonogo import percentile_ms
 
 QUESTIONS = json.loads(Path("bench/m9_render_rule.json").read_text())["workload"]["search"][
     "questions"
@@ -38,7 +39,7 @@ SITE = "https://sherurox.github.io"
 OUT = Path("bench/render_check.json")
 
 
-def timed(client, method: str, path: str, log: list, **kw) -> tuple[object, float]:
+def timed(client, method: str, path: str, log: list, **kw) -> tuple[Any, float]:
     """One request: (response or the error's type name, seconds); appended to the log."""
     started = time.monotonic()
     try:
@@ -67,7 +68,7 @@ def run(
     out: dict = {}
 
     started = time.monotonic()
-    health = None
+    health: Any = None
     while time.monotonic() - started < wake_timeout_s:
         health, _ = timed(client, "GET", "/health", log)
         if status_of(health) == 200:
@@ -92,8 +93,8 @@ def run(
             searches.append((status_of(r), s))
     ok = [s for status, s in searches if status == 200]
     out["search"] = {"n": len(searches), "ok": len(ok),
-                     "p50_s": round(percentile(ok, 0.5), 3) if ok else None,
-                     "p95_s": round(percentile(ok, 0.95), 3) if ok else None,
+                     "p50_s": percentile_ms(ok, 0.5),
+                     "p95_s": percentile_ms(ok, 0.95),
                      "statuses": sorted({str(status) for status, _ in searches})}  # fmt: skip
 
     answer, out_s = timed(client, "POST", "/answer", log, json=ANSWER,

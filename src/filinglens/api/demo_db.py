@@ -31,6 +31,7 @@ import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -212,7 +213,7 @@ def run_check(args: argparse.Namespace) -> dict:
                            onnx_dir / "bge-base.tokenizer.json", threads=1)  # fmt: skip
     con = connect()
     server = con.execute("SELECT version()").fetchone()[0]
-    out = {}
+    out: dict[str, dict[str, Any]] = {}
     for name in ("fl_m3_stored_vectors", "int8_onnx_encoder"):
         hits, ms = 0, []
         for i, q in enumerate(queries):
