@@ -1,0 +1,69 @@
+---
+// Ask (FL-M9 T13): a question to the live API on Render, with recorded answers when it can't answer.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Ask from "../components/Ask";
+import { askCompanies, recordedAnswers, recordedOn } from "../lib/askRecorded";
+import { explorerExport, SECTOR_LABELS, type Sector } from "../lib/export";
+
+const names = new Map(explorerExport().index.companies.map((e) => [e.ticker, e.name]));
+const sectors = (Object.keys(SECTOR_LABELS) as Sector[]).map((s) => ({
+  label: SECTOR_LABELS[s],
+  companies: askCompanies
+    .filter((c) => c.sector === s)
+    .map((c) => {
+      const name = names.get(c.ticker);
+      if (!name) throw new Error(`ask: ${c.ticker} isn't in the explorer export`);
+      return { ticker: c.ticker, name };
+    }),
+}));
+const listed = sectors.reduce((n, s) => n + s.companies.length, 0);
+if (listed !== askCompanies.length) throw new Error(`ask: ${askCompanies.length - listed} companies have an unknown sector`);
+const date = new Date(recordedOn).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" });
+---
+
+<StarlightPage
+  headings={[{ depth: 2, slug: "recorded", text: "Recorded answers" }, { depth: 2, slug: "limits", text: "Limits" }]}
+  frontmatter={{ title: "Ask", description: "Ask a question about a company's risk factors and get an answer with links to the filings." }}
+>
+  <p>
+    Ask about the risk factors (Item 1A) of {listed} companies. The answer uses only passages found in that company's
+    10-K filings, and links to each one it cites.
+  </p>
+  <p>
+    Your question is sent to this project's server and to Google's Gemini API on its free plan, where Google may use it
+    to improve its products. Don't include anything personal.
+  </p>
+  <div class="not-content">
+    <Ask client:load sectors={sectors} recorded={recordedAnswers} recordedOn={date} />
+  </div>
+  <noscript><p>Asking a question needs JavaScript. The recorded answers above work without it.</p></noscript>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>Answers can be wrong. Check the linked filing before relying on one.</li>
+    <li>It knows only the risk factors: no financial statements, news or prices.</li>
+    <li>The live service is free and small: a few questions a minute per visitor, and a daily limit for everyone.</li>
+    <li>Nothing here is investment advice.</li>
+  </ul>
+</StarlightPage>
+
+<style is:global>
+  .ask { color: var(--viz-ink-2); }
+  .ask form { display: grid; gap: 1rem; margin-block: 1rem; }
+  .ask label { display: grid; gap: 0.25rem; font-size: var(--sl-text-sm); }
+  .ask select, .ask textarea { width: 100%; padding: 0.5rem 0.6rem; font: inherit; font-size: var(--sl-text-base); }
+  .ask__actions { display: flex; gap: 0.75rem; }
+  .ask button { padding: 0.5rem 1.25rem; border-radius: 0.4rem; border: 1px solid var(--sl-color-text-accent); background: var(--sl-color-text-accent); color: var(--sl-color-text-invert); font: inherit; font-weight: 600; cursor: pointer; }
+  .ask button.ask__secondary { background: none; color: var(--sl-color-text-accent); }
+  .ask button:disabled { opacity: 0.5; cursor: default; }
+  .ask a { color: var(--sl-color-text-accent); }
+  .ask h2 { margin: 2.5rem 0 0.5rem; font-size: var(--sl-text-h2); color: var(--viz-ink); }
+  .ask details { border-top: 1px solid var(--viz-grid); padding-block: 0.6rem; }
+  .ask p + details { margin-top: 1rem; }
+  .ask summary { cursor: pointer; color: var(--viz-ink); }
+  .ask__answer { border: 1px solid var(--viz-grid); border-radius: 0.5rem; padding: 1rem 1.25rem; margin-block: 0.75rem; overflow-wrap: anywhere; }
+  .ask__answer p + p, .ask__answer ul { margin-top: 0.75rem; }
+  .ask__answer ul { padding-left: 0; list-style: none; font-size: var(--sl-text-sm); }
+  .ask__label, .ask__clock { font-size: var(--sl-text-sm); }
+  .ask__label { font-weight: 600; color: var(--viz-ink); }
+</style>

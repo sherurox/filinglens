@@ -2,7 +2,8 @@
 // Gallery (FL-M9 T12): the 30 FL-M6 test questions with the crew's recorded answers, sources and
 // scores. Failed and withheld answers are shown as they were recorded.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
-import { galleryItems, galleryRun, paragraphs, RUBRIC, TEMPLATES } from "../lib/gallery";
+import { paragraphs } from "../lib/citations";
+import { galleryItems, galleryRun, RUBRIC, TEMPLATES } from "../lib/gallery";
 
 const unknown = galleryItems.filter((q) => !TEMPLATES.some(([t]) => t === q.template));
 if (unknown.length > 0) throw new Error(`gallery: no section for ${unknown.map((q) => q.qid).join(", ")}`);

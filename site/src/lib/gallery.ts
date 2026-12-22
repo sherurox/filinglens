@@ -39,19 +39,3 @@ export const RUBRIC: [string, string][] = [
   ["R4", "Faithful to the excerpts"],
   ["R5", "No unsupported claims"],
 ];
-
-export type Part = { text: string } | { tag: string };
-
-/** An answer as paragraphs of text and citation marks: "Up 5% [F2]." -> text, tag F2, text. */
-export function paragraphs(text: string): Part[][] {
-  return text
-    .split(/\n\s*\n/)
-    .filter((p) => p.trim() !== "")
-    .map((p) =>
-      p
-        .trim()
-        .split(/(\[F?\d+\])/)
-        .filter((s) => s !== "")
-        .map((s) => (/^\[F?\d+\]$/.test(s) ? { tag: s.slice(1, -1) } : { text: s })),
-    );
-}
