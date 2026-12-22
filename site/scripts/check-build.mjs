@@ -40,8 +40,8 @@ const count = (text, page = gallery) => page.split(text).length - 1;
 const recorded = JSON.parse(readFileSync(join(root, "src/data/ask_recorded.json"), "utf8"));
 const appPagesMissing = ["ask", "compare", "drift", "gallery"].filter((p) => read(p) === "");
 
-const adrs = readdirSync(join(root, "../docs/adr")).filter((f) => /^\d{4}-.+\.md$/.test(f)).sort();
-const documents = documentPages(adrs).map((p) => {
+const names = (folder) => readdirSync(join(root, "../docs", folder));
+const documents = documentPages(names("milestones"), names("adr")).map((p) => {
   const text = readFileSync(join(root, "..", p.source), "utf8");
   const html = read(p.slug);
   return {

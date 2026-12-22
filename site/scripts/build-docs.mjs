@@ -46,8 +46,7 @@ async function painter() {
   };
 }
 
-const adrs = readdirSync(join(root, "docs/adr")).filter((f) => /^\d{4}-.+\.md$/.test(f)).sort();
-const pages = documentPages(adrs);
+const pages = documentPages(readdirSync(join(root, "docs/milestones")), readdirSync(join(root, "docs/adr")));
 const slugOf = Object.fromEntries(pages.map((p) => [p.source, p.slug]));
 const numbers = citedNumbers();
 const { draw, close } = await painter();

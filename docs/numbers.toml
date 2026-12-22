@@ -189,3 +189,608 @@ format = "{:,}"
 file = "bench/demo_db_build_neon.json"
 at = "/bytes/chunks"
 format = "{:,}"
+
+# FL-M1 page (T9)
+
+[tenk_filings]
+file = "bench/edgar_10k_download.json"
+at = "/downloaded"
+format = "{:,}"
+
+[tenk_requests]
+file = "bench/edgar_10k_download.json"
+at = "/requests"
+format = "{:,}"
+
+[tenk_max_per_s]
+file = "bench/edgar_10k_download.json"
+at = "/max_requests_in_any_1s_window"
+format = "{}"
+
+[fsds_quarters]
+file = "bench/fsds_to_iceberg.json"
+at = "/quarters"
+format = "{}"
+
+[fsds_pre_rows]
+file = "bench/fsds_to_iceberg.json"
+at = "/tables/pre/rows"
+format = "{:,}"
+
+[databricks_s]
+file = "bench/fsds_to_delta_databricks.json"
+at = "/total_seconds"
+format = "{}"
+
+[databricks_num_rows]
+file = "bench/fsds_to_delta_databricks.json"
+at = "/tables/num/rows"
+format = "{:,}"
+
+[local_2025_s]
+file = "bench/fsds_to_iceberg_2025.json"
+at = "/total_seconds"
+format = "{}"
+
+[local_2025_num_rows]
+file = "bench/fsds_to_iceberg_2025.json"
+at = "/tables/num/rows"
+format = "{:,}"
+
+[fct_rows]
+file = "bench/dbt_build_bigquery.json"
+at = "/nodes/3/rows_affected"
+format = "{:,}"
+
+[dbt_tests_pass]
+file = "bench/dbt_build_bigquery.json"
+at = "/counts/test:pass"
+format = "{}"
+
+[dbt_tests_warn]
+file = "bench/dbt_build_bigquery.json"
+at = "/counts/test:warn"
+format = "{}"
+
+[dbt_seconds]
+file = "bench/dbt_build_bigquery.json"
+at = "/elapsed_seconds"
+format = "{}"
+
+[ratios_apply_1m_s]
+file = "bench/ratios.csv"
+row = { dataset = "synthetic_1000000", implementation = "pandas_apply" }
+at = "/median_s"
+format = "{:.2f}"
+
+[ratios_numpy_1m_s]
+file = "bench/ratios.csv"
+row = { dataset = "synthetic_1000000", implementation = "numpy" }
+at = "/median_s"
+format = "{:.4f}"
+
+[ratios_numba_1m_s]
+file = "bench/ratios.csv"
+row = { dataset = "synthetic_1000000", implementation = "numba" }
+at = "/median_s"
+format = "{:.4f}"
+
+[ratios_numpy_100k_s]
+file = "bench/ratios.csv"
+row = { dataset = "synthetic_100000", implementation = "numpy" }
+at = "/median_s"
+format = "{:.4f}"
+
+[ratios_numba_100k_s]
+file = "bench/ratios.csv"
+row = { dataset = "synthetic_100000", implementation = "numba" }
+at = "/median_s"
+format = "{:.4f}"
+
+[ratios_companies]
+file = "bench/ratios.json"
+at = "/real_annual/companies"
+format = "{}"
+
+[backfill_spark_dbt_s]
+file = "bench/dagster_backfill.json"
+at = "/runs/2/seconds"
+format = "{}"
+
+# FL-M2 page (T9)
+
+[corpus_filings]
+file = "bench/risk_corpus.json"
+at = "/status/ok"
+format = "{:,}"
+
+[corpus_all_filings]
+file = "bench/risk_corpus.json"
+at = "/filings"
+format = "{:,}"
+
+[corpus_paragraphs]
+file = "bench/risk_corpus.json"
+at = "/paragraphs"
+format = "{:,}"
+
+[kappa_models_category]
+file = "bench/kappa.json"
+at = "/category/kappa"
+format = "{}"
+
+[kappa_models_severity]
+file = "bench/kappa.json"
+at = "/severity/kappa"
+format = "{}"
+
+[kappa_models_year]
+file = "bench/kappa.json"
+at = "/first_seen_year_quadratic/kappa"
+format = "{}"
+
+[kappa_models_pairs]
+file = "bench/kappa.json"
+at = "/category/n"
+format = "{}"
+
+[kappa_hand_twice_category]
+file = "bench/relabel_agreement.json"
+at = "/intra_rater_pass1_vs_pass2/category/kappa/value"
+format = "{}"
+
+[tables_ocr]
+file = "bench/tables_ocr_test_psm4.json"
+at = "/overall/cell_accuracy_micro"
+format = "{}"
+
+[tables_ocr_dev]
+file = "bench/tables_ocr_dev_psm4.json"
+at = "/overall/cell_accuracy_micro"
+format = "{}"
+
+[tables_vlm]
+file = "bench/tables_vlm_image_test_p2.json"
+at = "/overall/cell_accuracy_micro"
+format = "{}"
+
+[tables_vlm_hint]
+file = "bench/tables_vlm_image_ocr_test_p2.json"
+at = "/overall/cell_accuracy_micro"
+format = "{}"
+
+[tables_pages]
+file = "bench/tables_ocr_test_psm4.json"
+at = "/overall/tables"
+format = "{}"
+
+[tables_cells]
+file = "bench/tables_ocr_test_psm4.json"
+at = "/overall/gold_cells"
+format = "{:,}"
+
+[m2_baseline_f1]
+file = "bench/fields_zero_test.json"
+at = "/all_rows/category_macro_f1"
+format = "{}"
+
+[m2_baseline_f1_low]
+file = "bench/fields_zero_test.json"
+at = "/all_rows/category_macro_f1_ci95/0"
+format = "{}"
+
+[m2_baseline_f1_high]
+file = "bench/fields_zero_test.json"
+at = "/all_rows/category_macro_f1_ci95/1"
+format = "{}"
+
+[m2_test_rows]
+file = "bench/fields_zero_test.json"
+at = "/all_rows/rows"
+format = "{}"
+
+[entity_cik_correct]
+file = "bench/entity_hand_precision.json"
+at = "/all_matches/cik_check/correct"
+format = "{}"
+
+[entity_company_correct]
+file = "bench/entity_hand_precision.json"
+at = "/all_matches/hand_company/yes"
+format = "{}"
+
+[qa_pairs_kept]
+file = "bench/synthetic_qa.json"
+at = "/pairs_kept"
+format = "{}"
+
+[qa_pairs_generated]
+file = "bench/synthetic_qa.json"
+at = "/pairs_generated"
+format = "{}"
+
+[kg_nodes]
+file = "bench/kg_stats.json"
+at = "/nodes"
+format = "{:,}"
+
+[kg_edges]
+file = "bench/kg_stats.json"
+at = "/edges"
+format = "{:,}"
+
+[kg_people_two]
+file = "bench/kg_stats.json"
+at = "/people_on_2plus_companies"
+format = "{}"
+
+# FL-M3 page (T9)
+
+[embed_rows]
+file = "bench/embed_corpus.json"
+at = "/rows"
+format = "{:,}"
+
+[store_flat_p95_ms]
+file = "bench/vector_stores.csv"
+row = { store = "faiss-flat", mode = "filtered" }
+at = "/p95_ms"
+format = "{}"
+
+[store_qdrant_p95_ms]
+file = "bench/vector_stores.csv"
+row = { store = "qdrant", mode = "filtered" }
+at = "/p95_ms"
+format = "{}"
+
+[store_hnsw_p95_ms]
+file = "bench/vector_stores.csv"
+row = { store = "faiss-hnsw", mode = "filtered" }
+at = "/p95_ms"
+format = "{}"
+
+[store_hnsw_filtered_overlap]
+file = "bench/vector_stores.csv"
+row = { store = "faiss-hnsw", mode = "filtered" }
+at = "/overlap_at_10_tie_aware"
+format = "{}"
+
+[store_hnsw_overlap]
+file = "bench/vector_stores.csv"
+row = { store = "faiss-hnsw", mode = "unfiltered" }
+at = "/overlap_at_10_tie_aware"
+format = "{}"
+
+[store_pgvector_overlap]
+file = "bench/vector_stores.csv"
+row = { store = "pgvector", mode = "unfiltered" }
+at = "/overlap_at_10_tie_aware"
+format = "{}"
+
+[store_qdrant_overlap]
+file = "bench/vector_stores.csv"
+row = { store = "qdrant", mode = "unfiltered" }
+at = "/overlap_at_10_tie_aware"
+format = "{}"
+
+[ab_before]
+file = "bench/ab_test.json"
+at = "/means/ndcg_before"
+format = "{}"
+
+[ab_after]
+file = "bench/ab_test.json"
+at = "/means/ndcg_after"
+format = "{}"
+
+[ab_low]
+file = "bench/ab_test.json"
+at = "/primary/ndcg_at_10/ci95/0"
+format = "{}"
+
+[ab_high]
+file = "bench/ab_test.json"
+at = "/primary/ndcg_at_10/ci95/1"
+format = "{}"
+
+[ab_companies]
+file = "bench/ab_test.json"
+at = "/primary/ndcg_at_10/clusters"
+format = "{}"
+
+[ab_budget_ms]
+file = "bench/ab_rule.json"
+at = "/latency_budget_p95_ms"
+format = "{:.0f}"
+
+[ab_mde]
+file = "bench/ab_rule.json"
+at = "/mde"
+format = "{}"
+
+[ab_n_independent]
+file = "bench/ab_power.json"
+at = "/n_required_t_independent"
+format = "{}"
+
+[ab_power_low]
+file = "bench/ab_rule.json"
+at = "/expected_power_at_n_test/icc_anova"
+format = "{}"
+
+[ab_power_high]
+file = "bench/ab_rule.json"
+at = "/expected_power_at_n_test/icc_bootstrap_implied"
+format = "{}"
+
+[rerank_dev_before]
+file = "bench/reranker_dev.json"
+at = "/metrics/ndcg_before"
+format = "{}"
+
+[rerank_dev_after]
+file = "bench/reranker_dev.json"
+at = "/metrics/ndcg_after"
+format = "{}"
+
+[peers_combined]
+file = "bench/peers.json"
+at = "/results/combined/hit_rate_at_5"
+format = "{}"
+
+[peers_text]
+file = "bench/peers.json"
+at = "/results/text_only/hit_rate_at_5"
+format = "{}"
+
+[peers_ratios]
+file = "bench/peers.json"
+at = "/results/ratios_only/hit_rate_at_5"
+format = "{}"
+
+[peers_random]
+file = "bench/peers.json"
+at = "/results/combined/random_baseline"
+format = "{}"
+
+[peers_companies]
+file = "bench/peers.json"
+at = "/test_companies_scored"
+format = "{}"
+
+# FL-M4 page (T9)
+
+[teacher_pool]
+file = "bench/teacher_filter.json"
+at = "/pool_rows"
+format = "{:,}"
+
+[teacher_kept]
+file = "bench/teacher_filter.json"
+at = "/kept"
+format = "{:,}"
+
+[sft_peak_mib]
+file = "bench/sft_teacher-n1500-r16-lr0.0002-e1.json"
+at = "/peak_reserved_mib"
+format = "{:,}"
+
+[sft_steps]
+file = "bench/sft_teacher-n1500-r16-lr0.0002-e1.json"
+at = "/optimizer_steps"
+format = "{}"
+
+[dev_base_f1]
+file = "bench/fields_zero_dev_base-s1a.json"
+at = "/all_rows/category_macro_f1"
+format = "{}"
+
+[dev_student_f1]
+file = "bench/fields_zero_dev_teacher-n1500-r16-lr0.0002-e1.json"
+at = "/all_rows/category_macro_f1"
+format = "{}"
+
+[dev_all_rows_f1]
+file = "bench/fields_zero_dev_teacher-r16-lr0.0002-e1.json"
+at = "/all_rows/category_macro_f1"
+format = "{}"
+
+[student_vs_base_diff]
+file = "bench/m4_test_comparison.json"
+at = "/paired_bootstrap/student_vs_base/category_macro_f1/diff_b_minus_a"
+format = "{}"
+
+[student_vs_base_low]
+file = "bench/m4_test_comparison.json"
+at = "/paired_bootstrap/student_vs_base/category_macro_f1/diff_ci95/0"
+format = "{}"
+
+[student_vs_base_high]
+file = "bench/m4_test_comparison.json"
+at = "/paired_bootstrap/student_vs_base/category_macro_f1/diff_ci95/1"
+format = "{}"
+
+[student_vs_teacher_diff]
+file = "bench/m4_test_comparison.json"
+at = "/paired_bootstrap/student_vs_teacher/category_macro_f1/diff_b_minus_a"
+format = "{}"
+
+[student_vs_teacher_low]
+file = "bench/m4_test_comparison.json"
+at = "/paired_bootstrap/student_vs_teacher/category_macro_f1/diff_ci95/0"
+format = "{}"
+
+[student_vs_teacher_high]
+file = "bench/m4_test_comparison.json"
+at = "/paired_bootstrap/student_vs_teacher/category_macro_f1/diff_ci95/1"
+format = "{}"
+
+[base_rule_valid]
+file = "bench/m4_test_comparison.json"
+at = "/models/base/rule_valid"
+format = "{}"
+
+[teacher_rule_valid]
+file = "bench/m4_test_comparison.json"
+at = "/models/teacher/rule_valid"
+format = "{}"
+
+[student_rule_valid]
+file = "bench/m4_test_comparison.json"
+at = "/models/student/rule_valid"
+format = "{}"
+
+# FL-M5 page (T9)
+
+[bf16_tokens_per_s_c16]
+file = "bench/serving.csv"
+row = { build = "merged-bf16", concurrency = 16 }
+at = "/output_tok_per_s"
+format = "{:.2f}"
+
+[bf16_p95_c1]
+file = "bench/serving.csv"
+row = { build = "merged-bf16", concurrency = 1 }
+at = "/latency_p95_s"
+format = "{}"
+
+[bf16_test_f1]
+file = "bench/serving.csv"
+row = { build = "merged-bf16", concurrency = 1 }
+at = "/test_macro_f1"
+format = "{:.4f}"
+
+[fp8_tokens_per_s_c16]
+file = "bench/serving.csv"
+row = { build = "fp8-dynamic", concurrency = 16 }
+at = "/output_tok_per_s"
+format = "{:.2f}"
+
+[fp8_p95_c1]
+file = "bench/serving.csv"
+row = { build = "fp8-dynamic", concurrency = 1 }
+at = "/latency_p95_s"
+format = "{}"
+
+[fp8_test_f1]
+file = "bench/serving.csv"
+row = { build = "fp8-dynamic", concurrency = 1 }
+at = "/test_macro_f1"
+format = "{:.4f}"
+
+[gptq_test_f1]
+file = "bench/serving.csv"
+row = { build = "gptq-w4a16", concurrency = 1 }
+at = "/test_macro_f1"
+format = "{:.4f}"
+
+[awq_tokens_per_s_c16]
+file = "bench/serving.csv"
+row = { build = "awq-w4a16", concurrency = 16 }
+at = "/output_tok_per_s"
+format = "{:.2f}"
+
+[awq_p95_c1]
+file = "bench/serving.csv"
+row = { build = "awq-w4a16", concurrency = 1 }
+at = "/latency_p95_s"
+format = "{}"
+
+[awq_test_f1]
+file = "bench/serving.csv"
+row = { build = "awq-w4a16", concurrency = 1 }
+at = "/test_macro_f1"
+format = "{:.4f}"
+
+[gguf_tokens_per_s_c16]
+file = "bench/serving.csv"
+row = { build = "gguf-q4_k_m", concurrency = 16 }
+at = "/output_tok_per_s"
+format = "{:.2f}"
+
+[gguf_p95_c1]
+file = "bench/serving.csv"
+row = { build = "gguf-q4_k_m", concurrency = 1 }
+at = "/latency_p95_s"
+format = "{}"
+
+[gguf_test_f1]
+file = "bench/serving.csv"
+row = { build = "gguf-q4_k_m", concurrency = 1 }
+at = "/test_macro_f1"
+format = "{:.4f}"
+
+[onnx_ndcg]
+file = "bench/reranker_onnx_test.json"
+at = "/variants/ort-cuda-fp16-eager-opt/metrics/ndcg_after"
+format = "{}"
+
+[onnx_p50_ms]
+file = "bench/reranker_onnx_test.json"
+at = "/variants/ort-cuda-fp16-eager-opt/forward_latency/p50_ms"
+format = "{}"
+
+[torch_p50_ms]
+file = "bench/reranker_onnx_test.json"
+at = "/variants/torch-cuda-fp16/forward_latency/p50_ms"
+format = "{}"
+
+[router_gpu_on_usd_per_day]
+file = "bench/router_results.json"
+at = "/results/S1_gpu_on~1main/lp/cost_usd_per_day"
+format = "${:.6f}"
+
+[greedy_unrouted_long]
+file = "bench/router_results.json"
+at = "/results/S2_gpu_off~1main/greedy/unrouted/long_synthesis"
+format = "{:.0f}"
+
+[meter_rows]
+file = "bench/cost_meter_demo-20261126.json"
+at = "/rows"
+format = "{}"
+
+[meter_spans]
+file = "bench/cost_meter_demo-20261126.json"
+at = "/span_check/spans"
+format = "{}"
+
+[encoder_int8_recall]
+file = "bench/embed_onnx_check.json"
+at = "/results/int8/exact_recall_at_10"
+format = "{}"
+
+[encoder_fp32_recall]
+file = "bench/embed_onnx_check.json"
+at = "/results/opt-fp32/exact_recall_at_10"
+format = "{}"
+
+[encoder_int8_p50_ms]
+file = "bench/embed_onnx_check.json"
+at = "/results/int8/latency_1_thread/p50_ms"
+format = "{}"
+
+[encoder_fp32_p50_ms]
+file = "bench/embed_onnx_check.json"
+at = "/results/opt-fp32/latency_1_thread/p50_ms"
+format = "{}"
+
+[image_bytes]
+file = "bench/api_image.json"
+at = "/bytes/docker_image_inspect_size"
+format = "{:,}"
+
+[image_healthy_s]
+file = "bench/api_image.json"
+at = "/startup/seconds_to_healthy"
+format = "{}"
+
+[cloud_hits]
+file = "bench/cloud_run_check.json"
+at = "/search/hits"
+format = "{}"
+
+[cloud_expected_hits]
+file = "bench/cloud_run_check.json"
+at = "/search/expected_hits"
+format = "{}"

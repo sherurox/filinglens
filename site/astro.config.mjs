@@ -5,11 +5,11 @@ import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 import { readdirSync } from "node:fs";
+import { documentPages } from "./scripts/docs-lib.mjs";
 
-const records = readdirSync(new URL("../docs/adr/", import.meta.url))
-  .filter((name) => /^\d{4}-.+\.md$/.test(name))
-  .sort()
-  .map((name) => ({ slug: `decisions/${name.replace(/\.md$/, "")}` }));
+const names = (folder) => readdirSync(new URL(`../docs/${folder}/`, import.meta.url));
+const documents = documentPages(names("milestones"), names("adr"));
+const pagesUnder = (folder) => documents.filter((d) => d.slug.startsWith(`${folder}/`)).map(({ slug }) => ({ slug }));
 
 export default defineConfig({
   site: "https://sherurox.github.io",
@@ -37,7 +37,8 @@ export default defineConfig({
             { slug: "architecture" },
             { label: "Failure and growth", slug: "system-design" },
             { slug: "security" },
-            { label: "Decisions", collapsed: true, items: [{ label: "All records", slug: "decisions" }, ...records] },
+            { label: "Milestones", items: pagesUnder("milestones") },
+            { label: "Decisions", collapsed: true, items: [{ label: "All records", slug: "decisions" }, ...pagesUnder("decisions")] },
           ],
         },
       ],

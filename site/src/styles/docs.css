@@ -5,6 +5,7 @@
 .diagram svg { display: block; margin-inline: auto; height: auto; }
 @media (max-width: 50rem) {
   .diagram svg { min-width: 36rem; } /* readable text; the figure scrolls sideways */
+  .sl-markdown-content :is(th, td) { padding-inline: 0 0.6rem; }
 }
 .diagram__dark { display: none; }
 :root[data-theme="dark"] .diagram__dark { display: block; }

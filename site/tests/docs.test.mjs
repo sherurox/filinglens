@@ -41,8 +41,15 @@ test("code blocks are left alone, and only mermaid blocks are drawn", async () =
   assert.ok(!page.includes("\n# T"));
 });
 
+test("milestones are in number order, and without a description the first paragraph is used", async () => {
+  const pages = documentPages(["m10-z.md", "m2-b.md", "notes.txt", "m1-a.md"], []);
+  assert.deepEqual(pages.filter((p) => p.slug.startsWith("milestones/")).map((p) => p.slug), ["milestones/m1-a", "milestones/m2-b", "milestones/m10-z"]);
+  const page = await toPage({ source: "docs/milestones/m1-a.md", slug: "milestones/m1-a" }, "# M1: A\n\nThe short version.\n\n## What\n", { numbers: {}, slugOf });
+  assert.match(page, /\ntitle: "M1: A"\ndescription: "The short version\."\n/);
+});
+
 test("every decision record gets its own page", () => {
-  const slugs = documentPages(["0001-a.md", "0002-b.md"]).map((p) => p.slug);
+  const slugs = documentPages([], ["0002-b.md", "README.md", "0001-a.md"]).map((p) => p.slug);
   assert.deepEqual(slugs.slice(-2), ["decisions/0001-a", "decisions/0002-b"]);
   assert.equal(new Set(slugs).size, slugs.length);
 });

@@ -96,8 +96,17 @@ test("architecture: diagrams in both themes, numbers linked to bench files, link
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^0004: /);
 });
 
+test("a milestone page: results linked to bench files, commands to reproduce, links to other milestones", async ({ page }) => {
+  await page.goto("milestones/m4-fine-tuning/");
+  const main = page.getByRole("main");
+  await expect(main.locator('a[title="Measured in bench/m4_test_comparison.json"]', { hasText: "0.7948" })).toBeVisible();
+  await expect(main.locator("pre", { hasText: "filinglens.train.final_comparison" })).toBeAttached();
+  await main.getByRole("link", { name: "M2", exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^M2: /);
+});
+
 test("about renders, and no page type is wider than the screen", async ({ page }) => {
-  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/", "architecture/", "system-design/", "security/", "decisions/", "decisions/0006-distilled-student/"]) {
+  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/", "architecture/", "system-design/", "security/", "milestones/m1-data-foundation/", "milestones/m5-serving/", "decisions/", "decisions/0006-distilled-student/"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
