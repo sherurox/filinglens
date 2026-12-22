@@ -1,0 +1,83 @@
+// Every page type renders its content; the fixture adds "no console errors, no outside requests".
+import { data, expect, test } from "./fixtures";
+import type { Company, ExportIndex } from "../src/lib/export";
+
+const index = data<ExportIndex>("export/index.json");
+const entry = (test: (e: ExportIndex["companies"][number]) => boolean) => index.companies.find(test)!;
+
+test("home: search finds a company and opens its page", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.getByTestId("company-search-count")).toContainText(`${index.companies.length} companies`);
+  await page.getByTestId("company-search-input").fill("aapl");
+  await page.getByTestId("company-search").getByRole("link", { name: /^AAPL/ }).click();
+  await expect(page).toHaveURL(/\/filinglens\/companies\/aapl\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("AAPL: Apple Inc.");
+});
+
+test("company page: both charts, one table row per fiscal year, risk mix and peers", async ({ page }) => {
+  const e = entry((c) => c.slug === "aapl");
+  const company = data<Company>(`export/${e.file}`);
+  await page.goto(`companies/${e.slug}/`);
+  for (const id of ["chart-income", "chart-margins"]) {
+    const chart = page.getByTestId(id);
+    await chart.scrollIntoViewIfNeeded();
+    await expect(chart.locator("svg.recharts-surface")).toBeVisible();
+  }
+  await expect(page.getByTestId("financials-table").locator("tbody tr")).toHaveCount(company.financials.rows.length);
+  await expect(page.getByTestId("risk-mix").locator("thead th")).toHaveCount(company.risk.years.length + 1);
+  await expect(page.getByTestId("peers").getByRole("listitem")).toHaveCount(company.peers.items.length);
+});
+
+test("a company without financials, risk labels or peers says why", async ({ page }) => {
+  const e = entry((c) => !c.has_financials && !c.has_risk && !c.has_peers);
+  await page.goto(`companies/${e.slug}/`);
+  for (const id of ["financials-missing", "risk-missing", "peers-missing"]) await expect(page.getByTestId(id)).toBeVisible();
+  await expect(page.locator("figure.viz")).toHaveCount(0);
+});
+
+test("compare: opens from a company page, keeps the choice in the address", async ({ page }) => {
+  await page.goto("companies/ko/");
+  await page.getByTestId("compare-link").click();
+  const compare = page.getByTestId("compare");
+  await expect(compare).toHaveAttribute("data-state", "ready");
+  await expect(page.getByTestId("chart-compare").locator("path.recharts-line-curve")).toHaveCount(3);
+  await page.getByTestId("compare-company-2").selectOption("");
+  await expect(page).toHaveURL(/\?c=ko,,/);
+  await expect(page.getByTestId("chart-compare").locator("path.recharts-line-curve")).toHaveCount(2);
+  const address = page.url();
+  await page.goto("./");
+  await page.goto(address);
+  await expect(page.getByTestId("compare-company-1")).toHaveValue("ko");
+  await expect(page.getByTestId("compare-company-2")).toHaveValue("");
+});
+
+test("drift: both charts and the yearly table", async ({ page }) => {
+  await page.goto("drift/");
+  for (const id of ["chart-drift-categories", "chart-drift-themes"]) {
+    const chart = page.getByTestId(id);
+    await chart.scrollIntoViewIfNeeded();
+    await expect(chart.locator("svg.recharts-surface")).toBeVisible();
+  }
+  await expect(page.getByTestId("drift-mix").locator("tbody tr")).toHaveCount(index.categories.length);
+});
+
+test("gallery: every question of the run; a citation opens its source", async ({ page }) => {
+  const gallery = data<{ run: { questions: number }; questions: { status: string }[] }>("gallery.json");
+  await page.goto("gallery/");
+  const items = page.getByTestId("gallery-item");
+  await expect(items).toHaveCount(gallery.run.questions);
+  await expect(page.locator("[data-status=blocked]")).toHaveCount(gallery.questions.filter((q) => q.status === "blocked").length);
+  const cite = items.first().locator("a.qa__cite").first();
+  const target = page.locator(`[id="${(await cite.getAttribute("href"))!.slice(1)}"]`);
+  await expect(target).toBeHidden();
+  await cite.click();
+  await expect(target).toBeInViewport();
+});
+
+test("about renders, and no page type is wider than the screen", async ({ page }) => {
+  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
+  }
+});

@@ -100,6 +100,11 @@ test("a response of the wrong shape or with a foreign link isn't shown as an ans
   assert.equal(isFilingUrl("https://www.sec.gov.example.com/Archives/edgar/data/"), false);
 });
 
+test("sources are listed by number, whatever order the API sends", () => {
+  const cite = (n) => ({ n, fiscal_year: 2020 + n, heading: null, filing_url: URL_OK });
+  assert.deepEqual(parseAnswer({ ...ANSWER, citations: [cite(5), cite(1), cite(3)] }).citations.map((c) => c.n), [1, 3, 5]);
+});
+
 test("a recorded answer is used only for the same company and question", () => {
   const rows = [{ ticker: "DAL", question: "How do fuel prices affect the company?" }];
   assert.equal(recordedFor(rows, "DAL", " how do fuel prices affect the company "), rows[0]);

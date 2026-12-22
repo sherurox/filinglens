@@ -65,6 +65,7 @@ export function parseAnswer(body: unknown): Answer | null {
     if (!isRecord(c) || typeof c.n !== "number" || typeof c.fiscal_year !== "number" || !isFilingUrl(c.filing_url)) return null;
     citations.push({ n: c.n, fiscal_year: c.fiscal_year, heading: typeof c.heading === "string" ? c.heading : null, filing_url: c.filing_url });
   }
+  citations.sort((a, b) => a.n - b.n); // the API lists them in the order the answer cites them
   return { ticker, question, answer, model, citations };
 }
 
