@@ -60,6 +60,7 @@ api = [
 dev = [
     "mypy>=2.5",
     "pytest>=8",
+    "pytest-cov>=7.1",
     "ruff>=0.8",
 ]
 eval = [
@@ -92,3 +93,14 @@ show_error_codes = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+
+[tool.coverage.run]
+# FL-M10 T4 (spec M10.2). Measured only with `pytest --cov`, as CI does.
+source = ["filinglens"]
+branch = true
+
+[tool.coverage.report]
+# A floor that may only go up; the README badge must show the same number
+# (tests/test_repo_hygiene.py). Most uncovered lines need a GPU, a model server or a database.
+fail_under = 69
+precision = 2

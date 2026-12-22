@@ -1,0 +1,35 @@
+# Fast checks before each commit (FL-M10 T4, spec M10.2). Tests, mypy and the audits run in CI.
+#   uv tool install pre-commit && pre-commit install
+#   pre-commit run --all-files
+# Every hook only checks. Nothing rewrites files: bench/, gold/ and eval_cache/ are evidence, and
+# some of their hashes are recorded.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks  # MIT
+    rev: v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: check-case-conflict
+      - id: check-executables-have-shebangs  # catches files that arrive from Windows with mode 755
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+
+  - repo: https://github.com/gitleaks/gitleaks  # MIT; same version as .github/workflows/security.yml
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:  # ruff from uv.lock, so the hook and CI can't disagree
+      - id: ruff-format
+        name: ruff format (check only)
+        entry: uv run ruff format --check --force-exclude
+        language: system
+        types_or: [python, pyi, jupyter]
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --force-exclude
+        language: system
+        types_or: [python, pyi, jupyter]

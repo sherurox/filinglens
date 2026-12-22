@@ -37,13 +37,17 @@ jobs:
       - uses: astral-sh/setup-uv@v10.3.3
         with:
           enable-cache: true
-      - run: uv sync --locked --group agents
+      - run: uv sync --locked --group agents --group api
       - run: uv run ruff format --check .
       - run: uv run ruff check .
-      - run: uv run --group agents pytest -v
+      # Fails below fail_under in pyproject.toml ([tool.coverage.report]).
+      - run: uv run --group agents --group api pytest -v --cov
+      - name: Coverage per file, on the run's summary page
+        if: always()
+        run: uv run coverage report --format=markdown --fail-under=0 >> "$GITHUB_STEP_SUMMARY"
 
-  # Types (FL-M10 T3, spec M10.2). Its own job: mypy needs the api and eval groups' packages to
-  # check the calls into them, and the test job stays without those on purpose.
+  # Types (FL-M10 T3, spec M10.2). Its own job, so it runs beside the tests and fails by name. All
+  # groups: calls into a package that isn't installed count as Any and pass unchecked.
   types:
     runs-on: ubuntu-latest
     timeout-minutes: 10

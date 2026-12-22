@@ -1,5 +1,7 @@
 # FilingLens
 
+[![python-ci](https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml/badge.svg)](https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml) [![security](https://github.com/sherurox/filinglens/actions/workflows/security.yml/badge.svg)](https://github.com/sherurox/filinglens/actions/workflows/security.yml) [![site-pages](https://github.com/sherurox/filinglens/actions/workflows/site-pages.yml/badge.svg)](https://github.com/sherurox/filinglens/actions/workflows/site-pages.yml) [![coverage: at least 69%](https://img.shields.io/badge/coverage-%E2%89%A569%25-blue)](https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml)
+
 Reads US public-company filings from SEC EDGAR and answers analyst questions about them with cited numbers. Full specification: [docs/SPEC.md](docs/SPEC.md).
 
 **Status:** nine of the spec's ten milestones are complete: **FL-M1 (data foundation)**, **FL-M2 (labels, OCR and extraction)**, **FL-M3 (retrieval, ranking and offline A/B)**, **FL-M4 (fine-tune and distill)**, **FL-M5 (serve, optimize and route)**, **FL-M6 (agents and MCP)**, **FL-M7 (evaluation, monitoring and responsible AI)**, **FL-M8 (close the spec)** and **FL-M9 (product)**. **Website:** https://sherurox.github.io/filinglens/ (company explorer, comparison, drift, question gallery and a live Ask page). Model card: [docs/MODEL_CARD.md](docs/MODEL_CARD.md). The FL-M5 demo also runs on Cloud Run until the trial ends: [Live demo](#live-demo-fl-m5-cloud-run).
