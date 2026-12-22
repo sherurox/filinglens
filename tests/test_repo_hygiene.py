@@ -25,7 +25,12 @@ def test_the_hook_and_ci_use_the_same_gitleaks():
     assert hook and ci and hook[1] == ci[1]
 
 
-@pytest.mark.parametrize("doc", ["SECURITY.md", "docs/ARCHITECTURE.md"])
+ADRS = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/adr/0*.md"))
+
+
+@pytest.mark.parametrize(
+    "doc", ["SECURITY.md", "docs/ARCHITECTURE.md", "docs/SYSTEM_DESIGN.md", *ADRS]
+)
 def test_every_file_a_document_names_exists(doc):
     text = read(doc)
     named = re.findall(r"`((?:src|site|docs|bench|gold|scripts|tests|dbt|\.github)/[^`\s]*)`", text)
@@ -33,3 +38,14 @@ def test_every_file_a_document_names_exists(doc):
     linked = re.findall(r"\]\((?!https?:)([^)#]+)", text)
     missing += [n for n in linked if not (ROOT / doc).parent.joinpath(n).exists()]
     assert named and missing == []
+
+
+def test_decision_records_are_complete_and_indexed():
+    index = read("docs/adr/README.md")
+    for n, doc in enumerate(ADRS, start=1):
+        text, name = read(doc), Path(doc).name
+        title = re.match(r"# (\d{4}): (.+)\n", text)
+        assert title and int(title[1]) == n and name.startswith(title[1])
+        assert f"[{title[1]}]({name}) | {title[2]} |" in index
+        for part in ("## Context", "## Options", "## Decision", "## Consequences", "**Evidence:**"):
+            assert part in text, (doc, part)

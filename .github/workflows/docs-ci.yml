@@ -36,4 +36,4 @@ jobs:
       - uses: actions/setup-python@v7.1.0
         with:
           python-version-file: .python-version
-      - run: python -m filinglens.bench.numbers check README.md SECURITY.md docs/ARCHITECTURE.md
+      - run: python -m filinglens.bench.numbers check README.md SECURITY.md docs/ARCHITECTURE.md docs/SYSTEM_DESIGN.md docs/adr/*.md

@@ -7,7 +7,7 @@ FilingLens turns SEC 10-K filings into a company explorer and cited answers. It 
 
 The split is the main design decision. Everything that needs a GPU, much memory or much time happens before a visitor arrives, so the public half fits a free instance with 512 MB of memory.
 
-The diagrams follow the [C4 model](https://c4model.com) (context, then containers), drawn as flowcharts. Threats and controls are in [SECURITY.md](../SECURITY.md); measured results are in [EXPERIMENTS.md](EXPERIMENTS.md).
+The diagrams follow the [C4 model](https://c4model.com) (context, then containers), drawn as flowcharts. Why the parts were chosen is in the [decision records](adr/README.md); how the system fails and grows is in [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md); threats and controls are in [SECURITY.md](../SECURITY.md); measured results are in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ## Context
 

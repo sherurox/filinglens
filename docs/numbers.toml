@@ -81,3 +81,111 @@ format = "{}"
 file = "bench/redteam_test_after.json"
 at = "/attack/n"
 format = "{}"
+
+[batch_wall_s]
+file = "bench/batch_tag.json"
+at = "/runs/0/wall_s"
+format = "{:,}"
+
+[batch_rps]
+file = "bench/batch_tag.json"
+at = "/runs/0/requests_per_s"
+format = "{}"
+
+[spark_total_s]
+file = "bench/fsds_to_iceberg.json"
+at = "/total_seconds"
+format = "{}"
+
+[kappa_hand_silver_category]
+file = "bench/relabel_agreement.json"
+at = "/hand_vs_silver/primary_pass1_vs_silver/category/kappa/value"
+format = "{}"
+
+[kappa_hand_silver_severity]
+file = "bench/relabel_agreement.json"
+at = "/hand_vs_silver/primary_pass1_vs_silver/severity/kappa/value"
+format = "{}"
+
+[recall_all]
+file = "bench/retrieval_dev_diagnostics.json"
+at = "/recall_at_10/all"
+format = "{}"
+
+[recall_company]
+file = "bench/retrieval_dev_diagnostics.json"
+at = "/recall_at_10/company"
+format = "{}"
+
+[recall_company_year]
+file = "bench/retrieval_dev_diagnostics.json"
+at = "/recall_at_10/company_year"
+format = "{}"
+
+[pgvector_filtered_p95_ms]
+file = "bench/vector_stores.csv"
+row = { store = "pgvector", mode = "filtered" }
+at = "/p95_ms"
+format = "{}"
+
+[hnsw_starved]
+file = "bench/vector_stores.csv"
+row = { store = "faiss-hnsw", mode = "filtered" }
+at = "/short_results"
+format = "{}"
+
+[ab_gain]
+file = "bench/ab_test.json"
+at = "/primary/ndcg_at_10/mean_diff"
+format = "{}"
+
+[ab_queries]
+file = "bench/ab_test.json"
+at = "/primary/ndcg_at_10/n"
+format = "{:,}"
+
+[rerank_p95_ms]
+file = "bench/ab_test.json"
+at = "/rerank_latency_test/p95_ms"
+format = "{}"
+
+[teacher_test_f1]
+file = "bench/m4_test_comparison.json"
+at = "/models/teacher/category_macro_f1"
+format = "{}"
+
+[gptq_p95_c1]
+file = "bench/serving.csv"
+row = { build = "gptq-w4a16", concurrency = 1 }
+at = "/latency_p95_s"
+format = "{}"
+
+[crew_success]
+file = "bench/agent_score_test_test.json"
+at = "/all/success"
+format = "{}"
+
+[crew_gemini_calls]
+file = "bench/agent_run_test_test.json"
+at = "/gemini_calls/used"
+format = "{}"
+
+[api_cold_start_s]
+file = "bench/render_gonogo.json"
+at = "/runs/0/measurements/cold_start_s"
+format = "{}"
+
+[ask_cold_ready_s]
+file = "bench/ask_live_check_m10.json"
+at = "/cold/ready_s"
+format = "{}"
+
+[all_chunks]
+file = "bench/agent_tables.json"
+at = "/build/chunks_loaded"
+format = "{:,}"
+
+[demo_chunks_bytes]
+file = "bench/demo_db_build_neon.json"
+at = "/bytes/chunks"
+format = "{:,}"
