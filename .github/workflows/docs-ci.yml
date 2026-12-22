@@ -1,0 +1,38 @@
+name: docs-ci
+
+# FL-M10 T5 (spec M10, Done when: the bench-number check passes in CI). Every marked number in the
+# docs must equal the value in its bench/ file, as docs/numbers.toml describes it. Standard
+# library only, so nothing is installed.
+
+on:
+  push:
+    branches: [main]
+    paths: &docs_paths
+      - "README.md"
+      - "docs/**"
+      - "bench/**"
+      - "src/filinglens/bench/numbers.py"
+      - ".github/workflows/docs-ci.yml"
+  pull_request:
+    paths: *docs_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  numbers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: .python-version
+      - run: python -m filinglens.bench.numbers check README.md

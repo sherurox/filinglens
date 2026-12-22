@@ -1,0 +1,28 @@
+# Numbers cited in the docs and on the site (FL-M10 T5). Each entry says where the number is
+# measured and how it is printed; src/filinglens/bench/numbers.py explains the fields.
+
+[student_test_f1]
+file = "bench/m4_test_comparison.json"
+at = "/models/student/category_macro_f1"
+format = "{:.4f}"
+
+[base_test_f1]
+file = "bench/m4_test_comparison.json"
+at = "/models/base/category_macro_f1"
+format = "{:.4f}"
+
+[gptq_tokens_per_s_c16]
+file = "bench/serving.csv"
+row = { build = "gptq-w4a16", concurrency = 16 }
+at = "/output_tok_per_s"
+format = "{:.2f}"
+
+[router_gpu_off_usd_per_day]
+file = "bench/router_results.json"
+at = "/results/S2_gpu_off~1main/lp/cost_usd_per_day"
+format = "${:.6f}"
+
+[api_search_p95_s]
+file = "bench/render_check.json"
+at = "/search/p95_s"
+format = "{:.3f}"
