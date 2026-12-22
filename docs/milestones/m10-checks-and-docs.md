@@ -22,11 +22,14 @@ Numbers in documentation go stale without anyone noticing. Here a wrong number s
 | Types | All of `src/` passes mypy in its default mode |
 | Coverage | The tests must keep running at least 69% of lines and branches |
 | Numbers | Every marked number is compared with its file on each push, and links to that file on this site |
+| Links | Every link between this site's pages, and into the repository, must lead somewhere. Links to other sites aren't opened |
+| Accessibility | axe checks every document page and one page of each other type, on a computer and a phone. It found tables that a keyboard couldn't scroll and a search button whose name didn't match its text; both are fixed |
 | API rebuilt with one vulnerable package fixed | The live check passed again: ready after <!--n:ask_cold_ready_s-->22.078<!--/n--> s from sleep, answer <!--n:m10_cold_answer_s-->3.885<!--/n--> s later |
 
 ## Limits
 
 - Only marked numbers are checked. The check also can't tell whether the sentence around a number is right.
+- axe finds only part of the possible accessibility problems. A pass is a minimum, not proof.
 - Coverage counts code that ran, not results that were checked. Code that needs a GPU, a model server or a database is mostly outside it.
 - mypy's default mode skips functions without annotations.
 - Known security gaps are listed in the [security document](../../SECURITY.md).
@@ -43,4 +46,5 @@ uv run --group agents --group api pytest --cov
 uv run --no-project python scripts/audit_deps.py
 PYTHONPATH=src python3 -m filinglens.bench.numbers check README.md SECURITY.md docs/*.md docs/*/*.md   # Python 3.11 or newer
 bash scripts/gitleaks_selftest.sh "$(command -v gitleaks)" && gitleaks git --no-banner --redact .   # needs gitleaks 8.30.1
+cd site && npm ci && npx playwright install --only-shell chromium && npm test && npm run build && npm run e2e   # Node 22.23.4 or newer
 ```

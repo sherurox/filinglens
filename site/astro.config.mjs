@@ -11,12 +11,25 @@ const names = (folder) => readdirSync(new URL(`../docs/${folder}/`, import.meta.
 const documents = documentPages(names("milestones"), names("adr"));
 const pagesUnder = (folder) => documents.filter((d) => d.slug.startsWith(`${folder}/`)).map(({ slug }) => ({ slug }));
 
-// A table wider than the screen scrolls sideways; tabindex lets the keyboard do it too.
-const focusWideTables = `
-  const mark = () => document.querySelectorAll(".sl-markdown-content table").forEach((t) =>
+// Two small repairs in the browser (FL-M10 T8, T11):
+// - A table wider than the screen scrolls sideways; tabindex lets the keyboard do it too.
+// - Starlight's search button shows "Search Ctrl K" but is named "Search". WCAG 2.5.3 wants the
+//   name to hold the visible text, so that voice control finds the button by what it shows.
+const repairs = `
+  const mark = () => document.querySelectorAll(".sl-markdown-content table, .table-wrap").forEach((t) =>
     t.scrollWidth > t.clientWidth ? t.setAttribute("tabindex", "0") : t.removeAttribute("tabindex"));
   addEventListener("load", mark);
-  addEventListener("resize", mark);`;
+  addEventListener("load", () => document.querySelectorAll("button[data-open-modal]").forEach((button) => {
+    const parts = [...button.querySelectorAll("span, kbd > kbd")];
+    parts.slice(0, -1).forEach((part) => part.after(" "));
+    button.setAttribute("aria-label", parts.map((part) => part.textContent.trim()).join(" "));
+  }));
+  addEventListener("resize", mark);
+  let due = 0; // tables that a component draws later, such as on Compare
+  addEventListener("load", () => new MutationObserver(() => {
+    cancelAnimationFrame(due);
+    due = requestAnimationFrame(mark);
+  }).observe(document.body, { childList: true, subtree: true }));`;
 
 export default defineConfig({
   site: "https://sherurox.github.io",
@@ -63,7 +76,7 @@ export default defineConfig({
       ],
       customCss: ["./src/styles/viz.css", "./src/styles/docs.css"],
       lastUpdated: false,
-      head: [{ tag: "script", content: focusWideTables }],
+      head: [{ tag: "script", content: repairs }],
     }),
     react(),
   ],
