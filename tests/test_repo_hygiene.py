@@ -1,6 +1,9 @@
 """Facts stated in two files stay the same (FL-M10 T4)."""
 
+import fnmatch
+import os
 import re
+import subprocess
 import tomllib
 from pathlib import Path
 
@@ -31,15 +34,27 @@ OTHERS = ["ARCHITECTURE", "SYSTEM_DESIGN", "RESULTS", "DEMO", "COSTS", "REPRODUC
 NAMING = ["README.md", "SECURITY.md", *(f"docs/{n}.md" for n in OTHERS), *MILESTONES, *ADRS]
 
 
+def repository_files() -> set[str]:
+    """Files in git, or new and not ignored: the same on a laptop as in CI."""
+    command = ["git", "ls-files", "--cached", "--others", "--exclude-standard"]
+    return set(subprocess.check_output(command, cwd=ROOT, text=True).splitlines())
+
+
 @pytest.mark.parametrize("doc", NAMING)
 def test_every_file_a_document_names_exists(doc):
-    text = read(doc)
+    text, files = read(doc), repository_files()
+    if doc == "README.md":  # the teardown table names local folders that git ignores
+        text = re.sub(r"\n## Resources and teardown.*?(?=\n## )", "", text, flags=re.DOTALL)
     named = re.findall(r"`((?:src|site|docs|bench|gold|scripts|tests|dbt|\.github)/[^`\s]*)`", text)
-    missing = [n for n in named if not list(ROOT.glob(n.rstrip("/")))]
     linked = re.findall(r"\]\((?!https?:)([^)#]+)", text)
     linked += re.findall(r'(?:src|srcset)="(?!https?:)([^"]+)"', text)
-    missing += [n for n in linked if not (ROOT / doc).parent.joinpath(n).exists()]
-    assert (named or linked) and missing == []
+    named += [os.path.normpath((Path(doc).parent / n).as_posix()) for n in linked]
+
+    def exists(name: str) -> bool:
+        name = name.rstrip("/")
+        return any(f.startswith(f"{name}/") or fnmatch.fnmatch(f, name) for f in files)
+
+    assert named and [n for n in named if not exists(n)] == []
 
 
 def test_there_is_a_page_for_each_of_the_ten_milestones():
