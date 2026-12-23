@@ -1,0 +1,10 @@
+---
+// Replaces Starlight's Hero (FL-M10 T17). Two pages have one: the home page gets its own, and
+// "page not found" keeps Starlight's.
+import Default from "@astrojs/starlight/components/Hero.astro";
+import HomeHero from "./HomeHero.astro";
+
+const lost = Astro.locals.starlightRoute.id === "404" || Astro.locals.starlightRoute.entry.id === "404";
+---
+
+{lost ? <Default /> : <HomeHero />}

@@ -7,6 +7,7 @@ const entry = (test: (e: ExportIndex["companies"][number]) => boolean) => index.
 
 test("home: search finds a company and opens its page", async ({ page }) => {
   await page.goto("./");
+  await expect(page.getByTestId("wall").getByRole("link")).toHaveCount(index.companies.length);
   await expect(page.getByTestId("company-search-count")).toContainText(`${index.companies.length} companies`);
   await page.getByTestId("company-search-input").fill("aapl");
   await page.getByTestId("company-search").getByRole("link", { name: /^AAPL/ }).click();
@@ -77,7 +78,7 @@ test("gallery: every question of the run; a citation opens its source", async ({
 test("home: the introduction leads to the other pages", async ({ page }) => {
   await page.goto("./");
   await expect(page.locator(".start a")).toHaveCount(4);
-  await page.locator(".start").getByRole("link", { name: /^Drift/ }).click();
+  await page.locator(".start").getByRole("link", { name: /^Changes over time/ }).click();
   await expect(page).toHaveURL(/\/filinglens\/drift\/$/);
 });
 
@@ -117,6 +118,7 @@ test("about renders, and no page type is wider than the screen", async ({ page }
   for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/", "architecture/", "system-design/", "security/", "milestones/m1-data-foundation/", "milestones/m5-serving/", "decisions/", "decisions/0006-distilled-student/", "demo/", "experiments/", "model-card/", "data/", "reproduce/", "costs/", "provenance/"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    await expect(page.getByTestId("made-by").getByRole("link"), path).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
   }
 });

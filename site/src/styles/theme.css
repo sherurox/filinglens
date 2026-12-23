@@ -1,0 +1,136 @@
+/* The site's look (FL-M10 T17): paper, ink and a yellow marker, set through Starlight's own
+   variables, so every page gets it. Fonts are served from this site (OFL-1.1). */
+:root {
+  --paper: #13212b;
+  --sheet: #1b2c38;
+  --ink: #e8eef0;
+  --ink-soft: #9fb0ba;
+  --rule: #3b505e;
+  --marker: #ffe23d;
+  --on-marker: #13212b; /* text on the marker, in both themes */
+  --serif: "STIX Two Text Variable", "Times New Roman", serif;
+  --sl-font: "Libre Franklin Variable";
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #e8eef0;
+  --sl-color-gray-2: #cbd6db;
+  --sl-color-gray-3: #9fb0ba;
+  --sl-color-gray-4: #6d838f;
+  --sl-color-gray-5: #3b505e;
+  --sl-color-gray-6: #1b2c38;
+  --sl-color-black: #13212b;
+  --sl-color-accent-low: #3a3a1a;
+  --sl-color-accent: #ffe23d;
+  --sl-color-accent-high: #ffe982;
+  --sl-color-text-invert: #13212b;
+  --sl-color-bg-nav: #13212b;
+  --sl-color-bg-sidebar: #0f1a22;
+}
+:root[data-theme="light"] {
+  --paper: #d3dcdf;
+  --sheet: #ffffff;
+  --ink: #13212b;
+  --ink-soft: #7f919c;
+  --rule: #b3c1c7;
+  --sl-color-white: #13212b;
+  --sl-color-gray-1: #1d2e3a;
+  --sl-color-gray-2: #2a3c49;
+  --sl-color-gray-3: #475b68;
+  --sl-color-gray-4: #7f919c;
+  --sl-color-gray-5: #b3c1c7;
+  --sl-color-gray-6: #dde5e8;
+  --sl-color-gray-7: #e6ecee;
+  --sl-color-black: #edf1f2;
+  --sl-color-accent-low: #cfe3ea;
+  --sl-color-accent: #0b5470;
+  --sl-color-accent-high: #0a4258;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-bg-nav: #d3dcdf;
+  --sl-color-bg-sidebar: #e0e7e9;
+}
+h1, h2, h3, .site-title { font-family: var(--serif); letter-spacing: -0.015em; }
+.site-title { color: var(--ink); font-size: 1.6rem; font-weight: 700; }
+
+/* A marker stroke behind text: grows when pointed at, stays while chosen. */
+.marker {
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 60% / 0 62%;
+  transition: background-size 0.35s cubic-bezier(0.3, 0.7, 0.3, 1), color 0.2s;
+}
+.marker:hover, .marker[aria-pressed="true"] { background-size: 100% 62%; color: var(--on-marker); }
+
+/* The moving pictures and their controls (src/lib/motion). */
+.motion canvas { display: block; width: 100%; touch-action: pan-y; }
+.motion__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.5rem; }
+.motion button { font: inherit; font-weight: 600; min-height: 2.75rem; padding: 0 0.3rem; border: 0; background-color: transparent; color: var(--ink); cursor: pointer; }
+.motion button.motion__play { border: 1px solid var(--ink); width: 5.75rem; }
+.motion__small button { font-size: 0.95rem; }
+.motion__time { flex: 1 1 6rem; height: 3px; background: var(--rule); }
+.motion__time i { display: block; height: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+.motion__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2.5rem; margin-top: 0.9rem; padding-top: 1rem; border-top: 2px solid var(--ink); }
+.motion__text { flex: 1 1 24rem; min-height: 4.2rem; margin: 0; font: 600 1.55rem/1.3 var(--serif); color: var(--ink); }
+.motion__foot > .motion__small { flex: 1 1 32rem; }
+.motion :is(button, a):focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+
+/* Home: the full width, on paper. It has no menu, so narrow screens get a row of links. */
+.home__links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.home__links a { padding: 0.6rem 0.2rem; color: var(--ink); font-weight: 600; font-size: 0.95rem; }
+.home__links a:hover { color: var(--on-marker); }
+@media (min-width: 68rem) { .home__links { display: none; } }
+:root[data-has-hero] { --sl-color-bg: var(--paper); --sl-content-width: 82rem; }
+.home h1 { margin: 0; font-size: clamp(2.9rem, 6.4vw, 5.5rem); line-height: 0.98; font-weight: 600; letter-spacing: -0.028em; color: var(--ink); }
+.home h1 span { display: block; animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+.home h1 span + span { animation-delay: 0.12s; }
+@keyframes rise { from { transform: translateY(2.5rem); clip-path: inset(0 0 100% 0); } }
+.home__top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.4rem 3.5rem; padding: clamp(0.5rem, 3vw, 2rem) 0 1.1rem; }
+.home__top > :first-child { flex: 1 1 34rem; }
+.home__top > :last-child { flex: 0 1 25rem; }
+.home__lead { margin: 0 0 1.1rem; font-size: 1.12rem; line-height: 1.5; color: var(--ink); }
+.cta { display: inline-block; padding: 0.85rem 1.35rem; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 1.06rem; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
+.cta:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--marker); }
+.home__band { margin-top: clamp(4rem, 9vw, 7.5rem); }
+.home__band h2 { margin: 0; font-size: clamp(2.2rem, 4.6vw, 3.9rem); line-height: 1; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .home h1 span { animation: none; }
+  .marker, .cta { transition: none; }
+}
+
+/* The band with a dot for every paragraph: dark in both themes, across the whole window. */
+.dots-band {
+  --ink: #e8eef0; --paper: #0a141b; --rule: #2c414e;
+  --edge: calc(50vw - 50%);
+  position: relative; margin-inline: calc(-1 * var(--edge)); padding: clamp(3rem, 7vw, 6rem) var(--edge) clamp(2.5rem, 5vw, 4rem);
+  background: var(--paper); color: var(--ink);
+}
+:root[data-has-hero] { overflow-x: clip; }
+.dots__stage { position: relative; height: 40rem; margin-top: 0.5rem; }
+.dots__stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dots__back { pointer-events: none; }
+@media (max-width: 40rem) { .dots__stage { height: 27rem; } }
+
+/* The wall of companies. */
+.wall__controls { gap: 0.75rem 1.5rem; margin-block: 1.25rem; }
+.wall__year { font: 600 3.4rem/1 var(--serif); font-variant-numeric: tabular-nums; min-width: 8.5rem; color: var(--ink); }
+.wall input[type="range"] { flex: 1 1 12rem; height: 2rem; accent-color: var(--ink); cursor: pointer; }
+.wall label { display: flex; align-items: center; gap: 0.6rem; font-size: var(--sl-text-sm); }
+.wall__text { flex: 1 1 18rem; min-height: 1.6em; margin: 0; font-weight: 600; color: var(--ink); }
+.wall__sectors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 1.4rem; }
+.wall h3 { margin: 0 0 0.5rem; font-size: 1.1rem; color: var(--ink); }
+.wall__tiles { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.wall__tiles a {
+  --low: 22%;
+  display: flex; align-items: center; justify-content: center; height: 2.2rem; overflow: hidden;
+  border: 1px solid var(--rule); color: var(--ink); font-size: 0.72rem; font-weight: 600; letter-spacing: -0.02em; text-decoration: none;
+  transition: background-color 0.5s, color 0.5s, transform 0.15s, opacity 0.2s;
+}
+:root[data-theme="dark"] .wall__tiles a { --low: 62%; }
+.wall__tiles a[data-level="zero"] { background-color: var(--sheet); }
+.wall__tiles a[data-level="some"] { background-color: color-mix(in srgb, var(--marker) calc(var(--low) + (100% - var(--low)) * var(--share)), var(--sheet)); color: var(--on-marker); }
+.wall__tiles a[data-off] { opacity: 0.15; }
+.wall__tiles a:is(:hover, :focus-visible) { position: relative; z-index: 1; transform: scale(1.4); background-color: var(--ink); color: var(--paper); }
+.wall__key { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin-top: 1rem; font-size: var(--sl-text-sm); }
+.wall__key i { width: 7rem; height: 0.8rem; border: 1px solid var(--rule); background: linear-gradient(90deg, var(--sheet), var(--marker)); }
+
+/* Form fields follow the theme instead of the browser's own gray. */
+main :is(input[type="search"], select, textarea) { background-color: var(--sheet); color: var(--ink); border: 1px solid var(--sl-color-gray-4); border-radius: 0; padding: 0.5rem 0.6rem; }
+main :is(input, textarea)::placeholder { color: var(--sl-color-gray-3); opacity: 1; }
+@media (max-width: 40rem) { .wall__tiles a { font-size: 0.62rem; } }
+@media (prefers-reduced-motion: reduce) { .wall__tiles a { transition: none; } }

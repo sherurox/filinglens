@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 /** One row of the search list (a slim copy of the export's index entry). */
 export interface SearchItem {
@@ -13,10 +13,12 @@ interface Props {
   items: SearchItem[];
   sectors: { value: string; label: string }[];
   limit?: number;
+  /** Show the list only once something is typed or chosen, and tell the page what matches. */
+  quiet?: boolean;
 }
 
 /** Company search: filters the index by ticker or name, and by sector. Runs in the browser. */
-export default function CompanySearch({ items, sectors, limit = 25 }: Props) {
+export default function CompanySearch({ items, sectors, limit = 25, quiet = false }: Props) {
   const [query, setQuery] = useState("");
   const [sector, setSector] = useState("");
 
@@ -33,7 +35,14 @@ export default function CompanySearch({ items, sectors, limit = 25 }: Props) {
     return hits.map((c, i) => ({ c, i })).sort((a, b) => rank(a.c) - rank(b.c) || a.i - b.i).map((x) => x.c);
   }, [items, query, sector]);
 
-  const shown = matches.slice(0, limit);
+  const idle = query.trim() === "" && sector === "";
+  useEffect(() => {
+    if (!quiet) return;
+    const slugs = idle ? null : new Set(matches.map((c) => c.href.split("/").at(-2)));
+    document.dispatchEvent(new CustomEvent("company-filter", { detail: { slugs } }));
+  }, [quiet, idle, matches]);
+
+  const shown = quiet && idle ? [] : matches.slice(0, limit);
   return (
     <div className="company-search" data-testid="company-search">
       <div className="company-search__controls">
@@ -64,7 +73,7 @@ export default function CompanySearch({ items, sectors, limit = 25 }: Props) {
         {matches.length === items.length
           ? `${items.length} companies`
           : `${matches.length} of ${items.length} companies`}
-        {matches.length > shown.length ? ` (showing the first ${shown.length})` : ""}
+        {shown.length > 0 && matches.length > shown.length ? ` (showing the first ${shown.length})` : ""}
       </p>
       <ul className="company-search__results">
         {shown.map((c) => (

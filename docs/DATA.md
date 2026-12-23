@@ -594,5 +594,7 @@ No new data and no new model. `docs/numbers.toml` lists every number that the do
 | pre-commit, pre-commit-hooks | hooks 6.0.0 | MIT | checks before a commit |
 | Mermaid | 13.0.0 | MIT | diagrams, drawn when the site is built (not shipped) |
 | `@axe-core/playwright` | 4.14.1 | MPL-2.0 | accessibility tests (not shipped) |
+| STIX Two Text, through `@fontsource-variable/stix-two-text` | 5.3.1 | OFL-1.1 | headings and the number on the home page; served from the site |
+| Libre Franklin, through `@fontsource-variable/libre-franklin` | 5.3.1 | OFL-1.1 | all other text; served from the site |
 
 On 23 December 2026 `npm audit` reported 8 issues in the site's build tools (6 moderate, 2 high), without a compatible fix. They run at build time only, on the project's own files.

@@ -1,0 +1,35 @@
+---
+// The wall of companies at the end of the home page (FL-M10 T17). Without JavaScript it is a plain
+// list of links by sector.
+import { CATEGORY_LABELS, explorerExport, SECTOR_LABELS, type Sector } from "../lib/export";
+import { ORDER } from "../lib/motion/data";
+import { panelMix } from "../lib/riskMix";
+import { href } from "../lib/url";
+
+const { index, bySlug } = explorerExport();
+const { years } = panelMix([...bySlug.values()], index.categories);
+const tiles = index.companies.map((c, i) => ({ ...c, i }));
+const sectors = (Object.keys(SECTOR_LABELS) as Sector[]).map((s) => ({ label: SECTOR_LABELS[s], tiles: tiles.filter((t) => t.sector === s) }));
+---
+
+<company-wall class="motion wall" style="display: block" data-src={href("/wall-data.json")} data-testid="wall">
+  <div class="motion__row wall__controls">
+    <button type="button" class="motion__play">Play</button>
+    <output class="wall__year">{years[0]}</output>
+    <input type="range" min="0" max={years.length - 1} value="0" aria-label="Fiscal year" />
+    <label><span>Risk</span><select>{ORDER.map((id) => <option>{CATEGORY_LABELS[id]}</option>)}</select></label>
+    <p class="wall__text"></p>
+  </div>
+  <div class="wall__sectors">
+    {sectors.map((s) => (
+      <section>
+        <h3>{s.label}</h3>
+        <div class="wall__tiles">
+          {s.tiles.map((t) => <a href={href(`/companies/${t.slug}/`)} title={t.name} data-i={t.i} data-slug={t.slug} data-name={t.name}>{t.ticker}</a>)}
+        </div>
+      </section>
+    ))}
+  </div>
+  <p class="wall__key"><span>0%</span><i aria-hidden="true"></i><span class="wall__full"></span> of a company’s risk paragraphs that year. No color: no labeled paragraphs.</p>
+</company-wall>
+<script>import "../lib/motion/wall";</script>

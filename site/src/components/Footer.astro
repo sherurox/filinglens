@@ -1,0 +1,23 @@
+---
+// Starlight's footer, and one quiet line about who made the site (FL-M10 T17).
+import Default from "@astrojs/starlight/components/Footer.astro";
+
+const links = [
+  ["Portfolio", "https://shreyas-khandale.netlify.app/"],
+  ["LinkedIn", "https://www.linkedin.com/in/shreyaskhandale/"],
+  ["GitHub", "https://github.com/sherurox"],
+];
+---
+
+<Default />
+<div class="made-by print:hidden" data-testid="made-by">
+  <span>Made by Shreyas Pradeepkumar Khandale</span>
+  <span class="made-by__links">{links.map(([label, url]) => <a class="marker" href={url} rel="me noopener">{label}</a>)}</span>
+</div>
+
+<style>
+  .made-by { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; margin-top: 2.5rem; padding-block: 1rem 0.5rem; border-top: 1px solid var(--rule); font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .made-by__links { display: flex; gap: 1.25rem; }
+  .made-by a { padding: 0.2rem; color: inherit; text-decoration: none; }
+  .made-by a:hover { color: var(--on-marker); }
+</style>

@@ -1,0 +1,32 @@
+---
+// The dark band on the home page (FL-M10 T17): one dot for each risk paragraph.
+import { CATEGORY_LABELS, explorerExport } from "../lib/export";
+import { dotsData, marksData, ORDER } from "../lib/motion/data";
+
+const { index, bySlug } = explorerExport();
+const companies = index.companies.map((e) => bySlug.get(e.slug)!);
+const labels = ORDER.map((id): [string, string] => [id, CATEGORY_LABELS[id]]);
+const data = dotsData(companies, marksData(companies, labels, (slug) => slug));
+const total = data.total.toLocaleString("en-US");
+---
+
+<warning-dots class="motion dots" style="display: block" data-testid="dots">
+  <div class="motion__row">
+    <button type="button" class="motion__play">Pause</button>
+    <div class="motion__row" role="group" aria-label="Arrange the dots" data-group="scene">
+      {["All of them", "By year", "By risk", "One risk"].map((t, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{t}</button>)}
+    </div>
+    <div class="motion__time" aria-hidden="true"><i></i></div>
+  </div>
+  <div class="dots__stage">
+    <canvas role="img" aria-label={`${total} dots, one for each risk paragraph, as a turning globe, by year, by risk, or for one risk over the years.`}></canvas>
+  </div>
+  <div class="motion__foot">
+    <p class="motion__text">{total} dots, one for every risk paragraph.</p>
+    <div class="motion__row motion__small" role="group" aria-label="Light up a risk" data-group="category">
+      {data.categories.slice(0, -1).map((c, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{c.label}</button>)}
+    </div>
+  </div>
+  <script type="application/json" is:inline set:html={JSON.stringify(data).replaceAll("<", "\\u003c")} />
+</warning-dots>
+<script>import "../lib/motion/dots";</script>

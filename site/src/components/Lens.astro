@@ -1,0 +1,37 @@
+---
+// The home page's second picture (FL-M10 T17): how the category mix changes, year by year.
+import { CATEGORY_LABELS, explorerExport } from "../lib/export";
+import { lensData, ORDER } from "../lib/motion/data";
+import { panelMix } from "../lib/riskMix";
+
+const { index, bySlug } = explorerExport();
+const labels = ORDER.map((id): [string, string] => [id, CATEGORY_LABELS[id]]);
+const data = lensData(panelMix([...bySlug.values()], index.categories), labels);
+const health = data.rows[0];
+const at = (year: number) => `${(100 * health.shares[data.years.indexOf(year)]).toFixed(1)}%`;
+---
+
+<fine-lens class="motion" style="display: block" data-testid="lens">
+  <div class="motion__row">
+    <button type="button" class="motion__play">Pause</button>
+    <div class="motion__row" role="group" aria-label="Fiscal year" data-group="year">
+      {data.years.map((y, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{y}</button>)}
+    </div>
+  </div>
+  <canvas
+    style="height: 32.5rem; margin-top: 0.75rem"
+    role="img"
+    aria-label={`Lines of text pass through a lens and come out sorted into ${data.rows.length} risks. Health and pandemic rises from ${at(2019)} in fiscal 2019 to ${at(2020)} in 2020.`}
+  ></canvas>
+  <div class="motion__foot">
+    <div style="flex: 1 1 24rem">
+      <p class="motion__text">Health and pandemic: {at(data.years[0])} of an average company’s risk paragraphs in fiscal {data.years[0]}.</p>
+      <p>Average of the {data.companies} companies with labeled paragraphs in every year. The lines are an illustration; the shares are measured.</p>
+    </div>
+    <div class="motion__row motion__small" role="group" aria-label="Mark a risk" data-group="category">
+      {data.rows.map((r, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{r.label}</button>)}
+    </div>
+  </div>
+  <script type="application/json" is:inline set:html={JSON.stringify(data).replaceAll("<", "\\u003c")} />
+</fine-lens>
+<script>import "../lib/motion/lens";</script>

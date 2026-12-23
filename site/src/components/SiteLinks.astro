@@ -1,0 +1,18 @@
+---
+// The main pages in the header, before Starlight's own icons (FL-M10 T17). Narrow screens use the
+// menu, or on the home page its own row of links.
+import Default from "@astrojs/starlight/components/SocialIcons.astro";
+import { href } from "../lib/url";
+
+const links = [["Companies", "/#companies"], ["Ask", "/ask/"], ["Changes over time", "/drift/"], ["How it is built", "/architecture/"]];
+---
+
+<div class="site-links">{links.map(([label, path]) => <a class="marker" href={href(path)}>{label}</a>)}</div>
+<Default />
+
+<style>
+  .site-links { display: none; gap: 1.25rem; }
+  .site-links a { padding: 0.35rem 0.2rem; color: var(--ink); font-size: var(--sl-text-sm); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .site-links a:hover { color: var(--on-marker); }
+  @media (min-width: 68rem) { .site-links { display: flex; } }
+</style>

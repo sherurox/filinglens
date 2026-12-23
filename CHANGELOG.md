@@ -4,6 +4,14 @@ What changed in each release. The format follows [Keep a Changelog](https://keep
 
 Numbers are left out on purpose: they are in [the results](docs/RESULTS.md), next to the files they were measured in.
 
+## [Unreleased]
+
+### Changed
+
+- **A new look for the website:** paper, ink and a yellow marker, in a light and a dark version.
+- **A new home page** with moving pictures of the data: marks that spell the number of paragraphs and rebuild as years, risks and companies; a dot for every risk paragraph; a lens that sorts lines of text into risks; and a wall with a tile for each company. All can be paused, and they stand still for visitors who ask for less motion.
+- **A line at the end of every page** says who made the site.
+
 ## [1.0.0] - 2026-12-23
 
 The first complete version, with all ten milestones. Each has a page that says what was built, why, what was measured and where it falls short.

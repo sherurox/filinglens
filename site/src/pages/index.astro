@@ -1,7 +1,10 @@
 ---
-// Home: what the site is, the company search (React island) and a plain list of every company
-// (works without JS).
+// Home: moving pictures of the data (FL-M10 T17; the first is components/HomeHero.astro), the company
+// search (React island) and the wall of companies, whose links also work without JS.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Dots from "../components/Dots.astro";
+import Lens from "../components/Lens.astro";
+import Wall from "../components/Wall.astro";
 import CompanySearch, { type SearchItem } from "../components/CompanySearch";
 import { explorerExport, SECTOR_LABELS, type Sector } from "../lib/export";
 import { href } from "../lib/url";
@@ -15,59 +18,66 @@ const items: SearchItem[] = index.companies.map((e) => ({
   href: href(`/companies/${e.slug}/`),
 }));
 const sectors = (Object.keys(SECTOR_LABELS) as Sector[]).map((s) => ({ value: s, label: SECTOR_LABELS[s] }));
-const bySector = sectors.map((s) => ({ ...s, rows: items.filter((i) => i.sector === s.value) }));
 ---
 
 <StarlightPage
-  headings={[{ depth: 2, slug: "companies", text: "Find a company" }]}
   frontmatter={{
     title: "What companies say could go wrong",
+    template: "splash",
+    hero: {},
+    prev: false,
+    next: false,
     description: `Risks, financials and peers of ${index.companies.length} companies, read from their annual reports to the SEC.`,
   }}
 >
-  <p>
-    Every year, companies that file with the SEC list the risks they face in their annual report, the 10-K.
-    FilingLens reads those reports for {index.companies.length} companies. It sorts each risk paragraph into a
-    category, puts the reported numbers next to it, and shows how both change over the years.
-  </p>
-  <ul class="start">
-    <li><a href={href("/ask/")}><strong>Ask</strong>Get an answer that links to the filings it used</a></li>
-    <li><a href={href("/compare/")}><strong>Compare</strong>Put up to three companies side by side</a></li>
-    <li><a href={href("/drift/")}><strong>Drift</strong>See which risks grew or faded since 2018</a></li>
-    <li><a href={href("/gallery/")}><strong>Question gallery</strong>Read 30 test answers, the wrong ones included</a></li>
-  </ul>
-  <p>
-    The risk categories come from a small language model trained for this project, and they contain mistakes. How the
-    system works and what it gets wrong is part of the site:{" "}
-    <a href={href("/architecture/")}>see how it is built</a>.
-  </p>
+  <section class="home home__band dots-band not-content">
+    <div class="home__top">
+      <h2>Every warning is a dot</h2>
+      <p class="home__lead">Each one is a paragraph in which a company says what could go wrong. Move through them with your mouse.</p>
+    </div>
+    <Dots />
+  </section>
 
-  <h2 id="companies">Find a company</h2>
-  <CompanySearch client:load items={items} sectors={sectors} />
-  <details>
-    <summary>All companies by sector</summary>
-    {
-      bySector.map((s) => (
-        <section>
-          <h3>{s.label} ({s.rows.length})</h3>
-          <p class="company-list">
-            {s.rows.map((c) => (
-              <a href={c.href} title={c.name}>
-                {c.ticker}
-              </a>
-            ))}
-          </p>
-        </section>
-      ))
-    }
-  </details>
+  <section class="home home__band not-content">
+    <div class="home__top">
+      <h2>Under the lens</h2>
+      <p class="home__lead">
+        The same pages, sorted into {index.categories.length} risks. Move the lens, and the sorting moves with it. In 2020,
+        watch the first lane.
+      </p>
+    </div>
+    <Lens />
+  </section>
+
+  <section class="home home__band not-content">
+    <div class="home__top">
+      <h2 id="companies">The wall of {index.companies.length}</h2>
+      <p class="home__lead">Every tile is a company, and opens its page. The more it warns about a risk in a year, the more yellow it gets.</p>
+    </div>
+    <CompanySearch client:load items={items} sectors={sectors} quiet />
+    <Wall />
+  </section>
+
+  <div class="home__band">
+    <ul class="start">
+      <li><a href={href("/ask/")}><strong>Ask</strong>Get an answer that links to the filings it used</a></li>
+      <li><a href={href("/compare/")}><strong>Compare</strong>Put up to three companies side by side</a></li>
+      <li><a href={href("/drift/")}><strong>Changes over time</strong>See which risks grew or faded since 2018</a></li>
+      <li><a href={href("/gallery/")}><strong>Question gallery</strong>Read 30 test answers, the wrong ones included</a></li>
+    </ul>
+    <p>
+      The risk categories come from a small language model trained for this project, and they contain mistakes. How the
+      system works and what it gets wrong is part of the site:{" "}
+      <a href={href("/architecture/")}>see how it is built</a>.
+    </p>
+  </div>
 </StarlightPage>
 
 <style is:global>
   .company-search__controls { display: flex; flex-wrap: wrap; gap: 1rem; }
   .company-search__controls label { margin: 0; display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--sl-text-sm); }
   .company-search__controls input, .company-search__controls select { padding: 0.4rem 0.6rem; min-width: 14rem; }
-  .company-search__results { list-style: none; padding-left: 0; }
+  .company-search__results { list-style: none; padding-left: 0; columns: 21rem; column-gap: 2rem; }
+  .company-search__results li { break-inside: avoid; }
   .company-search__sector { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
-  .company-list { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; }
 </style>

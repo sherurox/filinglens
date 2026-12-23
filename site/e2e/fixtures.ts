@@ -21,6 +21,8 @@ export const test = base.extend<{ expectedErrors: RegExp[]; watch: void }>({
       const problems: string[] = [];
       page.on("console", (m) => {
         const text = m.text();
+        // Said by the graphics driver on machines without a graphics card, such as CI's (T17: the dots).
+        if (/GL Driver Message .* GPU stall due to ReadPixels/.test(text)) return;
         if (["error", "warning"].includes(m.type()) && !expectedErrors.some((e) => e.test(text))) problems.push(`console: ${text}`);
       });
       page.on("pageerror", (e) => problems.push(`exception: ${e.message}`));

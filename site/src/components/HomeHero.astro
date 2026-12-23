@@ -1,0 +1,50 @@
+---
+// The top of the home page (FL-M10 T17), used by Hero.astro.
+import { CATEGORY_LABELS, explorerExport } from "../lib/export";
+import { marksData, ORDER } from "../lib/motion/data";
+import { href } from "../lib/url";
+
+const { index, bySlug } = explorerExport();
+const labels = ORDER.map((id): [string, string] => [id, CATEGORY_LABELS[id]]);
+const data = marksData(index.companies.map((e) => bySlug.get(e.slug)!), labels, (slug) => href(`/companies/${slug}/`));
+const health = data.categories[0];
+const at = (year: number) => health.paragraphs[data.years.indexOf(year)].toLocaleString("en-US");
+---
+
+<div class="home not-content">
+  <nav class="home__links" aria-label="Main pages">
+    {[["Find a company", "#companies"], ["Compare", href("/compare/")], ["Changes over time", href("/drift/")], ["How it is built", href("/architecture/")]].map(([t, to]) => <a class="marker" href={to}>{t}</a>)}
+  </nav>
+  <div class="home__top">
+    <h1 id="_top" data-page-title><span>Fine print, </span><span>taken apart.</span></h1>
+    <div>
+      <p class="home__lead">
+        Every year, companies must say what could go wrong. A small language model read those pages for{" "}
+        {index.companies.length} US companies and sorted their paragraphs.
+      </p>
+      <a class="cta" href={href("/ask/")}>Ask about a company</a>
+    </div>
+  </div>
+  <fine-marks class="motion" style="display: block" data-testid="marks">
+    <div class="motion__row">
+      <button type="button" class="motion__play">Pause</button>
+      <div class="motion__row" role="group" aria-label="Arrange the marks" data-group="scene">
+        {["All of it", "By year", "By risk", "By company"].map((t, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{t}</button>)}
+      </div>
+      <div class="motion__time" aria-hidden="true"><i></i></div>
+    </div>
+    <canvas
+      style="height: 27.5rem"
+      role="img"
+      aria-label={`Marks for ${data.total.toLocaleString("en-US")} risk paragraphs, arranged by year, by risk or by company. Paragraphs on health and pandemics rise from ${at(2019)} in fiscal 2019 to ${at(2020)} in 2020.`}
+    ></canvas>
+    <div class="motion__foot">
+      <p class="motion__text">{data.total.toLocaleString("en-US")} risk paragraphs. Each mark stands for about 50 of them.</p>
+      <div class="motion__row motion__small" role="group" aria-label="Mark a risk" data-group="category">
+        {data.categories.map((c, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{c.label}</button>)}
+      </div>
+    </div>
+    <script type="application/json" is:inline set:html={JSON.stringify(data).replaceAll("<", "\\u003c")} />
+  </fine-marks>
+</div>
+<script>import "../lib/motion/marks";</script>
