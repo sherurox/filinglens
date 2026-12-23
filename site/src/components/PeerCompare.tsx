@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { createElement, useEffect, useMemo, useState } from "react";
 import type { CompareDoc, CompareRow } from "../lib/compare";
 import { pct, ratio, usd } from "../lib/format";
 import { YearLines, type YearRow } from "./charts/YearCharts";
@@ -58,6 +58,8 @@ export default function PeerCompare({ companies, categories, defaults, dataBase,
     }
   }, [slots, dataBase]);
 
+  useEffect(() => void import("../lib/motion/piles"), []); // defines the custom element, in the browser only
+
   function choose(i: number, slug: string) {
     const next = (slots ?? defaults).map((s, j) => (j === i ? slug : s));
     setSlots(next);
@@ -83,6 +85,24 @@ export default function PeerCompare({ companies, categories, defaults, dataBase,
   }, [slots, docs, metricKey]);
   const withValues = loaded.filter((c) => rows.some((r) => (r[c.slug] ?? null) !== null));
   const mixed = loaded.filter((c) => c.doc.risk !== null);
+
+  // The picture is a custom element: React sets this attribute, and it draws.
+  const picture = createElement(
+    "compare-piles",
+    {
+      class: "motion night",
+      "data-testid": "compare-piles",
+      hidden: mixed.length === 0 ? true : undefined,
+      "data-companies": JSON.stringify(mixed.map((c) => ({ slot: slots!.indexOf(c.slug), ticker: `${c.doc.ticker} FY${c.doc.risk!.fiscal_year}`, shares: categories.map((k) => c.doc.risk!.shares[k.key] ?? 0) }))),
+    },
+    <canvas key="canvas" aria-hidden="true" />,
+    <div key="row" className="motion__row">
+      <button type="button" className="motion__play">Pause</button>
+      <p className="motion__text" style={{ flex: "1 1 16rem" }} />
+    </div>,
+    <p key="note">One mark is 1% of a company’s risk paragraphs in its latest report. The colors are those of the choices above.</p>,
+    <script key="data" type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ labels: categories.map((k) => k.label) }) }} />,
+  );
 
   return (
     <div className="compare" data-testid="compare" data-state={loading ? "loading" : "ready"}>
@@ -113,6 +133,8 @@ export default function PeerCompare({ companies, categories, defaults, dataBase,
           </select>
         </label>
       </div>
+
+      {picture}
 
       <div aria-live="polite">
         {!loading && chosen.length === 0 && <p>Choose a company to start.</p>}

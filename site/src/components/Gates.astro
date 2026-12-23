@@ -1,0 +1,29 @@
+---
+// The gallery's test run in motion (FL-M10 T17), from the recorded run and its scores.
+import { galleryItems, RUBRIC } from "../lib/gallery";
+import type { GatesData } from "../lib/motion/gates";
+
+const cards = galleryItems.map((q) => ({
+  id: q.qid,
+  question: q.question,
+  stop: q.status !== "answered" ? 0 : RUBRIC.findIndex(([key]) => !q.rubric[key]) + 1 || -1,
+}));
+const missed = cards.filter((c) => c.stop > 0);
+if (cards.filter((c) => c.stop < 0).length !== galleryItems.filter((q) => q.success).length) throw new Error("gates: the cards and the scores disagree");
+const where = [...new Set(missed.map((c) => RUBRIC[c.stop - 1][1].toLowerCase()))].join(" or ");
+const data: GatesData = {
+  gates: ["Checker", "Figures", "Cited", "Complete", "Faithful", "Supported"],
+  cards,
+  summary: `${cards.filter((c) => c.stop < 0).length} of ${cards.length} pass all checks. ${missed.length} stop at “${where}”, and the system withheld ${cards.filter((c) => c.stop === 0).length} itself.`,
+};
+---
+
+<answer-gates class="motion night gates not-content" style="display: block" data-testid="gates">
+  <canvas role="img" aria-label={`${data.summary} Each question is listed below with its scores.`}></canvas>
+  <div class="motion__row gates__foot">
+    <button type="button" class="motion__play">Pause</button>
+    <p class="motion__text">{data.summary}</p>
+  </div>
+  <script type="application/json" is:inline set:html={JSON.stringify(data).replaceAll("<", "\\u003c")} />
+</answer-gates>
+<script>import "../lib/motion/gates";</script>

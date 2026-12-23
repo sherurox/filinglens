@@ -2,6 +2,7 @@
 // Gallery (FL-M9 T12): the 30 FL-M6 test questions with the crew's recorded answers, sources and
 // scores. Failed and withheld answers are shown as they were recorded.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import Gates from "../components/Gates.astro";
 import { paragraphs } from "../lib/citations";
 import { galleryItems, galleryRun, RUBRIC, TEMPLATES } from "../lib/gallery";
 
@@ -22,6 +23,7 @@ const date = new Date(galleryRun.finished_utc).toLocaleDateString("en-US", { dat
     all five points of the scoring rubric; {withheld} were withheld by the system's own checker. Two of the five points
     are scored by a program and three by hand, by one person. None of this is investment advice.
   </p>
+  <Gates />
   {sections.map((s) => (
     <section>
       <h2 id={s.slug}>{s.title}</h2>

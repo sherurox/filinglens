@@ -201,3 +201,24 @@ passage-search canvas { height: 23rem; }
 @container (min-width: 56rem) { .ask__top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 @media (max-width: 40rem) { .stack canvas { height: 25rem; flex-basis: 100%; } passage-search canvas { height: 17rem; } }
 @media (prefers-reduced-motion: reduce) { .map__part, .stack__bars i { transition: none !important; } }
+
+/* The marked-up filing on a company page. */
+.filing { margin-block: 1.75rem 2.5rem; padding: clamp(0.9rem, 2.5vw, 1.5rem); background: var(--sheet); color: var(--ink); }
+.filing canvas { height: 27rem; margin-top: 0.75rem; }
+.filing .motion__text { min-height: 3.6rem; margin-top: 0.75rem; font-size: 1.3rem; }
+.filing__foot { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 1rem; padding-top: 0.9rem; border-top: 2px solid var(--ink); }
+.filing__foot p { flex: 1 1 16rem; margin: 0; font-size: var(--sl-text-sm); color: var(--ink); }
+.filing__money strong { float: right; font: 600 1.35rem/1.1 var(--serif); }
+.filing__money i { display: block; clear: both; height: 0.7rem; margin-top: 0.35rem; background: var(--ink); transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Compare and the gallery's test run. */
+compare-piles { display: block; margin-bottom: 1.5rem; }
+compare-piles[hidden] { display: none; }
+compare-piles canvas { height: 27rem; margin-bottom: 0.75rem; }
+compare-piles p:last-of-type { margin-top: 0.5rem; font-size: var(--sl-text-sm); }
+.gates { margin-block: 1.75rem; }
+.gates canvas { height: 21rem; }
+.gates__foot { margin-top: 0.9rem; }
+.gates .motion__text, compare-piles .motion__text { min-height: 3.2rem; font: 500 1.02rem/1.5 var(--sl-font), sans-serif; }
+@media (max-width: 40rem) { .filing canvas { height: 33rem; } .filing .motion__text { min-height: 5rem; } compare-piles canvas { height: 34rem; } .gates canvas { height: 25rem; } }
+@media (prefers-reduced-motion: reduce) { .filing__money i { transition: none; } }

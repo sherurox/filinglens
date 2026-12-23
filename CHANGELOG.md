@@ -12,6 +12,7 @@ Numbers are left out on purpose: they are in [the results](docs/RESULTS.md), nex
 - **A new home page** with moving pictures of the data: marks that spell the number of paragraphs and rebuild as years, risks and companies; a dot for every risk paragraph; a lens that sorts lines of text into risks; and a wall with a tile for each company. All can be paused, and they stand still for visitors who ask for less motion.
 - **How it is built** is a new page: the system as a map in motion, in four stories, from filings to pages to checked answers. Architecture has the map too.
 - **Changes over time** opens with a stack of eight years that can be turned, and **Ask** shows the search while the real request runs.
+- **Each company page** opens with its marked-up filing: one block for every risk paragraph, and yellow for what grew. **Compare**, the **Question gallery** and **About** have moving pictures too.
 - **A line at the end of every page** says who made the site.
 
 ## [1.0.0] - 2026-12-23

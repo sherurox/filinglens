@@ -21,6 +21,9 @@ export interface Story { id: string; label: string; more: [string, string]; plac
 
 export const PARTS: Record<string, [string, string]> = {
   sec: ["SEC EDGAR", "public filings"],
+  figures: ["Financials", "reported values"],
+  peers: ["Peers", "closest companies"],
+  page: ["Company page", "one of 300"],
   download: ["Downloader", "asyncio"],
   spark: ["Spark", "Iceberg tables"],
   dbt: ["dbt", "star schema"],
@@ -49,6 +52,29 @@ export const PARTS: Record<string, [string, string]> = {
 };
 
 const at = (id: string, wide: [number, number], narrow: [number, number]): Place => ({ id, wide, narrow });
+
+/** How one company page is made, for About. */
+export const ABOUT: Story[] = [
+  {
+    id: "page",
+    label: "One company page",
+    more: ["See the whole system in motion", "/how-it-is-built/"],
+    places: [
+      at("sec", [10, 50], [50, 8]), at("figures", [35, 18], [25, 28]), at("text", [35, 70], [75, 28]), at("tag", [60, 48], [75, 50]),
+      at("peers", [60, 86], [25, 50]), at("page", [86, 50], [50, 74]), at("visitor", [86, 90], [50, 92]),
+    ],
+    steps: [
+      { from: "sec", to: "figures", title: "Take the reported numbers", text: `Revenue, income and more, straight from the filings’ own data. ${measured("export_financials")} of 300 companies have them here.` },
+      { from: "sec", to: "text", title: "Take the risk section", text: `Item 1A of each annual report, as single paragraphs: ${measured("corpus_paragraphs")} in all.` },
+      { from: "text", to: "tag", title: "Sort the paragraphs", text: "The project’s small model gives each one a category. These labels are model output, not a human review." },
+      { from: "text", to: "peers", title: "Find similar companies", text: "By how alike their risk texts and ratios are." },
+      { from: "figures", to: "page", title: "Draw the figures", text: "Charts and ratios for each fiscal year." },
+      { from: "tag", to: "page", title: "Show the risks", text: `What each year’s report talks about, for ${measured("export_risk")} companies.` },
+      { from: "peers", to: "page", title: "Link the peers", text: "Each one opens in Compare." },
+      { from: "page", to: "visitor", title: "Read it", text: "With a link to every filing at the SEC, so you can check." },
+    ],
+  },
+];
 
 export const STORIES: Story[] = [
   {

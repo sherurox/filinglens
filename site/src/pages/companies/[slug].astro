@@ -2,6 +2,7 @@
 // One page per company in the export (FL-M9 T11; charts, category mix and compare link T12).
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import CompanyCharts from "../../components/CompanyCharts";
+import Filing from "../../components/Filing.astro";
 import RiskMixTable from "../../components/RiskMixTable.astro";
 import { explorerExport, SECTOR_LABELS, type Company } from "../../lib/export";
 import { pct, ratio, usd } from "../../lib/format";
@@ -42,6 +43,8 @@ const headings = [
     <div><dt>CIK</dt><dd>{c.cik}</dd></div>
     <div><dt>10-K filings</dt><dd>{c.filings.length}</dd></div>
   </dl>
+
+  <Filing company={c} />
 
   <h2 id="financials">Financials</h2>
   {

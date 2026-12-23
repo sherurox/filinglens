@@ -1,0 +1,40 @@
+---
+// The marked-up filing at the top of a company page (FL-M10 T17). The table further down holds the
+// same counts as shares.
+import { CATEGORY_LABELS, type Company } from "../lib/export";
+import { usd } from "../lib/format";
+import type { FilingData } from "../lib/motion/filing";
+
+const { company: c } = Astro.props as { company: Company };
+const seen = c.risk.years.filter((y) => y.labeled > 0).sort((a, b) => a.fiscal_year - b.fiscal_year);
+const total = (id: string) => seen.reduce((n, y) => n + (y.categories[id] ?? 0), 0);
+const ids = Object.keys(CATEGORY_LABELS).filter((id) => total(id) > 0).sort((a, b) => total(b) - total(a));
+const revenue = seen.map((y) => c.financials.rows.find((r) => r.fiscal_year === y.fiscal_year)?.revenue ?? null);
+const most = Math.max(0, ...revenue.map((r) => r ?? 0));
+const data: FilingData = {
+  ticker: c.ticker,
+  years: seen.map((y) => y.fiscal_year),
+  rows: ids.map((id) => ({ label: CATEGORY_LABELS[id], n: seen.map((y) => y.categories[id] ?? 0) })),
+  revenue: revenue.map((r) => (r === null ? null : usd(r))),
+  bars: revenue.map((r) => (r === null || most === 0 ? null : Math.max(0, Math.round((1000 * r) / most) / 10))),
+};
+---
+
+{data.years.length > 0 && (
+  <marked-filing class="motion filing not-content" style="display: block" data-testid="filing">
+    <div class="motion__row">
+      <button type="button" class="motion__play">Pause</button>
+      <div class="motion__row" role="group" aria-label="Fiscal year" data-group="year">
+        {data.years.map((y, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{y}</button>)}
+      </div>
+    </div>
+    <p class="motion__text"></p>
+    <canvas role="img" aria-label={`${c.ticker}'s risk paragraphs by category and fiscal year, one block each. Yellow marks what grew since the year before. The same numbers are in the table under Risk categories.`}></canvas>
+    <div class="filing__foot">
+      {most > 0 && <p class="filing__money"><span>Revenue that year</span> <strong></strong><i aria-hidden="true"></i></p>}
+      <p class="filing__note">One block is one paragraph. Yellow is how many more a risk has than the year before.</p>
+    </div>
+    <script type="application/json" is:inline set:html={JSON.stringify(data)} />
+  </marked-filing>
+)}
+<script>import "../lib/motion/filing";</script>

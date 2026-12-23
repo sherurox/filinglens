@@ -47,10 +47,54 @@ test("the stack: a year and a risk give the measured count", async ({ page }) =>
   await expect(stack.locator(".stack__name")).toHaveText("Climate and environment, fiscal 2021", { timeout: 8000 });
 });
 
+test("a company page: the filing of a year, and what grew", async ({ page }) => {
+  await page.goto("companies/dal/");
+  const filing = page.getByTestId("filing");
+  await filing.getByRole("button", { name: "2020" }).click();
+  await expect(filing.locator(".motion__text")).toHaveText("Fiscal 2020: 70 labeled risk paragraphs, 19 more than in 2019. Health and pandemic grew most, by 14.");
+  await expect(filing.locator(".filing__money strong")).toHaveText("$17.1B");
+  await filing.getByRole("button", { name: "Play" }).click();
+  await expect(filing.locator(".motion__text")).toContainText("Fiscal 2021:", { timeout: 8000 });
+  await page.goto("companies/bns/"); // no labels, so no picture
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect(page.getByTestId("filing")).toHaveCount(0);
+});
+
+test("compare: the picture follows the choice", async ({ page }) => {
+  await page.goto("compare/?c=aapl,dal,");
+  const piles = page.getByTestId("compare-piles");
+  await expect(piles.locator(".motion__text")).toContainText(/AAPL FY\d{4} \d+%, DAL FY\d{4} \d+%\.$/);
+  await page.getByTestId("compare-company-2").selectOption("");
+  await expect(piles.locator(".motion__text")).not.toContainText("DAL");
+  await page.getByTestId("compare-company-1").selectOption("");
+  await expect(piles).toBeHidden();
+});
+
+test("gallery: the gates add up to the scores, and a card leads to its question", async ({ page }) => {
+  await page.goto("gallery/");
+  const gates = page.getByTestId("gates");
+  await expect(gates.locator(".motion__text")).toHaveText("21 of 30 pass all checks. 7 stop at “faithful to the excerpts”, and the system withheld 2 itself.");
+  await page.emulateMedia({ reducedMotion: "reduce" }); // all cards at the end of their way
+  await page.waitForTimeout(300);
+  const card = await gates.evaluate((el) => (el as unknown as { at: { x: number; y: number }[] }).at[2]);
+  await gates.locator("canvas").hover({ position: card });
+  await expect(gates.locator(".motion__text")).toContainText(/^Question 3: /);
+  await gates.locator("canvas").click({ position: card });
+  await expect(page).toHaveURL(/#test-003$/);
+});
+
+test("about: how one company page is made", async ({ page }) => {
+  await page.goto("about/");
+  const map = page.getByTestId("system-map");
+  await expect(map.locator("[data-part]")).toHaveCount(7);
+  await map.getByRole("button", { name: /^Peers/ }).click();
+  await expect(map.locator(".map__now")).toContainText("4. Find similar companies.");
+});
+
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
-  for (const [path, id] of [["how-it-is-built/", "system-map"], ["drift/", "stack"], ["ask/", "ask-search"]]) {
-    test(`${id} stands still`, async ({ page }) => {
+  for (const [path, id] of [["how-it-is-built/", "system-map"], ["drift/", "stack"], ["ask/", "ask-search"], ["companies/dal/", "filing"], ["compare/", "compare-piles"], ["gallery/", "gates"], ["about/", "system-map"]]) {
+    test(`${path} ${id} stands still`, async ({ page }) => {
       await page.goto(path);
       const stage = page.getByTestId(id);
       await stage.locator("canvas").scrollIntoViewIfNeeded();

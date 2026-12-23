@@ -16,13 +16,13 @@ while (defaults.length < 3) defaults.push("");
 ---
 
 <StarlightPage
-  frontmatter={{ title: "Compare companies", description: "Compare up to three companies on financials and risk categories." }}
+  frontmatter={{ title: "Compare companies", description: "Compare up to three companies on financials and risk categories.", tableOfContents: false }}
 >
   <p>
     Pick up to three companies. Every company page links here with its closest peers already chosen, and the address
     keeps your choice, so you can share it.
   </p>
-  <div class="not-content">
+  <div class="not-content wide-page">
     <PeerCompare
       client:load
       companies={companies}
