@@ -1,0 +1,33 @@
+---
+// The small picture at the top of a milestone, decision or evidence page (FL-M10 T17).
+import type { Picture } from "../lib/pictures";
+import { href } from "../lib/url";
+
+const { picture: p } = Astro.props as { picture: Picture };
+const fork = p.decision;
+---
+
+<page-picture class:list={["motion night picture not-content", { "picture--index": p.links }]} style="display: block" data-kind={p.scene.kind} data-testid="page-picture">
+  <div class="picture__top">
+    <p class="picture__title">{p.title}</p>
+    <button type="button" class="motion__play">Pause</button>
+  </div>
+  {fork ? (
+    <div class="fork">
+      <canvas aria-hidden="true"></canvas>
+      <ul>
+        {fork.options.map((o, i) => (
+          <li data-chosen={o.chosen ? "" : undefined}>
+            {p.links ? <a href={href(p.links[i])}>{o.label}</a> : <strong>{o.label}</strong>}
+            {!p.links && o.chosen && <em>chosen</em>}
+            {o.note && <span>{o.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : <canvas role="img" aria-label={p.alt} style={`height: ${p.rem}rem`}></canvas>}
+  {p.caption && <p class="picture__note" set:html={p.caption} />}
+  <p class="motion__text" hidden></p>
+  <script type="application/json" is:inline set:html={JSON.stringify(p.scene).replaceAll("<", "\\u003c")} />
+</page-picture>
+<script>import "../lib/motion/picture";</script>

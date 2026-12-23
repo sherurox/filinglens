@@ -25,19 +25,29 @@ function citedNumbers() {
   }
 }
 
+/** The site's colors (src/styles/theme.css) for Mermaid's "base" theme. */
+const palette = (box, group, ink, line, edge) => ({
+  darkMode: ink !== "#13212b", background: group, primaryColor: box, mainBkg: box, primaryTextColor: ink, textColor: ink, nodeTextColor: ink, titleColor: ink,
+  primaryBorderColor: edge, nodeBorder: edge, lineColor: line, clusterBkg: group, clusterBorder: line, edgeLabelBackground: group,
+  actorBkg: box, actorBorder: edge, actorTextColor: ink, actorLineColor: line, signalColor: ink, signalTextColor: ink, labelBoxBkgColor: box, labelBoxBorderColor: edge, labelTextColor: ink, loopTextColor: ink,
+  noteBkgColor: "#ffe23d", noteTextColor: "#13212b", noteBorderColor: "#ffe23d", secondaryColor: group, tertiaryColor: group,
+});
+const LIGHT = palette("#ffffff", "#e3e9eb", "#13212b", "#4d6270", "#13212b");
+const DARK = palette("#0f1e28", "#1b2c38", "#e8eef0", "#9fb0ba", "#7d97a5");
+
 async function painter() {
   const browser = await chromium.launch();
   const page = await browser.newPage();
   await page.addScriptTag({ path: join(dirname(createRequire(import.meta.url).resolve("mermaid/package.json")), "dist/mermaid.min.js") });
   const one = (code, id, theme) =>
     page.evaluate(
-      async ([source, svgId, name]) => {
+      async ([source, svgId, colors]) => {
         // Arial or its metric-compatible twin: the boxes are sized here and shown elsewhere.
         const font = "Arial, 'Liberation Sans', Helvetica, sans-serif";
-        mermaid.initialize({ startOnLoad: false, theme: name, htmlLabels: false, fontFamily: font, themeVariables: { fontFamily: font } });
+        mermaid.initialize({ startOnLoad: false, theme: "base", htmlLabels: false, fontFamily: font, themeVariables: { fontFamily: font, ...colors } });
         return (await mermaid.render(svgId, source)).svg;
       },
-      [code, id, theme],
+      [code, id, theme === "dark" ? DARK : LIGHT],
     );
   return {
     draw: async (code, id) =>

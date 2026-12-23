@@ -1,16 +1,20 @@
 ---
 // Starlight's page title, with the page's moving picture under it where there is one (FL-M10 T17).
 import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { pictureFor } from "../lib/pictures";
 import { ABOUT } from "../lib/system";
 import Failure from "./Failure.astro";
 import Limits from "./Limits.astro";
+import PagePicture from "./PagePicture.astro";
 import SystemMap from "./SystemMap.astro";
 
 const { id } = Astro.locals.starlightRoute;
+const picture = pictureFor(id);
 ---
 
 <Default />
 {id === "architecture" && <SystemMap />}
 {id === "system-design" && <Failure />}
 {id === "security" && <Limits />}
+{picture && <PagePicture picture={picture} />}
 {id === "about" && <SystemMap stories={ABOUT} />}

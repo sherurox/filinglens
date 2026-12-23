@@ -131,9 +131,39 @@ test("security: every case has its text", async ({ page }) => {
   }
 });
 
+const KINDS = [["milestones/m1-data-foundation/", "pace"], ["milestones/m2-labels-and-extraction/", "cells"], ["milestones/m10-checks-and-docs/", "scan"], ["decisions/0006-distilled-student/", "fork"], ["demo/", "sheets"], ["costs/", "meter"]];
+
+test("document pages: each kind of picture runs, keeps its size and can be paused", async ({ page }) => {
+  for (const [path, kind] of KINDS) {
+    await page.goto(path);
+    const picture = page.getByTestId("page-picture");
+    await expect(picture).toHaveAttribute("data-kind", kind);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(400);
+    const shot = () => picture.locator("canvas").evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    const height = (await picture.boundingBox())!.height;
+    const first = await shot();
+    await expect.poll(async () => (await shot()) !== first, { message: path }).toBe(true);
+    expect((await picture.boundingBox())!.height, path).toBe(height);
+    await picture.getByRole("button", { name: "Pause" }).click();
+    await expect(picture.getByRole("button", { name: "Play" })).toBeVisible();
+  }
+});
+
+test("decisions: the picture marks what the record chose, and the index leads to every record", async ({ page }) => {
+  await page.goto("decisions/0007-gptq-on-vllm/");
+  const chosen = page.getByTestId("page-picture").locator("[data-chosen]");
+  await expect(chosen).toHaveCount(1);
+  await expect(chosen).toContainText("GPTQ, 4 bits");
+  await page.goto("decisions/");
+  await expect(page.getByTestId("page-picture").getByRole("link")).toHaveCount(11);
+  await page.getByTestId("page-picture").getByRole("link", { name: "Route requests with a linear program" }).click();
+  await expect(page).toHaveURL(/decisions\/0008-router-as-linear-program\/$/);
+});
+
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
-  for (const [path, id] of [["how-it-is-built/", "system-map"], ["drift/", "stack"], ["ask/", "ask-search"], ["companies/dal/", "filing"], ["compare/", "compare-piles"], ["gallery/", "gates"], ["about/", "system-map"], ["how-it-is-built/", "model-adapter"], ["how-it-is-built/", "model-rerank"], ["how-it-is-built/", "model-router"], ["system-design/", "failure-map"], ["security/", "request-limits"]]) {
+  for (const [path, id] of [["how-it-is-built/", "system-map"], ["drift/", "stack"], ["ask/", "ask-search"], ["companies/dal/", "filing"], ["compare/", "compare-piles"], ["gallery/", "gates"], ["about/", "system-map"], ["how-it-is-built/", "model-adapter"], ["how-it-is-built/", "model-rerank"], ["how-it-is-built/", "model-router"], ["system-design/", "failure-map"], ["security/", "request-limits"], ...KINDS.map(([path]) => [path, "page-picture"])]) {
     test(`${path} ${id} stands still`, async ({ page }) => {
       await page.goto(path);
       const stage = page.getByTestId(id);

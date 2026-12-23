@@ -32,7 +32,7 @@
 
 /* The tech report is also printed to a PDF (scripts/report-pdf.mjs, T13). */
 @media print {
-  header.header, mobile-starlight-toc { display: none !important; }
+  header.header, mobile-starlight-toc, .motion, .made-by { display: none !important; }
   .page, .main-frame, .main-pane, .content-panel, .sl-container { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 100% !important; border: 0 !important; }
   .sl-markdown-content { font-size: 10.5pt; line-height: 1.5; }
   h1 { font-size: 20pt !important; }

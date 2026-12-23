@@ -192,6 +192,28 @@ model-router canvas { height: 25rem; }
 .models .motion__text { flex: 1 1 16rem; min-height: 3.2rem; margin: 0; font: 500 1.08rem/1.5 var(--sl-font), sans-serif; }
 @media (max-width: 40rem) { model-adapter canvas { height: 32rem; } .models .motion__text { min-height: 6.5rem; } }
 
+/* The small pictures on document pages. */
+.picture { margin-top: 1.25rem; }
+.picture__top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; margin-bottom: 1.1rem; }
+.picture__title { margin: 0; font: 600 clamp(1.35rem, 2.6vw, 1.7rem)/1.2 var(--serif); color: var(--ink); }
+.picture__note { max-width: 44rem; margin: 1rem 0 0; font-size: var(--sl-text-sm); line-height: 1.55; color: #cbd6db; }
+.picture .measured { color: inherit; font-weight: 600; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+/* The canvas lies beside the list and never decides its height: it would grow with itself. */
+.fork { position: relative; --way: max(3.2rem, 30%); }
+.fork canvas { position: absolute; top: 0; left: 0; width: var(--way); height: 100%; }
+.fork ul { display: grid; margin-left: var(--way) !important; gap: 0.55rem; margin: 0; padding: 0; list-style: none; }
+.fork li { padding: 0.55rem 0.8rem 0.6rem; border: 1px solid #3f5a69; background: #0f1e28; color: #cbd6db; font-size: 0.92rem; line-height: 1.45; transition: border-color 0.3s, box-shadow 0.4s; }
+.fork :is(strong, a) { color: var(--ink); font: 600 1.08rem/1.35 var(--serif); }
+.fork a { text-decoration: none; }
+.fork a:hover { text-decoration: underline; }
+.fork span { display: block; }
+.fork em { margin-left: 0.6rem; padding: 0.05rem 0.4rem; background: var(--marker); color: var(--on-marker); font-size: 0.8rem; font-style: normal; font-weight: 700; }
+.fork [data-here] { border-color: #9fd0ea; box-shadow: 0 0 22px rgb(120 190 235 / 35%); }
+.fork [data-won] { border-color: var(--marker); box-shadow: 0 0 26px rgb(255 226 61 / 28%); }
+.fork [data-lost] { border-style: dashed; }
+.picture--index .fork ul { gap: 0.3rem; }
+.picture--index .fork li { padding-block: 0.25rem 0.3rem; }
+
 /* The stack of years. */
 .stack__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2.5rem; }
 .stack canvas { flex: 2.2 1 30rem; width: 0; min-width: min(100%, 20rem); height: 34rem; }

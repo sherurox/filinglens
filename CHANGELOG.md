@@ -14,6 +14,7 @@ Numbers are left out on purpose: they are in [the results](docs/RESULTS.md), nex
 - **Changes over time** opens with a stack of eight years that can be turned, and **Ask** shows the search while the real request runs.
 - **Each company page** opens with its marked-up filing: one block for every risk paragraph, and yellow for what grew. **Compare**, the **Question gallery** and **About** have moving pictures too.
 - **How it is built** shows the models up close: the adapter, the reranker and the router. In **Failure and growth** you can switch parts off, and **Security** shows requests meeting the limits.
+- **Every milestone, decision and evidence page** starts with a small moving picture made from that page's own numbers. The diagrams use the site's colors.
 - **A line at the end of every page** says who made the site.
 
 ## [1.0.0] - 2026-12-23
