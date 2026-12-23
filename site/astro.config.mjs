@@ -54,6 +54,7 @@ export default defineConfig({
         {
           label: "How it is built",
           items: [
+            { label: "The system in motion", link: "/how-it-is-built/" },
             { slug: "architecture" },
             { label: "Failure and growth", slug: "system-design" },
             { slug: "security" },
@@ -76,7 +77,7 @@ export default defineConfig({
           ],
         },
       ],
-      components: { Hero: "./src/components/Hero.astro", SocialIcons: "./src/components/SiteLinks.astro", Footer: "./src/components/Footer.astro" },
+      components: { Hero: "./src/components/Hero.astro", SocialIcons: "./src/components/SiteLinks.astro", Footer: "./src/components/Footer.astro", PageTitle: "./src/components/PageTitle.astro" },
       customCss: ["@fontsource-variable/libre-franklin/wght.css", "@fontsource-variable/stix-two-text/wght.css", "./src/styles/theme.css", "./src/styles/viz.css", "./src/styles/docs.css"],
       lastUpdated: false,
       head: [{ tag: "script", content: repairs }],

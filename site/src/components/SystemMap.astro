@@ -1,0 +1,38 @@
+---
+// The system in motion (FL-M10 T17). All steps are in the page as text; the script shows one story
+// at a time and draws it.
+import { PARTS, STORIES } from "../lib/system";
+import { href } from "../lib/url";
+
+const data = { stories: STORIES.map(({ places, steps }) => ({ places, steps: steps.map(({ from, to }) => ({ from, to })) })) };
+---
+
+<system-map class="motion night not-content" style="display: block" data-testid="system-map">
+  <div class="motion__row">
+    <button type="button" class="motion__play">Pause</button>
+    <div class="motion__row" role="group" aria-label="Choose a story" data-group="story">
+      {STORIES.map((s, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{s.label}</button>)}
+    </div>
+  </div>
+  <p class="map__now" aria-hidden="true"></p>
+  <div class="map__stage">
+    <canvas aria-hidden="true"></canvas>
+    <div role="group" aria-label="Parts of the system. Choose one to see its step.">
+      {Object.entries(PARTS).map(([id, [name, what]]) => <button type="button" class="map__part" data-part={id}><strong>{name}</strong> <span>{what}</span></button>)}
+    </div>
+  </div>
+  {STORIES.map((s, i) => (
+    <section data-story={s.id} aria-label={s.label}>
+      <h3 class="map__title">{s.label}</h3>
+      <ol class="map__steps" data-group={`step-${i}`}>
+        {s.steps.map((step) => (
+          <li><button type="button" class="marker" aria-pressed="false">{step.title}</button><p set:html={step.text} /></li>
+        ))}
+      </ol>
+      <p class="map__more"><a href={href(s.more[1])}>{s.more[0]}</a></p>
+    </section>
+  ))}
+  <p class="motion__text" hidden></p>
+  <script type="application/json" is:inline set:html={JSON.stringify(data)} />
+</system-map>
+<script>import "../lib/motion/map";</script>

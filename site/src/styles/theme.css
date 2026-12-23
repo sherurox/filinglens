@@ -134,3 +134,70 @@ main :is(input[type="search"], select, textarea) { background-color: var(--sheet
 main :is(input, textarea)::placeholder { color: var(--sl-color-gray-3); opacity: 1; }
 @media (max-width: 40rem) { .wall__tiles a { font-size: 0.62rem; } }
 @media (prefers-reduced-motion: reduce) { .wall__tiles a { transition: none; } }
+
+/* Pages with a large picture use more of the window; their text keeps a readable width. */
+:root:has(.wide-page) { --sl-content-width: 72rem; }
+:root:has(.wide-page) .sl-markdown-content :is(p, ul:not(.start), ol:not(.map__steps)) { max-width: 47rem; }
+
+/* A dark panel for pictures of machines, in both themes. */
+.night { --ink: #e8eef0; --paper: #0a141b; --sheet: #13212b; --rule: #2c414e; padding: clamp(0.9rem, 2.5vw, 1.75rem); background: var(--paper); color: var(--ink); }
+
+/* The system in motion. Without the script the parts are hidden and all steps show as lists. */
+.map__now { min-height: 3.4rem; margin: 0.9rem 0 0; font-size: 1.12rem; line-height: 1.5; }
+.map__now strong { color: var(--marker); }
+system-map:not(.is-live) .map__now { display: none; }
+.map__stage { position: relative; height: 26rem; margin-block: 0.25rem 1rem; }
+@media (max-width: 40rem) { .map__now { min-height: 6.4rem; font-size: 1rem; } system-map .motion__row button { min-height: 2.3rem; } }
+.map__stage canvas { position: absolute; inset: 0; height: 100%; }
+system-map[data-narrow] .map__stage { height: 41rem; }
+system-map:not(.is-live) :is(.map__stage, .motion__row) { display: none; }
+.motion .map__part {
+  position: absolute; left: 0; top: 0; display: grid; gap: 0.1rem; justify-items: center; align-content: center;
+  width: 9.2rem; min-height: 3.6rem; padding: 0.4rem 0.5rem; visibility: hidden; opacity: 0;
+  border: 1px solid #3f5a69; background: #0f1e28; color: #e8eef0; line-height: 1.2; text-align: center;
+  transition: opacity 0.5s, border-color 0.4s, box-shadow 0.4s, background-color 0.4s, color 0.4s;
+}
+.map__part strong { font: 600 1.12rem/1.15 var(--serif); }
+.map__part span { font-size: 0.76rem; font-weight: 500; color: #9fb0ba; }
+.map__part[data-on] { visibility: visible; opacity: 1; }
+.map__part[data-from] { border-color: #ffe23d; }
+.map__part[data-to] { border-color: #ffe23d; background: #ffe23d; color: #13212b; box-shadow: 0 0 34px rgb(255 226 61 / 45%); }
+.map__part[data-to] span { color: #2a3c49; }
+.map__part:hover { border-color: #e8eef0; }
+system-map[data-narrow] .map__part { width: 8.6rem; }
+system-map[data-tight] .map__part { width: 7.9rem; padding-inline: 0.2rem; }
+.map__title { margin: 0 0 0.75rem; color: var(--ink); font-size: 1.4rem; }
+.is-live .map__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.map__steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 0.5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+.map__steps li { border-top: 1px solid var(--rule); padding-block: 0.35rem 0.75rem; }
+.map__steps li:has([aria-pressed="true"]) { border-color: var(--marker); }
+.map__steps button { min-height: 2rem; margin-left: -0.3rem; }
+.map__steps p { margin: 0.1rem 0 0; font-size: 0.92rem; line-height: 1.5; color: #cbd6db; }
+.map__steps .measured { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; font-variant-numeric: tabular-nums; font-weight: 600; }
+.map__more { margin: 0.75rem 0 0; font-size: 0.92rem; }
+.map__more a { color: #ffe982; }
+
+/* The stack of years. */
+.stack__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2.5rem; }
+.stack canvas { flex: 2.2 1 30rem; width: 0; min-width: min(100%, 20rem); height: 34rem; }
+.stack__side { flex: 1 1 15rem; }
+.stack__side p { margin: 0; }
+.stack__side .stack__name { min-height: 0; font: 600 1.1rem/1.4 var(--sl-font), sans-serif; }
+.stack__side .stack__count { font: 600 5.4rem/1 var(--serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.stack__bars { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); align-items: end; gap: 0.45rem; height: 7rem; margin-block: 1rem 0.75rem; border-bottom: 2px solid var(--ink); }
+.stack__bars i { background: var(--ink); outline: 1px solid var(--ink); transition: height 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s; }
+.stack__bars i[data-on] { background: var(--marker); }
+.stack__side .stack__note { font-size: var(--sl-text-sm); }
+.stack__controls { margin-top: 0.5rem; padding-top: 0.75rem; border-top: 2px solid var(--ink); }
+
+/* The search on the Ask page. */
+.ask { container-type: inline-size; }
+.ask__top { display: grid; gap: 1.5rem 2rem; margin-block: 1.25rem; }
+.ask .ask__top form { margin: 0; align-content: start; }
+passage-search { display: block; }
+passage-search canvas { height: 23rem; }
+.ask passage-search .motion__text { min-height: 2.7rem; font: 500 0.95rem/1.4 var(--sl-font), sans-serif; }
+.ask passage-search button.motion__play { min-height: 2.2rem; border-radius: 0; border: 1px solid var(--ink); background: none; color: var(--ink); padding: 0 0.3rem; }
+@container (min-width: 56rem) { .ask__top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+@media (max-width: 40rem) { .stack canvas { height: 25rem; flex-basis: 100%; } passage-search canvas { height: 17rem; } }
+@media (prefers-reduced-motion: reduce) { .map__part, .stack__bars i { transition: none !important; } }

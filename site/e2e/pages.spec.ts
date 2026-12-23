@@ -115,7 +115,7 @@ test("costs: the teardown table comes from the README", async ({ page }) => {
 });
 
 test("about renders, and no page type is wider than the screen", async ({ page }) => {
-  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/", "architecture/", "system-design/", "security/", "milestones/m1-data-foundation/", "milestones/m5-serving/", "decisions/", "decisions/0006-distilled-student/", "demo/", "experiments/", "model-card/", "data/", "reproduce/", "costs/", "provenance/"]) {
+  for (const path of ["about/", "./", "companies/aapl/", "compare/", "drift/", "gallery/", "ask/", "how-it-is-built/", "architecture/", "system-design/", "security/", "milestones/m1-data-foundation/", "milestones/m5-serving/", "decisions/", "decisions/0006-distilled-student/", "demo/", "experiments/", "model-card/", "data/", "reproduce/", "costs/", "provenance/"]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByTestId("made-by").getByRole("link"), path).toHaveCount(3);

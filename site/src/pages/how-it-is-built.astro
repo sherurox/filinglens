@@ -1,0 +1,31 @@
+---
+// How it is built (FL-M10 T17): the system in motion, and the way to the documents behind it.
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import SystemMap from "../components/SystemMap.astro";
+import { href } from "../lib/url";
+
+const next = [
+  ["Architecture", "/architecture/", "Every part, how they connect, and where the data lives"],
+  ["Failure and growth", "/system-design/", "What happens when a part breaks, or more people come"],
+  ["Decisions", "/decisions/", "Eleven choices: what was considered, and what each one costs"],
+  ["Security", "/security/", "Threats, controls and the gaps that are still open"],
+  ["Model card", "/model-card/", "What the model is for, how good it is, and where it fails"],
+  ["Tech report", "/tech-report/", "The whole project in seven pages, also as a PDF"],
+];
+---
+
+<StarlightPage
+  frontmatter={{ title: "How it is built", description: "The system in motion: from SEC filings to pages, how the small model was taught, one live question, and how figures are checked.", tableOfContents: false }}
+>
+  <div class="wide-page">
+    <p>
+      One laptop does the heavy work once and writes files. A small public part answers questions. Pick a story, or
+      choose any part of the map to see what it does.
+    </p>
+    <SystemMap />
+    <h2 id="deeper">Go deeper</h2>
+    <ul class="start not-content">
+      {next.map(([label, path, text]) => <li><a href={href(path)}><strong>{label}</strong>{text}</a></li>)}
+    </ul>
+  </div>
+</StarlightPage>

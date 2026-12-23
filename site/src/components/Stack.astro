@@ -1,0 +1,34 @@
+---
+// The stack of years on "Changes over time" (FL-M10 T17).
+import { CATEGORY_LABELS, explorerExport } from "../lib/export";
+import { marksData, ORDER } from "../lib/motion/data";
+
+const { index, bySlug } = explorerExport();
+const labels = ORDER.map((id): [string, string] => [id, CATEGORY_LABELS[id]]);
+const { years, categories } = marksData(index.companies.map((e) => bySlug.get(e.slug)!), labels, (slug) => slug);
+const at = (year: number) => categories[0].paragraphs[years.indexOf(year)].toLocaleString("en-US");
+---
+
+<year-stack class="motion stack not-content" style="display: block" data-testid="stack">
+  <div class="stack__top">
+    <canvas role="img" aria-label={`A stack of ${years.length} pages, one for each fiscal year. The chosen page comes to the front, and the chosen risk is marked in yellow. Paragraphs on health and pandemics rise from ${at(2019)} in fiscal 2019 to ${at(2020)} in 2020.`}></canvas>
+    <div class="stack__side">
+      <p class="motion__text stack__name">{categories[0].label}, fiscal {years[0]}</p>
+      <p class="stack__count">{categories[0].paragraphs[0]}</p>
+      <p class="stack__share"></p>
+      <div class="stack__bars" aria-hidden="true">{years.map(() => <i></i>)}</div>
+      <p class="stack__note">Drag the stack to turn it, or click a page. One mark is about 50 paragraphs; its place on the page is only an illustration.</p>
+    </div>
+  </div>
+  <div class="motion__row stack__controls">
+    <button type="button" class="motion__play">Pause</button>
+    <div class="motion__row" role="group" aria-label="Fiscal year" data-group="year">
+      {years.map((y, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{y}</button>)}
+    </div>
+  </div>
+  <div class="motion__row motion__small" role="group" aria-label="Mark a risk" data-group="category">
+    {categories.map((c, i) => <button type="button" class="marker" aria-pressed={String(i === 0)}>{c.label}</button>)}
+  </div>
+  <script type="application/json" is:inline set:html={JSON.stringify({ years, categories })} />
+</year-stack>
+<script>import "../lib/motion/stack";</script>

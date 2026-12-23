@@ -8,7 +8,7 @@ import { documentPages } from "../scripts/docs-lib.mjs";
 import { expect, test } from "./fixtures";
 
 const names = (folder: string) => readdirSync(new URL(`../../docs/${folder}/`, import.meta.url));
-const app = ["./", "companies/aapl/", "companies/bns/", "compare/?c=aapl,msft,jnj", "drift/", "gallery/", "ask/", "about/"];
+const app = ["./", "companies/aapl/", "companies/bns/", "compare/?c=aapl,msft,jnj", "drift/", "gallery/", "ask/", "about/", "how-it-is-built/"];
 const documents = documentPages(names("milestones"), names("adr")).map((d: { slug: string }) => `${d.slug}/`);
 
 async function problems(page: Page) {

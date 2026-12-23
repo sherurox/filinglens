@@ -41,6 +41,11 @@ test("live: one request, the answer as plain text, its sources in number order",
   await expect(page.getByTestId("ask-fallback")).toHaveCount(0);
   expect(sent).toEqual({ ticker: "CVS", question: "What about margins?" });
   expect(calls).toEqual({ health: 1, answer: 1 });
+  // The picture shows one source for each citation, in the citation's own year.
+  await expect(page.getByTestId("ask-search")).toHaveAttribute("data-sources", "1:2023,2:2024");
+  await expect(page.getByTestId("ask-search").locator(".motion__text")).toHaveText("2 sources, each from the year shown.");
+  await page.getByTestId("ask-company").selectOption("DAL");
+  await expect(page.getByTestId("ask-search").locator(".motion__text")).toContainText(/^DAL: 476 risk paragraphs/);
 });
 
 test("recorded answers are on the page and can be put in the form", async ({ page }) => {
@@ -76,6 +81,7 @@ test.describe("when the API can't answer", () => {
   test("blocked: gives up after two minutes and falls back to the recorded answer", async ({ page }) => {
     await page.clock.install();
     const calls = await fakeApi(page, { health: (route) => route.abort() });
+    await page.emulateMedia({ reducedMotion: "reduce" }); // the fake clock would also draw every frame of the picture
     await page.goto("ask/");
     await askAbout(page, recorded.ticker, recorded.question);
     const fallback = page.getByTestId("ask-fallback");

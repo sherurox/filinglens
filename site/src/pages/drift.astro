@@ -3,6 +3,7 @@
 // every fiscal year from the FL-M9 batch tags. Only the first is a test; the second is descriptive.
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import { ShareChanges, Themes } from "../components/DriftCharts";
+import Stack from "../components/Stack.astro";
 import RiskMixTable from "../components/RiskMixTable.astro";
 import { drift } from "../lib/drift";
 import { explorerExport } from "../lib/export";
@@ -12,23 +13,18 @@ import { panelMix } from "../lib/riskMix";
 const { index, bySlug } = explorerExport();
 const mix = panelMix([...bySlug.values()], index.categories);
 const detected = drift.changes.filter((c) => c.drifted);
-const headings = [
-  { depth: 2, slug: "by-year", text: "Every year" },
-  { depth: 2, slug: "test", text: "FY2019 against FY2025" },
-  { depth: 2, slug: "themes", text: "Themes" },
-  { depth: 2, slug: "limits", text: "Limits" },
-];
 const report = "https://github.com/sherurox/filinglens/blob/main/docs/EXPERIMENTS.md";
 ---
 
 <StarlightPage
-  headings={headings}
-  frontmatter={{ title: "How risk language changed", description: "Risk-factor categories and themes by fiscal year, and which changes hold up to a test." }}
+  frontmatter={{ title: "Changes over time", description: "Risk-factor categories and themes by fiscal year, and which changes hold up to a test.", tableOfContents: false }}
 >
   <p>
     What companies call a risk changes over time. This page shows the mix of risk categories in each fiscal year, and
     a separate test of which changes between FY2019 and FY2025 are larger than chance.
   </p>
+
+  <div class="wide-page"><Stack /></div>
 
   <h2 id="by-year">Every year</h2>
   <p>

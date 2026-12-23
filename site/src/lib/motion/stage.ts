@@ -29,6 +29,8 @@ export abstract class Stage extends HTMLElement {
   abstract frame(t: number, dt: number): void;
   onPointer?(): void;
   onPress?(): void;
+  onDown?(): void;
+  onUp?(): void;
 
   connectedCallback() {
     this.canvas = this.querySelector("canvas")!;
@@ -51,9 +53,11 @@ export abstract class Stage extends HTMLElement {
       this.pointer = { x: e.clientX - box.left, y: e.clientY - box.top, over: true };
       this.onPointer?.();
     };
-    const away = () => { this.pointer.over = false; };
+    const away = () => { this.pointer.over = false; this.onUp?.(); };
     this.canvas.addEventListener("pointermove", at, { signal });
     this.canvas.addEventListener("pointerdown", at, { signal });
+    this.canvas.addEventListener("pointerdown", () => this.onDown?.(), { signal });
+    this.canvas.addEventListener("pointerup", () => this.onUp?.(), { signal });
     this.canvas.addEventListener("click", () => this.onPress?.(), { signal });
     for (const type of ["pointerleave", "pointercancel"]) this.canvas.addEventListener(type, away, { signal });
 

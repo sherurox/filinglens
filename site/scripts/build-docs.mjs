@@ -1,4 +1,5 @@
-// Writes src/content/docs/project/ (git-ignored) from the repository's documents (FL-M10 T8).
+// Writes src/content/docs/project/ (git-ignored) from the repository's documents (FL-M10 T8), and
+// src/data/numbers.json (git-ignored) with every number from docs/numbers.toml (T17).
 // Runs before `astro dev` and `astro build`. It stops the build if a cited number or its bench
 // file is missing. Diagrams are drawn here with Mermaid (MIT) in Playwright's Chromium, once per
 // theme, so the page ships plain SVG and no diagram library.
@@ -50,6 +51,7 @@ const pages = documentPages(readdirSync(join(root, "docs/milestones")), readdirS
 const slugOf = Object.fromEntries(pages.map((p) => [p.source, p.slug]));
 const read = (file) => readFileSync(join(root, file), "utf8");
 const numbers = citedNumbers();
+writeFileSync(join(site, "src/data/numbers.json"), JSON.stringify(numbers)); // for pages that are not documents (T17)
 const { draw, close } = await painter();
 try {
   rmSync(out, { recursive: true, force: true });

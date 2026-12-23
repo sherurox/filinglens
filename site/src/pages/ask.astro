@@ -4,6 +4,7 @@ import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Ask from "../components/Ask";
 import { askCompanies, recordedAnswers, recordedOn } from "../lib/askRecorded";
 import { explorerExport, SECTOR_LABELS, type Sector } from "../lib/export";
+import { panelMix } from "../lib/riskMix";
 
 const names = new Map(explorerExport().index.companies.map((e) => [e.ticker, e.name]));
 const sectors = (Object.keys(SECTOR_LABELS) as Sector[]).map((s) => ({
@@ -16,14 +17,22 @@ const sectors = (Object.keys(SECTOR_LABELS) as Sector[]).map((s) => ({
       return { ticker: c.ticker, name };
     }),
 }));
+const { index, bySlug } = explorerExport();
+const { years } = panelMix([...bySlug.values()], index.categories);
+const search = {
+  years,
+  paragraphs: Object.fromEntries(askCompanies.map(({ ticker }) => {
+    const byYear = new Map(bySlug.get(index.companies.find((e) => e.ticker === ticker)!.slug)!.risk.years.map((y) => [y.fiscal_year, y.paragraphs]));
+    return [ticker, years.map((y) => byYear.get(y) ?? 0)];
+  })),
+};
 const listed = sectors.reduce((n, s) => n + s.companies.length, 0);
 if (listed !== askCompanies.length) throw new Error(`ask: ${askCompanies.length - listed} companies have an unknown sector`);
 const date = new Date(recordedOn).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "America/New_York" });
 ---
 
 <StarlightPage
-  headings={[{ depth: 2, slug: "recorded", text: "Recorded answers" }, { depth: 2, slug: "limits", text: "Limits" }]}
-  frontmatter={{ title: "Ask", description: "Ask a question about a company's risk factors and get an answer with links to the filings." }}
+  frontmatter={{ title: "Ask", description: "Ask a question about a company's risk factors and get an answer with links to the filings.", tableOfContents: false }}
 >
   <p>
     Ask about the risk factors (Item 1A) of {listed} companies. The answer uses only passages found in that company's
@@ -33,8 +42,8 @@ const date = new Date(recordedOn).toLocaleDateString("en-US", { dateStyle: "long
     Your question is sent to this project's server and to Google's Gemini API on its free plan, where Google may use it
     to improve its products. Don't include anything personal.
   </p>
-  <div class="not-content">
-    <Ask client:load sectors={sectors} recorded={recordedAnswers} recordedOn={date} />
+  <div class="not-content wide-page">
+    <Ask client:load sectors={sectors} recorded={recordedAnswers} recordedOn={date} search={search} />
   </div>
   <noscript><p>Asking a question needs JavaScript. The recorded answers above work without it.</p></noscript>
 

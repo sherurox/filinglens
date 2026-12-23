@@ -38,7 +38,7 @@ const read = (page) => {
 const gallery = read("gallery");
 const count = (text, page = gallery) => page.split(text).length - 1;
 const recorded = JSON.parse(readFileSync(join(root, "src/data/ask_recorded.json"), "utf8"));
-const appPagesMissing = ["ask", "compare", "drift", "gallery"].filter((p) => read(p) === "");
+const appPagesMissing = ["ask", "compare", "drift", "gallery", "how-it-is-built"].filter((p) => read(p) === "");
 
 const names = (folder) => readdirSync(join(root, "../docs", folder));
 const documents = documentPages(names("milestones"), names("adr")).map((p) => {

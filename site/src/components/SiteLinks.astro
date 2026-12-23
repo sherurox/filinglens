@@ -4,7 +4,7 @@
 import Default from "@astrojs/starlight/components/SocialIcons.astro";
 import { href } from "../lib/url";
 
-const links = [["Companies", "/#companies"], ["Ask", "/ask/"], ["Changes over time", "/drift/"], ["How it is built", "/architecture/"]];
+const links = [["Companies", "/#companies"], ["Ask", "/ask/"], ["Changes over time", "/drift/"], ["How it is built", "/how-it-is-built/"]];
 ---
 
 <div class="site-links">{links.map(([label, path]) => <a class="marker" href={href(path)}>{label}</a>)}</div>

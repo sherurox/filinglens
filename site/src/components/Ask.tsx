@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import { ask, QUESTION_MAX, QUESTION_MIN, recordedFor, type Answer, type Outcome, type Phase, type Reason } from "../lib/ask";
 import { paragraphs } from "../lib/citations";
 
@@ -7,6 +7,8 @@ interface Props {
   recorded: Answer[];
   /** "December 22, 2026" */
   recordedOn: string;
+  /** Risk paragraphs of each company by fiscal year, for the moving picture. */
+  search: { years: number[]; paragraphs: Record<string, number[]> };
 }
 
 type State = { step: "idle" } | { step: Phase } | { step: "done"; outcome: Outcome; ticker: string; question: string };
@@ -27,7 +29,7 @@ function why(reason: Reason, retryAfterS: number | null): string {
 }
 
 /** Ask a question about one company: live if the API answers, otherwise a recorded answer. */
-export default function Ask({ sectors, recorded, recordedOn }: Props) {
+export default function Ask({ sectors, recorded, recordedOn, search }: Props) {
   const [ticker, setTicker] = useState(recorded[0].ticker);
   const [question, setQuestion] = useState("");
   const [state, setState] = useState<State>({ step: "idle" });
@@ -42,6 +44,7 @@ export default function Ask({ sectors, recorded, recordedOn }: Props) {
     return () => clearInterval(timer);
   }, [busy]);
   useEffect(() => () => running.current?.abort(), []);
+  useEffect(() => void import("../lib/motion/search"), []); // defines the custom element, in the browser only
 
   async function submit(event: { preventDefault(): void }) {
     event.preventDefault();
@@ -56,8 +59,28 @@ export default function Ask({ sectors, recorded, recordedOn }: Props) {
   const outcome = state.step === "done" ? state.outcome : null;
   const match = state.step === "done" && outcome?.kind === "none" ? recordedFor(recorded, state.ticker, state.question) : null;
 
+  const shown = outcome?.kind === "live" ? outcome.answer : match;
+  // The picture is a custom element: it reads these attributes and draws; React only sets them.
+  const picture = createElement(
+    "passage-search",
+    {
+      class: "motion night",
+      "data-testid": "ask-search",
+      "data-step": state.step,
+      "data-ticker": shown && shown.ticker === ticker ? shown.ticker : ticker,
+      "data-sources": shown && shown.ticker === ticker ? shown.citations.map((c) => `${c.n}:${c.fiscal_year}`).join(",") : "",
+    },
+    <canvas key="canvas" aria-hidden="true" />,
+    <div key="row" className="motion__row">
+      <button type="button" className="motion__play">Pause</button>
+      <p className="motion__text" style={{ flex: "1 1 12rem" }} />
+    </div>,
+    <script key="data" type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(search) }} />,
+  );
+
   return (
     <div className="ask" data-testid="ask" data-step={state.step}>
+      <div className="ask__top">
       <form onSubmit={submit}>
         <label>
           <span>Company</span>
@@ -98,6 +121,8 @@ export default function Ask({ sectors, recorded, recordedOn }: Props) {
           )}
         </div>
       </form>
+      {picture}
+      </div>
 
       <div aria-live="polite" data-testid="ask-status">
         {state.step === "waking" && (
