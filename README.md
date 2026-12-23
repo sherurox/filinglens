@@ -4,11 +4,11 @@
 
 **What do companies say could go wrong, and how has it changed?** FilingLens reads the annual reports (10-Ks) of 300 US companies. It sorts every risk paragraph into a category with a small language model trained for the project, puts the reported numbers next to it, and answers questions with links to the filings.
 
-**[Open the website](https://sherurox.github.io/filinglens/)** · [Ask a question](https://sherurox.github.io/filinglens/ask/) · [How it is built](https://sherurox.github.io/filinglens/architecture/) · [Tech report](docs/TECH_REPORT.md) · [Demo videos](docs/DEMO.md) · [Changelog](CHANGELOG.md)
+**[Open the website](https://sherurox.github.io/filinglens/)** · [Ask a question](https://sherurox.github.io/filinglens/ask/) · [How it is built](https://sherurox.github.io/filinglens/how-it-is-built/) · [Tech report](docs/TECH_REPORT.md) · [Demo videos](docs/DEMO.md) · [Changelog](CHANGELOG.md)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/site-company-dark.png">
-  <img alt="Apple's page on the site: revenue, net income and margins by year" src="docs/img/site-company-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/site-home-dark.png">
+  <img alt="The home page: thousands of small marks that spell 201,516, the number of risk paragraphs" src="docs/img/site-home-light.png">
 </picture>
 
 ## What it does
@@ -16,6 +16,12 @@
 - **Explore:** a page for each company with its financials, its risks by year, and similar companies. Compare up to three, or see how risks shifted since 2018.
 - **Ask:** a question about one company's risks gets an answer from passages of its filings, each one linked. This works for [<!--n:demo_companies-->77<!--/n-->](bench/demo_db_build_neon.json) of the companies. If the live service is asleep or at its limit, recorded answers stand in.
 - **Analyze, on the laptop:** a crew of agents answers harder questions. Code checks every figure against the reported numbers, and an answer that fails twice is withheld. The same tools work in Claude Desktop through MCP.
+
+| A company's risks, year by year | How the system works |
+|---|---|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/site-company-dark.png"><img alt="Delta's page: one block for each risk paragraph of 2020, with yellow for what grew since 2019" src="docs/img/site-company-light.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/site-system-dark.png"><img alt="The system as a map, from SEC filings to the website" src="docs/img/site-system-light.png"></picture> |
+
+On the site, these pictures move.
 
 ## Results
 
@@ -140,6 +146,7 @@ The commands are at the end of each milestone's page. What each one needs, and t
 | GitHub release `fl-m6-mcp-demo` (the MCP demo video) | GitHub (FL-M6 T12) | Release assets on a public repository are free | `gh release delete fl-m6-mcp-demo --cleanup-tag --yes` |
 | GitHub release `fl-m5-cloudrun-demo` (the Cloud Run demo video) | `gh release create` (FL-M8 T3) | Release assets on a public repository are free | `gh release delete fl-m5-cloudrun-demo --cleanup-tag --yes` |
 | GitHub release `v1.0.0` (the project's release, with the tech report as a PDF) | `gh release create` (FL-M10 T15) | Release assets on a public repository are free | Meant to stay. `gh release delete v1.0.0 --cleanup-tag --yes` |
+| GitHub release `v1.1.0` (the redesigned website, with the tech report as a PDF) | `gh release create` (FL-M10 T17) | Release assets on a public repository are free | Meant to stay. `gh release delete v1.1.0 --cleanup-tag --yes` |
 | FL-M8 local files: DPO pairs and logs (`data/interim/dpo/`), DPO adapters including the two out-of-memory attempts (`data/interim/adapters/dpo-*`), the demo run folders and `/answer` counter (`data/interim/demo/`); MLflow experiment `fl-m8-dpo` in the local MLflow | `train.dpo_data`, `train.dpo`, `scripts/fl_m8_demo.sh` (FL-M8 T3, T8) | Local disk | `rm -rf data/interim/dpo data/interim/demo data/interim/adapters/dpo-*`; the MLflow row above |
 | jq 1.8.1 (system package) | `sudo apt-get install -y jq` (FL-M8 T2) | Local | `sudo apt-get remove -y jq` |
 | Local Jaeger (`compose.yaml`; traces in memory, gone when it stops) and its image `jaegertracing/jaeger:2.23.0` | `docker compose up -d jaeger` (FL-M7 T10) | Local | `docker compose rm -sf jaeger && docker image rm jaegertracing/jaeger:2.23.0` |

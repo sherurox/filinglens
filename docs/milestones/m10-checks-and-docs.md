@@ -9,6 +9,7 @@ Make the project easy to check, read and run for someone who has never seen it.
 - Architecture, design and security documents, and eleven decision records.
 - These pages, built from the same files that are in the repository.
 - A new README, a [tech report](../TECH_REPORT.md) that is also a PDF, and [release 1.0.0](../../CHANGELOG.md).
+- A redesigned website in [release 1.1.0](../../CHANGELOG.md): every page in the menu has a moving picture, made from the measured data or showing how a part works.
 
 ## Why
 
@@ -26,10 +27,11 @@ Numbers in documentation go stale without anyone noticing. Here a wrong number s
 | Links | Every link between this site's pages, and into the repository, must lead somewhere. Links to other sites aren't opened |
 | Accessibility | axe checks every document page and one page of each other type, on a computer and a phone. It found tables that a keyboard couldn't scroll and a search button whose name didn't match its text; both are fixed |
 | API rebuilt with one vulnerable package fixed | The live check passed again: ready after <!--n:ask_cold_ready_s-->22.078<!--/n--> s from sleep, answer <!--n:m10_cold_answer_s-->3.885<!--/n--> s later |
+| Ask page after the redesign | The live check passed again before 1.1.0: all 13 points, on the published page (`bench/ask_live_check_t17.json`) |
 
 ## Limits
 
-- The planned walkthrough video isn't recorded yet. It will follow the redesign of this site.
+- The planned walkthrough video isn't recorded yet.
 - Only marked numbers are checked. The check also can't tell whether the sentence around a number is right.
 - axe finds only part of the possible accessibility problems. A pass is a minimum, not proof.
 - Coverage counts code that ran, not results that were checked. Code that needs a GPU, a model server or a database is mostly outside it.

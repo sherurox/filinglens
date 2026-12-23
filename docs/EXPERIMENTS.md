@@ -914,6 +914,7 @@ Nothing about the models was measured again. The numbers below come from command
 | Number checker, 25 planted bugs | 23 caught by its first tests. Two more test inputs were added, and all 25 are caught |
 | Link check and accessibility check | Both pass in CI before every deploy ([first run with both](https://github.com/sherurox/filinglens/actions/runs/51194573982)). A planted broken link stops the build |
 | API image with the fixed `filelock` (`bench/ghcr_image_m10.json`) | Live check 13 of 13: ready <!--n:ask_cold_ready_s-->22.078<!--/n--> s after 17 idle minutes, first answer <!--n:m10_cold_answer_s-->3.885<!--/n--> s later (`bench/ask_live_check_m10.json`) |
+| Redesigned Ask page, before 1.1.0 (`bench/ask_live_check_t17.json`) | Live check 13 of 13 on the published page |
 | Full test run before the release documents (`582c87f`) | 1,210 Python tests passed and 11 were skipped; 126 browser tests passed; 341 pages built; 21,051 links checked, none broken |
 
 **A mistake that CI caught.** A new test compared the files named in the README with the files on disk. It passed on the laptop, where folders exist that git ignores, and failed in CI (`0dd187e`). The test now asks git (`e1df748`).

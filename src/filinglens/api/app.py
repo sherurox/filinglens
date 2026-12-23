@@ -363,7 +363,7 @@ def create_app(
     telemetry: Any = FASTAPI_TELEMETRY | (
         {"tracer_provider": tracer_provider} if tracer_provider else {}
     )
-    app = FastAPI(title="FilingLens", version="1.0.0", lifespan=lifespan, telemetry=telemetry)
+    app = FastAPI(title="FilingLens", version="1.1.0", lifespan=lifespan, telemetry=telemetry)
     # Starlette runs the last-added middleware first: RequestLog -> CORS -> BodyLimit -> routes,
     # so refusals by CORS and BodyLimit are logged, and a 413 still carries the CORS headers.
     app.add_middleware(BodyLimit, max_bytes=settings.max_body_bytes)

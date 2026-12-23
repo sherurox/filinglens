@@ -4,7 +4,9 @@ What changed in each release. The format follows [Keep a Changelog](https://keep
 
 Numbers are left out on purpose: they are in [the results](docs/RESULTS.md), next to the files they were measured in.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-23
+
+A new website: every page in the menu now has a moving picture, drawn from the project's own data or showing how the system works. The models, the measurements and the way the API works are the same as in 1.0.0.
 
 ### Changed
 
@@ -16,6 +18,12 @@ Numbers are left out on purpose: they are in [the results](docs/RESULTS.md), nex
 - **How it is built** shows the models up close: the adapter, the reranker and the router. In **Failure and growth** you can switch parts off, and **Security** shows requests meeting the limits.
 - **Every milestone, decision and evidence page** starts with a small moving picture made from that page's own numbers. The diagrams use the site's colors.
 - **A line at the end of every page** says who made the site.
+- **Moving pictures** have a pause button, and no animation library was added: the code is the project's own.
+
+### Fixed
+
+- **The tech report's PDF** no longer has an almost empty last page.
+- **The accessibility check** now measures colors after they have settled. It could fail while tiles were fading between two themes.
 
 ## [1.0.0] - 2026-12-23
 
@@ -41,4 +49,5 @@ The first complete version, with all ten milestones. Each has a page that says w
 - Live answers are not evaluated for faithfulness, and Ask covers a part of the companies.
 - Open security points are listed in [SECURITY.md](SECURITY.md#known-gaps), and postponed ideas in [docs/LATER.md](docs/LATER.md).
 
+[1.1.0]: https://github.com/sherurox/filinglens/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sherurox/filinglens/releases/tag/v1.0.0

@@ -1,6 +1,6 @@
 # Tech report: small models on public filings
 
-*FilingLens 1.0.0, 23 December 2026. Author: Shreyas Khandale. Developed with AI assistance; the [provenance record](../PROVENANCE.md) says which parts.*
+*FilingLens 1.1.0, 23 December 2026. Author: Shreyas Khandale. Developed with AI assistance; the [provenance record](../PROVENANCE.md) says which parts.*
 
 [Download this report as a PDF](https://sherurox.github.io/filinglens/tech-report/filinglens-tech-report.pdf)
 

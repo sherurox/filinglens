@@ -1,0 +1,171 @@
+{
+  "command": "python -m filinglens.api.ask_live_check",
+  "commit": "f8e872d",
+  "started_utc": "2026-12-23T22:09:49+00:00",
+  "finished_utc": "2026-12-23T22:30:37+00:00",
+  "idle_s": 1020.0,
+  "cold": {
+    "ticker": "CVS",
+    "question": "What risks does the company describe about drug pricing and reimbursement?",
+    "outcome": "live",
+    "reason": null,
+    "message": null,
+    "recorded_shown": false,
+    "waking_message_shown": true,
+    "ready_s": 22.057,
+    "answer_s": 2.221,
+    "citation_links": [
+      "https://www.sec.gov/Archives/edgar/data/64803/000006480323000009/0000064803-23-000009-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/64803/000006480321000011/0000064803-21-000011-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/64803/000006480322000008/0000064803-22-000008-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/64803/000006480320000007/0000064803-20-000007-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/64803/000006480324000007/0000064803-24-000007-index.htm"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": "failed"
+      },
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/answer",
+        "status": 200
+      }
+    ],
+    "console": []
+  },
+  "warm": {
+    "ticker": "CMCSA",
+    "question": "How does competition from streaming services affect the business?",
+    "outcome": "live",
+    "reason": null,
+    "message": null,
+    "recorded_shown": false,
+    "waking_message_shown": false,
+    "ready_s": 0.137,
+    "answer_s": 2.727,
+    "citation_links": [
+      "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/0001628280-26-004994-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/1166691/000116669125000011/0001166691-25-000011-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/1166691/000116669124000011/0001166691-24-000011-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/1166691/000116669125000011/0001166691-25-000011-index.htm",
+      "https://www.sec.gov/Archives/edgar/data/1166691/000162828026004994/0001628280-26-004994-index.htm"
+    ],
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/answer",
+        "status": 200
+      }
+    ],
+    "console": []
+  },
+  "limit": {
+    "probes": [
+      {
+        "status": 404,
+        "retry_after_s": null
+      },
+      {
+        "status": 404,
+        "retry_after_s": null
+      },
+      {
+        "status": 404,
+        "retry_after_s": null
+      },
+      {
+        "status": 404,
+        "retry_after_s": null
+      },
+      {
+        "status": 404,
+        "retry_after_s": null
+      },
+      {
+        "status": 429,
+        "retry_after_s": 60
+      },
+      {
+        "status": 429,
+        "retry_after_s": 60
+      }
+    ],
+    "asked": {
+      "ticker": "DAL",
+      "question": "How do fuel prices affect the company?",
+      "outcome": "fallback",
+      "reason": "too_many",
+      "message": "That's more questions than the live service takes from one address. Try again in 60 seconds. Here is the recorded answer to this question.",
+      "recorded_shown": true,
+      "waking_message_shown": false,
+      "ready_s": 0.07,
+      "answer_s": 0.04,
+      "citation_links": []
+    },
+    "after_wait": {
+      "status": 404,
+      "retry_after_s": null
+    },
+    "console": []
+  },
+  "cap": {
+    "ticker": "DAL",
+    "question": "How do fuel prices affect the company?",
+    "outcome": "fallback",
+    "reason": "daily_limit",
+    "message": "The live service has used up its free answers for now. The daily limit resets at midnight Pacific time. Here is the recorded answer to this question.",
+    "recorded_shown": true,
+    "waking_message_shown": false,
+    "ready_s": 0.141,
+    "answer_s": 0.544,
+    "citation_links": [],
+    "calls": [
+      {
+        "method": "GET",
+        "path": "/health",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/answer",
+        "status": 503
+      }
+    ],
+    "console": []
+  },
+  "counter": {
+    "before": 0,
+    "after_live": 2,
+    "after_limit": 2,
+    "raised_to": 100,
+    "after_restore": 2
+  },
+  "checks": {
+    "cold_live_answer": true,
+    "cold_was_asleep": true,
+    "cold_waking_message": true,
+    "warm_live_answer": true,
+    "limit_5_a_minute": true,
+    "limit_gives_the_wait": true,
+    "limit_page_falls_back": true,
+    "limit_ends_after_the_wait": true,
+    "cap_page_falls_back": true,
+    "counter_live_2": true,
+    "counter_limit_0": true,
+    "counter_restored": true,
+    "console_clean": true
+  },
+  "all_ok": true
+}

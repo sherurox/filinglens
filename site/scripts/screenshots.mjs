@@ -7,7 +7,11 @@ import { BASE } from "./docs-lib.mjs";
 
 const site = new URL("..", import.meta.url).pathname;
 const out = new URL("../../docs/img/", import.meta.url).pathname;
-const shots = [{ name: "site-company", path: "companies/aapl/", ready: ".recharts-surface" }];
+const shots = [
+  { name: "site-home", path: "", ready: "fine-marks canvas" },
+  { name: "site-company", path: "companies/dal/", ready: "marked-filing canvas" },
+  { name: "site-system", path: "how-it-is-built/", ready: "system-map.is-live canvas" },
+];
 
 mkdirSync(out, { recursive: true });
 const server = await preview({ root: site, server: { port: 4329 }, logLevel: "error" });
@@ -20,7 +24,7 @@ try {
       await page.goto(`http://localhost:${server.port}${BASE}/${path}`);
       await page.locator(ready).first().waitFor();
       await page.evaluate(() => document.fonts.ready);
-      await page.waitForTimeout(2000); // the charts' own drawing animation
+      await page.waitForTimeout(2000); // fonts and layout settle; pictures stand still for reduced motion
       const file = `${out}${name}-${colorScheme}.png`;
       await page.screenshot({ path: file });
       console.log(file);
