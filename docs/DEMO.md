@@ -6,7 +6,7 @@ To try the product, use the [company pages](https://sherurox.github.io/filinglen
 
 ## Claude Desktop with the FilingLens tools
 
-**[Watch the video](https://github.com/sherurox/filinglens/releases/download/fl-m6-mcp-demo/fl-m6-mcp-demo.mp4)** (28 November 2026)
+**[Watch the video](https://github.com/sherurox/filinglens/releases/download/fl-m6-mcp-demo/fl-m6-mcp-demo.mp4)** (28 November 2026, 61.8 seconds, no sound)
 
 Claude Desktop connects to the project's MCP server on the laptop and uses its read-only tools. It looks up Delta's revenue and what its filing says about fuel prices, finds Delta's closest peers, and gets an error for a company that isn't in the data. It reports that error and doesn't guess.
 

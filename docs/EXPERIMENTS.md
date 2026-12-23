@@ -901,3 +901,21 @@ The five passages are often one paragraph repeated over the years: counting pass
 - `/answer` hasn't been evaluated beyond the three answers above; the gallery's scores belong to the FL-M6 crew.
 - One live pass on one afternoon from one laptop. The two earlier runs are kept next to it.
 - The browser tests fake the API, so a change in the real one shows up only in the live check, which is run by hand.
+
+## FL-M10: checks, documentation and release
+
+Nothing about the models was measured again. The numbers below come from command output and CI logs unless a file is named.
+
+| Check | Result |
+|---|---|
+| Vulnerable packages, first run | Failed: 36 advisories for the whole lock file and 30 for the API image. After updates: 5, all accepted with a reason in `audit-exceptions.toml`, and 0 for the image ([run](https://github.com/sherurox/filinglens/actions/runs/51156948706)) |
+| Secrets, first scan of 230 commits | 90 findings, none a secret: 88 checksums and 2 test names. They are now allowed by rule, and a self-test shows that three planted secrets are still found ([run](https://github.com/sherurox/filinglens/actions/runs/51160488222)) |
+| Coverage in CI | 69.97% of lines and branches, so the floor is 69% |
+| Number checker, 25 planted bugs | 23 caught by its first tests. Two more test inputs were added, and all 25 are caught |
+| Link check and accessibility check | Both pass in CI before every deploy ([first run with both](https://github.com/sherurox/filinglens/actions/runs/51194573982)). A planted broken link stops the build |
+| API image with the fixed `filelock` (`bench/ghcr_image_m10.json`) | Live check 13 of 13: ready <!--n:ask_cold_ready_s-->22.078<!--/n--> s after 17 idle minutes, first answer <!--n:m10_cold_answer_s-->3.885<!--/n--> s later (`bench/ask_live_check_m10.json`) |
+| Full test run before the release documents (`582c87f`) | 1,210 Python tests passed and 11 were skipped; 126 browser tests passed; 341 pages built; 21,051 links checked, none broken |
+
+**A mistake that CI caught.** A new test compared the files named in the README with the files on disk. It passed on the laptop, where folders exist that git ignores, and failed in CI (`0dd187e`). The test now asks git (`e1df748`).
+
+**Moved.** The walkthrough video comes after the site's redesign and isn't part of 1.0.0.

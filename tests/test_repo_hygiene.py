@@ -28,10 +28,34 @@ def test_the_hook_and_ci_use_the_same_gitleaks():
     assert hook and ci and hook[1] == ci[1]
 
 
+def test_every_file_states_the_same_version():
+    version = tomllib.loads(read("pyproject.toml"))["project"]["version"]
+    newest = re.search(r"^## \[([\d.]+)\] - (\S+)$", read("CHANGELOG.md"), re.M)
+    citation = read("CITATION.cff")
+    stated = {
+        "CHANGELOG.md": newest[1],
+        "CITATION.cff": re.search(r"^version: (\S+)$", citation, re.M)[1],
+        "docs/TECH_REPORT.md": re.search(
+            r"^\*FilingLens ([\d.]+),", read("docs/TECH_REPORT.md"), re.M
+        )[1],
+        "app.py": re.search(r'version="([\d.]+)"', read("src/filinglens/api/app.py"))[1],
+        "uv.lock": re.search(r'name = "filinglens"\nversion = "([\d.]+)"', read("uv.lock"))[1],
+    }
+    assert {name: v for name, v in stated.items() if v != version} == {}
+    assert f'date-released: "{newest[2]}"' in citation
+
+
 ADRS = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/adr/0*.md"))
 MILESTONES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/milestones/m*.md"))
 OTHERS = ["ARCHITECTURE", "SYSTEM_DESIGN", "RESULTS", "TECH_REPORT", "DEMO", "COSTS", "REPRODUCE"]
-NAMING = ["README.md", "SECURITY.md", *(f"docs/{n}.md" for n in OTHERS), *MILESTONES, *ADRS]
+NAMING = [
+    "README.md",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    *(f"docs/{n}.md" for n in OTHERS),
+    *MILESTONES,
+    *ADRS,
+]
 
 
 def repository_files() -> set[str]:

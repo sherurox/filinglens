@@ -578,3 +578,21 @@ Results are in [EXPERIMENTS.md](EXPERIMENTS.md#fl-m9-product). This section desc
 | GitHub Pages, GHCR, Render, Neon, Gemini API | free plans | the providers' terms; on Gemini's free plan Google may use inputs, which the Ask page says | hosting, image, API, database, answers |
 
 `npm audit` reports 7 moderate issues, all from `css-what` through Astro's `svgo`: build time only, on the project's own files.
+
+## FL-M10: checks and documents
+
+No new data and no new model. `docs/numbers.toml` lists every number that the documents cite, with the measurement file and the place in it.
+
+### Tools added in FL-M10
+
+| Name | Version | License | Used for |
+|---|---|---|---|
+| pip-audit | 2.10.1 (through `uvx`) | Apache-2.0 | known vulnerabilities in Python packages |
+| gitleaks | 8.30.1 | MIT | secret scan of the git history, and a commit hook |
+| mypy | 2.5.0 | MIT | types |
+| pytest-cov | 7.1 or newer (`uv.lock`) | MIT | coverage and its floor |
+| pre-commit, pre-commit-hooks | hooks 6.0.0 | MIT | checks before a commit |
+| Mermaid | 13.0.0 | MIT | diagrams, drawn when the site is built (not shipped) |
+| `@axe-core/playwright` | 4.14.1 | MPL-2.0 | accessibility tests (not shipped) |
+
+On 23 December 2026 `npm audit` reported 8 issues in the site's build tools (6 moderate, 2 high), without a compatible fix. They run at build time only, on the project's own files.

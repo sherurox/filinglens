@@ -4,7 +4,7 @@ Ideas that came up during the build but are not in docs/SPEC.md. They stay here 
 
 | Added | Idea | Why not now | Came up in |
 |---|---|---|---|
-| 2026-11-16 | Secret scanning (gitleaks pre-commit hook) | Not in the FilingLens spec; `.gitignore` + `.env.example` cover M1 | FL-M1 T1 (.gitignore) |
+| 2026-11-16 | Secret scanning (gitleaks pre-commit hook) | **Done in FL-M10 T1 and T4 (CI over the whole history, and a hook).** Not in the FilingLens spec; `.gitignore` + `.env.example` cover M1 | FL-M1 T1 (.gitignore) |
 | 2026-11-16 | Version the raw data (DVC) instead of re-downloading | `data/` is fully re-downloadable from SEC; DVC adds tooling and storage | FL-M1 T1 (.gitignore) |
 | 2026-11-16 | Upgrade to Spark 4.2 | No Iceberg Spark 4.2 runtime yet (Iceberg 1.12 supports up to Spark 4.1.3) | FL-M1 env check |
 | 2026-11-16 | Cache older submissions pages too (rerun made 307 requests for them) | Spec check "re-run downloads 0" passes; costs about 40 s per rerun | FL-M1 T4 rerun |
@@ -95,10 +95,17 @@ Ideas that came up during the build but are not in docs/SPEC.md. They stay here 
 | 2026-12-07 | Make the evaluation's vLLM memory setting robust to other programs on the GPU (start-up failed once at utilization 0.70: KV cache 0.38 GiB available, 0.49 GiB needed) | A retry with the same settings ran; outputs don't depend on the setting (65 / 65 test rows identical to FL-M4, scored at 0.84) | FL-M8 T9 |
 | 2026-12-14 | A second human labeler on the same 33 paragraphs (inter-rater kappa), and a severity definition with worked examples (guide v1.1) before any severity score is used again | FL-M8 measured one volunteer: category is consistent and agrees with silver (0.7173), but silver severity agrees with the human at kappa 0.1422 | FL-M8 T11 |
 | 2026-12-22 | Read the client address from `CF-Connecting-IP` instead of counting proxies (`TRUSTED_PROXY_HOPS=3`) | The count depends on Render's undocumented proxies; needs a new image and the same log test. Cloudflare refused a client-sent header with 403 | FL-M9 T10 |
-| 2026-12-22 | Upgrade when Astro moves to an `svgo` with `css-what` 8.1.0 or newer | 7 moderate `npm audit` issues, build time only | FL-M9 T11 |
+| 2026-12-22 | Upgrade when Astro moves to an `svgo` with `css-what` 8.1.0 or newer | 7 moderate `npm audit` issues at the time; 8 on 23 Dec 2026 (6 moderate, 2 high: `domutils`), where npm's only offer is an old Astro. Build time only | FL-M9 T11 |
 | 2026-12-22 | CI check that `requirements-api.txt` matches `uv.lock` | The file was stale from FL-M7 T10 until FL-M9 T8 (40 packages instead of 50) | FL-M9 T8 |
 | 2026-12-22 | Make the student able to answer `not_a_risk` (training rows, or a rule for introductions) and tag the corpus again | 0 valid `not_a_risk` labels in 201,516; the category mixes include introductions | FL-M9 T3 |
 | 2026-12-22 | Financials for the 17 companies without any of FL-M1's revenue tags | Banks and some utilities use other tags; their pages show a reason instead | FL-M9 T4 |
 | 2026-12-22 | Retry read-only queries once if a connection dies between the pool's check and the query | A very small window; not seen | FL-M9 T6 |
 | 2026-12-22 | Find out why some Gemini calls stall, and log every attempt, not only the last one | The probe didn't explain it (1 of 32 calls); the retry works around it, and `serve.requests` can't show that a retry happened | FL-M9 T15 |
 | 2026-12-22 | Run the live Ask check on a schedule | It needs 20 minutes, quota and a secret; run by hand for now | FL-M9 T15 |
+| 2026-12-23 | A database role for the API with only the rights it needs | Today's role can write everywhere; needs a new role on Neon and a live check | FL-M10 T6 (SECURITY.md) |
+| 2026-12-23 | Pin GitHub Actions by commit, not by version tag | A moved tag would run other code; needs a routine for updates | FL-M10 T6 (SECURITY.md) |
+| 2026-12-23 | Rate limits on `/companies`, `/ready` and `/costs` | They make no model call, but could use up Neon's monthly compute hours; needs a new image | FL-M10 T6 (SECURITY.md) |
+| 2026-12-23 | Deploys with a health check and an automatic rollback | Deploys and live checks are done by hand | FL-M10 T7 (SYSTEM_DESIGN.md) |
+| 2026-12-23 | Keep a copy of the trained adapter outside the laptop, for example as a release asset with a model license note | If the laptop is lost, it would have to be trained again | FL-M10 T7 (SYSTEM_DESIGN.md) |
+| 2026-12-23 | Strict mode for mypy | The default mode skips functions without annotations; strict means annotating the older code | FL-M10 T2 |
+| 2026-12-23 | A scheduled check of links to other sites | The link check covers the site and this repository only, so that a foreign outage can't stop a deploy | FL-M10 T11 |

@@ -1,6 +1,6 @@
 # FilingLens MCP server: Claude Desktop demo (FL-M6 T12)
 
-**Video:** [fl-m6-mcp-demo.mp4](https://github.com/sherurox/filinglens/releases/download/fl-m6-mcp-demo/fl-m6-mcp-demo.mp4) (GitHub release [`fl-m6-mcp-demo`](https://github.com/sherurox/filinglens/releases/tag/fl-m6-mcp-demo)), recorded 28 Nov 2026 on the laptop with the Windows Snipping Tool.
+**Video:** [fl-m6-mcp-demo.mp4](https://github.com/sherurox/filinglens/releases/download/fl-m6-mcp-demo/fl-m6-mcp-demo.mp4) (GitHub release [`fl-m6-mcp-demo`](https://github.com/sherurox/filinglens/releases/tag/fl-m6-mcp-demo)), recorded 28 Nov 2026 on the laptop with the Windows Snipping Tool. The first 12 seconds, before the demo starts, were cut on 22 Dec 2026; the rest is unchanged (61.8 seconds, no sound).
 
 Claude Desktop (Windows) runs the FilingLens MCP server inside WSL over stdio and calls its four read-only tools. The server is `src/filinglens/agents/mcp_server.py` (official MCP Python SDK, `mcp` 2.3.0, MIT); the tool tests are `tests/test_agents_mcp.py` and the live check is `bench/mcp_check.json`.
 

@@ -315,7 +315,7 @@ Each milestone lists what to build and its **Done when** criteria. "Done" always
 3. **Release v1.0.0:** CHANGELOG, a tagged GitHub release, `CITATION.cff`.
 4. **README rewrite:** a one-minute top section (what it does, the architecture diagram, a headline results table with every number linked to its `bench/` file, the demo video, a quickstart, the site link). The long per-milestone "Running" sections move to the site.
 5. **Website (Astro Starlight on GitHub Pages):** Home, Architecture, one page per milestone (what, why, results, limits, reproduce), Model card, Data and licenses, Experiments, Demo, Costs ($0 ledger and teardown), Reproduce, Provenance, plus the M9 app pages. Numbers are generated from `bench/` at build time, and the build fails if a cited file is missing. Link check and accessibility check (axe) in CI.
-6. **Product walkthrough video** (2–3 minutes: site, explorer, Ask, MCP) as a release asset, embedded on the site.
+6. **Product walkthrough video** (2–3 minutes: site, explorer, Ask, MCP) as a release asset, embedded on the site. (Moved after v1.0.0: recorded once the site's redesign is done.)
 7. **Tech report** (`docs/TECH_REPORT.md` and a PDF): the system, methods, results and limits, with every number from `bench/`.
 
 **Done when:**

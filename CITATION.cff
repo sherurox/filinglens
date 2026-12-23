@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "FilingLens: small models on public filings"
+abstract: >-
+  FilingLens reads the 10-K filings of 300 US companies, sorts their risk paragraphs into
+  categories with a small distilled language model, and answers questions with links to the source.
+type: software
+authors:
+  - family-names: Khandale
+    given-names: Shreyas
+version: 1.0.0
+date-released: "2026-12-23"
+license: Apache-2.0
+repository-code: "https://github.com/sherurox/filinglens"
+url: "https://sherurox.github.io/filinglens/"
+keywords:
+  - SEC filings
+  - knowledge distillation
+  - retrieval-augmented generation
+  - risk factors
+  - evaluation

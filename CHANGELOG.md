@@ -1,0 +1,31 @@
+# Changelog
+
+What changed in each release. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+Numbers are left out on purpose: they are in [the results](docs/RESULTS.md), next to the files they were measured in.
+
+## [1.0.0] - 2026-12-23
+
+The first complete version, with all ten milestones. Each has a page that says what was built, why, what was measured and where it falls short.
+
+### Added
+
+- **Data foundation** ([M1](docs/milestones/m1-data-foundation.md)): a rate-limited SEC EDGAR client, a Spark job that writes Iceberg tables, a dbt star schema on DuckDB and BigQuery, and Dagster to run it all.
+- **Labels and extraction** ([M2](docs/milestones/m2-labels-and-extraction.md)): a risk-factor parser, a labeled set of risk paragraphs, table reading with OCR and a vision model, company name matching, and a knowledge graph.
+- **Retrieval** ([M3](docs/milestones/m3-retrieval.md)): three vector stores compared, a reranker chosen by an offline A/B test, and a list of similar companies.
+- **A small model for the task** ([M4](docs/milestones/m4-fine-tuning.md)): a 1.7B student trained with QLoRA on labels from an 8B teacher.
+- **Serving** ([M5](docs/milestones/m5-serving.md)): five number formats compared, a request router solved as a linear program, a cost meter and the first API.
+- **Agents** ([M6](docs/milestones/m6-agents-and-mcp.md)): an analyst crew whose figures are checked by code, an MCP server for Claude Desktop, and prompt-injection tests.
+- **Evaluation** ([M7](docs/milestones/m7-evaluation.md)): scored answers with a gate in CI, a drift report, checks by sector and company size, traces and a [model card](docs/MODEL_CARD.md).
+- **Human checks** ([M8](docs/milestones/m8-human-checks.md)): labels by a volunteer, company matches checked by hand, and a DPO experiment that didn't help.
+- **The product** ([M9](docs/milestones/m9-product.md)): [a website](https://sherurox.github.io/filinglens/) with a page for each company, and a public API behind its Ask page, both hosted for $0.
+- **Checks and documents** ([M10](docs/milestones/m10-checks-and-docs.md)): type, coverage, vulnerability, secret, number, link and accessibility checks; [architecture](docs/ARCHITECTURE.md), [decision records](docs/adr/README.md), [security](SECURITY.md) and a [tech report](docs/TECH_REPORT.md).
+
+### Known limits
+
+- The risk labels were written by a model. The scores say how well another model agrees with them, not how often it is right.
+- The test sets are small, and most results are single runs.
+- Live answers are not evaluated for faithfulness, and Ask covers a part of the companies.
+- Open security points are listed in [SECURITY.md](SECURITY.md#known-gaps), and postponed ideas in [docs/LATER.md](docs/LATER.md).
+
+[1.0.0]: https://github.com/sherurox/filinglens/releases/tag/v1.0.0

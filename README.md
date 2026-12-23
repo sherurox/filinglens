@@ -4,7 +4,7 @@
 
 **What do companies say could go wrong, and how has it changed?** FilingLens reads the annual reports (10-Ks) of 300 US companies. It sorts every risk paragraph into a category with a small language model trained for the project, puts the reported numbers next to it, and answers questions with links to the filings.
 
-**[Open the website](https://sherurox.github.io/filinglens/)** · [Ask a question](https://sherurox.github.io/filinglens/ask/) · [How it is built](https://sherurox.github.io/filinglens/architecture/) · [Tech report](docs/TECH_REPORT.md) · [Demo videos](docs/DEMO.md)
+**[Open the website](https://sherurox.github.io/filinglens/)** · [Ask a question](https://sherurox.github.io/filinglens/ask/) · [How it is built](https://sherurox.github.io/filinglens/architecture/) · [Tech report](docs/TECH_REPORT.md) · [Demo videos](docs/DEMO.md) · [Changelog](CHANGELOG.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/site-company-dark.png">
@@ -139,6 +139,7 @@ The commands are at the end of each milestone's page. What each one needs, and t
 | Claude Desktop config entry `mcpServers.filinglens` | by hand (FL-M6 T12) | Local | Remove the `filinglens` key from `%APPDATA%\Claude\claude_desktop_config.json`, then Quit and reopen Claude Desktop |
 | GitHub release `fl-m6-mcp-demo` (the MCP demo video) | GitHub (FL-M6 T12) | Release assets on a public repository are free | `gh release delete fl-m6-mcp-demo --cleanup-tag --yes` |
 | GitHub release `fl-m5-cloudrun-demo` (the Cloud Run demo video) | `gh release create` (FL-M8 T3) | Release assets on a public repository are free | `gh release delete fl-m5-cloudrun-demo --cleanup-tag --yes` |
+| GitHub release `v1.0.0` (the project's release, with the tech report as a PDF) | `gh release create` (FL-M10 T15) | Release assets on a public repository are free | Meant to stay. `gh release delete v1.0.0 --cleanup-tag --yes` |
 | FL-M8 local files: DPO pairs and logs (`data/interim/dpo/`), DPO adapters including the two out-of-memory attempts (`data/interim/adapters/dpo-*`), the demo run folders and `/answer` counter (`data/interim/demo/`); MLflow experiment `fl-m8-dpo` in the local MLflow | `train.dpo_data`, `train.dpo`, `scripts/fl_m8_demo.sh` (FL-M8 T3, T8) | Local disk | `rm -rf data/interim/dpo data/interim/demo data/interim/adapters/dpo-*`; the MLflow row above |
 | jq 1.8.1 (system package) | `sudo apt-get install -y jq` (FL-M8 T2) | Local | `sudo apt-get remove -y jq` |
 | Local Jaeger (`compose.yaml`; traces in memory, gone when it stops) and its image `jaegertracing/jaeger:2.23.0` | `docker compose up -d jaeger` (FL-M7 T10) | Local | `docker compose rm -sf jaeger && docker image rm jaegertracing/jaeger:2.23.0` |
@@ -159,5 +160,6 @@ The commands are at the end of each milestone's page. What each one needs, and t
 ## Provenance and license
 
 - [PROVENANCE.md](PROVENANCE.md) lists every file as AI-assisted, hand-written or generated.
+- Releases: [CHANGELOG.md](CHANGELOG.md). To cite the project, use [CITATION.cff](CITATION.cff).
 - Deferred ideas are in [docs/LATER.md](docs/LATER.md).
 - Code: Apache-2.0 ([LICENSE](LICENSE)). Data: SEC EDGAR (terms in [docs/DATA.md](docs/DATA.md)).
