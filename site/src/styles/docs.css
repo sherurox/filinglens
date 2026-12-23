@@ -29,3 +29,25 @@
 .start a { display: block; height: 100%; padding: 0.75rem 1rem; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; text-decoration: none; color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
 .start a:hover { border-color: var(--sl-color-text-accent); }
 .start strong { display: block; color: var(--sl-color-text-accent); font-size: var(--sl-text-base); }
+
+/* The tech report is also printed to a PDF (scripts/report-pdf.mjs, T13). */
+@media print {
+  header.header, mobile-starlight-toc { display: none !important; }
+  .page, .main-frame, .main-pane, .content-panel, .sl-container { padding: 0 !important; margin: 0 !important; max-width: none !important; width: 100% !important; border: 0 !important; }
+  .sl-markdown-content { font-size: 10.5pt; line-height: 1.5; }
+  h1 { font-size: 20pt !important; }
+  .sl-markdown-content h2 { font-size: 15pt; }
+  .sl-markdown-content h3 { font-size: 12pt; }
+  .sl-heading-wrapper { break-after: avoid; break-inside: avoid; margin-top: 1.4em !important; }
+  p { orphans: 2; widows: 2; }
+  .sl-heading-wrapper:has(#references) ~ ol { font-size: 9pt; }
+  .sl-markdown-content table { display: table; width: 100%; }
+  tr, .diagram { break-inside: avoid; }
+  .diagram { break-after: avoid; margin: 0.8rem 0; }
+  footer { display: none !important; }
+  .diagram svg { min-width: 0; max-width: 100%; max-height: 3.9in; }
+  .diagram__dark { display: none !important; }
+  .diagram__light { display: block !important; }
+  .sl-markdown-content a[title^="Measured in "] { text-decoration: none; }
+  p:has(> a[href$="filinglens-tech-report.pdf"]) { display: none; }
+}

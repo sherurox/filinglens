@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run docs && astro dev",
-    "build": "npm run docs && astro build && node scripts/check-build.mjs && node scripts/check-links.mjs",
+    "build": "npm run docs && astro build && node scripts/report-pdf.mjs && node scripts/check-build.mjs && node scripts/check-links.mjs",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
     "e2e": "playwright test",

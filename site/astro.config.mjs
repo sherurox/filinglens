@@ -64,6 +64,7 @@ export default defineConfig({
         {
           label: "Evidence",
           items: [
+            { label: "Tech report", slug: "tech-report" },
             { label: "Demo videos", slug: "demo" },
             { slug: "results" },
             { slug: "experiments" },

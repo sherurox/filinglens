@@ -30,7 +30,7 @@ def test_the_hook_and_ci_use_the_same_gitleaks():
 
 ADRS = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/adr/0*.md"))
 MILESTONES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/milestones/m*.md"))
-OTHERS = ["ARCHITECTURE", "SYSTEM_DESIGN", "RESULTS", "DEMO", "COSTS", "REPRODUCE"]
+OTHERS = ["ARCHITECTURE", "SYSTEM_DESIGN", "RESULTS", "TECH_REPORT", "DEMO", "COSTS", "REPRODUCE"]
 NAMING = ["README.md", "SECURITY.md", *(f"docs/{n}.md" for n in OTHERS), *MILESTONES, *ADRS]
 
 

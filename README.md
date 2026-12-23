@@ -4,7 +4,7 @@
 
 **What do companies say could go wrong, and how has it changed?** FilingLens reads the annual reports (10-Ks) of 300 US companies. It sorts every risk paragraph into a category with a small language model trained for the project, puts the reported numbers next to it, and answers questions with links to the filings.
 
-**[Open the website](https://sherurox.github.io/filinglens/)** · [Ask a question](https://sherurox.github.io/filinglens/ask/) · [How it is built](https://sherurox.github.io/filinglens/architecture/) · [Demo videos](docs/DEMO.md)
+**[Open the website](https://sherurox.github.io/filinglens/)** · [Ask a question](https://sherurox.github.io/filinglens/ask/) · [How it is built](https://sherurox.github.io/filinglens/architecture/) · [Tech report](docs/TECH_REPORT.md) · [Demo videos](docs/DEMO.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/site-company-dark.png">

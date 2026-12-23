@@ -16,6 +16,7 @@ export function documentPages(milestoneFiles, adrFiles) {
   return [
     { source: "docs/ARCHITECTURE.md", slug: "architecture", description: "How FilingLens is built: a batch half on one laptop and a small public half." },
     { source: "docs/SYSTEM_DESIGN.md", slug: "system-design", description: "What happens when a part fails, and what would change with more traffic or data." },
+    { source: "docs/TECH_REPORT.md", slug: "tech-report", description: "The system, methods, results and limits in one document, also as a PDF." },
     { source: "docs/RESULTS.md", slug: "results" },
     { source: "docs/EXPERIMENTS.md", slug: "experiments", description: "The full record: every measurement, decision and failed run, by milestone." },
     { source: "docs/MODEL_CARD.md", slug: "model-card", description: "Intended use, data, scores, limits and risks of the classifier and the analyst crew." },
