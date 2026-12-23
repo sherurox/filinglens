@@ -26,6 +26,8 @@ The A/B rule was written and committed before the test questions were scored. Ot
 | Gain | <!--n:ab_gain-->0.0888<!--/n--> (95% interval <!--n:ab_low-->0.0669<!--/n--> to <!--n:ab_high-->0.1099<!--/n-->) |
 | Time to rerank, 95th percentile | <!--n:rerank_p95_ms-->246.63<!--/n--> ms; the rule allowed <!--n:ab_budget_ms-->500<!--/n--> ms |
 
+In plainer terms, a right passage is in the top 10 for <!--n:ab_hits_before-->69%<!--/n--> of the questions without the reranker and for <!--n:ab_hits_after-->79%<!--/n--> with it. It is among the 50 for <!--n:ab_hits_depth-->87%<!--/n-->, and no reordering can go beyond that.
+
 The rule asked for an interval above zero and a time within the budget. Both hold. The interval is computed over companies, not questions, because questions about one company are not independent.
 
 **Vector stores.** With the company filter:

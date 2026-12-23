@@ -1104,3 +1104,28 @@ format = "{}"
 file = "bench/cost_meter_demo-20261126.json"
 at = "/total_cost_usd"
 format = "${:.4f}"
+
+[model_params_all]
+file = "bench/train_smoke_2048_liger.json"
+at = "/total_params"
+format = "{:,}"
+
+[model_params_trained]
+file = "bench/train_smoke_2048_liger.json"
+at = "/trainable_params"
+format = "{:,}"
+
+[ab_hits_before]
+file = "bench/ab_test.json"
+at = "/means/recall_before"
+format = "{:.0%}"
+
+[ab_hits_after]
+file = "bench/ab_test.json"
+at = "/means/recall_after"
+format = "{:.0%}"
+
+[ab_hits_depth]
+file = "bench/ab_test.json"
+at = "/means/recall_at_depth"
+format = "{:.0%}"

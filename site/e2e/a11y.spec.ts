@@ -21,6 +21,8 @@ for (const path of [...app, ...documents]) {
   test(`axe: ${path}`, async ({ page }, { project }) => {
     await page.goto(path);
     if (path.startsWith("compare/")) await expect(page.locator(".table-wrap")).toHaveCount(2); // drawn after loading
+    // Measure settled colors: in the middle of a fade, a tile has neither its old nor its new contrast.
+    await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; }" });
     // Scripts make wide code blocks and tables reachable by keyboard just after loading.
     const waiting = () => page.locator(".expressive-code pre, .sl-markdown-content table, .table-wrap").evaluateAll((all) => all.filter((e) => e.scrollWidth > e.clientWidth && !e.hasAttribute("tabindex")).length);
     await expect.poll(waiting).toBe(0);

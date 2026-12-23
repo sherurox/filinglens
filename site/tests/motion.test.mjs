@@ -52,3 +52,13 @@ test("the lens keeps the order and the shares of the mix", () => {
   });
   assert.throws(() => lensData(mix, [["c", "C"]]), /no category c/);
 });
+
+test("the limits in the pictures are the API's defaults", () => {
+  const text = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const code = text("../../src/filinglens/api/hardening.py");
+  const page = text("../src/lib/failure.ts");
+  const setting = (name) => Number(code.match(new RegExp(`${name}: int = (\\d+)`))[1]);
+  assert.ok(page.includes(`["Size", "${setting("max_body_bytes").toLocaleString("en-US")} bytes"]`));
+  assert.ok(page.includes(`["Address", "${setting("answer_per_min")} a minute"]`));
+  assert.ok(page.includes(`["Day", "${setting("gemini_daily_cap")} answers"]`));
+});

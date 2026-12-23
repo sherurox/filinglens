@@ -91,9 +91,49 @@ test("about: how one company page is made", async ({ page }) => {
   await expect(map.locator(".map__now")).toContainText("4. Find similar companies.");
 });
 
+test("the models up close: measured numbers and the router's plans", async ({ page }) => {
+  await page.goto("how-it-is-built/");
+  await expect(page.getByTestId("model-adapter")).toContainText("10 of the 1,000 cells are the adapter");
+  const rerank = page.getByTestId("model-rerank");
+  await rerank.getByRole("button", { name: "Pause" }).click();
+  await rerank.getByRole("button", { name: "With the reranker" }).click();
+  await expect(rerank.locator(".motion__text")).toContainText("79 of 100");
+  await expect(rerank.getByRole("button", { name: "Pause" })).toBeVisible(); // a choice starts it again
+  const router = page.getByTestId("model-router");
+  await router.getByRole("button", { name: "GPU off" }).click();
+  await expect(router.locator(".motion__text")).toContainText("all 750 requests have a place, for $0.40 a day at list prices");
+  await router.getByRole("button", { name: "Greedy rule" }).click();
+  await expect(router.locator(".motion__text")).toContainText("50 long summaries find no place");
+});
+
+test("failure: a part can be switched off and on", async ({ page }) => {
+  await page.goto("system-design/");
+  const map = page.getByTestId("failure-map");
+  const database = map.locator('[data-part="neon"]');
+  await database.click();
+  await expect(map.locator(".map__now")).toContainText("Database down.");
+  await expect(database).toHaveAttribute("data-off", "");
+  await database.click();
+  await expect(map.locator(".map__now")).toContainText("All working.");
+  await expect(database).not.toHaveAttribute("data-off");
+  await map.getByRole("button", { name: "API asleep" }).click();
+  const api = map.locator('[data-part="api"]');
+  await expect(api).toHaveAttribute("data-off", "");
+  await expect(api).not.toHaveAttribute("data-off", { timeout: 9000 }); // it wakes
+});
+
+test("security: every case has its text", async ({ page }) => {
+  await page.goto("security/");
+  const limits = page.getByTestId("request-limits");
+  for (const [name, text] of [["A huge request", "4,096 bytes"], ["Many visitors", "100 answers a day"], ["A trick question", "Nothing filters this one"]]) {
+    await limits.getByRole("button", { name }).click();
+    await expect(limits.locator(".map__now")).toContainText(text);
+  }
+});
+
 test.describe("with reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
-  for (const [path, id] of [["how-it-is-built/", "system-map"], ["drift/", "stack"], ["ask/", "ask-search"], ["companies/dal/", "filing"], ["compare/", "compare-piles"], ["gallery/", "gates"], ["about/", "system-map"]]) {
+  for (const [path, id] of [["how-it-is-built/", "system-map"], ["drift/", "stack"], ["ask/", "ask-search"], ["companies/dal/", "filing"], ["compare/", "compare-piles"], ["gallery/", "gates"], ["about/", "system-map"], ["how-it-is-built/", "model-adapter"], ["how-it-is-built/", "model-rerank"], ["how-it-is-built/", "model-router"], ["system-design/", "failure-map"], ["security/", "request-limits"]]) {
     test(`${path} ${id} stands still`, async ({ page }) => {
       await page.goto(path);
       const stage = page.getByTestId(id);

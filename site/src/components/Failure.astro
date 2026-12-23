@@ -1,0 +1,24 @@
+---
+// The top of Failure and growth (FL-M10 T17). Every case is in the page as text; the script draws one at a time.
+import { FAILURE_PARTS, FAILURES } from "../lib/failure";
+
+const data = { cases: FAILURES.map(({ id, off, path, fails }) => ({ id, off, path, fails })) };
+---
+
+<failure-map class="motion night not-content" style="display: block" data-testid="failure-map">
+  <div class="motion__row"><button type="button" class="motion__play">Pause</button></div>
+  <p class="map__now" aria-hidden="true"></p>
+  <div class="map__stage">
+    <canvas aria-hidden="true"></canvas>
+    <div role="group" aria-label="Parts of the system. Choose one to switch it off, and again to switch it on.">
+      {Object.entries(FAILURE_PARTS).map(([id, [name, what]]) => <button type="button" class="map__part" data-part={id}><strong>{name}</strong> <span>{what}</span></button>)}
+    </div>
+  </div>
+  <ol class="map__steps" data-group="case">
+    {FAILURES.map((c) => <li><button type="button" class="marker" aria-pressed="false">{c.label}</button><p set:html={c.text} /></li>)}
+  </ol>
+  <p class="map__more">Yellow is a question, orange one that failed, blue a page or a recorded answer.</p>
+  <p class="motion__text" hidden></p>
+  <script type="application/json" is:inline set:html={JSON.stringify(data)} />
+</failure-map>
+<script>import "../lib/motion/failure";</script>

@@ -145,12 +145,12 @@ main :is(input, textarea)::placeholder { color: var(--sl-color-gray-3); opacity:
 /* The system in motion. Without the script the parts are hidden and all steps show as lists. */
 .map__now { min-height: 3.4rem; margin: 0.9rem 0 0; font-size: 1.12rem; line-height: 1.5; }
 .map__now strong { color: var(--marker); }
-system-map:not(.is-live) .map__now { display: none; }
+:is(system-map, failure-map, request-limits):not(.is-live) .map__now { display: none; }
 .map__stage { position: relative; height: 26rem; margin-block: 0.25rem 1rem; }
-@media (max-width: 40rem) { .map__now { min-height: 6.4rem; font-size: 1rem; } system-map .motion__row button { min-height: 2.3rem; } }
+@media (max-width: 40rem) { .map__now { min-height: 6.4rem; font-size: 1rem; } :is(system-map, .models) .motion__row button { min-height: 2.3rem; } }
 .map__stage canvas { position: absolute; inset: 0; height: 100%; }
-system-map[data-narrow] .map__stage { height: 41rem; }
-system-map:not(.is-live) :is(.map__stage, .motion__row) { display: none; }
+:is(system-map, failure-map)[data-narrow] .map__stage { height: 41rem; }
+:is(system-map, failure-map):not(.is-live) :is(.map__stage, .motion__row) { display: none; }
 .motion .map__part {
   position: absolute; left: 0; top: 0; display: grid; gap: 0.1rem; justify-items: center; align-content: center;
   width: 9.2rem; min-height: 3.6rem; padding: 0.4rem 0.5rem; visibility: hidden; opacity: 0;
@@ -164,8 +164,11 @@ system-map:not(.is-live) :is(.map__stage, .motion__row) { display: none; }
 .map__part[data-to] { border-color: #ffe23d; background: #ffe23d; color: #13212b; box-shadow: 0 0 34px rgb(255 226 61 / 45%); }
 .map__part[data-to] span { color: #2a3c49; }
 .map__part:hover { border-color: #e8eef0; }
-system-map[data-narrow] .map__part { width: 8.6rem; }
-system-map[data-tight] .map__part { width: 7.9rem; padding-inline: 0.2rem; }
+:is(system-map, failure-map)[data-narrow] .map__part { width: 8.6rem; }
+:is(system-map, failure-map)[data-tight] .map__part { width: 7.9rem; padding-inline: 0.2rem; }
+.map__part[data-off] { border: 1.5px dashed #ff8a4c; background: #1d1512; color: #ffb691; }
+.map__part[data-off] span { color: #ffb691; }
+request-limits canvas { height: 21rem; margin-block: 0.5rem 1.25rem; }
 .map__title { margin: 0 0 0.75rem; color: var(--ink); font-size: 1.4rem; }
 .is-live .map__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .map__steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr)); gap: 0.5rem 1.75rem; margin: 0; padding: 0; list-style: none; }
@@ -176,6 +179,18 @@ system-map[data-tight] .map__part { width: 7.9rem; padding-inline: 0.2rem; }
 .map__steps .measured { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; font-variant-numeric: tabular-nums; font-weight: 600; }
 .map__more { margin: 0.75rem 0 0; font-size: 0.92rem; }
 .map__more a { color: #ffe982; }
+
+/* The models up close. */
+.models { display: grid; gap: 1.5rem; margin-block: 1rem 2.5rem; }
+.models h3 { margin: 0; color: var(--ink); font-size: clamp(1.5rem, 3vw, 2rem); }
+.models__lead { max-width: 44rem; margin: 0.5rem 0 1.1rem; color: #cbd6db; line-height: 1.55; }
+.models .measured { color: inherit; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+.models canvas { margin-block: 1rem; }
+model-adapter canvas { height: 23rem; }
+model-rerank canvas { height: 25rem; }
+model-router canvas { height: 25rem; }
+.models .motion__text { flex: 1 1 16rem; min-height: 3.2rem; margin: 0; font: 500 1.08rem/1.5 var(--sl-font), sans-serif; }
+@media (max-width: 40rem) { model-adapter canvas { height: 32rem; } .models .motion__text { min-height: 6.5rem; } }
 
 /* The stack of years. */
 .stack__top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2.5rem; }

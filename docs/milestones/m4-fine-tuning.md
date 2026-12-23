@@ -6,7 +6,7 @@ Teach a 1.7B model from an 8B one, on a laptop GPU with 8 GB of memory.
 
 - An 8B teacher (Qwen3-8B) labeled <!--n:teacher_pool-->7,200<!--/n--> paragraphs on Kaggle's free GPUs.
 - A filter fixed in advance kept <!--n:teacher_kept-->6,259<!--/n--> of those labels.
-- A 1.7B student (Qwen3-1.7B) was trained on part or all of them with QLoRA: the base model stays frozen at 4 bits, and only a small adapter is trained.
+- A 1.7B student (Qwen3-1.7B) was trained on part or all of them with QLoRA: the base model stays frozen at 4 bits, and only a small adapter is trained (<!--n:model_params_trained-->17,432,576<!--/n--> of <!--n:model_params_all-->1,738,007,552<!--/n--> parameters, about one in a hundred).
 - Ablations on the development set, a small hyperparameter search, and one run on the test set.
 
 ## Why

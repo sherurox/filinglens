@@ -1,0 +1,19 @@
+---
+// The top of Security (FL-M10 T17). Every case is in the page as text; the script draws one at a time.
+import { ATTACKS, WALLS } from "../lib/failure";
+
+const data = { walls: WALLS, attacks: ATTACKS.map(({ id, stop, pass, one }) => ({ id, stop, pass, one })) };
+---
+
+<request-limits class="motion night not-content" style="display: block" data-testid="request-limits">
+  <div class="motion__row"><button type="button" class="motion__play">Pause</button></div>
+  <p class="map__now" aria-hidden="true"></p>
+  <canvas aria-hidden="true"></canvas>
+  <ol class="map__steps" data-group="case">
+    {ATTACKS.map((c) => <li><button type="button" class="marker" aria-pressed="false">{c.label}</button><p>{c.text}</p></li>)}
+  </ol>
+  <p class="map__more">An illustration of the limits in the API’s code, not a recording of real traffic.</p>
+  <p class="motion__text" hidden></p>
+  <script type="application/json" is:inline set:html={JSON.stringify(data)} />
+</request-limits>
+<script>import "../lib/motion/limits";</script>

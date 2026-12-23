@@ -1,0 +1,63 @@
+---
+// The models up close (FL-M10 T17). Each picture shows measured numbers; the text says which.
+import { all, rerankData, routerData, trained } from "../lib/models";
+import { measured } from "../lib/system";
+
+const adapter = { all: all.toLocaleString("en-US"), trained: trained.toLocaleString("en-US"), cells: Math.round((1000 * trained) / all) };
+const json = (data: unknown) => JSON.stringify(data);
+---
+
+<h2 id="models">The models up close</h2>
+<div class="models not-content">
+  <model-adapter class="motion night" style="display: block" data-testid="model-adapter">
+    <h3>Teaching one part in a hundred</h3>
+    <p class="models__lead">
+      The small model has 1.7 billion numbers. Fine-tuning leaves them alone and trains a thin adapter beside them. One
+      cell is 1.7 million numbers, and {adapter.cells} of the 1,000 cells are the adapter.
+    </p>
+    <canvas role="img" aria-label={`1,000 cells for ${adapter.all} numbers. ${adapter.cells} of them are the trained adapter.`}></canvas>
+    <div class="motion__row"><button type="button" class="motion__play">Pause</button><p class="motion__text"></p></div>
+    <script type="application/json" is:inline set:html={json(adapter)} />
+  </model-adapter>
+
+  <model-rerank class="motion night" style="display: block" data-testid="model-rerank">
+    <h3>A second look at 50 passages</h3>
+    <p class="models__lead">
+      Search is fast but rough. On the laptop, a second model reads the question together with each of the 50 best passages
+      and sorts them again. One mark is one of 100 test questions, <Fragment set:html={measured("ab_queries")} /> in all.
+    </p>
+    <div class="motion__row">
+      <button type="button" class="motion__play">Pause</button>
+      <div class="motion__row" role="group" aria-label="Ranking" data-group="rank">
+        <button type="button" class="marker" aria-pressed="true">Search alone</button>
+        <button type="button" class="marker" aria-pressed="false">With the reranker</button>
+      </div>
+    </div>
+    <canvas role="img" aria-label={`Of 100 questions, a right passage is in the top 10 for ${rerankData.before[0]} with search alone and for ${rerankData.after[0]} with the reranker.`}></canvas>
+    <p class="motion__text"></p>
+    <script type="application/json" is:inline set:html={json(rerankData)} />
+  </model-rerank>
+
+  <model-router class="motion night" style="display: block" data-testid="model-router">
+    <h3>Three places to send a request</h3>
+    <p class="models__lead">
+      A planned day of 750 requests. Each kind needs a certain quality, and Gemini takes 500 a day. Switch the laptop’s
+      GPU off and see which rule still finds a place for everyone. One light is 10 requests.
+    </p>
+    <div class="motion__row">
+      <button type="button" class="motion__play">Pause</button>
+      <div class="motion__row" role="group" aria-label="Laptop GPU" data-group="gpu">
+        <button type="button" class="marker" aria-pressed="true">GPU on</button>
+        <button type="button" class="marker" aria-pressed="false">GPU off</button>
+      </div>
+      <div class="motion__row" role="group" aria-label="Rule" data-group="rule">
+        <button type="button" class="marker" aria-pressed="true">Linear program</button>
+        <button type="button" class="marker" aria-pressed="false">Greedy rule</button>
+      </div>
+    </div>
+    <canvas role="img" aria-label="Requests of three kinds on their way to the student on the GPU, the student on the CPU, and Gemini. The text below says how each plan ends."></canvas>
+    <p class="motion__text"></p>
+    <script type="application/json" is:inline set:html={json(routerData)} />
+  </model-router>
+</div>
+<script>import "../lib/motion/models";</script>
