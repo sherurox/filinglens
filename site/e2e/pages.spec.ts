@@ -62,6 +62,17 @@ test("drift: both charts and the yearly table", async ({ page }) => {
   await expect(page.getByTestId("drift-mix").locator("tbody tr")).toHaveCount(index.categories.length);
 });
 
+test("a corrected answer says so, and every company page says where its figures come from", async ({ page }) => {
+  await page.goto("gallery/");
+  await expect(page.locator("#test-025").getByTestId("gallery-correction")).toContainText("This figure is wrong");
+  await expect(page.getByTestId("gallery-correction")).toHaveCount(1);
+  await page.goto("companies/mrk/");
+  await expect(page.getByTestId("financials-basis")).toContainText("Later restatements are not applied");
+  // 2019 was restated later; the 10-K for 2019 reported growth of 10.7%
+  const row = page.getByTestId("financials-table").getByRole("row").filter({ has: page.getByRole("cell", { name: "2019", exact: true }) });
+  await expect(row.getByRole("cell").last()).toHaveText("10.7%");
+});
+
 test("gallery: every question of the run; a citation opens its source", async ({ page }) => {
   const gallery = data<{ run: { questions: number }; questions: { status: string }[] }>("gallery.json");
   await page.goto("gallery/");

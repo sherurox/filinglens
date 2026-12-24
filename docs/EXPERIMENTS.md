@@ -920,3 +920,20 @@ Nothing about the models was measured again. The numbers below come from command
 **A mistake that CI caught.** A new test compared the files named in the README with the files on disk. It passed on the laptop, where folders exist that git ignores, and failed in CI (`0dd187e`). The test now asks git (`e1df748`).
 
 **Moved.** The walkthrough video comes after the site's redesign and isn't part of 1.0.0.
+
+### Version 1.1.1: how a wrong figure was found
+
+The plan was a side-by-side test for the walkthrough video: the 26 answerable crew questions, asked to ChatGPT, scored with the crew's own rule (`bench/m10_chatbot_rule.json`, committed before the first question). The automatic result, 18 of 26 against 24 of 26, looked like a clear win for the crew. Reading the 8 misses changed that:
+
+| Misses | Count | Who is right |
+|---|---|---|
+| Another fiscal year than the one asked for (Five Below, Kroger, Target) | 3 | The crew |
+| Net income with the minority owners' share (Waste Connections and Kinder Morgan, Arthur J. Gallagher, Halliburton) | 3 | Both, by their definition |
+| Rounding in the last digit (Ulta Beauty) | 1 | Both |
+| Merck's growth in 2019: +10.75% against our -7.5% | 1 | ChatGPT |
+
+So the test shows no difference between the two, and the video doesn't claim one. It did show that the crew, its checker and its test shared one source of error: `fct_financials.value`, the last reported value. A check against the same table can't find an error in the table.
+
+**Rejected:** using `first_reported_value` for the website as well. It is right for most years, but if a company changes its accounting and restates the year before in the same filing, the first report of that earlier year is on the old basis. Taking both years from one filing avoids this. The crew's tool still uses first reported values, because its database holds no values per filing.
+
+**Not changed:** the test questions and their references, the recorded answers and their scores. They are a record of what was measured.

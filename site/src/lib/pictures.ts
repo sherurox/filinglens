@@ -67,7 +67,7 @@ const PICTURES: Record<string, () => Picture> = {
     count("Before the guardrails", "redteam_before_defended", "redteam_before_n", { miss: true }), count("After", "redteam_after_defended", "redteam_after_n", { main: true }),
   ], "One cell is one attack; orange ones got through. The attacks and the guardrails have the same author, so new attacks may still work."),
   "milestones/m7-evaluation": () => rows("Every figure, checked", [
-    count("Figures that match the filing", "figures_matched", "figures_stated", { main: true }), share("Statements the source supports", "eval_faithfulness", { miss: true }),
+    count("Figures that match our table", "figures_matched", "figures_stated", { main: true }), share("Statements the source supports", "eval_faithfulness", { miss: true }),
   ], `The crew’s ${measured("eval_scored")} delivered answers. Code checked the figures; a small model judged the statements.`),
   "milestones/m8-human-checks": () => rows("Does a person agree with the labels?", [
     score("Category, person twice", "kappa_hand_twice_category"), score("Category, person and labels", "kappa_hand_silver_category", { main: true }),

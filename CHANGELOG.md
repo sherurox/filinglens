@@ -4,6 +4,25 @@ What changed in each release. The format follows [Keep a Changelog](https://keep
 
 Numbers are left out on purpose: they are in [the results](docs/RESULTS.md), next to the files they were measured in.
 
+## [1.1.1] - 2026-12-24
+
+A correction: some growth figures and margins on the company pages were wrong.
+
+### Fixed
+
+- **Growth and margins of restated years.** When a company restated a year later, for example after a spin-off, that year was compared with a year on the old basis. Merck's revenue seemed to fall by 7.5% in 2019; the company reported growth of 11%. Every figure of a year now comes from the first annual report that covers it. How many companies were affected is in [the results](docs/RESULTS.md).
+- **The same figures in the analyst crew and the MCP server.**
+
+### Added
+
+- **A correction next to the recorded answer about Merck** in the question gallery. Its text and score are unchanged.
+- **A note under every company's figures** that says where they come from.
+- **A test of ChatGPT with the same questions**, which is how the error was found, with its rule, answers and result.
+
+### Changed
+
+- Some margins are now empty, because the first report doesn't tag the figure they need.
+
 ## [1.1.0] - 2026-12-23
 
 A new website: every page in the menu now has a moving picture, drawn from the project's own data or showing how the system works. The models, the measurements and the way the API works are the same as in 1.0.0.
@@ -49,5 +68,6 @@ The first complete version, with all ten milestones. Each has a page that says w
 - Live answers are not evaluated for faithfulness, and Ask covers a part of the companies.
 - Open security points are listed in [SECURITY.md](SECURITY.md#known-gaps), and postponed ideas in [docs/LATER.md](docs/LATER.md).
 
+[1.1.1]: https://github.com/sherurox/filinglens/releases/tag/v1.1.1
 [1.1.0]: https://github.com/sherurox/filinglens/releases/tag/v1.1.0
 [1.0.0]: https://github.com/sherurox/filinglens/releases/tag/v1.0.0

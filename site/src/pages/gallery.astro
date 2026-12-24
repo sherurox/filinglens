@@ -4,7 +4,7 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Gates from "../components/Gates.astro";
 import { paragraphs } from "../lib/citations";
-import { galleryItems, galleryRun, RUBRIC, TEMPLATES } from "../lib/gallery";
+import { galleryItems, galleryRun, RUBRIC, TEMPLATES, CORRECTIONS } from "../lib/gallery";
 
 const unknown = galleryItems.filter((q) => !TEMPLATES.some(([t]) => t === q.template));
 if (unknown.length > 0) throw new Error(`gallery: no section for ${unknown.map((q) => q.qid).join(", ")}`);
@@ -44,6 +44,9 @@ const date = new Date(galleryRun.finished_utc).toLocaleDateString("en-US", { dat
               <p>{parts.map((x) => ("tag" in x ? <a class="qa__cite" href={`#${q.qid}-${x.tag}`}>[{x.tag}]</a> : x.text))}</p>
             ))}
           </div>
+          {CORRECTIONS[q.qid] && (
+            <p class="qa__correction" data-testid="gallery-correction"><strong>Correction:</strong> {CORRECTIONS[q.qid]}</p>
+          )}
           <details>
             <summary>Sources ({q.citations.length})</summary>
             <ul class="qa__sources">
@@ -89,6 +92,7 @@ const date = new Date(galleryRun.finished_utc).toLocaleDateString("en-US", { dat
   .qa h3 { font-size: var(--sl-text-lg); }
   .qa__status { font-weight: 600; font-size: var(--sl-text-sm); }
   .qa__answer--draft { border-inline-start: 3px solid var(--sl-color-gray-4); padding-inline-start: 1rem; }
+  .qa__correction { border-inline-start: 0.4rem solid var(--marker); padding-inline-start: 0.9rem; }
   .qa__cite { text-decoration: none; font-size: var(--sl-text-sm); }
   .qa__source-text { white-space: pre-line; font-size: var(--sl-text-sm); }
   .qa__sources { overflow-wrap: anywhere; }

@@ -40,6 +40,7 @@ Numba is faster up to 100,000 rows and NumPy at a million. Why the order changes
 
 ## Limits
 
+- The star schema keeps the last reported value of every fact. Ratios of two years can then mix a restated year with one that wasn't. Until version 1.1.0 the company pages did that: <!--n:restated_companies-->57<!--/n--> companies were affected. They now use `features/own_filing.py`, which takes a whole year from one filing.
 - The 300 companies are mostly large ones, 50 in each of six sectors. They don't stand for all US companies.
 - Ratios cover <!--n:ratios_companies-->283<!--/n--> of the 300 companies. The others, mostly banks, report none of the revenue tags the job looks for.
 - The Databricks run used four quarters, to keep the upload small. Its time and the laptop's compare different machines and table formats.

@@ -1129,3 +1129,30 @@ format = "{:.0%}"
 file = "bench/ab_test.json"
 at = "/means/recall_at_depth"
 format = "{:.0%}"
+
+# Version 1.1.1: ratios that mixed restated and unrestated years, and the chatbot test
+
+[restated_company_years]
+file = "bench/restatement_check.json"
+at = "/company_years_affected"
+format = "{}"
+
+[restated_companies]
+file = "bench/restatement_check.json"
+at = "/companies_affected"
+format = "{}"
+
+[restated_opposite]
+file = "bench/restatement_check.json"
+at = "/revenue_growth/opposite_sign"
+format = "{}"
+
+[chatbot_pass]
+file = "bench/chatgpt_score.json"
+at = "/asked_figures_given/pass"
+format = "{}"
+
+[chatbot_asked]
+file = "bench/chatgpt_score.json"
+at = "/answered"
+format = "{}"

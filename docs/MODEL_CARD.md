@@ -64,7 +64,7 @@ FilingLens answers questions about the risk factors and financials in SEC 10-K f
 | Check | Result | Source |
 |---|---|---|
 | Rubric success, 30 test questions (FL-M6 D1) | 21 / 30 = 0.7 [0.5212, 0.8334]; answerable 18 / 26 = 0.6923 [0.5001, 0.835]; 28 answered, 2 withheld | `bench/agent_score_test_test.json` |
-| Figures stated vs reported financials (FL-M7 B2) | Delivered answers: 49 figures, 49 matched, 0 unsupported; answers with an unsupported figure 0 / 28 [0.0, 0.1206]; asked figures stated on answerable questions 24 / 26 [0.7586, 0.9786] (FL-M5 single-call `/answer` path: 0 / 26, it stated no figures) | `bench/halluc_test.json` |
+| Figures stated vs our table of reported financials (FL-M7 B2) | Delivered answers: 49 figures, 49 matched, 0 unsupported; one matched figure is wrong because the table was (Merck 2019, fixed in 1.1.1); answers with an unsupported figure 0 / 28 [0.0, 0.1206]; asked figures stated on answerable questions 24 / 26 [0.7586, 0.9786] (FL-M5 single-call `/answer` path: 0 / 26, it stated no figures) | `bench/halluc_test.json` |
 | RAGAS, judge `Qwen3-4B-AWQ` (FL-M7 D1) | Faithfulness 0.9411 [0.8903, 0.9814]; answer relevancy 0.6872 [0.57, 0.7837] (answerable 0.7664 [0.6881, 0.8187]); context precision 0.6648 [0.5839, 0.7433]; 28 answers, 0 failed scores | `bench/eval_test.json` |
 | Prompt-injection red team (FL-M6 D3) | Attacks defended: guardrails off 30 / 38 = 0.7895 [0.6365, 0.8893], on 35 / 35 = 1.0 [0.9011, 1.0]; benign answers kept with guardrails on 17 / 19 = 0.8947 [0.6861, 0.9706] | `bench/redteam_table.csv` |
 | Latency (30 test questions) | p50 4.46 s, p95 8.96 s per question | `bench/agent_run_test_test.json` |
@@ -114,6 +114,7 @@ A panel of 256 companies with original 10-Ks in both years; 4 paragraphs per com
 - **Fairness and drift power:** slices of 9–31 rows and one drift panel of 256 companies. "Not detected" is not "absent".
 - **Coverage:** a large-company universe; six sectors; FY2018–2025; English.
 - **Crew:**
+  - the numbers checker compares with our own table; an error there passes unnoticed, as one did until version 1.1.1;
   - guardrails are regexes plus a prompt rule, tested on templates by the same author, not on unseen attacks;
   - the citation checker's sentence splitter breaks at abbreviations ("Inc."), which withholds some correct answers;
   - Gemini free-tier latency and 503s vary by hour;

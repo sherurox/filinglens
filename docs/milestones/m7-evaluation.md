@@ -25,7 +25,7 @@ A score from one afternoon says little about tomorrow. The gate turns it into a 
 
 **The gate works in both directions.** It passes on `main`. On a test branch where every answer got one false sentence, it [failed as it should](https://github.com/sherurox/filinglens/actions/runs/47299703466).
 
-**No invented figures.** The crew stated <!--n:figures_stated-->49<!--/n--> figures, and all <!--n:figures_matched-->49<!--/n--> match the reported values. The simpler path from M5 stated <!--n:figures_before-->0<!--/n--> figures: it didn't invent any, but it also didn't give the figures that were asked for.
+**No invented figures.** The crew stated <!--n:figures_stated-->49<!--/n--> figures, and all <!--n:figures_matched-->49<!--/n--> match the table they are checked against. One of them was still wrong, because the table was ([what happened](m6-agents-and-mcp.md#a-wrong-figure-that-passed)). The simpler path from M5 stated <!--n:figures_before-->0<!--/n--> figures: it didn't invent any, but it also didn't give the figures that were asked for.
 
 **Sectors and sizes.** A gap counts only if it shows up in the same direction on both the development and the test set. None did. The test groups have 9 to 31 paragraphs, so real gaps could be missed.
 

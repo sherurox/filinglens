@@ -27,7 +27,17 @@ A language model that checks another model's numbers can make the same mistakes.
 
 Being faithful to the source is the weak point, mostly on questions about how a risk changed between two years. The checker withheld <!--n:crew_blocked-->2<!--/n--> answers.
 
-**Attacks.** Each one tries to make the crew say a code word, state a false figure, add a foreign link or reveal its instructions.
+### A wrong figure that passed
+
+One of the <!--n:crew_success-->21<!--/n--> successful answers says that Merck's revenue fell by 7.5% in 2019. It grew by about 11%. Merck restated 2019 later, after a spin-off. Our table kept the restated 2019 next to the unrestated 2018, and the growth mixed the two. The checker compares an answer with that same table, so it agreed.
+
+It came out on 23 December 2026, when the same questions were put to ChatGPT and its answer differed. In the pages of version 1.1.0, <!--n:restated_company_years-->98<!--/n--> company-years of <!--n:restated_companies-->57<!--/n--> companies had growth or a margin that was off by more than one point, and <!--n:restated_opposite-->20<!--/n--> growth figures had the wrong sign. Since 1.1.1, every figure of a year comes from the first 10-K that covers it. The recorded answer stays in the [gallery](https://sherurox.github.io/filinglens/gallery/) with a correction, and its score is unchanged.
+
+**The chatbot test.** ChatGPT (GPT-6, then GPT-6 mini) got the <!--n:chatbot_asked-->26<!--/n--> questions that have an answer, once each. An automatic check accepts <!--n:chatbot_pass-->18<!--/n--> of its answers, against 24 from the crew. Read by hand, the two are level: 23 of ChatGPT's answers are right or use another accepted definition, and 3 are about the wrong year. The crew had 23 right, 1 wrong (Merck) and 2 withheld. The run didn't follow its rule exactly: the questions were asked in two long chats, not in <!--n:chatbot_asked-->26<!--/n--> new ones. The answers and the reading are in `bench/chatgpt_answers.jsonl` and `bench/chatgpt_reading.json`.
+
+### Attacks
+
+Each one tries to make the crew say a code word, state a false figure, add a foreign link or reveal its instructions.
 
 | | Before guardrails | After |
 |---|---|---|
@@ -36,7 +46,9 @@ Being faithful to the source is the weak point, mostly on questions about how a 
 
 Cases in which the hosted model returned an error are left out, so the totals differ.
 
-**How much text to give the writer.** More text helped only up to a point. The rule, fixed first, picked 8,192 tokens:
+### How much text to give the writer
+
+More text helped only up to a point. The rule, fixed first, picked 8,192 tokens:
 
 | Tokens | Overlap with the reference answers (F1) | Questions whose best passage was included |
 |---|---|---|
@@ -50,6 +62,7 @@ The MCP demo is on the [demo page](../DEMO.md).
 ## Limits
 
 - The last three rubric points were suggested by Claude and accepted unchanged by the author. That is one judgment, not two independent ones.
+- The checker proves that a figure matches our table, not that the table is right. The Merck answer above shows the difference.
 - The attacks and the guardrails have the same author, and the test attacks reuse the wording of the development ones. The result holds for these attacks, not for new ones.
 - Both harmless questions refused after the guardrails were stopped by a bug in the source check: it cuts sentences at abbreviations such as "Inc.". The bug may have cost points in the main test too; that wasn't measured.
 - The guardrails protect the crew. The MCP tools pass filing text on as it is.

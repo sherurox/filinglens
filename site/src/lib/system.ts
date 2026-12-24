@@ -140,7 +140,7 @@ export const STORIES: Story[] = [
       { from: "planner", to: "retriever", title: "Fetch", text: "Plain code follows the plan. No model decides here." },
       { from: "tools", to: "retriever", title: "Look things up", text: "Four read-only tools: search filings, get financials, compare peers, extract risks." },
       { from: "retriever", to: "writer", title: "Write a draft", text: "Gemini writes, with a source for every sentence." },
-      { from: "writer", to: "checker", title: "Check", text: `Code compares every figure with the reported one. All ${measured("figures_matched")} figures it stated in the test were right.` },
+      { from: "writer", to: "checker", title: "Check", text: `Code compares every figure with the reported one. All ${measured("figures_matched")} figures it stated in the test matched. One was still wrong, because our table was: that is fixed since.` },
       { from: "checker", to: "writer", title: "Send it back, once", text: "A draft that fails returns with a list of its problems." },
       { from: "checker", to: "answer", title: "Deliver", text: `${measured("crew_success")} of ${measured("crew_questions")} test questions passed all five checks of a strict rubric.` },
       { from: "checker", to: "withheld", title: "Or stay silent", text: `If the second draft fails too, there is no answer. That happened ${measured("crew_blocked")} times.` },

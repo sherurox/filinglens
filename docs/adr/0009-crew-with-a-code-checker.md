@@ -21,6 +21,7 @@ Two steps call a model (planner and writer) and two are code (retriever and chec
 
 - On 30 test questions, <!--n:crew_success-->21<!--/n--> met all five points of the written rubric, and 2 answers were withheld. The run used <!--n:crew_gemini_calls-->34<!--/n--> hosted calls.
 - The checker catches wrong figures. It doesn't catch a sentence that misreads its source, which was the most common failure.
+- The checker is only as good as its table. One figure passed because the table was wrong in the same way (Merck 2019, [fixed in 1.1.1](../milestones/m6-agents-and-mcp.md#a-wrong-figure-that-passed)).
 - Neither withheld answer had a wrong figure. The checker had split a sentence at an abbreviation ("J.", "L.P."), a known fault kept as measured.
 - The crew needs the laptop's models, so the public API uses a simpler path: one search and one model call.
 

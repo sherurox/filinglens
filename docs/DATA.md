@@ -105,7 +105,7 @@ Notes:
   - Whole-company values: segments and coregistrant null (54,848,871 of 113,996,783 num rows).
   - Non-null values: nulls are empty in SEC's file (2024q1 raw: 122,967 empty, 0 unparseable).
   - duration_quarters 0–4 (instant to annual); 25,077 rows with longer spans are dropped.
-  - "As last reported": latest filing wins; first_reported_value and was_restated kept. Before collapsing (10-K/10-Q only), 827,658 of 1,410,743 facts were reported more than once and 52,448 changed value.
+  - "As last reported": latest filing wins; first_reported_value and was_restated kept. Before collapsing (10-K/10-Q only), 827,658 of 1,410,743 facts were reported more than once and 52,448 changed value. A ratio across years must not use this value: the company pages take each year from one filing instead (`features/own_filing.py`, since 1.1.1).
   - Periods are calendar-based: fiscal_year ≠ year(period end) for 17,058 + 3,990 filings.
 - Results:
 

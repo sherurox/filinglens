@@ -8,8 +8,8 @@ type: software
 authors:
   - family-names: Khandale
     given-names: Shreyas
-version: 1.1.0
-date-released: "2026-12-23"
+version: 1.1.1
+date-released: "2026-12-24"
 license: Apache-2.0
 repository-code: "https://github.com/sherurox/filinglens"
 url: "https://sherurox.github.io/filinglens/"

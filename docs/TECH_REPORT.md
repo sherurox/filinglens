@@ -1,6 +1,6 @@
 # Tech report: small models on public filings
 
-*FilingLens 1.1.0, 23 December 2026. Author: Shreyas Khandale. Developed with AI assistance; the [provenance record](../PROVENANCE.md) says which parts.*
+*FilingLens 1.1.1, 24 December 2026. Author: Shreyas Khandale. Developed with AI assistance; the [provenance record](../PROVENANCE.md) says which parts.*
 
 [Download this report as a PDF](https://sherurox.github.io/filinglens/tech-report/filinglens-tech-report.pdf)
 
@@ -134,7 +134,7 @@ No loss against BF16 was detected for any format, but with <!--n:m2_test_rows-->
 
 ### 5.4 The crew
 
-<!--n:crew_success-->21<!--/n--> of <!--n:crew_questions-->30<!--/n--> test questions passed all five points of a rubric (95% interval <!--n:crew_low-->0.5212<!--/n--> to <!--n:crew_high-->0.8334<!--/n-->). The weakest point was faithfulness to the cited passage, with <!--n:crew_r4-->23<!--/n--> passes. All <!--n:figures_stated-->49<!--/n--> figures in delivered answers matched the reported values. An automatic evaluation with RAGAS [10] and a local 4B judge gave a faithfulness of <!--n:eval_faithfulness-->0.9411<!--/n-->.
+<!--n:crew_success-->21<!--/n--> of <!--n:crew_questions-->30<!--/n--> test questions passed all five points of a rubric (95% interval <!--n:crew_low-->0.5212<!--/n--> to <!--n:crew_high-->0.8334<!--/n-->). The weakest point was faithfulness to the cited passage, with <!--n:crew_r4-->23<!--/n--> passes. All <!--n:figures_stated-->49<!--/n--> figures in delivered answers matched the project's table. One of them was wrong all the same: the table compared a restated year with an unrestated one, an error that affected <!--n:restated_companies-->57<!--/n--> companies and was fixed in version 1.1.1. An automatic evaluation with RAGAS [10] and a local 4B judge gave a faithfulness of <!--n:eval_faithfulness-->0.9411<!--/n-->.
 
 In a red-team test with planted instructions, <!--n:redteam_before_defended-->30<!--/n--> of <!--n:redteam_before_n-->38<!--/n--> attacks were stopped without guardrails and <!--n:redteam_after_defended-->35<!--/n--> of <!--n:redteam_after_n-->35<!--/n--> with them. Harmless questions answered went from <!--n:benign_before-->19<!--/n--> of <!--n:benign_before_n-->20<!--/n--> to <!--n:benign_after-->17<!--/n--> of <!--n:benign_after_n-->19<!--/n-->.
 

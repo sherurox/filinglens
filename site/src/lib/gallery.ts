@@ -21,6 +21,14 @@ export interface GalleryItem {
   note: string;
 }
 
+/**
+ * What we found out later about a recorded answer. The answer and its score stay as they were.
+ */
+export const CORRECTIONS: Record<string, string> = {
+  "test-025":
+    "This figure is wrong. Merck's revenue grew by about 11% in 2019. It was restated after a spin-off, and our table compared the restated 2019 with the unrestated 2018. The checker passed the answer because it used the same table. Found on 23 December 2026 and fixed in version 1.1.1. The answer and its score stay as they were recorded.",
+};
+
 export const galleryRun = doc.run;
 export const galleryItems: GalleryItem[] = doc.questions;
 
