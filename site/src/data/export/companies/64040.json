@@ -88,8 +88,8 @@
     "liabilities_to_equity": 10.596923,
     "net_income": 2106000000,
     "net_margin": 0.372019,
-    "operating_income": 3341000000,
-    "operating_margin": 0.590178,
+    "operating_income": 3369000000,
+    "operating_margin": 0.595125,
     "revenue": 5661000000,
     "revenue_growth": 0.0655,
     "value_date": "2016-12-31"
@@ -97,27 +97,27 @@
    {
     "assets": 9425000000,
     "assets_growth": 0.087207,
-    "equity": 709000000,
-    "equity_multiplier": 13.293371,
+    "equity": 711000000,
+    "equity_multiplier": 13.255977,
     "fiscal_year": 2017,
     "liabilities": 7307000000,
-    "liabilities_to_equity": 10.306065,
+    "liabilities_to_equity": 10.277075,
     "net_income": 1496000000,
     "net_margin": 0.246743,
-    "operating_income": 2583000000,
-    "operating_margin": 0.426027,
+    "operating_income": 2610000000,
+    "operating_margin": 0.43048,
     "revenue": 6063000000,
     "revenue_growth": 0.071012,
     "value_date": "2017-12-31"
    },
    {
-    "assets": 9441000000,
-    "assets_growth": 0.001698,
+    "assets": 9458000000,
+    "assets_growth": 0.003501,
     "equity": 628000000,
-    "equity_multiplier": 15.033439,
+    "equity_multiplier": 15.06051,
     "fiscal_year": 2018,
-    "liabilities": 7137000000,
-    "liabilities_to_equity": 11.36465,
+    "liabilities": 7154000000,
+    "liabilities_to_equity": 11.39172,
     "net_income": 1958000000,
     "net_margin": 0.31288,
     "operating_income": 2790000000,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "S&P Global Inc.",
  "peers": {

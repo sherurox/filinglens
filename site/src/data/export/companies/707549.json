@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 5894517000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2016,
     "liabilities": null,
@@ -95,13 +95,13 @@
     "value_date": "2017-06-30"
    },
    {
-    "assets": 12492433000,
-    "assets_growth": 0.030494,
+    "assets": 12479478000,
+    "assets_growth": 0.029425,
     "equity": 6501851000,
-    "equity_multiplier": 1.921366,
+    "equity_multiplier": 1.919373,
     "fiscal_year": 2018,
-    "liabilities": 5773035000,
-    "liabilities_to_equity": 0.887906,
+    "liabilities": 5899435000,
+    "liabilities_to_equity": 0.907347,
     "net_income": 2380681000,
     "net_margin": 0.214921,
     "operating_income": 3213299000,
@@ -239,7 +239,7 @@
     "value_date": "2026-06-30"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "LAM RESEARCH CORP",
  "peers": {

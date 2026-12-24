@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 255615000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -119,11 +119,11 @@
     "liabilities": 2089182000000,
     "liabilities_to_equity": 7.874049,
     "net_income": 28147000000,
-    "net_margin": 0.30924,
+    "net_margin": 0.30847,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 91020000000,
-    "revenue_growth": 0.041991,
+    "revenue": 91247000000,
+    "revenue_growth": 0.04459,
     "value_date": "2018-12-31"
    },
    {
@@ -193,33 +193,33 @@
    {
     "assets": 3180151000000,
     "assets_growth": 0.042203,
-    "equity": 290209000000,
-    "equity_multiplier": 10.958141,
+    "equity": 291646000000,
+    "equity_multiplier": 10.904147,
     "fiscal_year": 2023,
     "liabilities": 2888505000000,
-    "liabilities_to_equity": 9.953189,
-    "net_income": 26305000000,
-    "net_margin": 0.255962,
+    "liabilities_to_equity": 9.904147,
+    "net_income": 26515000000,
+    "net_margin": 0.268967,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 102769000000,
-    "revenue_growth": 0.082349,
+    "revenue": 98581000000,
+    "revenue_growth": 0.038241,
     "value_date": "2023-12-31"
    },
    {
-    "assets": 3261299000000,
-    "assets_growth": 0.025517,
-    "equity": 293963000000,
-    "equity_multiplier": 11.09425,
+    "assets": 3261519000000,
+    "assets_growth": 0.025586,
+    "equity": 295559000000,
+    "equity_multiplier": 11.035086,
     "fiscal_year": 2024,
-    "liabilities": 2967336000000,
-    "liabilities_to_equity": 10.09425,
-    "net_income": 26973000000,
-    "net_margin": 0.254808,
+    "liabilities": 2965960000000,
+    "liabilities_to_equity": 10.035086,
+    "net_income": 27132000000,
+    "net_margin": 0.266295,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 105856000000,
-    "revenue_growth": 0.030038,
+    "revenue": 101887000000,
+    "revenue_growth": 0.033536,
     "value_date": "2024-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "BANK OF AMERICA CORP /DE/",
  "peers": {

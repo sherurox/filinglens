@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 68098000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -166,28 +166,28 @@
     "fiscal_year": 2021,
     "liabilities": 691959000000,
     "liabilities_to_equity": 10.253979,
-    "net_income": 6855000000,
-    "net_margin": 0.099787,
+    "net_income": 6554000000,
+    "net_margin": 0.092206,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 68696000000,
-    "revenue_growth": 0.012588,
+    "revenue": 71080000000,
+    "revenue_growth": 0.047729,
     "value_date": "2021-12-31"
    },
    {
-    "assets": 663072000000,
-    "assets_growth": -0.127202,
-    "equity": 29881000000,
-    "equity_multiplier": 22.190422,
+    "assets": 666611000000,
+    "assets_growth": -0.122543,
+    "equity": 27040000000,
+    "equity_multiplier": 24.652774,
     "fiscal_year": 2022,
-    "liabilities": 632947000000,
-    "liabilities_to_equity": 21.182256,
-    "net_income": 5284000000,
-    "net_margin": 0.076836,
+    "liabilities": 639324000000,
+    "liabilities_to_equity": 23.643639,
+    "net_income": 2539000000,
+    "net_margin": 0.036324,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 68770000000,
-    "revenue_growth": 0.001077,
+    "revenue": 69898000000,
+    "revenue_growth": -0.016629,
     "value_date": "2022-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "METLIFE INC",
  "peers": {

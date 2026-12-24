@@ -79,35 +79,35 @@
     "value_date": "2016-09-30"
    },
    {
-    "assets": 65498000000,
-    "assets_growth": 0.250941,
-    "equity": 30725000000,
-    "equity_multiplier": 2.131749,
+    "assets": 65486000000,
+    "assets_growth": 0.250711,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2017,
-    "liabilities": 34773000000,
-    "liabilities_to_equity": 1.131749,
-    "net_income": 2445000000,
-    "net_margin": 0.109848,
-    "operating_income": 2581000000,
-    "operating_margin": 0.115958,
-    "revenue": 22258000000,
-    "revenue_growth": -0.055023,
+    "liabilities": 34740000000,
+    "liabilities_to_equity": null,
+    "net_income": 2466000000,
+    "net_margin": 0.110628,
+    "operating_income": 2614000000,
+    "operating_margin": 0.117267,
+    "revenue": 22291000000,
+    "revenue_growth": -0.053621,
     "value_date": "2017-09-30"
    },
    {
-    "assets": 32718000000,
-    "assets_growth": -0.500473,
-    "equity": 807000000,
-    "equity_multiplier": 40.542751,
+    "assets": 32686000000,
+    "assets_growth": -0.50087,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2018,
-    "liabilities": 31911000000,
-    "liabilities_to_equity": 39.542751,
-    "net_income": -4964000000,
-    "net_margin": -0.219539,
-    "operating_income": 621000000,
-    "operating_margin": 0.027465,
-    "revenue": 22611000000,
-    "revenue_growth": 0.015859,
+    "liabilities": 31758000000,
+    "liabilities_to_equity": null,
+    "net_income": -4864000000,
+    "net_margin": -0.213971,
+    "operating_income": 742000000,
+    "operating_margin": 0.032641,
+    "revenue": 22732000000,
+    "revenue_growth": 0.019784,
     "value_date": "2018-09-30"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-09-30"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "QUALCOMM INC/DE",
  "peers": {

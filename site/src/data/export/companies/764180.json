@@ -88,8 +88,8 @@
     "liabilities_to_equity": 2.593657,
     "net_income": 14239000000,
     "net_margin": 0.5531,
-    "operating_income": 8761000000,
-    "operating_margin": 0.340312,
+    "operating_income": 8762000000,
+    "operating_margin": 0.340351,
     "revenue": 25744000000,
     "revenue_growth": 0.012188,
     "value_date": "2016-12-31"
@@ -104,20 +104,20 @@
     "liabilities_to_equity": 1.806854,
     "net_income": 10222000000,
     "net_margin": 0.399672,
-    "operating_income": 9593000000,
-    "operating_margin": 0.375078,
+    "operating_income": 9556000000,
+    "operating_margin": 0.373632,
     "revenue": 25576000000,
     "revenue_growth": -0.006526,
     "value_date": "2017-12-31"
    },
    {
-    "assets": 55459000000,
-    "assets_growth": 0.283714,
+    "assets": 55638000000,
+    "assets_growth": 0.287857,
     "equity": 14787000000,
-    "equity_multiplier": 3.750524,
+    "equity_multiplier": 3.762629,
     "fiscal_year": 2018,
-    "liabilities": 40631000000,
-    "liabilities_to_equity": 2.747751,
+    "liabilities": 40810000000,
+    "liabilities_to_equity": 2.759857,
     "net_income": 6963000000,
     "net_margin": 0.274523,
     "operating_income": 9115000000,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ALTRIA GROUP, INC.",
  "peers": {

@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 2759658000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -183,11 +183,11 @@
     "liabilities": 3749556000,
     "liabilities_to_equity": 1.303737,
     "net_income": 1183370000,
-    "net_margin": 0.285341,
+    "net_margin": 0.285369,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 4147212000,
-    "revenue_growth": 0.415323,
+    "revenue": 4146803000,
+    "revenue_growth": 0.415183,
     "value_date": "2022-12-31"
    },
    {
@@ -199,11 +199,11 @@
     "liabilities": 3438334000,
     "liabilities_to_equity": 0.913102,
     "net_income": 871142000,
-    "net_margin": 0.258126,
+    "net_margin": 0.258161,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 3374872000,
-    "revenue_growth": -0.186231,
+    "revenue": 3374418000,
+    "revenue_growth": -0.18626,
     "value_date": "2023-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "RANGE RESOURCES CORP",
  "peers": {

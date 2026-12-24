@@ -65,11 +65,11 @@
    {
     "assets": 15701600000,
     "assets_growth": null,
-    "equity": 5389500000,
-    "equity_multiplier": 2.913369,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2017,
     "liabilities": 10312100000,
-    "liabilities_to_equity": 1.913369,
+    "liabilities_to_equity": null,
     "net_income": 896200000,
     "net_margin": 0.043255,
     "operating_income": 1704800000,
@@ -81,11 +81,11 @@
    {
     "assets": 16332800000,
     "assets_growth": 0.0402,
-    "equity": 7182300000,
-    "equity_multiplier": 2.274035,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2018,
     "liabilities": 9150500000,
-    "liabilities_to_equity": 1.274035,
+    "liabilities_to_equity": null,
     "net_income": 1714300000,
     "net_margin": 0.077063,
     "operating_income": 1999100000,
@@ -97,11 +97,11 @@
    {
     "assets": 13501200000,
     "assets_growth": -0.173369,
-    "equity": 5642900000,
-    "equity_multiplier": 2.3926,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": 7858300000,
-    "liabilities_to_equity": 1.3926,
+    "liabilities_to_equity": null,
     "net_income": -1590800000,
     "net_margin": -0.069701,
     "operating_income": -939500000,
@@ -167,11 +167,11 @@
     "liabilities": 14270600000,
     "liabilities_to_equity": 1.630646,
     "net_income": 1615400000,
-    "net_margin": 0.104818,
-    "operating_income": 2099300000,
-    "operating_margin": 0.136216,
-    "revenue": 15411500000,
-    "revenue_growth": -0.414483,
+    "net_margin": 0.057017,
+    "operating_income": 2236300000,
+    "operating_margin": 0.078933,
+    "revenue": 28331700000,
+    "revenue_growth": 0.076383,
     "value_date": "2023-01-31"
    },
    {
@@ -183,11 +183,11 @@
     "liabilities": 14710400000,
     "liabilities_to_equity": 2.011514,
     "net_income": -998400000,
-    "net_margin": -0.059496,
-    "operating_income": 1774500000,
-    "operating_margin": 0.105744,
-    "revenue": 16781100000,
-    "revenue_growth": 0.088869,
+    "net_margin": -0.032623,
+    "operating_income": -881800000,
+    "operating_margin": -0.028813,
+    "revenue": 30603800000,
+    "revenue_growth": 0.080196,
     "value_date": "2024-01-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "DOLLAR TREE, INC.",
  "peers": {

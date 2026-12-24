@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 2458000000,
-    "operating_margin": 0.134508,
+    "operating_income": 2449000000,
+    "operating_margin": 0.134016,
     "revenue": 18274000000,
     "revenue_growth": 0.077159,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 2960000000,
-    "operating_margin": 0.141505,
+    "operating_income": 2968000000,
+    "operating_margin": 0.141887,
     "revenue": 20918000000,
     "revenue_growth": 0.144686,
     "value_date": "2017-12-31"
@@ -198,8 +198,8 @@
     "fiscal_year": 2023,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 5995000000,
-    "net_margin": 0.139884,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 6859000000,
     "operating_margin": 0.160044,
     "revenue": 42857000000,
@@ -214,8 +214,8 @@
     "fiscal_year": 2024,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 6335000000,
-    "net_margin": 0.147741,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 7337000000,
     "operating_margin": 0.171109,
     "revenue": 42879000000,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "THERMO FISHER SCIENTIFIC INC.",
  "peers": {

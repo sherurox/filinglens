@@ -102,28 +102,28 @@
     "fiscal_year": 2017,
     "liabilities": 23022980000,
     "liabilities_to_equity": 5.433482,
-    "net_income": -1962000000,
-    "net_margin": -0.166851,
-    "operating_income": -1632000000,
-    "operating_margin": -0.138787,
-    "revenue": 11759000000,
-    "revenue_growth": 0.679825,
+    "net_income": -1961400000,
+    "net_margin": -0.166803,
+    "operating_income": -1632086000,
+    "operating_margin": -0.138798,
+    "revenue": 11758751000,
+    "revenue_growth": 0.67979,
     "value_date": "2017-12-31"
    },
    {
-    "assets": 29740000000,
-    "assets_growth": 0.037851,
-    "equity": 4923000000,
-    "equity_multiplier": 6.041032,
+    "assets": 29739614000,
+    "assets_growth": 0.037837,
+    "equity": 4923243000,
+    "equity_multiplier": 6.040655,
     "fiscal_year": 2018,
-    "liabilities": 23427000000,
-    "liabilities_to_equity": 4.758684,
-    "net_income": -976000000,
-    "net_margin": -0.045478,
-    "operating_income": -388000000,
-    "operating_margin": -0.018079,
-    "revenue": 21461000000,
-    "revenue_growth": 0.82507,
+    "liabilities": 23426010000,
+    "liabilities_to_equity": 4.758248,
+    "net_income": -976091000,
+    "net_margin": -0.045482,
+    "operating_income": -388073000,
+    "operating_margin": -0.018082,
+    "revenue": 21461268000,
+    "revenue_growth": 0.825132,
     "value_date": "2018-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Tesla, Inc.",
  "peers": {

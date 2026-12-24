@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 373923000,
     "net_margin": 0.025603,
-    "operating_income": 801627000,
-    "operating_margin": 0.054889,
+    "operating_income": 808057000,
+    "operating_margin": 0.05533,
     "revenue": 14604412000,
     "revenue_growth": 0.013082,
     "value_date": "2017-09-30"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 567885000,
     "net_margin": 0.035966,
-    "operating_income": 818411000,
-    "operating_margin": 0.051832,
+    "operating_income": 826137000,
+    "operating_margin": 0.052321,
     "revenue": 15789633000,
     "revenue_growth": 0.081155,
     "value_date": "2018-09-30"
@@ -113,8 +113,8 @@
    {
     "assets": 13736321000,
     "assets_growth": 0.001182,
-    "equity": 3320047000,
-    "equity_multiplier": 4.137388,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -129,8 +129,8 @@
    {
     "assets": 15712684000,
     "assets_growth": 0.143879,
-    "equity": 2735988000,
-    "equity_multiplier": 5.742965,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2020,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -145,8 +145,8 @@
    {
     "assets": 14376164000,
     "assets_growth": -0.08506,
-    "equity": 2722872000,
-    "equity_multiplier": 5.27978,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2021,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -161,17 +161,17 @@
    {
     "assets": 15082436000,
     "assets_growth": 0.049128,
-    "equity": 3029640000,
-    "equity_multiplier": 4.978293,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 194484000,
-    "net_margin": 0.014209,
-    "operating_income": 415392000,
-    "operating_margin": 0.030349,
-    "revenue": 13687269000,
-    "revenue_growth": 0.131557,
+    "net_margin": 0.011912,
+    "operating_income": 628365000,
+    "operating_margin": 0.038487,
+    "revenue": 16326624000,
+    "revenue_growth": 0.349758,
     "value_date": "2022-09-30"
    },
    {
@@ -183,11 +183,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 674108000,
-    "net_margin": 0.041914,
-    "operating_income": 625028000,
-    "operating_margin": 0.038862,
-    "revenue": 16083212000,
-    "revenue_growth": 0.175049,
+    "net_margin": 0.035754,
+    "operating_income": 862926000,
+    "operating_margin": 0.045769,
+    "revenue": 18853857000,
+    "revenue_growth": 0.154792,
     "value_date": "2023-09-30"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-09-30"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Aramark",
  "peers": {

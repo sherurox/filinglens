@@ -88,31 +88,31 @@
     "liabilities_to_equity": 7.247753,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 1667000000,
-    "operating_margin": 0.402074,
-    "revenue": 4146000000,
-    "revenue_growth": 0.023148,
+    "operating_income": 1666700000,
+    "operating_margin": 0.402021,
+    "revenue": 4145800000,
+    "revenue_growth": 0.023099,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 21308000000,
-    "assets_growth": 0.11415,
-    "equity": 2095000000,
-    "equity_multiplier": 10.170883,
+    "assets": 21223500000,
+    "assets_growth": 0.109731,
+    "equity": 2226400000,
+    "equity_multiplier": 9.532654,
     "fiscal_year": 2017,
-    "liabilities": 16997000000,
-    "liabilities_to_equity": 8.113126,
+    "liabilities": 16662900000,
+    "liabilities_to_equity": 7.484235,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 1735000000,
-    "operating_margin": 0.379152,
-    "revenue": 4576000000,
-    "revenue_growth": 0.103714,
+    "operating_income": 1735900000,
+    "operating_margin": 0.37934,
+    "revenue": 4576100000,
+    "revenue_growth": 0.103792,
     "value_date": "2017-12-31"
    },
    {
     "assets": 20141000000,
-    "assets_growth": -0.054768,
+    "assets_growth": -0.051027,
     "equity": 1611000000,
     "equity_multiplier": 12.502173,
     "fiscal_year": 2018,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Restaurant Brands International Inc.",
  "peers": {

@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 15326000000,
     "net_margin": 0.235574,
-    "operating_income": 13766000000,
-    "operating_margin": 0.211596,
+    "operating_income": 13955000000,
+    "operating_margin": 0.214501,
     "revenue": 65058000000,
     "revenue_growth": -0.003691,
     "value_date": "2017-06-30"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 9750000000,
     "net_margin": 0.145888,
-    "operating_income": 13363000000,
-    "operating_margin": 0.199949,
+    "operating_income": 13711000000,
+    "operating_margin": 0.205156,
     "revenue": 66832000000,
     "revenue_growth": 0.027268,
     "value_date": "2018-06-30"
@@ -239,7 +239,7 @@
     "value_date": "2026-06-30"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "PROCTER & GAMBLE Co",
  "peers": {

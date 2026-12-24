@@ -86,28 +86,28 @@
     "fiscal_year": 2016,
     "liabilities": 46200000000,
     "liabilities_to_equity": 30.575778,
-    "net_income": 5173000000,
-    "net_margin": 0.109389,
-    "operating_income": 5888000000,
-    "operating_margin": 0.124508,
-    "revenue": 47290000000,
-    "revenue_growth": 0.166617,
+    "net_income": 5302000000,
+    "net_margin": 0.112216,
+    "operating_income": 5549000000,
+    "operating_margin": 0.117444,
+    "revenue": 47248000000,
+    "revenue_growth": 0.165581,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 46620000000,
-    "assets_growth": -0.024809,
-    "equity": -850000000,
+    "assets": 46521000000,
+    "assets_growth": -0.026879,
+    "equity": -683000000,
     "equity_multiplier": null,
     "fiscal_year": 2017,
-    "liabilities": 47396000000,
+    "liabilities": 47130000000,
     "liabilities_to_equity": null,
-    "net_income": 1963000000,
-    "net_margin": 0.039291,
-    "operating_income": 6744000000,
-    "operating_margin": 0.134988,
-    "revenue": 49960000000,
-    "revenue_growth": 0.05646,
+    "net_income": 2002000000,
+    "net_margin": 0.039218,
+    "operating_income": 5921000000,
+    "operating_margin": 0.115989,
+    "revenue": 51048000000,
+    "revenue_growth": 0.080427,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "LOCKHEED MARTIN CORP",
  "peers": {

@@ -105,9 +105,9 @@
     "net_income": null,
     "net_margin": null,
     "operating_income": 2802340000,
-    "operating_margin": 0.506996,
-    "revenue": 5527336000,
-    "revenue_growth": 0.016946,
+    "operating_margin": 0.505962,
+    "revenue": 5538640000,
+    "revenue_growth": 0.019026,
     "value_date": "2017-12-31"
    },
    {
@@ -120,10 +120,10 @@
     "liabilities_to_equity": 8.08665,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 2926299000,
-    "operating_margin": 0.518361,
-    "revenue": 5645288000,
-    "revenue_growth": 0.02134,
+    "operating_income": 2911087000,
+    "operating_margin": 0.514515,
+    "revenue": 5657919000,
+    "revenue_growth": 0.021536,
     "value_date": "2018-12-31"
    },
    {
@@ -136,8 +136,8 @@
     "liabilities_to_equity": 11.123077,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 2912787000,
-    "operating_margin": 0.506115,
+    "operating_income": 2907831000,
+    "operating_margin": 0.505254,
     "revenue": 5755189000,
     "revenue_growth": 0.019468,
     "value_date": "2019-12-31"
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "SIMON PROPERTY GROUP INC.",
  "peers": {

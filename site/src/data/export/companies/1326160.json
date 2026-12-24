@@ -60,9 +60,9 @@
   }
  ],
  "financials": {
-  "missing_reason": "no row in annual_ratios: none of FL-M1's revenue tags is reported (mostly banks)",
+  "missing_reason": "none of FL-M1's revenue tags is reported in a 10-K (mostly banks)",
   "rows": [],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Duke Energy CORP",
  "peers": {

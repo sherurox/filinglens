@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": -424000000,
     "net_margin": -0.056541,
-    "operating_income": 689000000,
-    "operating_margin": 0.091879,
+    "operating_income": 700000000,
+    "operating_margin": 0.093346,
     "revenue": 7499000000,
     "revenue_growth": 0.018886,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 2174000000,
     "net_margin": 0.270701,
-    "operating_income": 927000000,
-    "operating_margin": 0.115428,
+    "operating_income": 904000000,
+    "operating_margin": 0.112564,
     "revenue": 8031000000,
     "revenue_growth": 0.070943,
     "value_date": "2017-12-31"
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "WILLIAMS COMPANIES, INC.",
  "peers": {

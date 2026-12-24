@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 352039000,
     "net_margin": 0.039462,
-    "operating_income": 1295778000,
-    "operating_margin": 0.145251,
+    "operating_income": 1285676000,
+    "operating_margin": 0.144119,
     "revenue": 8920934000,
     "revenue_growth": 0.14913,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 387841000,
     "net_margin": 0.031858,
-    "operating_income": 1391771000,
-    "operating_margin": 0.114324,
+    "operating_income": 1380895000,
+    "operating_margin": 0.113431,
     "revenue": 12173907000,
     "revenue_growth": 0.364645,
     "value_date": "2017-12-31"
@@ -145,8 +145,8 @@
    {
     "assets": 23078754000,
     "assets_growth": 0.05807,
-    "equity": 6043000000,
-    "equity_multiplier": 3.819089,
+    "equity": 6042398000,
+    "equity_multiplier": 3.819469,
     "fiscal_year": 2020,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -159,33 +159,33 @@
     "value_date": "2020-12-31"
    },
    {
-    "assets": 23622000000,
-    "assets_growth": 0.023539,
-    "equity": 6016000000,
-    "equity_multiplier": 3.926529,
+    "assets": 23621613000,
+    "assets_growth": 0.023522,
+    "equity": 6015163000,
+    "equity_multiplier": 3.927011,
     "fiscal_year": 2021,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 2596000000,
-    "operating_margin": 0.15695,
+    "operating_income": 2596259000,
+    "operating_margin": 0.156966,
     "revenue": 16540309000,
     "revenue_growth": 0.936296,
     "value_date": "2021-12-31"
    },
    {
-    "assets": 24379000000,
-    "assets_growth": 0.032046,
-    "equity": 6494000000,
-    "equity_multiplier": 3.754081,
+    "assets": 24379094000,
+    "assets_growth": 0.032067,
+    "equity": 6493885000,
+    "equity_multiplier": 3.754162,
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 1722000000,
-    "net_margin": 0.07692,
-    "operating_income": 2807000000,
-    "operating_margin": 0.125386,
+    "net_income": null,
+    "net_margin": null,
+    "operating_income": 2807419000,
+    "operating_margin": 0.125405,
     "revenue": 22386892000,
     "revenue_growth": 0.353475,
     "value_date": "2022-12-31"
@@ -198,12 +198,12 @@
     "fiscal_year": 2023,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 2659000000,
-    "net_margin": 0.150421,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 4072000000,
     "operating_margin": 0.230356,
     "revenue": 17677000000,
-    "revenue_growth": -0.210386,
+    "revenue_growth": -0.21039,
     "value_date": "2023-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ONEOK INC /NEW/",
  "peers": {

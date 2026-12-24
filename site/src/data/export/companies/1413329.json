@@ -87,11 +87,11 @@
     "liabilities": 47751000000,
     "liabilities_to_equity": null,
     "net_income": 6967000000,
-    "net_margin": 0.261083,
-    "operating_income": 10903000000,
-    "operating_margin": 0.408582,
-    "revenue": 26685000000,
-    "revenue_growth": -0.638943,
+    "net_margin": 0.092952,
+    "operating_income": 10815000000,
+    "operating_margin": 0.14429,
+    "revenue": 74953000000,
+    "revenue_growth": 0.014139,
     "value_date": "2016-12-31"
    },
    {
@@ -103,11 +103,11 @@
     "liabilities": 53198000000,
     "liabilities_to_equity": null,
     "net_income": 6035000000,
-    "net_margin": 0.209928,
-    "operating_income": 11581000000,
-    "operating_margin": 0.402845,
-    "revenue": 28748000000,
-    "revenue_growth": 0.077309,
+    "net_margin": 0.077275,
+    "operating_income": 11503000000,
+    "operating_margin": 0.147289,
+    "revenue": 78098000000,
+    "revenue_growth": 0.04196,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Philip Morris International Inc.",
  "peers": {

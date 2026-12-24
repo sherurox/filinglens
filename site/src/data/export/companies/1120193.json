@@ -72,33 +72,33 @@
     "value_date": "2015-12-31"
    },
    {
-    "assets": 13411000000,
-    "assets_growth": 0.13068,
+    "assets": 14150000000,
+    "assets_growth": 0.192985,
     "equity": 5430000000,
-    "equity_multiplier": 2.469797,
+    "equity_multiplier": 2.605893,
     "fiscal_year": 2016,
     "liabilities": 8720000000,
     "liabilities_to_equity": 1.605893,
-    "net_income": 106000000,
-    "net_margin": 0.02861,
-    "operating_income": 836000000,
-    "operating_margin": 0.225641,
+    "net_income": 108000000,
+    "net_margin": 0.02915,
+    "operating_income": 839000000,
+    "operating_margin": 0.226451,
     "revenue": 3705000000,
     "revenue_growth": 0.088745,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 15354000000,
-    "assets_growth": 0.144881,
-    "equity": 5880000000,
-    "equity_multiplier": 2.611224,
+    "assets": 15786000000,
+    "assets_growth": 0.115618,
+    "equity": 5887000000,
+    "equity_multiplier": 2.681502,
     "fiscal_year": 2017,
-    "liabilities": 9474000000,
-    "liabilities_to_equity": 1.611224,
-    "net_income": 729000000,
-    "net_margin": 0.183859,
-    "operating_income": 991000000,
-    "operating_margin": 0.249937,
+    "liabilities": 9899000000,
+    "liabilities_to_equity": 1.681502,
+    "net_income": 734000000,
+    "net_margin": 0.18512,
+    "operating_income": 999000000,
+    "operating_margin": 0.251955,
     "revenue": 3965000000,
     "revenue_growth": 0.070175,
     "value_date": "2017-12-31"
@@ -116,7 +116,7 @@
     "operating_income": 1028000000,
     "operating_margin": 0.240355,
     "revenue": 4277000000,
-    "revenue_growth": 0.078689,
+    "revenue_growth": 0.083333,
     "value_date": "2018-12-31"
    },
    {
@@ -128,11 +128,11 @@
     "liabilities": 8285000000,
     "liabilities_to_equity": 1.469232,
     "net_income": 774000000,
-    "net_margin": 0.181775,
+    "net_margin": 0.181605,
     "operating_income": 1017000000,
-    "operating_margin": 0.238845,
-    "revenue": 4258000000,
-    "revenue_growth": -0.004442,
+    "operating_margin": 0.23862,
+    "revenue": 4262000000,
+    "revenue_growth": -0.003507,
     "value_date": "2019-12-31"
    },
    {
@@ -144,11 +144,11 @@
     "liabilities": 11543000000,
     "liabilities_to_equity": 1.794342,
     "net_income": 933000000,
-    "net_margin": 0.165867,
+    "net_margin": 0.165808,
     "operating_income": 1234000000,
-    "operating_margin": 0.219378,
-    "revenue": 5625000000,
-    "revenue_growth": 0.321043,
+    "operating_margin": 0.2193,
+    "revenue": 5627000000,
+    "revenue_growth": 0.320272,
     "value_date": "2020-12-31"
    },
    {
@@ -232,7 +232,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "NASDAQ, INC.",
  "peers": {

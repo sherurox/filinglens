@@ -97,8 +97,8 @@
    {
     "assets": 13049000000,
     "assets_growth": -0.058242,
-    "equity": 3612000000,
-    "equity_multiplier": 3.61268,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2018,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -113,8 +113,8 @@
    {
     "assets": 12901000000,
     "assets_growth": -0.011342,
-    "equity": 3306000000,
-    "equity_multiplier": 3.902299,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -239,7 +239,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "BEST BUY CO INC",
  "peers": {

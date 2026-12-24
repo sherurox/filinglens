@@ -64,7 +64,7 @@
   "rows": [
    {
     "assets": 6178632000,
-    "assets_growth": null,
+    "assets_growth": 0.093684,
     "equity": 2923157000,
     "equity_multiplier": 2.113685,
     "fiscal_year": 2016,
@@ -79,13 +79,13 @@
     "value_date": "2016-12-31"
    },
    {
-    "assets": 6622929000,
-    "assets_growth": 0.071909,
+    "assets": 6615130000,
+    "assets_growth": 0.070646,
     "equity": 3375691000,
-    "equity_multiplier": 1.961948,
+    "equity_multiplier": 1.959637,
     "fiscal_year": 2017,
-    "liabilities": 3109350000,
-    "liabilities_to_equity": 0.9211,
+    "liabilities": 3101551000,
+    "liabilities_to_equity": 0.91879,
     "net_income": 123796000,
     "net_margin": 0.09569,
     "operating_income": 143968000,
@@ -119,11 +119,11 @@
     "liabilities": 3662172000,
     "liabilities_to_equity": 1.00716,
     "net_income": -128243000,
-    "net_margin": -0.06642,
-    "operating_income": -90175000,
-    "operating_margin": -0.046704,
-    "revenue": 1930797000,
-    "revenue_growth": -0.168458,
+    "net_margin": -0.061901,
+    "operating_income": 154423000,
+    "operating_margin": 0.074538,
+    "revenue": 2071744000,
+    "revenue_growth": -0.107756,
     "value_date": "2019-12-31"
    },
    {
@@ -135,11 +135,11 @@
     "liabilities": 1179560000,
     "liabilities_to_equity": 1.221563,
     "net_income": -3640328000,
-    "net_margin": -4.305752,
-    "operating_income": -4971599000,
-    "operating_margin": -5.880369,
-    "revenue": 845457000,
-    "revenue_growth": -0.56212,
+    "net_margin": -3.778551,
+    "operating_income": -4911759000,
+    "operating_margin": -5.098258,
+    "revenue": 963419000,
+    "revenue_growth": -0.534972,
     "value_date": "2020-11-30"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Chord Energy Corp",
  "peers": {

@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 242545000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -113,7 +113,7 @@
    {
     "assets": 1890850000,
     "assets_growth": 0.558303,
-    "equity": -331000000,
+    "equity": -330721000,
     "equity_multiplier": null,
     "fiscal_year": 2018,
     "liabilities": 2221571000,
@@ -129,33 +129,33 @@
    {
     "assets": 2953048000,
     "assets_growth": 0.561757,
-    "equity": -944000000,
+    "equity": -944208000,
     "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": 3897256000,
     "liabilities_to_equity": null,
-    "net_income": -985000000,
-    "net_margin": -0.107922,
-    "operating_income": -930000000,
-    "operating_margin": -0.101895,
-    "revenue": 9127000000,
-    "revenue_growth": 0.346329,
+    "net_income": -984584000,
+    "net_margin": -0.107875,
+    "operating_income": -929941000,
+    "operating_margin": -0.101888,
+    "revenue": 9127057000,
+    "revenue_growth": 0.346338,
     "value_date": "2019-12-31"
    },
    {
-    "assets": 4570000000,
-    "assets_growth": 0.547554,
-    "equity": -1192000000,
+    "assets": 4569929000,
+    "assets_growth": 0.54753,
+    "equity": -1191897000,
     "equity_multiplier": null,
     "fiscal_year": 2020,
-    "liabilities": 5762000000,
+    "liabilities": 5761826000,
     "liabilities_to_equity": null,
-    "net_income": 185000000,
-    "net_margin": 0.013079,
-    "operating_income": 360000000,
-    "operating_margin": 0.025451,
-    "revenue": 14145000000,
-    "revenue_growth": 0.549797,
+    "net_income": 184996000,
+    "net_margin": 0.013078,
+    "operating_income": 360349000,
+    "operating_margin": 0.025475,
+    "revenue": 14145156000,
+    "revenue_growth": 0.549805,
     "value_date": "2020-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Wayfair Inc.",
  "peers": {

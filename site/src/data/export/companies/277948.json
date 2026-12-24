@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 1714000000,
     "net_margin": 0.154847,
-    "operating_income": 3413000000,
-    "operating_margin": 0.308339,
+    "operating_income": 3389000000,
+    "operating_margin": 0.30617,
     "revenue": 11069000000,
     "revenue_growth": -0.062823,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 5471000000,
     "net_margin": 0.479576,
-    "operating_income": 3720000000,
-    "operating_margin": 0.326087,
+    "operating_income": 3667000000,
+    "operating_margin": 0.321441,
     "revenue": 11408000000,
     "revenue_growth": 0.030626,
     "value_date": "2017-12-31"
@@ -175,40 +175,40 @@
     "value_date": "2021-12-31"
    },
    {
-    "assets": 41682000000,
-    "assets_growth": 0.028398,
+    "assets": 41912000000,
+    "assets_growth": 0.034073,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2022,
-    "liabilities": 29213000000,
+    "liabilities": 29287000000,
     "liabilities_to_equity": null,
-    "net_income": 4114000000,
-    "net_margin": 0.276981,
-    "operating_income": 5954000000,
-    "operating_margin": 0.400862,
+    "net_income": 4166000000,
+    "net_margin": 0.280482,
+    "operating_income": 6023000000,
+    "operating_margin": 0.405507,
     "revenue": 14853000000,
     "revenue_growth": 0.186152,
     "value_date": "2022-12-31"
    },
    {
-    "assets": 42200000000,
-    "assets_growth": 0.012427,
+    "assets": 42408000000,
+    "assets_growth": 0.011834,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2023,
-    "liabilities": 30227000000,
+    "liabilities": 30275000000,
     "liabilities_to_equity": null,
-    "net_income": 3668000000,
-    "net_margin": 0.250256,
-    "operating_income": 5499000000,
-    "operating_margin": 0.375179,
+    "net_income": 3715000000,
+    "net_margin": 0.253463,
+    "operating_income": 5561000000,
+    "operating_margin": 0.379409,
     "revenue": 14657000000,
     "revenue_growth": -0.013196,
     "value_date": "2023-12-31"
    },
    {
     "assets": 42764000000,
-    "assets_growth": 0.013365,
+    "assets_growth": 0.013077,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2024,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "CSX CORP",
  "peers": {

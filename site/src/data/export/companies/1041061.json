@@ -97,7 +97,7 @@
    {
     "assets": 5311000000,
     "assets_growth": -0.026041,
-    "equity": -6334000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2017,
     "liabilities": 11645000000,
@@ -107,7 +107,7 @@
     "operating_income": 2761000000,
     "operating_margin": 0.469718,
     "revenue": 5878000000,
-    "revenue_growth": -0.075205,
+    "revenue_growth": null,
     "value_date": "2017-12-31"
    },
    {
@@ -123,13 +123,13 @@
     "operating_income": 2296000000,
     "operating_margin": 0.403657,
     "revenue": 5688000000,
-    "revenue_growth": -0.032324,
+    "revenue_growth": null,
     "value_date": "2018-12-31"
    },
    {
     "assets": 5231000000,
     "assets_growth": 0.266586,
-    "equity": -8016000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": 13247000000,
@@ -145,7 +145,7 @@
    {
     "assets": 5852000000,
     "assets_growth": 0.118715,
-    "equity": -7891000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2020,
     "liabilities": 13743000000,
@@ -161,7 +161,7 @@
    {
     "assets": 5966000000,
     "assets_growth": 0.019481,
-    "equity": -8373000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2021,
     "liabilities": 14339000000,
@@ -177,7 +177,7 @@
    {
     "assets": 5846000000,
     "assets_growth": -0.020114,
-    "equity": -8876000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2022,
     "liabilities": 14722000000,
@@ -193,7 +193,7 @@
    {
     "assets": 6231000000,
     "assets_growth": 0.065857,
-    "equity": -7858000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2023,
     "liabilities": 14089000000,
@@ -209,7 +209,7 @@
    {
     "assets": 6727000000,
     "assets_growth": 0.079602,
-    "equity": -7648000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2024,
     "liabilities": 14375000000,
@@ -225,7 +225,7 @@
    {
     "assets": 8197000000,
     "assets_growth": 0.218522,
-    "equity": -7325000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2025,
     "liabilities": 15521000000,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "YUM BRANDS INC",
  "peers": {

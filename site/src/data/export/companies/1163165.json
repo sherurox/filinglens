@@ -130,37 +130,37 @@
     "liabilities": 32769000000,
     "liabilities_to_equity": 1.097826,
     "net_income": -2701000000,
-    "net_margin": -0.143793,
+    "net_margin": -0.140268,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 18784000000,
-    "revenue_growth": -0.487756,
+    "revenue": 19256000000,
+    "revenue_growth": -0.474884,
     "value_date": "2020-12-31"
    },
    {
     "assets": 90661000000,
     "assets_growth": 0.447842,
-    "equity": 45406000000,
-    "equity_multiplier": 1.996674,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2021,
     "liabilities": 45255000000,
-    "liabilities_to_equity": 0.996674,
+    "liabilities_to_equity": null,
     "net_income": 8079000000,
-    "net_margin": 0.17629,
+    "net_margin": 0.167098,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 45828000000,
-    "revenue_growth": 1.439736,
+    "revenue": 48349000000,
+    "revenue_growth": 1.510854,
     "value_date": "2021-12-31"
    },
    {
     "assets": 93829000000,
     "assets_growth": 0.034943,
-    "equity": 48003000000,
-    "equity_multiplier": 1.954649,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2022,
     "liabilities": 45826000000,
-    "liabilities_to_equity": 0.954649,
+    "liabilities_to_equity": null,
     "net_income": 18680000000,
     "net_margin": 0.23798,
     "operating_income": null,
@@ -218,7 +218,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "CONOCOPHILLIPS",
  "peers": {

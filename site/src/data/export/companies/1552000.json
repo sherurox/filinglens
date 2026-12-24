@@ -111,19 +111,19 @@
     "value_date": "2017-12-31"
    },
    {
-    "assets": 39325000000,
-    "assets_growth": 1.016667,
+    "assets": 22779000000,
+    "assets_growth": 0.168154,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2018,
-    "liabilities": 20590000000,
+    "liabilities": 14911000000,
     "liabilities_to_equity": null,
     "net_income": 1818000000,
-    "net_margin": 0.259529,
+    "net_margin": 0.282957,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 7005000000,
-    "revenue_growth": 0.811482,
+    "revenue": 6425000000,
+    "revenue_growth": 0.661495,
     "value_date": "2018-12-31"
    },
    {
@@ -152,8 +152,8 @@
     "liabilities_to_equity": null,
     "net_income": -720000000,
     "net_margin": -0.095125,
-    "operating_income": 211000000,
-    "operating_margin": 0.027877,
+    "operating_income": null,
+    "operating_margin": null,
     "revenue": 7569000000,
     "revenue_growth": -0.162814,
     "value_date": "2020-12-31"
@@ -168,8 +168,8 @@
     "liabilities_to_equity": null,
     "net_income": 3077000000,
     "net_margin": 0.306871,
-    "operating_income": 3992000000,
-    "operating_margin": 0.398125,
+    "operating_income": null,
+    "operating_margin": null,
     "revenue": 10027000000,
     "revenue_growth": 0.324746,
     "value_date": "2021-12-31"
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "MPLX LP",
  "peers": {

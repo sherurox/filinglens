@@ -167,11 +167,11 @@
     "liabilities": 3858897000,
     "liabilities_to_equity": 0.699617,
     "net_income": 984594000,
-    "net_margin": 0.213313,
-    "operating_income": 1148714000,
-    "operating_margin": 0.24887,
-    "revenue": 4615714000,
-    "revenue_growth": 0.097883,
+    "net_margin": 0.193759,
+    "operating_income": 1162038000,
+    "operating_margin": 0.228678,
+    "revenue": 5081542000,
+    "revenue_growth": 0.208684,
     "value_date": "2022-10-31"
    },
    {
@@ -183,11 +183,11 @@
     "liabilities": 4148830000,
     "liabilities_to_equity": 0.674902,
     "net_income": 1229888000,
-    "net_margin": 0.231268,
-    "operating_income": 1273239000,
-    "operating_margin": 0.23942,
-    "revenue": 5318014000,
-    "revenue_growth": 0.152154,
+    "net_margin": 0.210503,
+    "operating_income": 1269259000,
+    "operating_margin": 0.217241,
+    "revenue": 5842619000,
+    "revenue_growth": 0.149773,
     "value_date": "2023-10-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-10-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "SYNOPSYS INC",
  "peers": {

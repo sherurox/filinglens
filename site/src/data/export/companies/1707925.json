@@ -79,19 +79,19 @@
     "value_date": "2016-12-31"
    },
    {
-    "assets": 20436000000,
+    "assets": 9214424,
     "assets_growth": null,
-    "equity": 6018000000,
-    "equity_multiplier": 3.395813,
+    "equity": -1931845,
+    "equity_multiplier": null,
     "fiscal_year": 2017,
-    "liabilities": 13914000000,
-    "liabilities_to_equity": 2.312064,
+    "liabilities": null,
+    "liabilities_to_equity": null,
     "net_income": 1247000000,
-    "net_margin": 0.10979,
+    "net_margin": 0.109032,
     "operating_income": 2444000000,
-    "operating_margin": 0.215179,
-    "revenue": 11358000000,
-    "revenue_growth": 0.078223,
+    "operating_margin": 0.213692,
+    "revenue": 11437000000,
+    "revenue_growth": 0.085722,
     "value_date": "2017-12-31"
    },
    {
@@ -103,11 +103,11 @@
     "liabilities": 36290000000,
     "liabilities_to_equity": 0.703349,
     "net_income": 4381000000,
-    "net_margin": 0.295295,
+    "net_margin": 0.294027,
     "operating_income": 5247000000,
-    "operating_margin": 0.353667,
-    "revenue": 14836000000,
-    "revenue_growth": 0.306216,
+    "operating_margin": 0.352148,
+    "revenue": 14900000000,
+    "revenue_growth": 0.302789,
     "value_date": "2018-12-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "LINDE PLC",
  "peers": {

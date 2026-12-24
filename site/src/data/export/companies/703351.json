@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": -225500000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2016,
     "liabilities": null,
@@ -81,33 +81,33 @@
    {
     "assets": 1403633000,
     "assets_growth": null,
-    "equity": -493600000,
+    "equity": -493681000,
     "equity_multiplier": null,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 150800000,
-    "net_margin": 0.047861,
-    "operating_income": 256200000,
-    "operating_margin": 0.081313,
-    "revenue": 3150800000,
-    "revenue_growth": -0.032752,
+    "net_income": 150823000,
+    "net_margin": 0.047868,
+    "operating_income": 256178000,
+    "operating_margin": 0.081305,
+    "revenue": 3150837000,
+    "revenue_growth": -0.032741,
     "value_date": "2017-06-30"
    },
    {
-    "assets": 1347300000,
-    "assets_growth": -0.040134,
-    "equity": -718300000,
+    "assets": 1347340000,
+    "assets_growth": -0.040105,
+    "equity": -718309000,
     "equity_multiplier": null,
     "fiscal_year": 2018,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 125900000,
-    "net_margin": 0.040154,
-    "operating_income": 226100000,
-    "operating_margin": 0.072112,
-    "revenue": 3135400000,
-    "revenue_growth": -0.004888,
+    "net_income": 125882000,
+    "net_margin": 0.040148,
+    "operating_income": 226106000,
+    "operating_margin": 0.072114,
+    "revenue": 3135417000,
+    "revenue_growth": -0.004894,
     "value_date": "2018-06-30"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2026-06-30"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "BRINKER INTERNATIONAL, INC",
  "peers": {

@@ -184,10 +184,10 @@
     "liabilities_to_equity": 9.83167,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 2738600000,
-    "operating_margin": 0.283928,
-    "revenue": 9645400000,
-    "revenue_growth": 0.030833,
+    "operating_income": 2352300000,
+    "operating_margin": 0.219613,
+    "revenue": 10711100000,
+    "revenue_growth": 0.144727,
     "value_date": "2022-12-31"
    },
    {
@@ -200,10 +200,10 @@
     "liabilities_to_equity": 13.139488,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 3125500000,
-    "operating_margin": 0.312169,
-    "revenue": 10012200000,
-    "revenue_growth": 0.038028,
+    "operating_income": 3024900000,
+    "operating_margin": 0.271433,
+    "revenue": 11144200000,
+    "revenue_growth": 0.040435,
     "value_date": "2023-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "AMERICAN TOWER CORP /MA/",
  "peers": {

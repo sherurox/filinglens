@@ -161,33 +161,33 @@
    {
     "assets": 157542000000,
     "assets_growth": -0.045697,
-    "equity": 17031000000,
-    "equity_multiplier": 9.250308,
+    "equity": 33253000000,
+    "equity_multiplier": 4.737678,
     "fiscal_year": 2021,
     "liabilities": 124289000000,
-    "liabilities_to_equity": 7.29781,
-    "net_income": 4231000000,
-    "net_margin": 0.196298,
+    "liabilities_to_equity": 3.737678,
+    "net_income": 4325000000,
+    "net_margin": 0.195648,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 21554000000,
-    "revenue_growth": -0.026776,
+    "revenue": 22106000000,
+    "revenue_growth": -0.001851,
     "value_date": "2021-12-31"
    },
    {
-    "assets": 131738000000,
-    "assets_growth": -0.163791,
-    "equity": 20140000000,
-    "equity_multiplier": 6.541112,
+    "assets": 131017000000,
+    "assets_growth": -0.168368,
+    "equity": 22365000000,
+    "equity_multiplier": 5.858127,
     "fiscal_year": 2022,
-    "liabilities": 111598000000,
-    "liabilities_to_equity": 5.541112,
-    "net_income": 4418000000,
-    "net_margin": 0.230825,
+    "liabilities": 108652000000,
+    "liabilities_to_equity": 4.858127,
+    "net_income": 4201000000,
+    "net_margin": 0.215414,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 19140000000,
-    "revenue_growth": -0.111998,
+    "revenue": 19502000000,
+    "revenue_growth": -0.117796,
     "value_date": "2022-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "AFLAC INC",
  "peers": {

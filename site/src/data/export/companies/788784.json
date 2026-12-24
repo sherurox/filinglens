@@ -87,11 +87,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 887000000,
-    "net_margin": 0.098929,
-    "operating_income": 1598000000,
-    "operating_margin": 0.178229,
-    "revenue": 8966000000,
-    "revenue_growth": -0.139126,
+    "net_margin": 0.097892,
+    "operating_income": 1576000000,
+    "operating_margin": 0.173932,
+    "revenue": 9061000000,
+    "revenue_growth": -0.130005,
     "value_date": "2016-12-31"
    },
    {
@@ -103,11 +103,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 1574000000,
-    "net_margin": 0.173081,
+    "net_margin": 0.173272,
     "operating_income": 1429000000,
-    "operating_margin": 0.157137,
-    "revenue": 9094000000,
-    "revenue_growth": 0.014276,
+    "operating_margin": 0.15731,
+    "revenue": 9084000000,
+    "revenue_growth": 0.002538,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "PUBLIC SERVICE ENTERPRISE GROUP INC",
  "peers": {

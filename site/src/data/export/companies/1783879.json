@@ -44,7 +44,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": -97000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": null,
@@ -60,33 +60,33 @@
    {
     "assets": 10988474000,
     "assets_growth": null,
-    "equity": -55000000,
+    "equity": -55322000,
     "equity_multiplier": null,
     "fiscal_year": 2020,
     "liabilities": 8864057000,
     "liabilities_to_equity": null,
-    "net_income": 7000000,
-    "net_margin": 0.007307,
+    "net_income": 7449000,
+    "net_margin": 0.007769,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 958000000,
-    "revenue_growth": 2.451842,
+    "revenue": 958833000,
+    "revenue_growth": 2.454843,
     "value_date": "2020-12-31"
    },
    {
-    "assets": 19769000000,
-    "assets_growth": 0.799067,
-    "equity": 7293000000,
-    "equity_multiplier": 2.710681,
+    "assets": 19769179000,
+    "assets_growth": 0.799083,
+    "equity": 7293092000,
+    "equity_multiplier": 2.710672,
     "fiscal_year": 2021,
-    "liabilities": 12476000000,
-    "liabilities_to_equity": 1.710681,
-    "net_income": -3687000000,
-    "net_margin": -2.031405,
+    "liabilities": 12476087000,
+    "liabilities_to_equity": 1.710672,
+    "net_income": -3686432000,
+    "net_margin": -2.030932,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 1815000000,
-    "revenue_growth": 0.894572,
+    "revenue": 1815143000,
+    "revenue_growth": 0.893075,
     "value_date": "2021-12-31"
    },
    {
@@ -106,13 +106,13 @@
     "value_date": "2022-12-31"
    },
    {
-    "assets": 17624000000,
-    "assets_growth": -0.244804,
+    "assets": 32332000000,
+    "assets_growth": 0.385439,
     "equity": 6696000000,
-    "equity_multiplier": 2.632019,
+    "equity_multiplier": 4.828554,
     "fiscal_year": 2023,
-    "liabilities": 10928000000,
-    "liabilities_to_equity": 1.632019,
+    "liabilities": 25636000000,
+    "liabilities_to_equity": 3.828554,
     "net_income": -541000000,
     "net_margin": -0.29008,
     "operating_income": null,
@@ -154,7 +154,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Robinhood Markets, Inc.",
  "peers": {

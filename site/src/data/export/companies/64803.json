@@ -87,11 +87,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 5317000000,
-    "net_margin": 0.029947,
-    "operating_income": 10386000000,
-    "operating_margin": 0.058498,
-    "revenue": 177546000000,
-    "revenue_growth": 0.158236,
+    "net_margin": 0.029951,
+    "operating_income": 10366000000,
+    "operating_margin": 0.058391,
+    "revenue": 177526000000,
+    "revenue_growth": 0.158106,
     "value_date": "2016-12-31"
    },
    {
@@ -100,14 +100,14 @@
     "equity": 37691000000,
     "equity_multiplier": 2.523971,
     "fiscal_year": 2017,
-    "liabilities": 57436000000,
-    "liabilities_to_equity": 1.523865,
+    "liabilities": null,
+    "liabilities_to_equity": null,
     "net_income": 6622000000,
-    "net_margin": 0.035836,
-    "operating_income": 9538000000,
-    "operating_margin": 0.051616,
-    "revenue": 184786000000,
-    "revenue_growth": 0.040778,
+    "net_margin": 0.03584,
+    "operating_income": 9517000000,
+    "operating_margin": 0.051509,
+    "revenue": 184765000000,
+    "revenue_growth": 0.040777,
     "value_date": "2017-12-31"
    },
    {
@@ -166,10 +166,10 @@
     "fiscal_year": 2021,
     "liabilities": 157618000000,
     "liabilities_to_equity": 2.099474,
-    "net_income": 8001000000,
-    "net_margin": 0.02739,
-    "operating_income": 13310000000,
-    "operating_margin": 0.045565,
+    "net_income": 7910000000,
+    "net_margin": 0.027079,
+    "operating_income": 13193000000,
+    "operating_margin": 0.045164,
     "revenue": 292111000000,
     "revenue_growth": 0.087103,
     "value_date": "2021-12-31"
@@ -177,15 +177,15 @@
    {
     "assets": 228275000000,
     "assets_growth": -0.020275,
-    "equity": 71469000000,
-    "equity_multiplier": 3.194042,
+    "equity": 71015000000,
+    "equity_multiplier": 3.214462,
     "fiscal_year": 2022,
-    "liabilities": 156506000000,
-    "liabilities_to_equity": 2.189845,
-    "net_income": 4311000000,
-    "net_margin": 0.013369,
-    "operating_income": 7954000000,
-    "operating_margin": 0.024666,
+    "liabilities": 156960000000,
+    "liabilities_to_equity": 2.210237,
+    "net_income": 4149000000,
+    "net_margin": 0.012866,
+    "operating_income": 7746000000,
+    "operating_margin": 0.024021,
     "revenue": 322467000000,
     "revenue_growth": 0.103919,
     "value_date": "2022-12-31"
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "CVS HEALTH Corp",
  "peers": {

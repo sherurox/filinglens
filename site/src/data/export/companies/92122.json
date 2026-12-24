@@ -88,8 +88,8 @@
     "liabilities_to_equity": 3.344495,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 4486000000,
-    "operating_margin": 0.225472,
+    "operating_income": 4629000000,
+    "operating_margin": 0.23266,
     "revenue": 19896000000,
     "revenue_growth": 0.137629,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": 3.523524,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 2333000000,
-    "operating_margin": 0.101298,
+    "operating_income": 2551000000,
+    "operating_margin": 0.110764,
     "revenue": 23031000000,
     "revenue_growth": 0.157569,
     "value_date": "2017-12-31"
@@ -198,8 +198,8 @@
     "fiscal_year": 2023,
     "liabilities": 104106000000,
     "liabilities_to_equity": 3.310838,
-    "net_income": 3976000000,
-    "net_margin": 0.157447,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 5826000000,
     "operating_margin": 0.230705,
     "revenue": 25253000000,
@@ -214,8 +214,8 @@
     "fiscal_year": 2024,
     "liabilities": 108506000000,
     "liabilities_to_equity": 3.267466,
-    "net_income": 4401000000,
-    "net_margin": 0.164683,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 7068000000,
     "operating_margin": 0.264481,
     "revenue": 26724000000,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "SOUTHERN CO",
  "peers": {

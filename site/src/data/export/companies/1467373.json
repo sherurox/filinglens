@@ -87,11 +87,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 3445149000,
-    "net_margin": 0.095231,
-    "operating_income": 5191402000,
-    "operating_margin": 0.143501,
-    "revenue": 36176841000,
-    "revenue_growth": 0.039634,
+    "net_margin": 0.093706,
+    "operating_income": 4632609000,
+    "operating_margin": 0.126004,
+    "revenue": 36765478000,
+    "revenue_growth": 0.05655,
     "value_date": "2017-08-31"
    },
    {
@@ -103,11 +103,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 4059907000,
-    "net_margin": 0.09904,
-    "operating_income": 5898779000,
-    "operating_margin": 0.143899,
-    "revenue": 40992534000,
-    "revenue_growth": 0.133115,
+    "net_margin": 0.097586,
+    "operating_income": 5841041000,
+    "operating_margin": 0.140398,
+    "revenue": 41603428000,
+    "revenue_growth": 0.131589,
     "value_date": "2018-08-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-08-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Accenture plc",
  "peers": {

@@ -64,7 +64,7 @@
   "rows": [
    {
     "assets": 13234300000,
-    "assets_growth": null,
+    "assets_growth": 0.050908,
     "equity": 5832300000,
     "equity_multiplier": 2.269139,
     "fiscal_year": 2016,
@@ -95,10 +95,10 @@
     "value_date": "2017-12-31"
    },
    {
-    "assets": 14287600000,
-    "assets_growth": 0.036828,
+    "assets": 14484800000,
+    "assets_growth": 0.051139,
     "equity": 6567400000,
-    "equity_multiplier": 2.175534,
+    "equity_multiplier": 2.205561,
     "fiscal_year": 2018,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "SOUTHERN COPPER CORP/",
  "peers": {

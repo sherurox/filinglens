@@ -71,26 +71,26 @@
     "liabilities": 24554828,
     "liabilities_to_equity": 4.910962,
     "net_income": 1532195,
-    "net_margin": 0.0038,
-    "operating_income": 190011000,
-    "operating_margin": 0.471264,
-    "revenue": 403194000,
+    "net_margin": null,
+    "operating_income": -1051702,
+    "operating_margin": null,
+    "revenue": 0,
     "revenue_growth": null,
     "value_date": "2017-12-31"
    },
    {
     "assets": 3466406000,
-    "assets_growth": null,
+    "assets_growth": 0.009577,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 50196000,
-    "net_margin": 0.053278,
+    "net_margin": 0.05362,
     "operating_income": 127502000,
-    "operating_margin": 0.13533,
-    "revenue": 942156000,
+    "operating_margin": 0.136199,
+    "revenue": 936142000,
     "revenue_growth": null,
     "value_date": "2019-12-31"
    },
@@ -103,11 +103,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": -1208390000,
-    "net_margin": -2.232373,
+    "net_margin": -2.26076,
     "operating_income": -1925666000,
-    "operating_margin": -3.557464,
-    "revenue": 541303000,
-    "revenue_growth": -0.425464,
+    "operating_margin": -3.602702,
+    "revenue": 534506000,
+    "revenue_growth": -0.429033,
     "value_date": "2020-12-31"
    },
    {
@@ -191,7 +191,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Magnolia Oil & Gas Corp",
  "peers": {

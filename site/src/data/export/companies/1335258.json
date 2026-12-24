@@ -87,11 +87,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 2942000,
-    "net_margin": 0.000376,
+    "net_margin": 0.000352,
     "operating_income": 194940000,
-    "operating_margin": 0.024908,
-    "revenue": 7826336000,
-    "revenue_growth": 0.080131,
+    "operating_margin": 0.023332,
+    "revenue": 8354934000,
+    "revenue_growth": 0.153084,
     "value_date": "2016-12-31"
    },
    {
@@ -103,11 +103,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": -6015000,
-    "net_margin": -0.000621,
+    "net_margin": -0.000582,
     "operating_income": 91397000,
-    "operating_margin": 0.009435,
-    "revenue": 9687222000,
-    "revenue_growth": 0.237772,
+    "operating_margin": 0.008841,
+    "revenue": 10337448000,
+    "revenue_growth": 0.237287,
     "value_date": "2017-12-31"
    },
    {
@@ -182,28 +182,28 @@
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 266440000,
-    "net_margin": 0.015972,
-    "operating_income": 722031000,
-    "operating_margin": 0.043284,
+    "net_income": 295986000,
+    "net_margin": 0.017744,
+    "operating_income": 732118000,
+    "operating_margin": 0.043889,
     "revenue": 16681254000,
     "revenue_growth": 1.661146,
     "value_date": "2022-12-31"
    },
    {
-    "assets": 19029640000,
-    "assets_growth": 0.156055,
-    "equity": -52305000,
+    "assets": 19074045000,
+    "assets_growth": 0.158753,
+    "equity": -17148000,
     "equity_multiplier": null,
     "fiscal_year": 2023,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 556893000,
-    "net_margin": 0.024504,
-    "operating_income": 1084933000,
-    "operating_margin": 0.047739,
-    "revenue": 22726317000,
-    "revenue_growth": 0.362387,
+    "net_income": 563280000,
+    "net_margin": 0.024761,
+    "operating_income": 1066203000,
+    "operating_margin": 0.046868,
+    "revenue": 22749073000,
+    "revenue_growth": 0.363751,
     "value_date": "2023-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Live Nation Entertainment, Inc.",
  "peers": {

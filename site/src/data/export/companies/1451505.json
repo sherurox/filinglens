@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 778000000,
     "net_margin": 0.186974,
-    "operating_income": 1106000000,
-    "operating_margin": 0.265801,
+    "operating_income": 1132000000,
+    "operating_margin": 0.27205,
     "revenue": 4161000000,
     "revenue_growth": -0.436637,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": -3127000000,
     "net_margin": -1.0518,
-    "operating_income": -2505000000,
-    "operating_margin": -0.842583,
+    "operating_income": -2504000000,
+    "operating_margin": -0.842247,
     "revenue": 2973000000,
     "revenue_growth": -0.285508,
     "value_date": "2017-12-31"
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Transocean Ltd.",
  "peers": {

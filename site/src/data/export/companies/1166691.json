@@ -86,28 +86,28 @@
     "fiscal_year": 2016,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 8678000000,
-    "net_margin": 0.107486,
-    "operating_income": 16831000000,
-    "operating_margin": 0.20847,
-    "revenue": 80736000000,
-    "revenue_growth": 0.083559,
+    "net_income": 8695000000,
+    "net_margin": 0.108143,
+    "operating_income": 16859000000,
+    "operating_margin": 0.209681,
+    "revenue": 80403000000,
+    "revenue_growth": 0.07909,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 187462000000,
-    "assets_growth": 0.038571,
-    "equity": 68616000000,
-    "equity_multiplier": 2.732045,
+    "assets": 186949000000,
+    "assets_growth": 0.035729,
+    "equity": 68606000000,
+    "equity_multiplier": 2.724966,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 22735000000,
-    "net_margin": 0.267379,
-    "operating_income": 18018000000,
-    "operating_margin": 0.211904,
-    "revenue": 85029000000,
-    "revenue_growth": 0.053173,
+    "net_income": 22714000000,
+    "net_margin": 0.268722,
+    "operating_income": 17987000000,
+    "operating_margin": 0.212798,
+    "revenue": 84526000000,
+    "revenue_growth": 0.051279,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "COMCAST CORP",
  "peers": {

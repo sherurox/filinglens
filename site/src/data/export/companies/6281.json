@@ -86,26 +86,26 @@
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 805379000,
-    "net_margin": 0.157685,
-    "operating_income": 1162761000,
-    "operating_margin": 0.227657,
+    "net_income": 727259000,
+    "net_margin": 0.14239,
+    "operating_income": 1055134000,
+    "operating_margin": 0.206585,
     "revenue": 5107503000,
     "revenue_growth": 0.492807,
     "value_date": "2017-10-31"
    },
    {
-    "assets": 20438366000,
-    "assets_growth": -0.033249,
-    "equity": 11268173000,
-    "equity_multiplier": 1.813814,
+    "assets": 20449779000,
+    "assets_growth": -0.032709,
+    "equity": 10988540000,
+    "equity_multiplier": 1.86101,
     "fiscal_year": 2018,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 1506980000,
-    "net_margin": 0.243024,
-    "operating_income": 1899589000,
-    "operating_margin": 0.306339,
+    "net_income": 1495432000,
+    "net_margin": 0.241162,
+    "operating_income": 1881735000,
+    "operating_margin": 0.30346,
     "revenue": 6200942000,
     "revenue_growth": 0.214085,
     "value_date": "2018-10-31"
@@ -123,7 +123,7 @@
     "operating_income": 1710608000,
     "operating_margin": 0.285527,
     "revenue": 5991065000,
-    "revenue_growth": -0.033846,
+    "revenue_growth": -0.037532,
     "value_date": "2019-10-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-10-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ANALOG DEVICES INC",
  "peers": {

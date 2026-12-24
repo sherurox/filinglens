@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 266600000,
     "net_margin": 0.073969,
-    "operating_income": 650900000,
-    "operating_margin": 0.180595,
+    "operating_income": 638700000,
+    "operating_margin": 0.17721,
     "revenue": 3604200000,
     "revenue_growth": 0.034352,
     "value_date": "2016-12-31"
@@ -102,28 +102,28 @@
     "fiscal_year": 2017,
     "liabilities": 8709100000,
     "liabilities_to_equity": null,
-    "net_income": 1001000000,
-    "net_margin": 0.238101,
-    "operating_income": 1821000000,
-    "operating_margin": 0.433149,
+    "net_income": 1000600000,
+    "net_margin": 0.238006,
+    "operating_income": 1809100000,
+    "operating_margin": 0.430318,
     "revenue": 4204100000,
     "revenue_growth": 0.166445,
     "value_date": "2017-12-31"
    },
    {
-    "assets": 9526000000,
-    "assets_growth": 0.108422,
-    "equity": 459000000,
-    "equity_multiplier": 20.753813,
+    "assets": 9526200000,
+    "assets_growth": 0.108445,
+    "equity": 459900000,
+    "equity_multiplier": 20.713633,
     "fiscal_year": 2018,
-    "liabilities": 8870000000,
-    "liabilities_to_equity": 19.324619,
-    "net_income": 1310000000,
-    "net_margin": 0.294846,
-    "operating_income": 1868000000,
-    "operating_margin": 0.420437,
-    "revenue": 4443000000,
-    "revenue_growth": 0.056825,
+    "liabilities": 8869700000,
+    "liabilities_to_equity": 19.286149,
+    "net_income": 1309600000,
+    "net_margin": 0.294776,
+    "operating_income": 1868200000,
+    "operating_margin": 0.42051,
+    "revenue": 4442700000,
+    "revenue_growth": 0.056754,
     "value_date": "2018-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "MOODYS CORP /DE/",
  "peers": {

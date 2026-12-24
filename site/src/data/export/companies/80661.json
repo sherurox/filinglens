@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 7289400000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -128,7 +128,7 @@
    },
    {
     "assets": 54910500000,
-    "assets_growth": 0.178969,
+    "assets_growth": null,
     "equity": 13673200000,
     "equity_multiplier": 4.015922,
     "fiscal_year": 2019,
@@ -182,28 +182,28 @@
     "fiscal_year": 2022,
     "liabilities": 59574000000,
     "liabilities_to_equity": 3.748914,
-    "net_income": 722000000,
-    "net_margin": 0.014553,
+    "net_income": 721500000,
+    "net_margin": 0.014543,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 49611000000,
-    "revenue_growth": 0.040019,
+    "revenue": 49610700000,
+    "revenue_growth": 0.040013,
     "value_date": "2022-12-31"
    },
    {
-    "assets": 88691000000,
-    "assets_growth": 0.17526,
-    "equity": 20277000000,
-    "equity_multiplier": 4.373971,
+    "assets": 88690800000,
+    "assets_growth": 0.175257,
+    "equity": 20277100000,
+    "equity_multiplier": 4.373939,
     "fiscal_year": 2023,
-    "liabilities": 68414000000,
-    "liabilities_to_equity": 3.373971,
-    "net_income": 3903000000,
-    "net_margin": 0.062841,
+    "liabilities": 68413700000,
+    "liabilities_to_equity": 3.373939,
+    "net_income": 3902400000,
+    "net_margin": 0.062832,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 62109000000,
-    "revenue_growth": 0.25192,
+    "revenue": 62108500000,
+    "revenue_growth": 0.251917,
     "value_date": "2023-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "PROGRESSIVE CORP/OH/",
  "peers": {

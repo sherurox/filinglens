@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 1492000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2016,
     "liabilities": null,
@@ -81,33 +81,33 @@
    {
     "assets": 4068000000,
     "assets_growth": null,
-    "equity": 1699000000,
-    "equity_multiplier": 2.39435,
+    "equity": 1354000000,
+    "equity_multiplier": 3.004431,
     "fiscal_year": 2017,
     "liabilities": 2714000000,
-    "liabilities_to_equity": 1.59741,
-    "net_income": 985000000,
-    "net_margin": 0.189569,
-    "operating_income": 1418000000,
-    "operating_margin": 0.272902,
-    "revenue": 5196000000,
-    "revenue_growth": 0.106945,
+    "liabilities_to_equity": 2.004431,
+    "net_income": 971000000,
+    "net_margin": 0.18756,
+    "operating_income": 1395000000,
+    "operating_margin": 0.269461,
+    "revenue": 5177000000,
+    "revenue_growth": 0.102897,
     "value_date": "2017-07-31"
    },
    {
-    "assets": 5134000000,
-    "assets_growth": 0.262045,
-    "equity": 2816000000,
-    "equity_multiplier": 1.823153,
+    "assets": 5178000000,
+    "assets_growth": 0.272861,
+    "equity": 2354000000,
+    "equity_multiplier": 2.19966,
     "fiscal_year": 2018,
-    "liabilities": 2318000000,
-    "liabilities_to_equity": 0.823153,
-    "net_income": 1329000000,
-    "net_margin": 0.220581,
-    "operating_income": 1560000000,
-    "operating_margin": 0.258921,
-    "revenue": 6025000000,
-    "revenue_growth": 0.159546,
+    "liabilities": 2824000000,
+    "liabilities_to_equity": 1.19966,
+    "net_income": 1211000000,
+    "net_margin": 0.203052,
+    "operating_income": 1497000000,
+    "operating_margin": 0.251006,
+    "revenue": 5964000000,
+    "revenue_growth": 0.152019,
     "value_date": "2018-07-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2026-07-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "INTUIT INC.",
  "peers": {

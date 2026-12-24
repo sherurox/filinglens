@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": -3590000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -81,33 +81,33 @@
    {
     "assets": 24140000000,
     "assets_growth": null,
-    "equity": 5121000000,
-    "equity_multiplier": 4.713923,
+    "equity": 5357000000,
+    "equity_multiplier": 4.506254,
     "fiscal_year": 2016,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 808000000,
-    "net_margin": 0.052444,
-    "operating_income": 1424000000,
-    "operating_margin": 0.092426,
-    "revenue": 15407000000,
-    "revenue_growth": 0.063579,
+    "net_income": 780000000,
+    "net_margin": 0.045689,
+    "operating_income": 1368000000,
+    "operating_margin": 0.080131,
+    "revenue": 17072000000,
+    "revenue_growth": 0.178517,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 23846000000,
-    "assets_growth": -0.012179,
-    "equity": 3582000000,
-    "equity_multiplier": 6.657175,
+    "assets": 23948000000,
+    "assets_growth": -0.007954,
+    "equity": 3731000000,
+    "equity_multiplier": 6.418655,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 1459000000,
-    "net_margin": 0.071338,
-    "operating_income": 2504000000,
-    "operating_margin": 0.122433,
-    "revenue": 20452000000,
-    "revenue_growth": 0.327449,
+    "net_income": 1372000000,
+    "net_margin": 0.059928,
+    "operating_income": 2359000000,
+    "operating_margin": 0.10304,
+    "revenue": 22894000000,
+    "revenue_growth": 0.341026,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "MARRIOTT INTERNATIONAL INC /MD/",
  "peers": {

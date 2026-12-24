@@ -273,10 +273,12 @@ def figure_lines(financials: list[dict], unavailable: list[str]) -> tuple[list[s
                 )
                 cites[n] = {fy: e.get("filing_url")} if e.get("filing_url") else {}
                 continue
-            parts = [f"{names[m]} {money(f['value'])}" for m, f in e["figures"].items()]
+            parts = [
+                f"{names[m]} {money(f['first_reported_value'])}" for m, f in e["figures"].items()
+            ]
             parts += [f"{k.replace('_', ' ')} {pct(d['value'])}" for k, d in e["derived"].items()]
             restated = [
-                f"{names[m]} first reported as {money(f['first_reported_value'])}"
+                f"{names[m]} later restated as {money(f['value'])}"
                 for m, f in e["figures"].items()
                 if f["was_restated"]
             ]

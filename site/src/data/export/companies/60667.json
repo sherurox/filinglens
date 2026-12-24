@@ -166,8 +166,8 @@
     "fiscal_year": 2022,
     "liabilities": 49456000000,
     "liabilities_to_equity": null,
-    "net_income": 8442000000,
-    "net_margin": 0.087709,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 12093000000,
     "operating_margin": 0.125642,
     "revenue": 96250000000,
@@ -182,8 +182,8 @@
     "fiscal_year": 2023,
     "liabilities": 57962000000,
     "liabilities_to_equity": null,
-    "net_income": 6437000000,
-    "net_margin": 0.06632,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 10159000000,
     "operating_margin": 0.104668,
     "revenue": 97059000000,
@@ -239,7 +239,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "LOWES COMPANIES INC",
  "peers": {

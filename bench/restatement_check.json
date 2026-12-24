@@ -1,0 +1,1036 @@
+{
+ "command": "uv run python -m filinglens.features.own_filing check",
+ "finished_utc": "2026-12-24T01:38:19+00:00",
+ "tolerance": 0.01,
+ "fiscal_years": [
+  2018,
+  2025
+ ],
+ "company_years_shown": 2160,
+ "company_years_without_a_10k_value": 0,
+ "revenue_growth": {
+  "compared": 2119,
+  "shown_only_before": 1,
+  "new": 0,
+  "differ_over_1_point": 66,
+  "opposite_sign": 20,
+  "rows": [
+   {
+    "ticker": "TKO",
+    "fiscal_year": 2023,
+    "shown": 1.8284,
+    "first_reported": 0.4691
+   },
+   {
+    "ticker": "RTX",
+    "fiscal_year": 2018,
+    "shown": -0.4201,
+    "first_reported": 0.1114
+   },
+   {
+    "ticker": "GE",
+    "fiscal_year": 2022,
+    "shown": -0.484,
+    "first_reported": 0.0318
+   },
+   {
+    "ticker": "APP",
+    "fiscal_year": 2023,
+    "shown": -0.3462,
+    "first_reported": 0.1654
+   },
+   {
+    "ticker": "DLTR",
+    "fiscal_year": 2023,
+    "shown": -0.4145,
+    "first_reported": 0.0764
+   },
+   {
+    "ticker": "EXC",
+    "fiscal_year": 2020,
+    "shown": -0.5161,
+    "first_reported": -0.0406
+   },
+   {
+    "ticker": "APP",
+    "fiscal_year": 2024,
+    "shown": 0.7505,
+    "first_reported": 0.4344
+   },
+   {
+    "ticker": "IBM",
+    "fiscal_year": 2019,
+    "shown": -0.2749,
+    "first_reported": -0.0307
+   },
+   {
+    "ticker": "PFE",
+    "fiscal_year": 2018,
+    "shown": -0.2231,
+    "first_reported": 0.021
+   },
+   {
+    "ticker": "GE",
+    "fiscal_year": 2021,
+    "shown": -0.2554,
+    "first_reported": -0.0216
+   },
+   {
+    "ticker": "ARMK",
+    "fiscal_year": 2022,
+    "shown": 0.1316,
+    "first_reported": 0.3498
+   },
+   {
+    "ticker": "EBAY",
+    "fiscal_year": 2018,
+    "shown": -0.1286,
+    "first_reported": 0.0825
+   },
+   {
+    "ticker": "DHR",
+    "fiscal_year": 2021,
+    "shown": 0.113,
+    "first_reported": 0.3217
+   },
+   {
+    "ticker": "MRK",
+    "fiscal_year": 2019,
+    "shown": -0.075,
+    "first_reported": 0.1075
+   },
+   {
+    "ticker": "JNJ",
+    "fiscal_year": 2021,
+    "shown": -0.0465,
+    "first_reported": 0.1355
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2021,
+    "shown": -0.1943,
+    "first_reported": -0.0147
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2018,
+    "shown": -0.1102,
+    "first_reported": 0.062
+   },
+   {
+    "ticker": "TKO",
+    "fiscal_year": 2024,
+    "shown": 0.5146,
+    "first_reported": 0.6743
+   },
+   {
+    "ticker": "DVN",
+    "fiscal_year": 2018,
+    "shown": 0.3684,
+    "first_reported": 0.2091
+   },
+   {
+    "ticker": "T",
+    "fiscal_year": 2020,
+    "shown": -0.2105,
+    "first_reported": -0.0521
+   },
+   {
+    "ticker": "MLM",
+    "fiscal_year": 2023,
+    "shown": -0.0503,
+    "first_reported": 0.1001
+   },
+   {
+    "ticker": "DHR",
+    "fiscal_year": 2019,
+    "shown": -0.0996,
+    "first_reported": 0.0506
+   },
+   {
+    "ticker": "MPLX",
+    "fiscal_year": 2018,
+    "shown": 0.8115,
+    "first_reported": 0.6615
+   },
+   {
+    "ticker": "GPOR",
+    "fiscal_year": 2018,
+    "shown": 0.1753,
+    "first_reported": 0.0263
+   },
+   {
+    "ticker": "RTX",
+    "fiscal_year": 2019,
+    "shown": 0.3068,
+    "first_reported": 0.1586
+   },
+   {
+    "ticker": "EBAY",
+    "fiscal_year": 2019,
+    "shown": -0.1412,
+    "first_reported": 0.005
+   },
+   {
+    "ticker": "OXY",
+    "fiscal_year": 2023,
+    "shown": -0.3679,
+    "first_reported": -0.2287
+   },
+   {
+    "ticker": "HLT",
+    "fiscal_year": 2018,
+    "shown": -0.0256,
+    "first_reported": 0.0953
+   },
+   {
+    "ticker": "AMT",
+    "fiscal_year": 2022,
+    "shown": 0.0308,
+    "first_reported": 0.1447
+   },
+   {
+    "ticker": "SNPS",
+    "fiscal_year": 2022,
+    "shown": 0.0979,
+    "first_reported": 0.2087
+   },
+   {
+    "ticker": "UBER",
+    "fiscal_year": 2018,
+    "shown": 0.3153,
+    "first_reported": 0.4208
+   },
+   {
+    "ticker": "DELL",
+    "fiscal_year": 2020,
+    "shown": -0.0641,
+    "first_reported": 0.0169
+   },
+   {
+    "ticker": "ALL",
+    "fiscal_year": 2019,
+    "shown": 0.0434,
+    "first_reported": 0.1221
+   },
+   {
+    "ticker": "EXE",
+    "fiscal_year": 2018,
+    "shown": -0.0009,
+    "first_reported": 0.0774
+   },
+   {
+    "ticker": "COP",
+    "fiscal_year": 2021,
+    "shown": 1.4397,
+    "first_reported": 1.5109
+   },
+   {
+    "ticker": "CNR",
+    "fiscal_year": 2025,
+    "shown": 0.8623,
+    "first_reported": 0.9242
+   },
+   {
+    "ticker": "CHRD",
+    "fiscal_year": 2019,
+    "shown": -0.1685,
+    "first_reported": -0.1078
+   },
+   {
+    "ticker": "PNC",
+    "fiscal_year": 2018,
+    "shown": -0.0085,
+    "first_reported": 0.0492
+   },
+   {
+    "ticker": "GE",
+    "fiscal_year": 2019,
+    "shown": -0.07,
+    "first_reported": -0.0185
+   },
+   {
+    "ticker": "GE",
+    "fiscal_year": 2018,
+    "shown": -0.0228,
+    "first_reported": 0.0285
+   },
+   {
+    "ticker": "AMAT",
+    "fiscal_year": 2018,
+    "shown": 0.1365,
+    "first_reported": 0.1868
+   },
+   {
+    "ticker": "PAG",
+    "fiscal_year": 2023,
+    "shown": 0.1115,
+    "first_reported": 0.0616
+   },
+   {
+    "ticker": "KO",
+    "fiscal_year": 2018,
+    "shown": -0.0528,
+    "first_reported": -0.1004
+   },
+   {
+    "ticker": "T",
+    "fiscal_year": 2021,
+    "shown": -0.063,
+    "first_reported": -0.0169
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2019,
+    "shown": 0.2859,
+    "first_reported": 0.2399
+   },
+   {
+    "ticker": "BAC",
+    "fiscal_year": 2023,
+    "shown": 0.0823,
+    "first_reported": 0.0382
+   },
+   {
+    "ticker": "GE",
+    "fiscal_year": 2023,
+    "shown": 0.2131,
+    "first_reported": 0.1696
+   },
+   {
+    "ticker": "MRK",
+    "fiscal_year": 2020,
+    "shown": 0.0613,
+    "first_reported": 0.0246
+   },
+   {
+    "ticker": "MET",
+    "fiscal_year": 2021,
+    "shown": 0.0126,
+    "first_reported": 0.0477
+   },
+   {
+    "ticker": "MELI",
+    "fiscal_year": 2022,
+    "shown": 0.525,
+    "first_reported": 0.4906
+   },
+   {
+    "ticker": "OXY",
+    "fiscal_year": 2019,
+    "shown": 0.1732,
+    "first_reported": 0.1441
+   },
+   {
+    "ticker": "MELI",
+    "fiscal_year": 2023,
+    "shown": 0.4014,
+    "first_reported": 0.3735
+   },
+   {
+    "ticker": "CHRD",
+    "fiscal_year": 2020,
+    "shown": -0.5621,
+    "first_reported": -0.535
+   },
+   {
+    "ticker": "AFL",
+    "fiscal_year": 2021,
+    "shown": -0.0268,
+    "first_reported": -0.0019
+   },
+   {
+    "ticker": "EXC",
+    "fiscal_year": 2021,
+    "shown": 0.0765,
+    "first_reported": 0.1001
+   },
+   {
+    "ticker": "ARMK",
+    "fiscal_year": 2023,
+    "shown": 0.175,
+    "first_reported": 0.1548
+   },
+   {
+    "ticker": "MET",
+    "fiscal_year": 2022,
+    "shown": 0.0011,
+    "first_reported": -0.0166
+   },
+   {
+    "ticker": "AJG",
+    "fiscal_year": 2018,
+    "shown": 0.1257,
+    "first_reported": 0.1096
+   },
+   {
+    "ticker": "GPOR",
+    "fiscal_year": 2019,
+    "shown": 0.0074,
+    "first_reported": -0.0067
+   },
+   {
+    "ticker": "COP",
+    "fiscal_year": 2020,
+    "shown": -0.4878,
+    "first_reported": -0.4749
+   },
+   {
+    "ticker": "UPS",
+    "fiscal_year": 2018,
+    "shown": 0.0909,
+    "first_reported": 0.0792
+   },
+   {
+    "ticker": "ORCL",
+    "fiscal_year": 2019,
+    "shown": -0.0082,
+    "first_reported": 0.0031
+   },
+   {
+    "ticker": "CHWY",
+    "fiscal_year": 2022,
+    "shown": 0.2548,
+    "first_reported": 0.2441
+   },
+   {
+    "ticker": "C",
+    "fiscal_year": 2019,
+    "shown": 0.0304,
+    "first_reported": 0.0197
+   },
+   {
+    "ticker": "PFE",
+    "fiscal_year": 2022,
+    "shown": 0.2446,
+    "first_reported": 0.2343
+   },
+   {
+    "ticker": "MCD",
+    "fiscal_year": 2018,
+    "shown": -0.0685,
+    "first_reported": -0.0787
+   }
+  ]
+ },
+ "net_margin": {
+  "compared": 1911,
+  "shown_only_before": 28,
+  "new": 0,
+  "differ_over_1_point": 57,
+  "opposite_sign": 0,
+  "rows": [
+   {
+    "ticker": "CHRD",
+    "fiscal_year": 2020,
+    "shown": -4.3058,
+    "first_reported": -3.7786
+   },
+   {
+    "ticker": "GPOR",
+    "fiscal_year": 2019,
+    "shown": -1.281,
+    "first_reported": -1.4876
+   },
+   {
+    "ticker": "APP",
+    "fiscal_year": 2024,
+    "shown": 0.49,
+    "first_reported": 0.3355
+   },
+   {
+    "ticker": "GE",
+    "fiscal_year": 2023,
+    "shown": 0.2682,
+    "first_reported": 0.1395
+   },
+   {
+    "ticker": "APO",
+    "fiscal_year": 2022,
+    "shown": -0.1788,
+    "first_reported": -0.2929
+   },
+   {
+    "ticker": "EBAY",
+    "fiscal_year": 2020,
+    "shown": 0.6372,
+    "first_reported": 0.5517
+   },
+   {
+    "ticker": "APP",
+    "fiscal_year": 2023,
+    "shown": 0.1937,
+    "first_reported": 0.1087
+   },
+   {
+    "ticker": "EBAY",
+    "fiscal_year": 2019,
+    "shown": 0.2404,
+    "first_reported": 0.1654
+   },
+   {
+    "ticker": "RTX",
+    "fiscal_year": 2018,
+    "shown": 0.1518,
+    "first_reported": 0.0792
+   },
+   {
+    "ticker": "PFE",
+    "fiscal_year": 2018,
+    "shown": 0.2732,
+    "first_reported": 0.2079
+   },
+   {
+    "ticker": "EXE",
+    "fiscal_year": 2018,
+    "shown": 0.0225,
+    "first_reported": 0.0853
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2021,
+    "shown": 0.2977,
+    "first_reported": 0.2355
+   },
+   {
+    "ticker": "DVN",
+    "fiscal_year": 2018,
+    "shown": 0.3444,
+    "first_reported": 0.2854
+   },
+   {
+    "ticker": "EBAY",
+    "fiscal_year": 2018,
+    "shown": 0.2925,
+    "first_reported": 0.2354
+   },
+   {
+    "ticker": "KKR",
+    "fiscal_year": 2022,
+    "shown": -0.0915,
+    "first_reported": -0.147
+   },
+   {
+    "ticker": "UBER",
+    "fiscal_year": 2019,
+    "shown": -0.6543,
+    "first_reported": -0.6013
+   },
+   {
+    "ticker": "RTX",
+    "fiscal_year": 2019,
+    "shown": 0.1221,
+    "first_reported": 0.0719
+   },
+   {
+    "ticker": "DLTR",
+    "fiscal_year": 2023,
+    "shown": 0.1048,
+    "first_reported": 0.057
+   },
+   {
+    "ticker": "MLM",
+    "fiscal_year": 2024,
+    "shown": 0.3523,
+    "first_reported": 0.3052
+   },
+   {
+    "ticker": "GE",
+    "fiscal_year": 2018,
+    "shown": -0.2304,
+    "first_reported": -0.1838
+   },
+   {
+    "ticker": "JNJ",
+    "fiscal_year": 2021,
+    "shown": 0.2652,
+    "first_reported": 0.2226
+   },
+   {
+    "ticker": "DHR",
+    "fiscal_year": 2022,
+    "shown": 0.2706,
+    "first_reported": 0.2291
+   },
+   {
+    "ticker": "MRK",
+    "fiscal_year": 2019,
+    "shown": 0.2516,
+    "first_reported": 0.2101
+   },
+   {
+    "ticker": "IBM",
+    "fiscal_year": 2019,
+    "shown": 0.1634,
+    "first_reported": 0.1222
+   },
+   {
+    "ticker": "DHR",
+    "fiscal_year": 2021,
+    "shown": 0.2594,
+    "first_reported": 0.2184
+   },
+   {
+    "ticker": "MET",
+    "fiscal_year": 2022,
+    "shown": 0.0768,
+    "first_reported": 0.0363
+   },
+   {
+    "ticker": "GPOR",
+    "fiscal_year": 2018,
+    "shown": 0.2775,
+    "first_reported": 0.3177
+   },
+   {
+    "ticker": "OXY",
+    "fiscal_year": 2023,
+    "shown": 0.2028,
+    "first_reported": 0.1662
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2018,
+    "shown": 0.2185,
+    "first_reported": 0.1831
+   },
+   {
+    "ticker": "JNJ",
+    "fiscal_year": 2022,
+    "shown": 0.2243,
+    "first_reported": 0.189
+   },
+   {
+    "ticker": "T",
+    "fiscal_year": 2021,
+    "shown": 0.1498,
+    "first_reported": 0.1189
+   },
+   {
+    "ticker": "MGY",
+    "fiscal_year": 2020,
+    "shown": -2.2324,
+    "first_reported": -2.2608
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2022,
+    "shown": 0.0854,
+    "first_reported": 0.0579
+   },
+   {
+    "ticker": "MLM",
+    "fiscal_year": 2023,
+    "shown": 0.1998,
+    "first_reported": 0.1725
+   },
+   {
+    "ticker": "DLTR",
+    "fiscal_year": 2024,
+    "shown": -0.0595,
+    "first_reported": -0.0326
+   },
+   {
+    "ticker": "IBM",
+    "fiscal_year": 2020,
+    "shown": 0.1013,
+    "first_reported": 0.0759
+   },
+   {
+    "ticker": "GE",
+    "fiscal_year": 2021,
+    "shown": -0.1122,
+    "first_reported": -0.0879
+   },
+   {
+    "ticker": "MPLX",
+    "fiscal_year": 2018,
+    "shown": 0.2595,
+    "first_reported": 0.283
+   },
+   {
+    "ticker": "MRK",
+    "fiscal_year": 2020,
+    "shown": 0.1702,
+    "first_reported": 0.1472
+   },
+   {
+    "ticker": "SNPS",
+    "fiscal_year": 2023,
+    "shown": 0.2313,
+    "first_reported": 0.2105
+   },
+   {
+    "ticker": "ADP",
+    "fiscal_year": 2018,
+    "shown": 0.142,
+    "first_reported": 0.1216
+   },
+   {
+    "ticker": "EXE",
+    "fiscal_year": 2020,
+    "shown": -1.8576,
+    "first_reported": -1.838
+   },
+   {
+    "ticker": "SNPS",
+    "fiscal_year": 2022,
+    "shown": 0.2133,
+    "first_reported": 0.1938
+   },
+   {
+    "ticker": "BURL",
+    "fiscal_year": 2022,
+    "shown": 0.0247,
+    "first_reported": 0.0439
+   },
+   {
+    "ticker": "LLY",
+    "fiscal_year": 2018,
+    "shown": 0.1504,
+    "first_reported": 0.1316
+   },
+   {
+    "ticker": "INTU",
+    "fiscal_year": 2018,
+    "shown": 0.2206,
+    "first_reported": 0.2031
+   },
+   {
+    "ticker": "AFL",
+    "fiscal_year": 2022,
+    "shown": 0.2308,
+    "first_reported": 0.2154
+   },
+   {
+    "ticker": "KO",
+    "fiscal_year": 2018,
+    "shown": 0.1876,
+    "first_reported": 0.202
+   },
+   {
+    "ticker": "VEEV",
+    "fiscal_year": 2018,
+    "shown": 0.2205,
+    "first_reported": 0.2071
+   },
+   {
+    "ticker": "BAC",
+    "fiscal_year": 2023,
+    "shown": 0.256,
+    "first_reported": 0.269
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2019,
+    "shown": 0.0943,
+    "first_reported": 0.0819
+   },
+   {
+    "ticker": "BAC",
+    "fiscal_year": 2024,
+    "shown": 0.2548,
+    "first_reported": 0.2663
+   },
+   {
+    "ticker": "DELL",
+    "fiscal_year": 2018,
+    "shown": -0.036,
+    "first_reported": -0.0474
+   },
+   {
+    "ticker": "PANW",
+    "fiscal_year": 2018,
+    "shown": -0.0537,
+    "first_reported": -0.0651
+   },
+   {
+    "ticker": "HL",
+    "fiscal_year": 2020,
+    "shown": -0.0137,
+    "first_reported": -0.0243
+   },
+   {
+    "ticker": "AMAT",
+    "fiscal_year": 2018,
+    "shown": 0.1819,
+    "first_reported": 0.192
+   },
+   {
+    "ticker": "TKO",
+    "fiscal_year": 2023,
+    "shown": -0.0109,
+    "first_reported": -0.021
+   }
+  ]
+ },
+ "operating_margin": {
+  "compared": 1726,
+  "shown_only_before": 11,
+  "new": 0,
+  "differ_over_1_point": 43,
+  "opposite_sign": 3,
+  "rows": [
+   {
+    "ticker": "CHRD",
+    "fiscal_year": 2020,
+    "shown": -5.8804,
+    "first_reported": -5.0983
+   },
+   {
+    "ticker": "PLD",
+    "fiscal_year": 2018,
+    "shown": 0.6019,
+    "first_reported": 0.302
+   },
+   {
+    "ticker": "APP",
+    "fiscal_year": 2023,
+    "shown": 0.4194,
+    "first_reported": 0.1974
+   },
+   {
+    "ticker": "APP",
+    "fiscal_year": 2024,
+    "shown": 0.5927,
+    "first_reported": 0.3978
+   },
+   {
+    "ticker": "GPOR",
+    "fiscal_year": 2019,
+    "shown": -1.0899,
+    "first_reported": -1.2657
+   },
+   {
+    "ticker": "TKO",
+    "fiscal_year": 2023,
+    "shown": 0.1165,
+    "first_reported": 0.2667
+   },
+   {
+    "ticker": "DLTR",
+    "fiscal_year": 2024,
+    "shown": 0.1057,
+    "first_reported": -0.0288
+   },
+   {
+    "ticker": "CHRD",
+    "fiscal_year": 2019,
+    "shown": -0.0467,
+    "first_reported": 0.0745
+   },
+   {
+    "ticker": "VMRK",
+    "fiscal_year": 2018,
+    "shown": 0.4323,
+    "first_reported": 0.333
+   },
+   {
+    "ticker": "TKO",
+    "fiscal_year": 2024,
+    "shown": 0.0063,
+    "first_reported": 0.1009
+   },
+   {
+    "ticker": "EXC",
+    "fiscal_year": 2021,
+    "shown": 0.1495,
+    "first_reported": 0.0749
+   },
+   {
+    "ticker": "AMT",
+    "fiscal_year": 2022,
+    "shown": 0.2839,
+    "first_reported": 0.2196
+   },
+   {
+    "ticker": "DLTR",
+    "fiscal_year": 2023,
+    "shown": 0.1362,
+    "first_reported": 0.0789
+   },
+   {
+    "ticker": "T",
+    "fiscal_year": 2021,
+    "shown": 0.1932,
+    "first_reported": 0.1383
+   },
+   {
+    "ticker": "UBER",
+    "fiscal_year": 2019,
+    "shown": -0.6612,
+    "first_reported": -0.6076
+   },
+   {
+    "ticker": "EXE",
+    "fiscal_year": 2018,
+    "shown": 0.0381,
+    "first_reported": 0.0862
+   },
+   {
+    "ticker": "EXC",
+    "fiscal_year": 2020,
+    "shown": 0.1315,
+    "first_reported": 0.0854
+   },
+   {
+    "ticker": "RTX",
+    "fiscal_year": 2018,
+    "shown": 0.0829,
+    "first_reported": 0.1286
+   },
+   {
+    "ticker": "MGY",
+    "fiscal_year": 2020,
+    "shown": -3.5575,
+    "first_reported": -3.6027
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2019,
+    "shown": 0.1072,
+    "first_reported": 0.1517
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2021,
+    "shown": 0.1748,
+    "first_reported": 0.2162
+   },
+   {
+    "ticker": "AMT",
+    "fiscal_year": 2023,
+    "shown": 0.3122,
+    "first_reported": 0.2714
+   },
+   {
+    "ticker": "HL",
+    "fiscal_year": 2022,
+    "shown": -0.0173,
+    "first_reported": 0.0173
+   },
+   {
+    "ticker": "EBAY",
+    "fiscal_year": 2020,
+    "shown": 0.2964,
+    "first_reported": 0.2639
+   },
+   {
+    "ticker": "GPOR",
+    "fiscal_year": 2018,
+    "shown": 0.2571,
+    "first_reported": 0.2895
+   },
+   {
+    "ticker": "MLM",
+    "fiscal_year": 2024,
+    "shown": 0.4378,
+    "first_reported": 0.4142
+   },
+   {
+    "ticker": "EBAY",
+    "fiscal_year": 2019,
+    "shown": 0.2383,
+    "first_reported": 0.2149
+   },
+   {
+    "ticker": "HL",
+    "fiscal_year": 2020,
+    "shown": 0.0968,
+    "first_reported": 0.0746
+   },
+   {
+    "ticker": "SNPS",
+    "fiscal_year": 2023,
+    "shown": 0.2394,
+    "first_reported": 0.2172
+   },
+   {
+    "ticker": "UBER",
+    "fiscal_year": 2018,
+    "shown": -0.2907,
+    "first_reported": -0.2691
+   },
+   {
+    "ticker": "T",
+    "fiscal_year": 2020,
+    "shown": 0.0585,
+    "first_reported": 0.0373
+   },
+   {
+    "ticker": "SNPS",
+    "fiscal_year": 2022,
+    "shown": 0.2489,
+    "first_reported": 0.2287
+   },
+   {
+    "ticker": "MELI",
+    "fiscal_year": 2023,
+    "shown": 0.1461,
+    "first_reported": 0.126
+   },
+   {
+    "ticker": "EXE",
+    "fiscal_year": 2020,
+    "shown": -1.6609,
+    "first_reported": -1.6433
+   },
+   {
+    "ticker": "DHR",
+    "fiscal_year": 2018,
+    "shown": 0.1536,
+    "first_reported": 0.1711
+   },
+   {
+    "ticker": "HL",
+    "fiscal_year": 2019,
+    "shown": -0.0693,
+    "first_reported": -0.0848
+   },
+   {
+    "ticker": "AR",
+    "fiscal_year": 2023,
+    "shown": 0.0846,
+    "first_reported": 0.0968
+   },
+   {
+    "ticker": "DELL",
+    "fiscal_year": 2021,
+    "shown": 0.0425,
+    "first_reported": 0.0546
+   },
+   {
+    "ticker": "DELL",
+    "fiscal_year": 2018,
+    "shown": -0.0306,
+    "first_reported": -0.0424
+   },
+   {
+    "ticker": "PANW",
+    "fiscal_year": 2018,
+    "shown": -0.0458,
+    "first_reported": -0.0568
+   },
+   {
+    "ticker": "D",
+    "fiscal_year": 2022,
+    "shown": 0.1038,
+    "first_reported": 0.0929
+   },
+   {
+    "ticker": "ORCL",
+    "fiscal_year": 2018,
+    "shown": 0.333,
+    "first_reported": 0.3434
+   },
+   {
+    "ticker": "VEEV",
+    "fiscal_year": 2018,
+    "shown": 0.2304,
+    "first_reported": 0.22
+   }
+  ]
+ },
+ "company_years_affected": 98,
+ "companies_affected": 57
+}

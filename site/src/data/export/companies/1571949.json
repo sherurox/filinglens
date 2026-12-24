@@ -86,10 +86,10 @@
     "fiscal_year": 2016,
     "liabilities": 66213000000,
     "liabilities_to_equity": 4.212827,
-    "net_income": 1430000000,
-    "net_margin": 0.240013,
-    "operating_income": 2172000000,
-    "operating_margin": 0.364552,
+    "net_income": 1422000000,
+    "net_margin": 0.238671,
+    "operating_income": 2167000000,
+    "operating_margin": 0.363713,
     "revenue": 5958000000,
     "revenue_growth": 0.272533,
     "value_date": "2016-12-31"
@@ -97,13 +97,13 @@
    {
     "assets": 78264000000,
     "assets_growth": -0.045596,
-    "equity": 16957000000,
-    "equity_multiplier": 4.615439,
+    "equity": 16924000000,
+    "equity_multiplier": 4.624439,
     "fiscal_year": 2017,
-    "liabilities": 61279000000,
-    "liabilities_to_equity": 3.613788,
-    "net_income": 2526000000,
-    "net_margin": 0.432979,
+    "liabilities": 61312000000,
+    "liabilities_to_equity": 3.622784,
+    "net_income": 2514000000,
+    "net_margin": 0.430922,
     "operating_income": 2379000000,
     "operating_margin": 0.407782,
     "revenue": 5834000000,
@@ -123,7 +123,7 @@
     "operating_income": 2583000000,
     "operating_margin": 0.411568,
     "revenue": 6276000000,
-    "revenue_growth": 0.075763,
+    "revenue_growth": 0.074106,
     "value_date": "2018-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Intercontinental Exchange, Inc.",
  "peers": {

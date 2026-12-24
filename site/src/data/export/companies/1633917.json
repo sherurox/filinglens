@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 13759000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -175,13 +175,13 @@
     "value_date": "2021-12-31"
    },
    {
-    "assets": 78624000000,
-    "assets_growth": 0.037215,
+    "assets": 78717000000,
+    "assets_growth": 0.038442,
     "equity": 20274000000,
-    "equity_multiplier": 3.87807,
+    "equity_multiplier": 3.882658,
     "fiscal_year": 2022,
-    "liabilities": 58350000000,
-    "liabilities_to_equity": 2.87807,
+    "liabilities": 58443000000,
+    "liabilities_to_equity": 2.882658,
     "net_income": 2419000000,
     "net_margin": 0.087906,
     "operating_income": 3837000000,
@@ -207,13 +207,13 @@
     "value_date": "2023-12-31"
    },
    {
-    "assets": 78725000000,
-    "assets_growth": -0.041879,
+    "assets": 81611000000,
+    "assets_growth": -0.006755,
     "equity": 20417000000,
-    "equity_multiplier": 3.855855,
+    "equity_multiplier": 3.997208,
     "fiscal_year": 2024,
-    "liabilities": 58308000000,
-    "liabilities_to_equity": 2.855855,
+    "liabilities": 61194000000,
+    "liabilities_to_equity": 2.997208,
     "net_income": 4147000000,
     "net_margin": 0.130421,
     "operating_income": 5325000000,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "PayPal Holdings, Inc.",
  "peers": {

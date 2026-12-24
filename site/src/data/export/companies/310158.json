@@ -119,11 +119,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 9843000000,
-    "net_margin": 0.251604,
+    "net_margin": 0.210141,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 39121000000,
-    "revenue_growth": -0.075022,
+    "revenue": 46840000000,
+    "revenue_growth": 0.107486,
     "value_date": "2019-12-31"
    },
    {
@@ -135,11 +135,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 7067000000,
-    "net_margin": 0.170215,
+    "net_margin": 0.147248,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 41518000000,
-    "revenue_growth": 0.061271,
+    "revenue": 47994000000,
+    "revenue_growth": 0.024637,
     "value_date": "2020-12-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Merck & Co., Inc.",
  "peers": {

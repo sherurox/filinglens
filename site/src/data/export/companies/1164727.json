@@ -6,10 +6,10 @@
   "missing_reason": null,
   "rows": [
    {
-    "assets": 21071000000,
-    "assets_growth": null,
+    "assets": 21031000000,
+    "assets_growth": -0.163112,
     "equity": 10721000000,
-    "equity_multiplier": 1.965395,
+    "equity_multiplier": 1.961664,
     "fiscal_year": 2016,
     "liabilities": 9157000000,
     "liabilities_to_equity": 0.854118,
@@ -22,13 +22,13 @@
     "value_date": "2016-12-31"
    },
    {
-    "assets": 20646000000,
-    "assets_growth": -0.02017,
-    "equity": 10535000000,
-    "equity_multiplier": 1.959753,
+    "assets": 20563000000,
+    "assets_growth": -0.022253,
+    "equity": 10609000000,
+    "equity_multiplier": 1.93826,
     "fiscal_year": 2017,
-    "liabilities": 9127000000,
-    "liabilities_to_equity": 0.86635,
+    "liabilities": 8933000000,
+    "liabilities_to_equity": 0.842021,
     "net_income": -114000000,
     "net_margin": -0.015449,
     "operating_income": null,
@@ -166,7 +166,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "NEWMONT Corp /DE/",
  "peers": {

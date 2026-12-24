@@ -196,7 +196,7 @@
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2023,
-    "liabilities": 18886000000,
+    "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 4254000000,
     "net_margin": 0.44019,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Cheniere Energy Partners, L.P.",
  "peers": {

@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 521980000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2016,
     "liabilities": null,
@@ -81,31 +81,31 @@
    {
     "assets": 917376000,
     "assets_growth": null,
-    "equity": 678154000,
-    "equity_multiplier": 1.352755,
+    "equity": 652654000,
+    "equity_multiplier": 1.405608,
     "fiscal_year": 2017,
     "liabilities": 264722000,
-    "liabilities_to_equity": 0.390357,
-    "net_income": 77572000,
-    "net_margin": 0.142584,
-    "operating_income": 120688000,
-    "operating_margin": 0.221835,
+    "liabilities_to_equity": 0.405608,
+    "net_income": 68804000,
+    "net_margin": 0.126468,
+    "operating_income": 107968000,
+    "operating_margin": 0.198455,
     "revenue": 544043000,
     "revenue_growth": 0.32946,
     "value_date": "2017-01-31"
    },
    {
-    "assets": 1230333000,
-    "assets_growth": 0.341144,
-    "equity": 906238000,
-    "equity_multiplier": 1.357627,
+    "assets": 1197008000,
+    "assets_growth": 0.304817,
+    "equity": 871527000,
+    "equity_multiplier": 1.373461,
     "fiscal_year": 2018,
-    "liabilities": 324095000,
-    "liabilities_to_equity": 0.357627,
-    "net_income": 151177000,
-    "net_margin": 0.220513,
-    "operating_income": 157929000,
-    "operating_margin": 0.230361,
+    "liabilities": 325481000,
+    "liabilities_to_equity": 0.373461,
+    "net_income": 141966000,
+    "net_margin": 0.207077,
+    "operating_income": 150792000,
+    "operating_margin": 0.219951,
     "revenue": 685571000,
     "revenue_growth": 0.260141,
     "value_date": "2018-01-31"
@@ -123,7 +123,7 @@
     "operating_income": 222866000,
     "operating_margin": 0.258482,
     "revenue": 862210000,
-    "revenue_growth": 0.257652,
+    "revenue_growth": 0.248568,
     "value_date": "2019-01-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "VEEVA SYSTEMS INC",
  "peers": {

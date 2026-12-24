@@ -67,15 +67,15 @@
     "value_date": "2021-12-31"
    },
    {
-    "assets": 257217000000,
-    "assets_growth": 7.432791,
-    "equity": 6640000000,
-    "equity_multiplier": 38.7375,
+    "assets": 259333000000,
+    "assets_growth": 7.502164,
+    "equity": 397000000,
+    "equity_multiplier": 653.231738,
     "fiscal_year": 2022,
-    "liabilities": 241819000000,
-    "liabilities_to_equity": 36.418524,
-    "net_income": -1961000000,
-    "net_margin": -0.178793,
+    "liabilities": 252104000000,
+    "liabilities_to_equity": 635.02267,
+    "net_income": -3213000000,
+    "net_margin": -0.292943,
     "operating_income": null,
     "operating_margin": null,
     "revenue": 10968000000,
@@ -131,7 +131,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Apollo Global Management, Inc.",
  "peers": {

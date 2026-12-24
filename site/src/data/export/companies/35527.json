@@ -63,10 +63,10 @@
   "missing_reason": null,
   "rows": [
    {
-    "assets": 142080000000,
-    "assets_growth": null,
+    "assets": 142177000000,
+    "assets_growth": 0.008004,
     "equity": 16205000000,
-    "equity_multiplier": 8.767664,
+    "equity_multiplier": 8.77365,
     "fiscal_year": 2016,
     "liabilities": 125945000000,
     "liabilities_to_equity": 7.771984,
@@ -79,13 +79,13 @@
     "value_date": "2016-12-31"
    },
    {
-    "assets": 142081000000,
-    "assets_growth": 7e-06,
-    "equity": 16200000000,
-    "equity_multiplier": 8.770432,
+    "assets": 142193000000,
+    "assets_growth": 0.000113,
+    "equity": 16365000000,
+    "equity_multiplier": 8.688848,
     "fiscal_year": 2017,
-    "liabilities": 125861000000,
-    "liabilities_to_equity": 7.769198,
+    "liabilities": 125808000000,
+    "liabilities_to_equity": 7.687626,
     "net_income": 2180000000,
     "net_margin": 3.935018,
     "operating_income": null,
@@ -129,11 +129,11 @@
    {
     "assets": 204680000000,
     "assets_growth": 0.208486,
-    "equity": 23111000000,
-    "equity_multiplier": 8.856389,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2020,
     "liabilities": 181569000000,
-    "liabilities_to_equity": 7.856389,
+    "liabilities_to_equity": null,
     "net_income": 1427000000,
     "net_margin": 2.552773,
     "operating_income": null,
@@ -145,11 +145,11 @@
    {
     "assets": 211116000000,
     "assets_growth": 0.031444,
-    "equity": 22210000000,
-    "equity_multiplier": 9.505448,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2021,
     "liabilities": 188906000000,
-    "liabilities_to_equity": 8.505448,
+    "liabilities_to_equity": null,
     "net_income": 2770000000,
     "net_margin": 4.616667,
     "operating_income": null,
@@ -161,11 +161,11 @@
    {
     "assets": 207452000000,
     "assets_growth": -0.017355,
-    "equity": 17327000000,
-    "equity_multiplier": 11.972759,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2022,
     "liabilities": 190125000000,
-    "liabilities_to_equity": 10.972759,
+    "liabilities_to_equity": null,
     "net_income": 2446000000,
     "net_margin": 4.152801,
     "operating_income": null,
@@ -191,7 +191,7 @@
     "value_date": "2023-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "FIFTH THIRD BANCORP",
  "peers": {

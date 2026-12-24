@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 1123000000,
     "net_margin": 0.101107,
-    "operating_income": 2240000000,
-    "operating_margin": 0.201675,
+    "operating_income": 2214000000,
+    "operating_margin": 0.199334,
     "revenue": 11107000000,
     "revenue_growth": 0.007529,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 1148000000,
     "net_margin": 0.100666,
-    "operating_income": 2223000000,
-    "operating_margin": 0.194932,
+    "operating_income": 2190000000,
+    "operating_margin": 0.192038,
     "revenue": 11404000000,
     "revenue_growth": 0.02674,
     "value_date": "2017-12-31"
@@ -127,7 +127,7 @@
     "value_date": "2018-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "XCEL ENERGY INC",
  "peers": {

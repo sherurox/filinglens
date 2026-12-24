@@ -119,11 +119,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 5924300000,
-    "net_margin": 0.278687,
+    "net_margin": 0.281771,
     "operating_income": 8822600000,
-    "operating_margin": 0.415027,
-    "revenue": 21257900000,
-    "revenue_growth": -0.068469,
+    "operating_margin": 0.41962,
+    "revenue": 21025200000,
+    "revenue_growth": -0.078666,
     "value_date": "2018-12-31"
    },
    {
@@ -135,11 +135,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 6025400000,
-    "net_margin": 0.28203,
+    "net_margin": 0.285882,
     "operating_income": 9069800000,
-    "operating_margin": 0.424529,
-    "revenue": 21364400000,
-    "revenue_growth": 0.00501,
+    "operating_margin": 0.430328,
+    "revenue": 21076500000,
+    "revenue_growth": 0.00244,
     "value_date": "2019-12-31"
    },
    {
@@ -175,35 +175,35 @@
     "value_date": "2021-12-31"
    },
    {
-    "assets": 50436000000,
-    "assets_growth": -0.063473,
-    "equity": -6003000000,
+    "assets": 50435600000,
+    "assets_growth": -0.063481,
+    "equity": -6003400000,
     "equity_multiplier": null,
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 6177000000,
-    "net_margin": 0.266445,
+    "net_income": 6177400000,
+    "net_margin": 0.266467,
     "operating_income": 9371000000,
-    "operating_margin": 0.404219,
-    "revenue": 23183000000,
-    "revenue_growth": -0.001718,
+    "operating_margin": 0.404226,
+    "revenue": 23182600000,
+    "revenue_growth": -0.001735,
     "value_date": "2022-12-31"
    },
    {
-    "assets": 56147000000,
-    "assets_growth": 0.113233,
-    "equity": -4707000000,
+    "assets": 56146800000,
+    "assets_growth": 0.113237,
+    "equity": -4706700000,
     "equity_multiplier": null,
     "fiscal_year": 2023,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 8469000000,
-    "net_margin": 0.332196,
-    "operating_income": 11647000000,
-    "operating_margin": 0.456853,
-    "revenue": 25494000000,
-    "revenue_growth": 0.099685,
+    "net_income": 8468800000,
+    "net_margin": 0.332192,
+    "operating_income": 11646700000,
+    "operating_margin": 0.456846,
+    "revenue": 25493700000,
+    "revenue_growth": 0.099691,
     "value_date": "2023-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "MCDONALDS CORP",
  "peers": {

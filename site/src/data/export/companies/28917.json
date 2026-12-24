@@ -79,10 +79,10 @@
     "value_date": "2016-01-31"
    },
    {
-    "assets": 3898450000,
-    "assets_growth": 0.008941,
+    "assets": 3888136000,
+    "assets_growth": 0.006272,
     "equity": 1717417000,
-    "equity_multiplier": 2.26995,
+    "equity_multiplier": 2.263944,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -90,15 +90,15 @@
     "net_margin": 0.026366,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 6418008000,
+    "revenue": 6418009000,
     "revenue_growth": -0.049824,
     "value_date": "2017-01-31"
    },
    {
-    "assets": 3682703000,
-    "assets_growth": -0.055342,
+    "assets": 3673169000,
+    "assets_growth": -0.055288,
     "equity": 1708155000,
-    "equity_multiplier": 2.155954,
+    "equity_multiplier": 2.150372,
     "fiscal_year": 2018,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -239,7 +239,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "DILLARD'S, INC.",
  "peers": {

@@ -88,8 +88,8 @@
     "liabilities_to_equity": 0.68935,
     "net_income": 1652325000,
     "net_margin": 0.631108,
-    "operating_income": 1954031000,
-    "operating_margin": 0.746345,
+    "operating_income": 771066000,
+    "operating_margin": 0.29451,
     "revenue": 2618134000,
     "revenue_growth": 0.033555,
     "value_date": "2017-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": 0.565823,
     "net_income": 1649361000,
     "net_margin": 0.588123,
-    "operating_income": 1687998000,
-    "operating_margin": 0.6019,
+    "operating_income": 847002000,
+    "operating_margin": 0.302021,
     "revenue": 2804449000,
     "revenue_growth": 0.071163,
     "value_date": "2018-12-31"
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Prologis, Inc.",
  "peers": {

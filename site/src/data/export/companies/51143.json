@@ -135,11 +135,11 @@
     "liabilities": 131202000000,
     "liabilities_to_equity": 6.295379,
     "net_income": 9431000000,
-    "net_margin": 0.163409,
+    "net_margin": 0.122247,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 57714000000,
-    "revenue_growth": -0.274868,
+    "revenue": 77147000000,
+    "revenue_growth": -0.030707,
     "value_date": "2019-12-31"
    },
    {
@@ -151,11 +151,11 @@
     "liabilities": 135244000000,
     "liabilities_to_equity": 6.566199,
     "net_income": 5590000000,
-    "net_margin": 0.101307,
+    "net_margin": 0.07593,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 55179000000,
-    "revenue_growth": -0.043923,
+    "revenue": 73620000000,
+    "revenue_growth": -0.045718,
     "value_date": "2020-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "INTERNATIONAL BUSINESS MACHINES CORP",
  "peers": {

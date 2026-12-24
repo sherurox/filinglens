@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 901487000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -104,8 +104,8 @@
     "liabilities_to_equity": 7.168504,
     "net_income": 303972000,
     "net_margin": 0.238564,
-    "operating_income": 579770000,
-    "operating_margin": 0.455017,
+    "operating_income": 579188000,
+    "operating_margin": 0.45456,
     "revenue": 1274172000,
     "revenue_growth": 0.107331,
     "value_date": "2017-12-31"
@@ -209,7 +209,7 @@
    {
     "assets": 5445439000,
     "assets_growth": -0.013189,
-    "equity": -940000000,
+    "equity": -939997000,
     "equity_multiplier": null,
     "fiscal_year": 2024,
     "liabilities": 6385436000,
@@ -223,12 +223,12 @@
     "value_date": "2024-12-31"
    },
    {
-    "assets": 5702500000,
-    "assets_growth": 0.047207,
-    "equity": -2654500000,
+    "assets": 5702459000,
+    "assets_growth": 0.047199,
+    "equity": -2654540000,
     "equity_multiplier": null,
     "fiscal_year": 2025,
-    "liabilities": 8357000000,
+    "liabilities": 8356999000,
     "liabilities_to_equity": null,
     "net_income": 1202305000,
     "net_margin": 0.383577,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "MSCI Inc.",
  "peers": {

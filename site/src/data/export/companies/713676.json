@@ -122,8 +122,8 @@
     "net_margin": null,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 16190000000,
-    "revenue_growth": -0.008512,
+    "revenue": 17132000000,
+    "revenue_growth": 0.049176,
     "value_date": "2018-12-31"
    },
    {
@@ -138,8 +138,8 @@
     "net_margin": null,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 16839000000,
-    "revenue_growth": 0.040086,
+    "revenue": 17827000000,
+    "revenue_growth": 0.040567,
     "value_date": "2019-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "PNC FINANCIAL SERVICES GROUP, INC.",
  "peers": {

@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 1162000000,
-    "operating_margin": 0.030153,
+    "operating_income": 498000000,
+    "operating_margin": 0.012923,
     "revenue": 38537000000,
     "revenue_growth": -0.180256,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 4460000000,
-    "operating_margin": 0.098104,
+    "operating_income": 4406000000,
+    "operating_margin": 0.096916,
     "revenue": 45462000000,
     "revenue_growth": 0.179697,
     "value_date": "2017-12-31"
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "CATERPILLAR INC",
  "peers": {

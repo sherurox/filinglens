@@ -194,6 +194,24 @@ def test_get_financials_figures_margins_missing_and_no_filing():
         t.get_financials("DAL", [])
 
 
+def test_a_restated_year_is_compared_as_it_was_first_reported():
+    # Merck, in millions: 2019 was restated from 46,840 to 39,121 after a spin-off, 2018 was not
+    def year(fy, first, last, net):
+        rev = {"value": last, "first_reported_value": first}
+        return {
+            "fiscal_year": fy,
+            "figures": {
+                "revenue": rev,
+                "net_income": {"value": net, "first_reported_value": net},
+            },
+        }
+
+    y18, y19 = year(2018, 42294.0, 42294.0, 6220.0), year(2019, 46840.0, 39121.0, 9843.0)
+    (g,) = growth([y18, y19])
+    assert g["revenue_growth"] == pytest.approx(0.1075, abs=1e-4)
+    assert margins(y19["figures"])["net_margin"]["value"] == pytest.approx(9843 / 46840)
+
+
 def test_margins_and_growth_need_positive_revenue():
     assert margins({"revenue": {"value": 0.0}, "net_income": {"value": 1.0}}) == {}
     rows = [

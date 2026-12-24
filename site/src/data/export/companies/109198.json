@@ -129,8 +129,8 @@
    {
     "assets": 24145003000,
     "assets_growth": 0.685394,
-    "equity": 5948000000,
-    "equity_multiplier": 4.059348,
+    "equity": 5948212000,
+    "equity_multiplier": 4.059204,
     "fiscal_year": 2020,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -143,35 +143,35 @@
     "value_date": "2020-01-31"
    },
    {
-    "assets": 30814000000,
-    "assets_growth": 0.276206,
-    "equity": 5833000000,
-    "equity_multiplier": 5.282702,
+    "assets": 30813555000,
+    "assets_growth": 0.276188,
+    "equity": 5832684000,
+    "equity_multiplier": 5.282912,
     "fiscal_year": 2021,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 90000000,
-    "net_margin": 0.002801,
+    "net_income": 90470000,
+    "net_margin": 0.002815,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 32137000000,
-    "revenue_growth": -0.229642,
+    "revenue": 32136962000,
+    "revenue_growth": -0.229643,
     "value_date": "2021-01-31"
    },
    {
-    "assets": 28461000000,
-    "assets_growth": -0.076361,
-    "equity": 6003000000,
-    "equity_multiplier": 4.741129,
+    "assets": 28461458000,
+    "assets_growth": -0.076333,
+    "equity": 6002992000,
+    "equity_multiplier": 4.741212,
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 3283000000,
-    "net_margin": 0.067621,
+    "net_income": 3282815000,
+    "net_margin": 0.067617,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 48550000000,
-    "revenue_growth": 0.51072,
+    "revenue": 48549982000,
+    "revenue_growth": 0.510721,
     "value_date": "2022-01-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "TJX COMPANIES INC /DE/",
  "peers": {

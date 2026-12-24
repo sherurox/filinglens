@@ -1,0 +1,311 @@
+{
+  "command": "uv run python -m filinglens.eval.chatbot_test score",
+  "finished_utc": "2026-12-24T01:38:15+00:00",
+  "rule": "bench/m10_chatbot_rule.json",
+  "crew_same_questions": {
+    "pass": 24,
+    "of": 26,
+    "ci95": [
+      0.7586,
+      0.9786
+    ]
+  },
+  "questions": 26,
+  "answered": 26,
+  "models": [
+    "GPT-6",
+    "GPT-6 mini"
+  ],
+  "asked_figures_given": {
+    "pass": 18,
+    "of": 26,
+    "ci95": [
+      0.5001,
+      0.835
+    ]
+  },
+  "changed_by_review": 0,
+  "with_sec_link": 17,
+  "with_any_link": 26,
+  "rows": [
+    {
+      "qid": "test-001",
+      "template": "risk_change_metric",
+      "auto": false,
+      "missing": [
+        "FIVE revenue change FY2020-FY2024"
+      ],
+      "review": null,
+      "pass": false,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-002",
+      "template": "risk_change_metric",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": false,
+      "any_link": true
+    },
+    {
+      "qid": "test-003",
+      "template": "risk_change_metric",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": false,
+      "any_link": true
+    },
+    {
+      "qid": "test-004",
+      "template": "risk_change_metric",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-005",
+      "template": "risk_change_metric",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-006",
+      "template": "risk_change_metric",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-007",
+      "template": "risk_change_metric",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-008",
+      "template": "risk_change_metric",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-009",
+      "template": "metric_margin_risk",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": false,
+      "any_link": true
+    },
+    {
+      "qid": "test-010",
+      "template": "metric_margin_risk",
+      "auto": false,
+      "missing": [
+        "KR FY2023 revenue",
+        "KR FY2023 operating income",
+        "KR FY2023 operating margin"
+      ],
+      "review": null,
+      "pass": false,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-011",
+      "template": "metric_margin_risk",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": false,
+      "any_link": true
+    },
+    {
+      "qid": "test-012",
+      "template": "metric_margin_risk",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": false,
+      "any_link": true
+    },
+    {
+      "qid": "test-013",
+      "template": "metric_margin_risk",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-014",
+      "template": "metric_margin_risk",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-015",
+      "template": "peer_compare",
+      "auto": false,
+      "missing": [
+        "WCN FY2020 net margin",
+        "KMI FY2020 net margin"
+      ],
+      "review": null,
+      "pass": false,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-016",
+      "template": "peer_compare",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-017",
+      "template": "peer_compare",
+      "auto": false,
+      "missing": [
+        "AJG FY2019 net margin"
+      ],
+      "review": null,
+      "pass": false,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-018",
+      "template": "peer_compare",
+      "auto": false,
+      "missing": [
+        "ULTA FY2018 net margin"
+      ],
+      "review": null,
+      "pass": false,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-019",
+      "template": "peer_compare",
+      "auto": false,
+      "missing": [
+        "HAL FY2020 net margin"
+      ],
+      "review": null,
+      "pass": false,
+      "sec_link": false,
+      "any_link": true
+    },
+    {
+      "qid": "test-020",
+      "template": "peer_compare",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": false,
+      "any_link": true
+    },
+    {
+      "qid": "test-021",
+      "template": "growth",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-022",
+      "template": "growth",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-023",
+      "template": "growth",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-024",
+      "template": "growth",
+      "auto": false,
+      "missing": [
+        "TGT revenue growth FY2021-FY2022"
+      ],
+      "review": null,
+      "pass": false,
+      "sec_link": false,
+      "any_link": true
+    },
+    {
+      "qid": "test-025",
+      "template": "growth",
+      "auto": false,
+      "missing": [
+        "MRK revenue growth FY2018-FY2019"
+      ],
+      "review": null,
+      "pass": false,
+      "sec_link": true,
+      "any_link": true
+    },
+    {
+      "qid": "test-026",
+      "template": "growth",
+      "auto": true,
+      "missing": [],
+      "review": null,
+      "pass": true,
+      "sec_link": false,
+      "any_link": true
+    }
+  ]
+}

@@ -64,7 +64,7 @@
   "rows": [
    {
     "assets": 930419000,
-    "assets_growth": null,
+    "assets_growth": 0.045563,
     "equity": -369272000,
     "equity_multiplier": null,
     "fiscal_year": 2017,
@@ -80,7 +80,7 @@
    },
    {
     "assets": 4657122000,
-    "assets_growth": null,
+    "assets_growth": 1.128639,
     "equity": 1143022000,
     "equity_multiplier": 4.074394,
     "fiscal_year": 2019,
@@ -118,8 +118,8 @@
     "fiscal_year": 2021,
     "liabilities": 3480450000,
     "liabilities_to_equity": 3.436535,
-    "net_income": -259225000,
-    "net_margin": -0.140066,
+    "net_income": -241725000,
+    "net_margin": -0.130611,
     "operating_income": 900774000,
     "operating_margin": 0.486713,
     "revenue": 1850730000,
@@ -134,12 +134,12 @@
     "fiscal_year": 2022,
     "liabilities": 3415941000,
     "liabilities_to_equity": 1.499328,
-    "net_income": 1124868000,
-    "net_margin": 0.310018,
+    "net_income": 1140882000,
+    "net_margin": 0.314461,
     "operating_income": 2281481000,
-    "operating_margin": 0.628785,
-    "revenue": 3628397000,
-    "revenue_growth": 0.960522,
+    "operating_margin": 0.628844,
+    "revenue": 3628057000,
+    "revenue_growth": 0.960338,
     "value_date": "2022-12-31"
    },
    {
@@ -151,11 +151,11 @@
     "liabilities": 3870432000,
     "liabilities_to_equity": 1.641116,
     "net_income": 211117000,
-    "net_margin": 0.134879,
+    "net_margin": 0.13489,
     "operating_income": 226597000,
-    "operating_margin": 0.144769,
-    "revenue": 1565234000,
-    "revenue_growth": -0.568616,
+    "operating_margin": 0.14478,
+    "revenue": 1565109000,
+    "revenue_growth": -0.56861,
     "value_date": "2023-12-31"
    },
    {
@@ -191,7 +191,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "COMSTOCK RESOURCES INC",
  "peers": {

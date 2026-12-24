@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 12976000000,
     "net_margin": 0.079225,
-    "operating_income": 23543000000,
-    "operating_margin": 0.143742,
+    "operating_income": 24347000000,
+    "operating_margin": 0.148651,
     "revenue": 163786000000,
     "revenue_growth": 0.115701,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 29450000000,
     "net_margin": 0.183437,
-    "operating_income": 19970000000,
-    "operating_margin": 0.124388,
+    "operating_income": 20949000000,
+    "operating_margin": 0.130486,
     "revenue": 160546000000,
     "revenue_growth": -0.019782,
     "value_date": "2017-12-31"
@@ -151,11 +151,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": -5176000000,
-    "net_margin": -0.036183,
-    "operating_income": 8372000000,
-    "operating_margin": 0.058525,
-    "revenue": 143050000000,
-    "revenue_growth": -0.21051,
+    "net_margin": -0.030135,
+    "operating_income": 6405000000,
+    "operating_margin": 0.03729,
+    "revenue": 171760000000,
+    "revenue_growth": -0.052061,
     "value_date": "2020-12-31"
    },
    {
@@ -167,11 +167,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 20081000000,
-    "net_margin": 0.149816,
-    "operating_income": 25897000000,
-    "operating_margin": 0.193206,
-    "revenue": 134038000000,
-    "revenue_growth": -0.062999,
+    "net_margin": 0.118918,
+    "operating_income": 23347000000,
+    "operating_margin": 0.138259,
+    "revenue": 168864000000,
+    "revenue_growth": -0.016861,
     "value_date": "2021-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "AT&T INC.",
  "peers": {

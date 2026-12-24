@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 653000000,
     "net_margin": 0.107472,
-    "operating_income": 1322000000,
-    "operating_margin": 0.217577,
+    "operating_income": 1381000000,
+    "operating_margin": 0.227288,
     "revenue": 6076000000,
     "revenue_growth": -0.003608,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 523000000,
     "net_margin": 0.084669,
-    "operating_income": 1410000000,
-    "operating_margin": 0.228266,
+    "operating_income": 1458000000,
+    "operating_margin": 0.236037,
     "revenue": 6177000000,
     "revenue_growth": 0.016623,
     "value_date": "2017-12-31"
@@ -123,7 +123,7 @@
     "operating_income": 1357000000,
     "operating_margin": 0.215705,
     "revenue": 6291000000,
-    "revenue_growth": 0.018456,
+    "revenue_growth": 0.01895,
     "value_date": "2018-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "AMEREN CORP",
  "peers": {

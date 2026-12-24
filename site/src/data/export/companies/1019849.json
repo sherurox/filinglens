@@ -198,28 +198,28 @@
     "fiscal_year": 2023,
     "liabilities": 10915900000,
     "liabilities_to_equity": 2.309657,
-    "net_income": 1108800000,
-    "net_margin": 0.035864,
-    "operating_income": 1409300000,
-    "operating_margin": 0.045584,
-    "revenue": 30916500000,
-    "revenue_growth": 0.111513,
+    "net_income": 1053200000,
+    "net_margin": 0.035669,
+    "operating_income": 1351500000,
+    "operating_margin": 0.045771,
+    "revenue": 29527400000,
+    "revenue_growth": 0.061572,
     "value_date": "2023-12-31"
    },
    {
-    "assets": 17120900000,
-    "assets_growth": 0.092486,
-    "equity": 5401000000,
-    "equity_multiplier": 3.16995,
+    "assets": 16720900000,
+    "assets_growth": 0.066962,
+    "equity": 5209800000,
+    "equity_multiplier": 3.209509,
     "fiscal_year": 2024,
-    "liabilities": 11702400000,
-    "liabilities_to_equity": 2.16671,
-    "net_income": 968900000,
-    "net_margin": 0.030407,
-    "operating_income": 1370100000,
-    "operating_margin": 0.042997,
-    "revenue": 31864800000,
-    "revenue_growth": 0.030673,
+    "liabilities": 11493600000,
+    "liabilities_to_equity": 2.20615,
+    "net_income": 918900000,
+    "net_margin": 0.030172,
+    "operating_income": 1316800000,
+    "operating_margin": 0.043237,
+    "revenue": 30455200000,
+    "revenue_growth": 0.031422,
     "value_date": "2024-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "PENSKE AUTOMOTIVE GROUP, INC.",
  "peers": {

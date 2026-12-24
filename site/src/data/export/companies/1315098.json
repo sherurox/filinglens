@@ -138,13 +138,13 @@
     "value_date": "2024-12-31"
    },
    {
-    "assets": 9557000000,
-    "assets_growth": 0.331986,
-    "equity": 394000000,
-    "equity_multiplier": 24.256345,
+    "assets": 9557118000,
+    "assets_growth": 0.332002,
+    "equity": 394484000,
+    "equity_multiplier": 24.226884,
     "fiscal_year": 2025,
-    "liabilities": 9182000000,
-    "liabilities_to_equity": 23.304569,
+    "liabilities": 9182138000,
+    "liabilities_to_equity": 23.276326,
     "net_income": -1065057000,
     "net_margin": -0.217779,
     "operating_income": -1232342000,
@@ -154,7 +154,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Roblox Corp",
  "peers": {

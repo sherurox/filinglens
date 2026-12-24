@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 1619600000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2016,
     "liabilities": null,
@@ -129,7 +129,7 @@
    {
     "assets": 6179300000,
     "assets_growth": 0.306627,
-    "equity": -139000000,
+    "equity": -139100000,
     "equity_multiplier": null,
     "fiscal_year": 2020,
     "liabilities": null,
@@ -145,33 +145,33 @@
    {
     "assets": 7279800000,
     "assets_growth": 0.178095,
-    "equity": 965000000,
-    "equity_multiplier": 7.543834,
+    "equity": 965500000,
+    "equity_multiplier": 7.539927,
     "fiscal_year": 2021,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 1208000000,
-    "net_margin": 0.318734,
-    "operating_income": 629000000,
-    "operating_margin": 0.165963,
-    "revenue": 3790000000,
-    "revenue_growth": 0.157499,
+    "net_income": 1208200000,
+    "net_margin": 0.318753,
+    "operating_income": 629100000,
+    "operating_margin": 0.165972,
+    "revenue": 3790400000,
+    "revenue_growth": 0.157621,
     "value_date": "2021-01-31"
    },
    {
-    "assets": 8607000000,
-    "assets_growth": 0.182313,
-    "equity": 849000000,
-    "equity_multiplier": 10.137809,
+    "assets": 8606800000,
+    "assets_growth": 0.182285,
+    "equity": 849100000,
+    "equity_multiplier": 10.13638,
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 497000000,
-    "net_margin": 0.113315,
-    "operating_income": 618000000,
-    "operating_margin": 0.140903,
-    "revenue": 4386000000,
-    "revenue_growth": 0.157256,
+    "net_margin": 0.113305,
+    "operating_income": 617600000,
+    "operating_margin": 0.140799,
+    "revenue": 4386400000,
+    "revenue_growth": 0.157239,
     "value_date": "2022-01-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Autodesk, Inc.",
  "peers": {

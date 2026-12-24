@@ -150,28 +150,28 @@
     "fiscal_year": 2020,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 3775000000,
-    "net_margin": 0.138787,
-    "operating_income": 5035000000,
-    "operating_margin": 0.18511,
-    "revenue": 27200000000,
-    "revenue_growth": -0.170459,
+    "net_income": 3774700000,
+    "net_margin": 0.138777,
+    "operating_income": 5035100000,
+    "operating_margin": 0.185116,
+    "revenue": 27199700000,
+    "revenue_growth": -0.170468,
     "value_date": "2020-12-31"
    },
    {
-    "assets": 67526000000,
-    "assets_growth": 0.053338,
+    "assets": 67525600000,
+    "assets_growth": 0.053331,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2021,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 4634000000,
-    "net_margin": 0.113559,
-    "operating_income": 6103000000,
-    "operating_margin": 0.149558,
-    "revenue": 40807000000,
-    "revenue_growth": 0.500257,
+    "net_income": 4634100000,
+    "net_margin": 0.113562,
+    "operating_income": 6103700000,
+    "operating_margin": 0.149575,
+    "revenue": 40806900000,
+    "revenue_growth": 0.50027,
     "value_date": "2021-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ENTERPRISE PRODUCTS PARTNERS L.P.",
  "peers": {

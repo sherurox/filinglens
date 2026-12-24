@@ -86,28 +86,28 @@
     "fiscal_year": 2016,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 282000000,
-    "net_margin": 0.03214,
-    "operating_income": 462000000,
-    "operating_margin": 0.052656,
-    "revenue": 8774000000,
-    "revenue_growth": 0.314985,
+    "net_income": 281848000,
+    "net_margin": 0.032125,
+    "operating_income": 461702000,
+    "operating_margin": 0.052624,
+    "revenue": 8773564000,
+    "revenue_growth": 0.31492,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 18516000000,
-    "assets_growth": 0.173567,
-    "equity": 4523000000,
-    "equity_multiplier": 4.093743,
+    "assets": 18515628000,
+    "assets_growth": 0.173543,
+    "equity": 4522335000,
+    "equity_multiplier": 4.094263,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 378000000,
-    "net_margin": 0.037575,
-    "operating_income": 625000000,
-    "operating_margin": 0.062127,
-    "revenue": 10060000000,
-    "revenue_growth": 0.146569,
+    "net_income": 377964000,
+    "net_margin": 0.037572,
+    "operating_income": 625138000,
+    "operating_margin": 0.062142,
+    "revenue": 10059844000,
+    "revenue_growth": 0.146609,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Expedia Group, Inc.",
  "peers": {

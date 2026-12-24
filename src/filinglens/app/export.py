@@ -1,9 +1,11 @@
 """Explorer export: one JSON file per universe company plus a search index (FL-M9 T4, spec M9.2).
 
 Per company (site/src/data/export/companies/<cik>.json; CIK, not ticker, because BRK-B):
-- financials: FL-M1's annual facts pivoted from the fct_financials mart and its six ratios
-  (data/features/annual_ratios.parquet), one row per fiscal year end. 17 companies (mostly banks)
-  report none of FL-M1's revenue tags and have no row there; their pages say so.
+- financials: the annual figures and six ratios as each year was first reported
+  (features.own_filing, data/features/annual_first_reported.parquet), one row per fiscal year end.
+  Up to version 1.1.0 they were "as last reported", which mixed two bases when a year was restated
+  later. Companies (mostly banks) that report none of FL-M1's revenue tags have no row there; their
+  pages say so.
 - risk: per fiscal year, the category counts of the FL-M9 T3 batch tags (the served student over
   every Item 1A paragraph), plus how many answers broke the label rules ("invalid") and how many
   of those were a not_a_risk attempt. Only valid labels are counted per category. Severity and
@@ -49,7 +51,8 @@ EXPORT_VERSION = 1
 OUT = Path("site/src/data/export")
 SCHEMA = Path(__file__).with_name("export_schema.json")
 UNIVERSE = Path("dbt/seeds/universe.csv")
-RATIOS = Path("data/features/annual_ratios.parquet")
+RATIOS = Path("data/features/annual_ratios.parquet")  # the peer recommender's
+FIGURES = Path("data/features/annual_first_reported.parquet")  # the page's
 CORPUS = Path("data/interim/risk_paragraphs.parquet")
 PEERS_SELECT = Path("bench/peers_select.json")
 PROMPT = Path("docs/labeling/silver_prompt.md")
@@ -72,8 +75,9 @@ CATEGORIES = (
     "strategy_corporate",
 )
 FINANCIALS_SOURCE = (
-    "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios "
-    "(data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+    "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives "
+    "it, growth against the year before in the same filing (features.own_filing); later "
+    "restatements are not applied; fiscal year = year of the fiscal year end"
 )
 RISK_MODEL = (
     "FL-M4 student (Qwen3-1.7B + LoRA) served as gptq-w4a16 on vLLM, FL-M9 T3 batch run "
@@ -89,7 +93,7 @@ PEERS_METHOD = (
     "(1 - alpha) * z(similarity of latest-year ratio percentile ranks); top 5 of all corpus "
     "companies"
 )
-NO_FINANCIALS = "no row in annual_ratios: none of FL-M1's revenue tags is reported (mostly banks)"
+NO_FINANCIALS = "none of FL-M1's revenue tags is reported in a 10-K (mostly banks)"
 NO_RISK = (
     "no Item 1A paragraph of at least 30 words was extracted from this company's 10-Ks "
     "(FL-M2 risk corpus; see docs/DATA.md)"
@@ -121,7 +125,7 @@ def ratio(x, digits: int = 6) -> float | None:
 
 
 def financial_rows(frame) -> dict[int, list[dict]]:
-    """annual_ratios rows per CIK, sorted by fiscal year end."""
+    """The figures' rows per CIK, sorted by fiscal year end."""
     out: dict[int, list[dict]] = defaultdict(list)
     for r in frame.sort_values(["cik", "value_date"]).to_dict("records"):
         day = r["value_date"]
@@ -212,7 +216,7 @@ def peer_lists(p: PeerInputs, universe: dict[int, dict], k: int = K) -> dict[int
 @dataclass
 class Inputs:
     universe: Any  # DataFrame: rank, cik, ticker, name, sic, sic_description, sector
-    ratios: Any  # DataFrame: annual_ratios
+    ratios: Any  # DataFrame: annual_first_reported
     paragraphs: Any  # DataFrame: cik, period_year, accession, report_date
     records: list[dict]  # batch_tag records, one per paragraph (latest_by_key)
     peers: PeerInputs
@@ -387,7 +391,7 @@ def load_inputs(args: argparse.Namespace) -> tuple[Inputs, dict]:
         raise SystemExit(f"SIC level {data['level']} != the committed {chosen['sic_level']}")
     inputs = Inputs(
         universe=universe,
-        ratios=pd.read_parquet(args.ratios),
+        ratios=pd.read_parquet(args.figures),
         paragraphs=paragraphs,
         records=records,
         peers=PeerInputs(
@@ -397,6 +401,7 @@ def load_inputs(args: argparse.Namespace) -> tuple[Inputs, dict]:
     shas = {
         "universe": sha256_file(args.universe),
         "ratios": sha256_file(args.ratios),
+        "figures": sha256_file(args.figures),
         "corpus": corpus_sha,
         "tags_manifest": sha256_file(tags_dir / "MANIFEST.json"),
         "peers_select": sha256_file(args.peers_select),
@@ -454,6 +459,7 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--bench", type=Path, default=Path("bench/export.json"))
     b.add_argument("--universe", type=Path, default=UNIVERSE)
     b.add_argument("--ratios", type=Path, default=RATIOS)
+    b.add_argument("--figures", type=Path, default=FIGURES)
     b.add_argument("--corpus", type=Path, default=CORPUS)
     b.add_argument("--peers-select", type=Path, default=PEERS_SELECT)
     b.add_argument("--splits", type=Path, default=Path("gold/splits.csv"))

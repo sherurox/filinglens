@@ -119,11 +119,11 @@
     "liabilities": 1783542000,
     "liabilities_to_equity": 0.195575,
     "net_income": 1711031000,
-    "net_margin": 0.620046,
+    "net_margin": 0.621226,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 2759523000,
-    "revenue_growth": 0.034099,
+    "revenue": 2754280000,
+    "revenue_growth": 0.032135,
     "value_date": "2018-12-31"
    },
    {
@@ -135,11 +135,11 @@
     "liabilities": 2285777000,
     "liabilities_to_equity": 0.252212,
     "net_income": 1520534000,
-    "net_margin": 0.532566,
+    "net_margin": 0.534116,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 2855108000,
-    "revenue_growth": 0.034638,
+    "revenue": 2846823000,
+    "revenue_growth": 0.0336,
     "value_date": "2019-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Public Storage",
  "peers": {

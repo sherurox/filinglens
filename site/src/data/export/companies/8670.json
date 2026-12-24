@@ -79,35 +79,35 @@
     "value_date": "2016-06-30"
    },
    {
-    "assets": 38886900000,
+    "assets": 37180000000,
     "assets_growth": null,
     "equity": 3977000000,
-    "equity_multiplier": 9.777948,
+    "equity_multiplier": 9.348755,
     "fiscal_year": 2017,
     "liabilities": 33203000000,
     "liabilities_to_equity": 8.348755,
-    "net_income": 1787800000,
-    "net_margin": 0.144504,
+    "net_income": 1733400000,
+    "net_margin": 0.140018,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 12372000000,
-    "revenue_growth": 0.060354,
+    "revenue": 12379800000,
+    "revenue_growth": 0.061023,
     "value_date": "2017-06-30"
    },
    {
-    "assets": 38849100000,
-    "assets_growth": -0.000972,
-    "equity": 4735900000,
-    "equity_multiplier": 8.203108,
+    "assets": 37088700000,
+    "assets_growth": -0.002456,
+    "equity": 3459600000,
+    "equity_multiplier": 10.720517,
     "fiscal_year": 2018,
-    "liabilities": 34113200000,
-    "liabilities_to_equity": 7.203108,
-    "net_income": 1884900000,
-    "net_margin": 0.141997,
+    "liabilities": 33629100000,
+    "liabilities_to_equity": 9.720517,
+    "net_income": 1620800000,
+    "net_margin": 0.121629,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 13274200000,
-    "revenue_growth": 0.072923,
+    "revenue": 13325800000,
+    "revenue_growth": 0.076415,
     "value_date": "2018-06-30"
    },
    {
@@ -119,11 +119,11 @@
     "liabilities": 36487800000,
     "liabilities_to_equity": 6.757125,
     "net_income": 2292800000,
-    "net_margin": 0.162492,
+    "net_margin": 0.161747,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 14110200000,
-    "revenue_growth": 0.062979,
+    "revenue": 14175200000,
+    "revenue_growth": 0.063589,
     "value_date": "2019-06-30"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2026-06-30"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "AUTOMATIC DATA PROCESSING INC",
  "peers": {

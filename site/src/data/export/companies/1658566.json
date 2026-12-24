@@ -64,7 +64,7 @@
   "rows": [
    {
     "assets": 3616569000,
-    "assets_growth": null,
+    "assets_growth": 0.363898,
     "equity": 2834225000,
     "equity_multiplier": 1.276035,
     "fiscal_year": 2017,
@@ -72,8 +72,8 @@
     "liabilities_to_equity": 0.216143,
     "net_income": 75568000,
     "net_margin": 0.17578,
-    "operating_income": 114076000,
-    "operating_margin": 0.265353,
+    "operating_income": 105280000,
+    "operating_margin": 0.244893,
     "revenue": 429902000,
     "revenue_growth": null,
     "value_date": "2017-12-31"
@@ -88,8 +88,8 @@
     "liabilities_to_equity": 0.327772,
     "net_income": 199899000,
     "net_margin": 0.224342,
-    "operating_income": 283190000,
-    "operating_margin": 0.317818,
+    "operating_income": 282715000,
+    "operating_margin": 0.317285,
     "revenue": 891045000,
     "revenue_growth": 1.07267,
     "value_date": "2018-12-31"
@@ -207,7 +207,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Permian Resources Corp",
  "peers": {

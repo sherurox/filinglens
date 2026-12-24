@@ -44,7 +44,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": -256567000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": null,
@@ -114,11 +114,11 @@
     "liabilities": 4102858000,
     "liabilities_to_equity": 3.265751,
     "net_income": 356711000,
-    "net_margin": 0.193679,
-    "operating_income": 772411000,
-    "operating_margin": 0.419387,
-    "revenue": 1841762000,
-    "revenue_growth": -0.346211,
+    "net_margin": 0.108651,
+    "operating_income": 648207000,
+    "operating_margin": 0.197438,
+    "revenue": 3283087000,
+    "revenue_growth": 0.165431,
     "value_date": "2023-12-31"
    },
    {
@@ -130,11 +130,11 @@
     "liabilities": 4779441000,
     "liabilities_to_equity": 4.385541,
     "net_income": 1579776000,
-    "net_margin": 0.489996,
-    "operating_income": 1910956000,
-    "operating_margin": 0.592718,
-    "revenue": 3224058000,
-    "revenue_growth": 0.750529,
+    "net_margin": 0.335462,
+    "operating_income": 1873459000,
+    "operating_margin": 0.397826,
+    "revenue": 4709248000,
+    "revenue_growth": 0.434396,
     "value_date": "2024-12-31"
    },
    {
@@ -154,7 +154,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "AppLovin Corp",
  "peers": {

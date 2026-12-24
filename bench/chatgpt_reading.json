@@ -1,0 +1,24 @@
+{
+  "written": "2026-12-23, after the run",
+  "what": "Every answer that failed the automatic check, read against the filings by Claude and confirmed by nobody else. It does not change the score in bench/chatgpt_score.json: under the rule (bench/m10_chatbot_rule.json) none of these may be turned into a pass.",
+  "differences_from_the_rule": [
+    "The rule asked for a new temporary chat for each question. The questions were asked in two long chats (test-001 to test-019 and test-020 to test-026).",
+    "The chatbot changed its model on the way: GPT-6 for test-001 to test-018, GPT-6 mini from test-019.",
+    "test-004 had 'stick to one para' added to the question."
+  ],
+  "misses": {
+    "test-001": {"kind": "wrong_year", "note": "Asked about the years that ended in 2020 and 2024. The answer used the years that ended in January 2021 and February 2025 ($1.962 and $3.877 billion instead of $1.847 and $3.559 billion)."},
+    "test-010": {"kind": "wrong_year", "note": "Asked about the year that ended in 2023. The answer used the year that ended on 3 February 2024, and says so ($150.039 billion instead of $148.258 billion)."},
+    "test-024": {"kind": "wrong_year", "note": "Asked about growth from the year that ended in 2021 to the one that ended in 2022 (13.3%). The answer compared the years that ended in 2022 and 2023 (2.94%)."},
+    "test-015": {"kind": "other_definition", "note": "Net income including the share of minority owners (Waste Connections 3.75%, Kinder Morgan 1.54%). The reference uses the shareholders' share (3.76%, 1.02%)."},
+    "test-017": {"kind": "other_definition", "note": "Same difference for Arthur J. Gallagher: 9.95% against 9.30%."},
+    "test-019": {"kind": "other_definition", "note": "Same difference for Halliburton: -20.37% against -20.39%."},
+    "test-018": {"kind": "rounding", "note": "Ulta Beauty: 9.43% against 9.44%, from rounded inputs. Right in substance."},
+    "test-025": {"kind": "our_reference_is_wrong", "note": "Merck's revenue grew 10.75% in 2019, as the answer says. Our reference, -7.5%, compared a restated 2019 with an unrestated 2018. Fixed in version 1.1.1 (features/own_filing.py)."}
+  },
+  "reading": {
+    "chatbot": {"right_or_defensible": 23, "wrong_year": 3, "of": 26},
+    "crew": {"right": 23, "wrong": 1, "withheld": 2, "of": 26, "note": "The wrong one is Merck: it matched our wrong reference and passed every check."},
+    "conclusion": "No difference between the two is shown."
+  }
+}

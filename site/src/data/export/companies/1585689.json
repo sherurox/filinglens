@@ -86,26 +86,26 @@
     "fiscal_year": 2016,
     "liabilities": 20362000000,
     "liabilities_to_equity": 3.451771,
-    "net_income": 338000000,
-    "net_margin": 0.045787,
-    "operating_income": 868000000,
-    "operating_margin": 0.117583,
+    "net_income": 348000000,
+    "net_margin": 0.047142,
+    "operating_income": 952000000,
+    "operating_margin": 0.128962,
     "revenue": 7382000000,
     "revenue_growth": 0.034908,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 14228000000,
-    "assets_growth": -0.457174,
-    "equity": 1688000000,
-    "equity_multiplier": 8.42891,
+    "assets": 14308000000,
+    "assets_growth": -0.454122,
+    "equity": 2072000000,
+    "equity_multiplier": 6.905405,
     "fiscal_year": 2017,
-    "liabilities": 12537000000,
-    "liabilities_to_equity": 7.427133,
-    "net_income": 1084000000,
-    "net_margin": 0.1186,
-    "operating_income": 1132000000,
-    "operating_margin": 0.123851,
+    "liabilities": 12233000000,
+    "liabilities_to_equity": 5.903958,
+    "net_income": 1259000000,
+    "net_margin": 0.137746,
+    "operating_income": 1372000000,
+    "operating_margin": 0.150109,
     "revenue": 9140000000,
     "revenue_growth": 0.238147,
     "value_date": "2017-12-31"
@@ -123,7 +123,7 @@
     "operating_income": 1432000000,
     "operating_margin": 0.16079,
     "revenue": 8906000000,
-    "revenue_growth": -0.025602,
+    "revenue_growth": 0.095314,
     "value_date": "2018-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Hilton Worldwide Holdings Inc.",
  "peers": {

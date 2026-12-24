@@ -11,8 +11,9 @@ uses. Every input is validated here and every output is plain JSON-able data.
   with their filing URL.
 - get_financials(company, fiscal_years): revenue, operating income and net income from
   marts.fct_financials with the same fiscal-year rule as the analyst questions
-  (agents.questions.annual_figures), plus margins and revenue growth computed from those exact
-  values. A figure the data doesn't have is listed as missing, never estimated.
+  (agents.questions.annual_figures), plus margins and revenue growth, computed from the values as
+  first reported so that every year has the same basis. A figure the data doesn't have is listed as
+  missing, never estimated.
 - compare_peers(company, k, fiscal_year): FL-M3's peer list (agents.peers), optionally with each
   company's figures for one fiscal year.
 - extract_risks(company, fiscal_year, query, k): the top k matching paragraphs of that 10-K, each
@@ -241,8 +242,15 @@ def _public(fact: dict) -> dict:
     return {k: fact[k] for k in keep}
 
 
+def first_reported(fact: dict | None) -> float | None:
+    """The value a ratio uses. Every year on the same basis: as it was first reported. "value" is as
+    last reported, and a restated year next to one that wasn't gives a false change (version 1.1.0
+    said Merck's 2019 revenue fell 7.5%; the company reported +11%)."""
+    return None if not fact else fact.get("first_reported_value", fact.get("value"))
+
+
 def margins(figs: dict) -> dict:
-    rev = figs.get("revenue", {}).get("value")
+    rev = first_reported(figs.get("revenue"))
     out = {}
     if rev is not None and rev > 0:
         for name, metric in (
@@ -250,7 +258,9 @@ def margins(figs: dict) -> dict:
             ("net_margin", "net_income"),
         ):
             if metric in figs:
-                out[name] = {"value": figs[metric]["value"] / rev, "of": [metric, "revenue"]}
+                num = first_reported(figs[metric])
+                if num is not None:
+                    out[name] = {"value": num / rev, "of": [metric, "revenue"]}
     return out
 
 
@@ -260,8 +270,8 @@ def growth(rows: list[dict]) -> list[dict]:
     out = []
     for fy in sorted(by_year):
         old, new = by_year.get(fy - 1), by_year[fy]
-        r_old = (old or {}).get("figures", {}).get("revenue", {}).get("value")
-        r_new = new.get("figures", {}).get("revenue", {}).get("value")
+        r_old = first_reported((old or {}).get("figures", {}).get("revenue"))
+        r_new = first_reported(new.get("figures", {}).get("revenue"))
         if r_old is not None and r_new is not None and r_old > 0:
             out.append({"from": fy - 1, "to": fy, "revenue_growth": r_new / r_old - 1.0})
     return out

@@ -86,26 +86,26 @@
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 9452000000,
-    "net_margin": 0.25053,
-    "operating_income": 12913000000,
-    "operating_margin": 0.342266,
+    "net_income": 9335000000,
+    "net_margin": 0.247429,
+    "operating_income": 12710000000,
+    "operating_margin": 0.336885,
     "revenue": 37728000000,
     "revenue_growth": 0.018382,
     "value_date": "2017-05-31"
    },
    {
-    "assets": 137851000000,
-    "assets_growth": 0.021187,
-    "equity": 46372000000,
-    "equity_multiplier": 2.972721,
+    "assets": 137264000000,
+    "assets_growth": 0.016838,
+    "equity": 45726000000,
+    "equity_multiplier": 3.001881,
     "fiscal_year": 2018,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 3587000000,
-    "net_margin": 0.090055,
-    "operating_income": 13264000000,
-    "operating_margin": 0.333007,
+    "net_income": 3825000000,
+    "net_margin": 0.096031,
+    "operating_income": 13679000000,
+    "operating_margin": 0.343426,
     "revenue": 39831000000,
     "revenue_growth": 0.055741,
     "value_date": "2018-05-31"
@@ -123,7 +123,7 @@
     "operating_income": 13535000000,
     "operating_margin": 0.342606,
     "revenue": 39506000000,
-    "revenue_growth": -0.008159,
+    "revenue_growth": 0.003123,
     "value_date": "2019-05-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2026-05-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ORACLE CORP",
  "peers": {

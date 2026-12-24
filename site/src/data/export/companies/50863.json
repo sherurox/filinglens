@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 61085000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 10316000000,
     "net_margin": 0.173708,
-    "operating_income": 13133000000,
-    "operating_margin": 0.221143,
+    "operating_income": 12874000000,
+    "operating_margin": 0.216781,
     "revenue": 59387000000,
     "revenue_growth": 0.072839,
     "value_date": "2016-12-31"
@@ -97,15 +97,15 @@
    {
     "assets": 123249000000,
     "assets_growth": 0.087552,
-    "equity": 69653000000,
-    "equity_multiplier": 1.769472,
+    "equity": 69019000000,
+    "equity_multiplier": 1.785726,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 9601000000,
     "net_margin": 0.152977,
-    "operating_income": 18050000000,
-    "operating_margin": 0.287599,
+    "operating_income": 17936000000,
+    "operating_margin": 0.285783,
     "revenue": 62761000000,
     "revenue_growth": 0.056814,
     "value_date": "2017-12-31"
@@ -145,8 +145,8 @@
    {
     "assets": 153091000000,
     "assets_growth": 0.121349,
-    "equity": 81073000000,
-    "equity_multiplier": 1.888311,
+    "equity": 81038000000,
+    "equity_multiplier": 1.889126,
     "fiscal_year": 2020,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "INTEL CORP",
  "peers": {

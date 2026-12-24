@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 1400000000,
     "net_margin": 0.067137,
-    "operating_income": 3026000000,
-    "operating_margin": 0.145111,
+    "operating_income": 3185000000,
+    "operating_margin": 0.152736,
     "revenue": 20853000000,
     "revenue_growth": 0.021955,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 477000000,
     "net_margin": 0.017415,
-    "operating_income": 1564000000,
-    "operating_margin": 0.057101,
+    "operating_income": 1726000000,
+    "operating_margin": 0.063016,
     "revenue": 27390000000,
     "revenue_growth": 0.31348,
     "value_date": "2017-12-31"
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ABBOTT LABORATORIES",
  "peers": {

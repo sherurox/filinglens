@@ -64,12 +64,12 @@
   "rows": [
    {
     "assets": 91389617,
-    "assets_growth": null,
-    "equity": 64416000,
-    "equity_multiplier": 1.418741,
+    "assets_growth": -0.095513,
+    "equity": 64416618,
+    "equity_multiplier": 1.418727,
     "fiscal_year": 2020,
     "liabilities": 26972999,
-    "liabilities_to_equity": 0.418731,
+    "liabilities_to_equity": 0.418727,
     "net_income": -14610000,
     "net_margin": null,
     "operating_income": -14334000,
@@ -79,12 +79,12 @@
     "value_date": "2020-07-31"
    },
    {
-    "assets": 169541000,
-    "assets_growth": 0.855145,
-    "equity": 151455000,
+    "assets": 169541085,
+    "assets_growth": 0.855146,
+    "equity": 151455144,
     "equity_multiplier": 1.119415,
     "fiscal_year": 2021,
-    "liabilities": 18086000,
+    "liabilities": 18085941,
     "liabilities_to_equity": 0.119415,
     "net_income": -14813000,
     "net_margin": null,
@@ -175,7 +175,7 @@
     "value_date": "2026-07-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "URANIUM ENERGY CORP",
  "peers": {

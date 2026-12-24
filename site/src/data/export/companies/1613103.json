@@ -88,8 +88,8 @@
     "liabilities_to_equity": 0.986436,
     "net_income": 4028000000,
     "net_margin": 0.135577,
-    "operating_income": 5383000000,
-    "operating_margin": 0.181185,
+    "operating_income": 5330000000,
+    "operating_margin": 0.179401,
     "revenue": 29710000000,
     "revenue_growth": 0.030417,
     "value_date": "2017-04-30"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": 0.799901,
     "net_income": 3104000000,
     "net_margin": 0.103629,
-    "operating_income": 6640000000,
-    "operating_margin": 0.221681,
+    "operating_income": 6651000000,
+    "operating_margin": 0.222048,
     "revenue": 29953000000,
     "revenue_growth": 0.008179,
     "value_date": "2018-04-30"
@@ -239,7 +239,7 @@
     "value_date": "2026-04-30"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Medtronic plc",
  "peers": {

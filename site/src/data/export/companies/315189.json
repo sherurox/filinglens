@@ -79,35 +79,35 @@
     "value_date": "2016-10-31"
    },
    {
-    "assets": 65786000000,
-    "assets_growth": 0.135847,
+    "assets": 65786300000,
+    "assets_growth": 0.135852,
     "equity": 9557300000,
-    "equity_multiplier": 6.883325,
+    "equity_multiplier": 6.883356,
     "fiscal_year": 2017,
     "liabilities": 56211800000,
     "liabilities_to_equity": 5.881557,
-    "net_income": 2159000000,
-    "net_margin": 0.072601,
+    "net_income": 2159100000,
+    "net_margin": 0.072605,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 29738000000,
-    "revenue_growth": 0.116124,
+    "revenue": 29737700000,
+    "revenue_growth": 0.116112,
     "value_date": "2017-10-31"
    },
    {
     "assets": 70108000000,
-    "assets_growth": 0.065698,
-    "equity": 11288000000,
-    "equity_multiplier": 6.210843,
+    "assets_growth": 0.065693,
+    "equity": 11287800000,
+    "equity_multiplier": 6.210953,
     "fiscal_year": 2018,
-    "liabilities": 58803000000,
-    "liabilities_to_equity": 5.209337,
-    "net_income": 2368000000,
-    "net_margin": 0.063387,
+    "liabilities": 58802800000,
+    "liabilities_to_equity": 5.209412,
+    "net_income": 2368400000,
+    "net_margin": 0.063398,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 37358000000,
-    "revenue_growth": 0.256238,
+    "revenue": 37357700000,
+    "revenue_growth": 0.25624,
     "value_date": "2018-10-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-10-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "DEERE & CO",
  "peers": {

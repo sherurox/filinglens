@@ -87,11 +87,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": -1056000000,
-    "net_margin": -0.156375,
+    "net_margin": -0.102484,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 6753000000,
-    "revenue_growth": -0.486269,
+    "revenue": 10304000000,
+    "revenue_growth": -0.216128,
     "value_date": "2016-12-31"
    },
    {
@@ -103,11 +103,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 898000000,
-    "net_margin": 0.138133,
+    "net_margin": 0.064377,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 6501000000,
-    "revenue_growth": -0.037317,
+    "revenue": 13949000000,
+    "revenue_growth": 0.353746,
     "value_date": "2017-12-31"
    },
    {
@@ -119,11 +119,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 3064000000,
-    "net_margin": 0.344424,
+    "net_margin": 0.285448,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 8896000000,
-    "revenue_growth": 0.368405,
+    "revenue": 10734000000,
+    "revenue_growth": 0.209056,
     "value_date": "2018-12-31"
    },
    {
@@ -175,10 +175,10 @@
     "value_date": "2021-12-31"
    },
    {
-    "assets": 23271000000,
-    "assets_growth": 0.106825,
+    "assets": 23721000000,
+    "assets_growth": 0.128228,
     "equity": 11167000000,
-    "equity_multiplier": 2.083908,
+    "equity_multiplier": 2.124205,
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -192,7 +192,7 @@
    },
    {
     "assets": 24490000000,
-    "assets_growth": 0.052383,
+    "assets_growth": 0.032419,
     "equity": 12061000000,
     "equity_multiplier": 2.030512,
     "fiscal_year": 2023,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "DEVON ENERGY CORP/DE",
  "peers": {

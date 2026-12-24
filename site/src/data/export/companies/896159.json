@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 29135000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -161,33 +161,33 @@
    {
     "assets": 200054000000,
     "assets_growth": 0.048644,
-    "equity": 58328000000,
-    "equity_multiplier": 3.429811,
+    "equity": 59714000000,
+    "equity_multiplier": 3.350203,
     "fiscal_year": 2021,
     "liabilities": 140340000000,
-    "liabilities_to_equity": 2.406049,
-    "net_income": 8525000000,
-    "net_margin": 0.208593,
+    "liabilities_to_equity": 2.350203,
+    "net_income": 8539000000,
+    "net_margin": 0.208456,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 40869000000,
-    "revenue_growth": 0.135439,
+    "revenue": 40963000000,
+    "revenue_growth": 0.138051,
     "value_date": "2021-12-31"
    },
    {
-    "assets": 199017000000,
-    "assets_growth": -0.005184,
-    "equity": 50519000000,
-    "equity_multiplier": 3.939449,
+    "assets": 199144000000,
+    "assets_growth": -0.004549,
+    "equity": 50540000000,
+    "equity_multiplier": 3.940324,
     "fiscal_year": 2022,
-    "liabilities": 148498000000,
-    "liabilities_to_equity": 2.939449,
-    "net_income": 5246000000,
-    "net_margin": 0.121725,
+    "liabilities": 148604000000,
+    "liabilities_to_equity": 2.940324,
+    "net_income": 5313000000,
+    "net_margin": 0.123083,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 43097000000,
-    "revenue_growth": 0.054516,
+    "revenue": 43166000000,
+    "revenue_growth": 0.05378,
     "value_date": "2022-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Chubb Ltd",
  "peers": {

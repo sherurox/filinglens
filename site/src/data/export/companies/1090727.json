@@ -79,31 +79,31 @@
     "value_date": "2015-12-31"
    },
    {
-    "assets": 40545000000,
-    "assets_growth": 0.058312,
+    "assets": 40377000000,
+    "assets_growth": 0.053927,
     "equity": 405000000,
-    "equity_multiplier": 100.111111,
+    "equity_multiplier": 99.696296,
     "fiscal_year": 2016,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 3422000000,
-    "net_margin": 0.056185,
-    "operating_income": 7688000000,
-    "operating_margin": 0.126227,
+    "net_income": 3431000000,
+    "net_margin": 0.056333,
+    "operating_income": 5467000000,
+    "operating_margin": 0.089761,
     "revenue": 60906000000,
     "revenue_growth": 0.043572,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 45574000000,
-    "assets_growth": 0.124035,
-    "equity": 994000000,
-    "equity_multiplier": 45.849095,
+    "assets": 45403000000,
+    "assets_growth": 0.124477,
+    "equity": 1000000000,
+    "equity_multiplier": 45.403,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 4905000000,
-    "net_margin": 0.074463,
+    "net_income": 4910000000,
+    "net_margin": 0.074538,
     "operating_income": 7529000000,
     "operating_margin": 0.114297,
     "revenue": 65872000000,
@@ -123,7 +123,7 @@
     "operating_income": 7024000000,
     "operating_margin": 0.097744,
     "revenue": 71861000000,
-    "revenue_growth": 0.090919,
+    "revenue_growth": 0.079237,
     "value_date": "2018-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "UNITED PARCEL SERVICE INC",
  "peers": {

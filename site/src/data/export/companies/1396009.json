@@ -88,8 +88,8 @@
     "liabilities_to_equity": 0.852711,
     "net_income": 419491000,
     "net_margin": 0.116763,
-    "operating_income": 665902000,
-    "operating_margin": 0.18535,
+    "operating_income": 679582000,
+    "operating_margin": 0.189158,
     "revenue": 3592667000,
     "revenue_growth": 0.049818,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": 0.912879,
     "net_income": 601185000,
     "net_margin": 0.154535,
-    "operating_income": 639044000,
-    "operating_margin": 0.164266,
+    "operating_income": 647108000,
+    "operating_margin": 0.166339,
     "revenue": 3890296000,
     "revenue_growth": 0.082843,
     "value_date": "2017-12-31"
@@ -127,35 +127,35 @@
     "value_date": "2018-12-31"
    },
    {
-    "assets": 10648800000,
+    "assets": 10648793000,
     "assets_growth": 0.083061,
     "equity": 5621857000,
-    "equity_multiplier": 1.894178,
+    "equity_multiplier": 1.894177,
     "fiscal_year": 2019,
     "liabilities": 5026936000,
     "liabilities_to_equity": 0.894177,
-    "net_income": 617700000,
-    "net_margin": 0.125317,
-    "operating_income": 877500000,
-    "operating_margin": 0.178024,
-    "revenue": 4929100000,
+    "net_income": 617662000,
+    "net_margin": 0.125309,
+    "operating_income": 877458000,
+    "operating_margin": 0.178016,
+    "revenue": 4929103000,
     "revenue_growth": 0.124629,
     "value_date": "2019-12-31"
    },
    {
-    "assets": 11686900000,
-    "assets_growth": 0.097485,
-    "equity": 6027300000,
-    "equity_multiplier": 1.938994,
+    "assets": 11686905000,
+    "assets_growth": 0.097486,
+    "equity": 6027330000,
+    "equity_multiplier": 1.938985,
     "fiscal_year": 2020,
-    "liabilities": 5659600000,
-    "liabilities_to_equity": 0.938994,
-    "net_income": 584500000,
-    "net_margin": 0.120347,
-    "operating_income": 895700000,
-    "operating_margin": 0.184422,
-    "revenue": 4856800000,
-    "revenue_growth": -0.014668,
+    "liabilities": 5659575000,
+    "liabilities_to_equity": 0.938985,
+    "net_income": 584480000,
+    "net_margin": 0.120342,
+    "operating_income": 895731000,
+    "operating_margin": 0.184427,
+    "revenue": 4856826000,
+    "revenue_growth": -0.014663,
     "value_date": "2020-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Vulcan Materials CO",
  "peers": {

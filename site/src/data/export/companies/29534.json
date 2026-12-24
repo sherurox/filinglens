@@ -196,8 +196,8 @@
     "equity": 7413707000,
     "equity_multiplier": 4.199348,
     "fiscal_year": 2025,
-    "liabilities": 23719026000,
-    "liabilities_to_equity": 3.199348,
+    "liabilities": null,
+    "liabilities_to_equity": null,
     "net_income": 1125253000,
     "net_margin": 0.027707,
     "operating_income": 1714074000,
@@ -223,7 +223,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "DOLLAR GENERAL CORP",
  "peers": {

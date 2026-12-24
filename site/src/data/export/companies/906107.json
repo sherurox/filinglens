@@ -104,8 +104,8 @@
     "liabilities_to_equity": 0.949945,
     "net_income": 603454000,
     "net_margin": 0.244174,
-    "operating_income": 1004528000,
-    "operating_margin": 0.40646,
+    "operating_income": 847471000,
+    "operating_margin": 0.34291,
     "revenue": 2471406000,
     "revenue_growth": 0.0188,
     "value_date": "2017-12-31"
@@ -120,8 +120,8 @@
     "liabilities_to_equity": 0.945175,
     "net_income": 657535000,
     "net_margin": 0.255013,
-    "operating_income": 1114617000,
-    "operating_margin": 0.432284,
+    "operating_income": 858560000,
+    "operating_margin": 0.332977,
     "revenue": 2578434000,
     "revenue_growth": 0.043307,
     "value_date": "2018-12-31"
@@ -136,14 +136,14 @@
     "liabilities_to_equity": 0.985395,
     "net_income": 970377000,
     "net_margin": 0.359256,
-    "operating_income": 1356160000,
-    "operating_margin": 0.502082,
+    "operating_income": 1356544000,
+    "operating_margin": 0.502224,
     "revenue": 2701075000,
     "revenue_growth": 0.047564,
     "value_date": "2019-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "VIVMARK RESIDENTIAL",
  "peers": {

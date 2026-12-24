@@ -88,8 +88,8 @@
     "liabilities_to_equity": 2.64687,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 1163900000,
-    "operating_margin": 0.071056,
+    "operating_income": 1207100000,
+    "operating_margin": 0.073693,
     "revenue": 16380100000,
     "revenue_growth": -0.004443,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": 2.537518,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 3525000000,
-    "operating_margin": 0.228527,
+    "operating_income": 3570500000,
+    "operating_margin": 0.231476,
     "revenue": 15424900000,
     "revenue_growth": -0.058315,
     "value_date": "2017-12-31"
@@ -175,13 +175,13 @@
     "value_date": "2021-12-31"
    },
    {
-    "assets": 93403300000,
-    "assets_growth": 0.065412,
+    "assets": 93469400000,
+    "assets_growth": 0.066166,
     "equity": 23893400000,
-    "equity_multiplier": 3.909167,
+    "equity_multiplier": 3.911934,
     "fiscal_year": 2022,
-    "liabilities": 69235000000,
-    "liabilities_to_equity": 2.897662,
+    "liabilities": 69301100000,
+    "liabilities_to_equity": 2.900429,
     "net_income": null,
     "net_margin": null,
     "operating_income": 3482700000,
@@ -200,26 +200,26 @@
     "liabilities_to_equity": 2.826334,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 3556000000,
-    "operating_margin": 0.187335,
-    "revenue": 18982000000,
-    "revenue_growth": -0.033478,
+    "operating_income": 3556200000,
+    "operating_margin": 0.187343,
+    "revenue": 18982300000,
+    "revenue_growth": -0.033463,
     "value_date": "2023-12-31"
    },
    {
     "assets": 103078000000,
     "assets_growth": 0.066133,
-    "equity": 26944000000,
-    "equity_multiplier": 3.825638,
+    "equity": 26943800000,
+    "equity_multiplier": 3.825667,
     "fiscal_year": 2024,
-    "liabilities": 76054000000,
-    "liabilities_to_equity": 2.822669,
+    "liabilities": 76054100000,
+    "liabilities_to_equity": 2.822694,
     "net_income": null,
     "net_margin": null,
-    "operating_income": 4304000000,
-    "operating_margin": 0.218245,
-    "revenue": 19721000000,
-    "revenue_growth": 0.038932,
+    "operating_income": 4303600000,
+    "operating_margin": 0.218221,
+    "revenue": 19721300000,
+    "revenue_growth": 0.038931,
     "value_date": "2024-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "AMERICAN ELECTRIC POWER CO INC",
  "peers": {

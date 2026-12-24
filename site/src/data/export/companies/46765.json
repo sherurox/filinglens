@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 4560925000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2016,
     "liabilities": null,
@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": -128212000,
     "net_margin": -0.071042,
-    "operating_income": -169087000,
-    "operating_margin": -0.09369,
+    "operating_income": -172541000,
+    "operating_margin": -0.095604,
     "revenue": 1804741000,
     "revenue_growth": 0.111135,
     "value_date": "2017-09-30"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 482672000,
     "net_margin": 0.194057,
-    "operating_income": 32964000,
-    "operating_margin": 0.013253,
+    "operating_income": 31602000,
+    "operating_margin": 0.012706,
     "revenue": 2487268000,
     "revenue_growth": 0.378186,
     "value_date": "2018-09-30"
@@ -184,8 +184,8 @@
     "liabilities_to_equity": null,
     "net_income": 434100000,
     "net_margin": 0.151127,
-    "operating_income": 568308000,
-    "operating_margin": 0.19785,
+    "operating_income": 561889000,
+    "operating_margin": 0.195615,
     "revenue": 2872421000,
     "revenue_growth": 0.395094,
     "value_date": "2023-09-30"
@@ -200,8 +200,8 @@
     "liabilities_to_equity": null,
     "net_income": 344165000,
     "net_margin": 0.124851,
-    "operating_income": 457449000,
-    "operating_margin": 0.165946,
+    "operating_income": 451899000,
+    "operating_margin": 0.163933,
     "revenue": 2756607000,
     "revenue_growth": -0.040319,
     "value_date": "2024-09-30"
@@ -223,7 +223,7 @@
     "value_date": "2025-09-30"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Helmerich & Payne, Inc.",
  "peers": {

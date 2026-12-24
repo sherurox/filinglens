@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 339398000,
     "net_margin": 0.175722,
-    "operating_income": 368112000,
-    "operating_margin": 0.190588,
+    "operating_income": 365942000,
+    "operating_margin": 0.189465,
     "revenue": 1931453000,
     "revenue_growth": -0.150537,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": 303638000,
     "net_margin": 0.169043,
-    "operating_income": 331924000,
-    "operating_margin": 0.18479,
+    "operating_income": 328612000,
+    "operating_margin": 0.182946,
     "revenue": 1796220000,
     "revenue_growth": -0.070016,
     "value_date": "2017-12-31"
@@ -159,35 +159,35 @@
     "value_date": "2020-12-31"
    },
    {
-    "assets": 2227481000,
-    "assets_growth": 0.028377,
+    "assets": 2159406000,
+    "assets_growth": -0.003052,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2021,
     "liabilities": 933337000,
     "liabilities_to_equity": null,
-    "net_income": 182771000,
-    "net_margin": 0.115734,
-    "operating_income": 223763000,
-    "operating_margin": 0.141691,
-    "revenue": 1579230000,
-    "revenue_growth": 0.189064,
+    "net_income": 178157000,
+    "net_margin": 0.113478,
+    "operating_income": 219203000,
+    "operating_margin": 0.139622,
+    "revenue": 1569976000,
+    "revenue_growth": 0.182096,
     "value_date": "2021-12-31"
    },
    {
-    "assets": 2728021000,
-    "assets_growth": 0.224711,
+    "assets": 2661473000,
+    "assets_growth": 0.232502,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2022,
     "liabilities": 1019995000,
     "liabilities_to_equity": null,
-    "net_income": 586200000,
-    "net_margin": 0.242235,
-    "operating_income": 667443000,
-    "operating_margin": 0.275807,
-    "revenue": 2419967000,
-    "revenue_growth": 0.532371,
+    "net_income": 577190000,
+    "net_margin": 0.239845,
+    "operating_income": 658436000,
+    "operating_margin": 0.273606,
+    "revenue": 2406511000,
+    "revenue_growth": 0.532833,
     "value_date": "2022-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ALLIANCE RESOURCE PARTNERS LP",
  "peers": {

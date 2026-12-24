@@ -216,7 +216,8 @@ def test_figure_lines_cover_restatements_growth_and_margin_changes():
     ]
     lines, cites = figure_lines(fin, [])
     text = "\n".join(lines)
-    assert "revenue first reported as $90" in text and "not available: net income" in text
+    assert "revenue $90; " in text and "revenue later restated as $100" in text
+    assert "not available: net income" in text
     assert (
         "revenue growth from the fiscal year ended in 2022 to the one ended in 2023: 20.00%" in text
     )

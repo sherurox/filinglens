@@ -64,7 +64,7 @@
   "rows": [
    {
     "assets": 15472922000,
-    "assets_growth": null,
+    "assets_growth": 0.107093,
     "equity": 5860281000,
     "equity_multiplier": 2.640304,
     "fiscal_year": 2016,
@@ -134,8 +134,8 @@
     "fiscal_year": 2020,
     "liabilities": 8850739000,
     "liabilities_to_equity": 0.956295,
-    "net_income": -958799000,
-    "net_margin": -0.313452,
+    "net_income": -967166000,
+    "net_margin": -0.316187,
     "operating_income": -877666000,
     "operating_margin": -0.286927,
     "revenue": 3058843000,
@@ -145,13 +145,13 @@
    {
     "assets": 21607388000,
     "assets_growth": 0.192891,
-    "equity": 9954763000,
-    "equity_multiplier": 2.170558,
+    "equity": 10029527000,
+    "equity_multiplier": 2.154378,
     "fiscal_year": 2021,
-    "liabilities": 11636389000,
-    "liabilities_to_equity": 1.168927,
-    "net_income": -1142747000,
-    "net_margin": -0.372879,
+    "liabilities": 11561625000,
+    "liabilities_to_equity": 1.152759,
+    "net_income": -1155759000,
+    "net_margin": -0.377124,
     "operating_income": -1360975000,
     "operating_margin": -0.444086,
     "revenue": 3064663000,
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "EQT Corp",
  "peers": {

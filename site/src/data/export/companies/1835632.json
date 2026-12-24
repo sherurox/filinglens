@@ -37,7 +37,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 8678600000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2020,
     "liabilities": null,
@@ -53,33 +53,33 @@
    {
     "assets": 10764924000,
     "assets_growth": null,
-    "equity": 8435800000,
-    "equity_multiplier": 1.2761,
+    "equity": 8435804000,
+    "equity_multiplier": 1.276099,
     "fiscal_year": 2021,
     "liabilities": 2329120000,
     "liabilities_to_equity": 0.276099,
-    "net_income": -277300000,
-    "net_margin": -0.093402,
-    "operating_income": -258400000,
-    "operating_margin": -0.087036,
+    "net_income": -277298000,
+    "net_margin": -0.093401,
+    "operating_income": -258389000,
+    "operating_margin": -0.087032,
     "revenue": 2968900000,
     "revenue_growth": 0.099934,
     "value_date": "2021-01-31"
    },
    {
-    "assets": 22108600000,
-    "assets_growth": 1.053763,
-    "equity": 15702100000,
+    "assets": 22108597000,
+    "assets_growth": 1.053762,
+    "equity": 15702097000,
     "equity_multiplier": 1.408003,
     "fiscal_year": 2022,
     "liabilities": 6406500000,
     "liabilities_to_equity": 0.408003,
-    "net_income": -421000000,
-    "net_margin": -0.094344,
-    "operating_income": -347700000,
-    "operating_margin": -0.077918,
-    "revenue": 4462400000,
-    "revenue_growth": 0.503048,
+    "net_income": -421034000,
+    "net_margin": -0.094352,
+    "operating_income": -347668000,
+    "operating_margin": -0.077911,
+    "revenue": 4462383000,
+    "revenue_growth": 0.503043,
     "value_date": "2022-01-31"
    },
    {
@@ -147,7 +147,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Marvell Technology, Inc.",
  "peers": {

@@ -28,12 +28,12 @@
   "missing_reason": null,
   "rows": [
    {
-    "assets": 69069000,
-    "assets_growth": null,
+    "assets": 24135931,
+    "assets_growth": -0.90698,
     "equity": -17031223,
     "equity_multiplier": null,
     "fiscal_year": 2024,
-    "liabilities": 15125000,
+    "liabilities": 17091719,
     "liabilities_to_equity": null,
     "net_income": -15735000,
     "net_margin": null,
@@ -60,7 +60,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "USA Rare Earth, Inc.",
  "peers": {

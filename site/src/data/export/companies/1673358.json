@@ -86,28 +86,28 @@
     "fiscal_year": 2016,
     "liabilities": 1284000000,
     "liabilities_to_equity": 0.540177,
-    "net_income": 498000000,
-    "net_margin": 0.070389,
-    "operating_income": 634000000,
-    "operating_margin": 0.089611,
-    "revenue": 7075000000,
-    "revenue_growth": 0.024027,
+    "net_income": 502000000,
+    "net_margin": 0.074348,
+    "operating_income": 640000000,
+    "operating_margin": 0.094787,
+    "revenue": 6752000000,
+    "revenue_growth": -0.022724,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 4287000000,
-    "assets_growth": 0.150255,
-    "equity": 2765000000,
-    "equity_multiplier": 1.550452,
+    "assets": 4263000000,
+    "assets_growth": 0.143815,
+    "equity": 2782000000,
+    "equity_multiplier": 1.532351,
     "fiscal_year": 2017,
-    "liabilities": 1440000000,
-    "liabilities_to_equity": 0.520796,
-    "net_income": 398000000,
-    "net_margin": 0.051229,
-    "operating_income": 778000000,
-    "operating_margin": 0.100142,
-    "revenue": 7769000000,
-    "revenue_growth": 0.098092,
+    "liabilities": 1399000000,
+    "liabilities_to_equity": 0.502876,
+    "net_income": 403000000,
+    "net_margin": 0.056411,
+    "operating_income": 785000000,
+    "operating_margin": 0.109882,
+    "revenue": 7144000000,
+    "revenue_growth": 0.058057,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Yum China Holdings, Inc.",
  "peers": {

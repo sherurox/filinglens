@@ -119,11 +119,11 @@
     "liabilities": 8750638000,
     "liabilities_to_equity": 0.895256,
     "net_income": 436482000,
-    "net_margin": 0.293303,
+    "net_margin": 0.292628,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 1488163000,
-    "revenue_growth": 0.120741,
+    "revenue": 1491591000,
+    "revenue_growth": 0.123323,
     "value_date": "2019-12-31"
    },
    {
@@ -135,11 +135,11 @@
     "liabilities": 9722555000,
     "liabilities_to_equity": 0.885037,
     "net_income": 395486000,
-    "net_margin": 0.240112,
+    "net_margin": 0.239453,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 1647087000,
-    "revenue_growth": 0.106792,
+    "revenue": 1651625000,
+    "revenue_growth": 0.107291,
     "value_date": "2020-12-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "REALTY INCOME CORP",
  "peers": {

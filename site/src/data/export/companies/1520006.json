@@ -86,8 +86,8 @@
     "fiscal_year": 2016,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": -97421000,
-    "net_margin": -0.36843,
+    "net_income": -97057000,
+    "net_margin": -0.367053,
     "operating_income": -177167000,
     "operating_margin": -0.670016,
     "revenue": 264422000,
@@ -102,8 +102,8 @@
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 125867000,
-    "net_margin": 0.231256,
+    "net_income": 138007000,
+    "net_margin": 0.253561,
     "operating_income": 160841000,
     "operating_margin": 0.295514,
     "revenue": 544276000,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Matador Resources Co",
  "peers": {

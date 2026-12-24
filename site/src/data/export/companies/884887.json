@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 8063039000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -95,13 +95,13 @@
     "value_date": "2016-12-31"
    },
    {
-    "assets": 22360926000,
-    "assets_growth": 0.002268,
+    "assets": 22296317000,
+    "assets_growth": -0.000628,
     "equity": 10702303000,
-    "equity_multiplier": 2.089356,
+    "equity_multiplier": 2.08332,
     "fiscal_year": 2017,
-    "liabilities": 11658623000,
-    "liabilities_to_equity": 1.089356,
+    "liabilities": null,
+    "liabilities_to_equity": null,
     "net_income": 1625133000,
     "net_margin": 0.18514,
     "operating_income": 1744056000,
@@ -166,28 +166,28 @@
     "fiscal_year": 2021,
     "liabilities": 27172799000,
     "liabilities_to_equity": 5.343132,
-    "net_income": -5260000000,
-    "net_margin": -3.43342,
-    "operating_income": -3870000000,
-    "operating_margin": -2.52611,
-    "revenue": 1532000000,
-    "revenue_growth": -0.306412,
+    "net_income": -5260499000,
+    "net_margin": -3.433448,
+    "operating_income": -3870334000,
+    "operating_margin": -2.526108,
+    "revenue": 1532133000,
+    "revenue_growth": -0.306352,
     "value_date": "2021-12-31"
    },
    {
-    "assets": 33776000000,
-    "assets_growth": 0.047047,
-    "equity": 2869000000,
-    "equity_multiplier": 11.772743,
+    "assets": 33776361000,
+    "assets_growth": 0.047058,
+    "equity": 2868812000,
+    "equity_multiplier": 11.77364,
     "fiscal_year": 2022,
-    "liabilities": 30907000000,
-    "liabilities_to_equity": 10.772743,
-    "net_income": -2156000000,
-    "net_margin": -0.243891,
-    "operating_income": -766000000,
-    "operating_margin": -0.086652,
-    "revenue": 8840000000,
-    "revenue_growth": 4.770235,
+    "liabilities": 30907549000,
+    "liabilities_to_equity": 10.77364,
+    "net_income": -2155962000,
+    "net_margin": -0.243872,
+    "operating_income": -763976000,
+    "operating_margin": -0.086417,
+    "revenue": 8840540000,
+    "revenue_growth": 4.770087,
     "value_date": "2022-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ROYAL CARIBBEAN CRUISES LTD",
  "peers": {

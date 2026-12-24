@@ -70,8 +70,8 @@
     "fiscal_year": 2016,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": -583618000,
-    "net_margin": -0.053811,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": -815231000,
     "operating_margin": -0.075167,
     "revenue": 10845645000,
@@ -86,8 +86,8 @@
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 411612000,
-    "net_margin": 0.037168,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 1360407000,
     "operating_margin": 0.122842,
     "revenue": 11074481000,
@@ -102,8 +102,8 @@
     "fiscal_year": 2018,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 848661000,
-    "net_margin": 0.077085,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": 469365000,
     "operating_margin": 0.042633,
     "revenue": 11009452000,
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ENTERGY CORP /DE/",
  "peers": {

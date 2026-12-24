@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 508048000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -159,13 +159,13 @@
     "value_date": "2020-12-31"
    },
    {
-    "assets": 15026360000,
-    "assets_growth": 0.522497,
+    "assets": 13925764000,
+    "assets_growth": 0.410983,
     "equity": 3272855000,
-    "equity_multiplier": 4.591209,
+    "equity_multiplier": 4.254928,
     "fiscal_year": 2021,
-    "liabilities": 11712771000,
-    "liabilities_to_equity": 3.578763,
+    "liabilities": 10612175000,
+    "liabilities_to_equity": 3.242482,
     "net_income": 166284000,
     "net_margin": 0.009415,
     "operating_income": 161112000,
@@ -191,13 +191,13 @@
     "value_date": "2022-12-31"
    },
    {
-    "assets": 33031308000,
-    "assets_growth": 0.053149,
+    "assets": 34069893000,
+    "assets_growth": 0.086262,
     "equity": 18695256000,
-    "equity_multiplier": 1.766828,
+    "equity_multiplier": 1.822382,
     "fiscal_year": 2023,
-    "liabilities": 14338472000,
-    "liabilities_to_equity": 0.766958,
+    "liabilities": 15377057000,
+    "liabilities_to_equity": 0.822511,
     "net_income": 9772000,
     "net_margin": 0.000446,
     "operating_income": -278839000,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Block, Inc.",
  "peers": {

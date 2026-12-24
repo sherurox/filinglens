@@ -97,8 +97,8 @@
    {
     "assets": 42026000000,
     "assets_growth": -0.025122,
-    "equity": 20572000000,
-    "equity_multiplier": 2.042874,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -111,10 +111,10 @@
     "value_date": "2017-12-31"
    },
    {
-    "assets": 42159000000,
-    "assets_growth": 0.003165,
-    "equity": 21330000000,
-    "equity_multiplier": 1.976512,
+    "assets": 43854000000,
+    "assets_growth": 0.043497,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2018,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -127,19 +127,19 @@
     "value_date": "2018-12-31"
    },
    {
-    "assets": 107190000000,
-    "assets_growth": 1.542518,
+    "assets": 109330000000,
+    "assets_growth": 1.493045,
     "equity": 34232000000,
-    "equity_multiplier": 3.131281,
+    "equity_multiplier": 3.193795,
     "fiscal_year": 2019,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": -985000000,
-    "net_margin": -0.047104,
+    "net_margin": -0.048301,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 20911000000,
-    "revenue_growth": 0.173193,
+    "revenue": 20393000000,
+    "revenue_growth": 0.144132,
     "value_date": "2019-12-31"
    },
    {
@@ -150,8 +150,8 @@
     "fiscal_year": 2020,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": -14831000000,
-    "net_margin": -0.832781,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": null,
     "operating_margin": null,
     "revenue": 17809000000,
@@ -166,8 +166,8 @@
     "fiscal_year": 2021,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 2322000000,
-    "net_margin": 0.089459,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": null,
     "operating_margin": null,
     "revenue": 25956000000,
@@ -199,11 +199,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 4696000000,
-    "net_margin": 0.202798,
+    "net_margin": 0.166189,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 23156000000,
-    "revenue_growth": -0.36791,
+    "revenue": 28257000000,
+    "revenue_growth": -0.228667,
     "value_date": "2023-12-31"
    },
    {
@@ -218,8 +218,8 @@
     "net_margin": null,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 22019000000,
-    "revenue_growth": -0.049102,
+    "revenue": 26725000000,
+    "revenue_growth": -0.054217,
     "value_date": "2024-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "OCCIDENTAL PETROLEUM CORP /DE/",
  "peers": {

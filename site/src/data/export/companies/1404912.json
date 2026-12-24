@@ -74,11 +74,11 @@
    {
     "assets": 45834719000,
     "assets_growth": 0.175162,
-    "equity": 7185936000,
-    "equity_multiplier": 6.378392,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2017,
     "liabilities": 25171919000,
-    "liabilities_to_equity": 3.502942,
+    "liabilities_to_equity": null,
     "net_income": 1018305000,
     "net_margin": 0.286259,
     "operating_income": null,
@@ -138,17 +138,17 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 17582164000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2021,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 4732406000,
-    "net_margin": 0.291655,
+    "net_income": 4666476000,
+    "net_margin": 0.287413,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 16226040000,
-    "revenue_growth": 2.835135,
+    "revenue": 16236148000,
+    "revenue_growth": 2.837525,
     "value_date": "2021-12-31"
    },
    {
@@ -159,12 +159,12 @@
     "fiscal_year": 2022,
     "liabilities": 219975946000,
     "liabilities_to_equity": 11.696016,
-    "net_income": -521664000,
-    "net_margin": -0.091453,
+    "net_income": -841130000,
+    "net_margin": -0.14702,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 5704180000,
-    "revenue_growth": -0.648455,
+    "revenue": 5721195000,
+    "revenue_growth": -0.647626,
     "value_date": "2022-12-31"
    },
    {
@@ -216,7 +216,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "KKR & Co. Inc.",
  "peers": {

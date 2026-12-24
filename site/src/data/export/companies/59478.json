@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 14571300000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -103,11 +103,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": -204100000,
-    "net_margin": -0.010218,
+    "net_margin": -0.008924,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 19973800000,
-    "revenue_growth": -0.058821,
+    "revenue": 22871300000,
+    "revenue_growth": 0.077711,
     "value_date": "2017-12-31"
    },
    {
@@ -119,11 +119,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 3232000000,
-    "net_margin": 0.150372,
+    "net_margin": 0.131619,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 21493300000,
-    "revenue_growth": 0.076075,
+    "revenue": 24555700000,
+    "revenue_growth": 0.073647,
     "value_date": "2018-12-31"
    },
    {
@@ -198,28 +198,28 @@
     "fiscal_year": 2023,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 5240000000,
-    "net_margin": 0.153558,
+    "net_income": 5240400000,
+    "net_margin": 0.153569,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 34124000000,
-    "revenue_growth": 0.195597,
+    "revenue": 34124100000,
+    "revenue_growth": 0.1956,
     "value_date": "2023-12-31"
    },
    {
-    "assets": 78715000000,
-    "assets_growth": 0.229801,
-    "equity": 14272000000,
-    "equity_multiplier": 5.515345,
+    "assets": 78714900000,
+    "assets_growth": 0.229799,
+    "equity": 14192100000,
+    "equity_multiplier": 5.546388,
     "fiscal_year": 2024,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 10590000000,
-    "net_margin": 0.235109,
+    "net_margin": 0.23511,
     "operating_income": null,
     "operating_margin": null,
-    "revenue": 45043000000,
-    "revenue_growth": 0.31998,
+    "revenue": 45042700000,
+    "revenue_growth": 0.319967,
     "value_date": "2024-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ELI LILLY & Co",
  "peers": {

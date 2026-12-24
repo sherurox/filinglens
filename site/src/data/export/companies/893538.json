@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 1852401000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": -757744000,
     "net_margin": -0.622403,
-    "operating_income": -1057044000,
-    "operating_margin": -0.868244,
+    "operating_income": -1059315000,
+    "operating_margin": -0.87011,
     "revenue": 1217450000,
     "revenue_growth": -0.218062,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": -160843000,
     "net_margin": -0.142418,
-    "operating_income": -163721000,
-    "operating_margin": -0.144966,
+    "operating_income": -168489000,
+    "operating_margin": -0.149188,
     "revenue": 1129376000,
     "revenue_growth": -0.072343,
     "value_date": "2017-12-31"
@@ -177,8 +177,8 @@
    {
     "assets": 5716039000,
     "assets_growth": 0.092102,
-    "equity": 3085000000,
-    "equity_multiplier": 1.852849,
+    "equity": 3085458000,
+    "equity_multiplier": 1.852574,
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -193,33 +193,33 @@
    {
     "assets": 6379985000,
     "assets_growth": 0.116155,
-    "equity": 3616000000,
-    "equity_multiplier": 1.764376,
+    "equity": 3615850000,
+    "equity_multiplier": 1.76445,
     "fiscal_year": 2023,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 818000000,
-    "net_margin": 0.344566,
-    "operating_income": 987000000,
-    "operating_margin": 0.415754,
-    "revenue": 2374000000,
-    "revenue_growth": -0.293168,
+    "net_income": 817880000,
+    "net_margin": 0.344532,
+    "operating_income": 986906000,
+    "operating_margin": 0.415734,
+    "revenue": 2373886000,
+    "revenue_growth": -0.293202,
     "value_date": "2023-12-31"
    },
    {
-    "assets": 8577000000,
-    "assets_growth": 0.344361,
-    "equity": 4237000000,
-    "equity_multiplier": 2.02431,
+    "assets": 8576647000,
+    "assets_growth": 0.344305,
+    "equity": 4237257000,
+    "equity_multiplier": 2.024104,
     "fiscal_year": 2024,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 770000000,
-    "net_margin": 0.286245,
-    "operating_income": 1076000000,
-    "operating_margin": 0.4,
-    "revenue": 2690000000,
-    "revenue_growth": 0.133109,
+    "net_income": 770293000,
+    "net_margin": 0.286327,
+    "operating_income": 1075695000,
+    "operating_margin": 0.399848,
+    "revenue": 2690259000,
+    "revenue_growth": 0.133272,
     "value_date": "2024-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "SM Energy Co",
  "peers": {

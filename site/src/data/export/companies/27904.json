@@ -79,33 +79,33 @@
     "value_date": "2015-12-31"
    },
    {
-    "assets": 51850000000,
-    "assets_growth": -0.024165,
-    "equity": 11279000000,
-    "equity_multiplier": 4.597039,
+    "assets": 51261000000,
+    "assets_growth": -0.03525,
+    "equity": 12287000000,
+    "equity_multiplier": 4.17197,
     "fiscal_year": 2016,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 4195000000,
-    "net_margin": 0.10583,
-    "operating_income": 6996000000,
-    "operating_margin": 0.176493,
+    "net_income": 4373000000,
+    "net_margin": 0.110321,
+    "operating_income": 6952000000,
+    "operating_margin": 0.175383,
     "revenue": 39639000000,
     "revenue_growth": -0.026165,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 53671000000,
-    "assets_growth": 0.035121,
-    "equity": 12530000000,
-    "equity_multiplier": 4.2834,
+    "assets": 53292000000,
+    "assets_growth": 0.039621,
+    "equity": 13910000000,
+    "equity_multiplier": 3.831201,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": 3205000000,
-    "net_margin": 0.077708,
-    "operating_income": 5966000000,
-    "operating_margin": 0.144651,
+    "net_income": 3577000000,
+    "net_margin": 0.086728,
+    "operating_income": 6114000000,
+    "operating_margin": 0.14824,
     "revenue": 41244000000,
     "revenue_growth": 0.04049,
     "value_date": "2017-12-31"
@@ -123,7 +123,7 @@
     "operating_income": 5264000000,
     "operating_margin": 0.118457,
     "revenue": 44438000000,
-    "revenue_growth": 0.077442,
+    "revenue_growth": 0.080218,
     "value_date": "2018-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "DELTA AIR LINES, INC.",
  "peers": {

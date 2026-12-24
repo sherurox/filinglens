@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 5306728000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -88,33 +88,33 @@
     "liabilities_to_equity": null,
     "net_income": -275970000,
     "net_margin": -0.152365,
-    "operating_income": -388903000,
-    "operating_margin": -0.214717,
+    "operating_income": -407836000,
+    "operating_margin": -0.22517,
     "revenue": 1811238000,
     "revenue_growth": -0.384199,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 9860900000,
-    "assets_growth": -0.042246,
+    "assets": 9860942000,
+    "assets_growth": -0.042242,
     "equity": 4620191000,
-    "equity_multiplier": 2.134306,
+    "equity_multiplier": 2.134315,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": -311789000,
-    "net_margin": -0.215922,
-    "operating_income": -26319000,
-    "operating_margin": -0.018227,
-    "revenue": 1443988000,
-    "revenue_growth": -0.202762,
+    "net_margin": -0.140122,
+    "operating_income": 321573000,
+    "operating_margin": 0.144519,
+    "revenue": 2225129000,
+    "revenue_growth": 0.228513,
     "value_date": "2017-12-31"
    },
    {
-    "assets": 11052600000,
-    "assets_growth": 0.120851,
+    "assets": 11052587000,
+    "assets_growth": 0.12085,
     "equity": 4829299000,
-    "equity_multiplier": 2.288655,
+    "equity_multiplier": 2.288652,
     "fiscal_year": 2018,
     "liabilities": 5854945000,
     "liabilities_to_equity": 1.21238,
@@ -127,10 +127,10 @@
     "value_date": "2018-12-31"
    },
    {
-    "assets": 11718500000,
-    "assets_growth": 0.060248,
+    "assets": 11718504000,
+    "assets_growth": 0.06025,
     "equity": 5467460000,
-    "equity_multiplier": 2.143317,
+    "equity_multiplier": 2.143318,
     "fiscal_year": 2019,
     "liabilities": 5913893000,
     "liabilities_to_equity": 1.081653,
@@ -143,10 +143,10 @@
     "value_date": "2019-12-31"
    },
    {
-    "assets": 10620900000,
-    "assets_growth": -0.093664,
+    "assets": 10620852000,
+    "assets_growth": -0.093668,
     "equity": 4214337000,
-    "equity_multiplier": 2.520183,
+    "equity_multiplier": 2.520172,
     "fiscal_year": 2020,
     "liabilities": 6226705000,
     "liabilities_to_equity": 1.477505,
@@ -159,10 +159,10 @@
     "value_date": "2020-12-31"
    },
    {
-    "assets": 10304900000,
-    "assets_growth": -0.029753,
+    "assets": 10304940000,
+    "assets_growth": -0.029745,
     "equity": 4157311000,
-    "equity_multiplier": 2.478742,
+    "equity_multiplier": 2.478751,
     "fiscal_year": 2021,
     "liabilities": 5984144000,
     "liabilities_to_equity": 1.439427,
@@ -175,10 +175,10 @@
     "value_date": "2021-12-31"
    },
    {
-    "assets": 10309000000,
-    "assets_growth": 0.000398,
+    "assets": 10308952000,
+    "assets_growth": 0.000389,
     "equity": 4994774000,
-    "equity_multiplier": 2.063957,
+    "equity_multiplier": 2.063948,
     "fiscal_year": 2022,
     "liabilities": 5160059000,
     "liabilities_to_equity": 1.033092,
@@ -191,8 +191,8 @@
     "value_date": "2022-12-31"
    },
    {
-    "assets": 9766700000,
-    "assets_growth": -0.052605,
+    "assets": 9766697000,
+    "assets_growth": -0.0526,
     "equity": 5362794000,
     "equity_multiplier": 1.821196,
     "fiscal_year": 2023,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "MURPHY OIL CORP",
  "peers": {

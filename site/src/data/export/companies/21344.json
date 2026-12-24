@@ -87,11 +87,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 1248000000,
-    "net_margin": 0.034464,
-    "operating_income": 7755000000,
-    "operating_margin": 0.214156,
-    "revenue": 36212000000,
-    "revenue_growth": -0.134988,
+    "net_margin": 0.035244,
+    "operating_income": 7599000000,
+    "operating_margin": 0.2146,
+    "revenue": 35410000000,
+    "revenue_growth": -0.154146,
     "value_date": "2017-12-31"
    },
    {
@@ -103,11 +103,11 @@
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 6434000000,
-    "net_margin": 0.18758,
-    "operating_income": 9152000000,
-    "operating_margin": 0.266822,
-    "revenue": 34300000000,
-    "revenue_growth": -0.0528,
+    "net_margin": 0.201971,
+    "operating_income": 8700000000,
+    "operating_margin": 0.273104,
+    "revenue": 31856000000,
+    "revenue_growth": -0.100367,
     "value_date": "2018-12-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "COCA COLA CO",
  "peers": {

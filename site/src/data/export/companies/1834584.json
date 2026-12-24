@@ -44,7 +44,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": -3532912000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": null,
@@ -60,7 +60,7 @@
    {
     "assets": 5067332000,
     "assets_growth": null,
-    "equity": -4069000000,
+    "equity": -4068862000,
     "equity_multiplier": null,
     "fiscal_year": 2020,
     "liabilities": 5670583000,
@@ -76,22 +76,22 @@
    {
     "assets": 8641834000,
     "assets_growth": 0.705401,
-    "equity": 2176000000,
-    "equity_multiplier": 3.971431,
+    "equity": 2175957000,
+    "equity_multiplier": 3.97151,
     "fiscal_year": 2021,
     "liabilities": 6465877000,
-    "liabilities_to_equity": 2.971451,
-    "net_income": -1543000000,
-    "net_margin": -0.083831,
-    "operating_income": -1494000000,
-    "operating_margin": -0.081169,
-    "revenue": 18406000000,
-    "revenue_growth": 0.538019,
+    "liabilities_to_equity": 2.97151,
+    "net_income": -1542590000,
+    "net_margin": -0.083807,
+    "operating_income": -1493962000,
+    "operating_margin": -0.081165,
+    "revenue": 18406372000,
+    "revenue_growth": 0.538051,
     "value_date": "2021-12-31"
    },
    {
     "assets": 9513000000,
-    "assets_growth": 0.100808,
+    "assets_growth": null,
     "equity": 2414000000,
     "equity_multiplier": 3.940762,
     "fiscal_year": 2022,
@@ -154,7 +154,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Coupang, Inc.",
  "peers": {

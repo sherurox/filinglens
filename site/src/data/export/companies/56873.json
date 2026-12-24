@@ -87,11 +87,11 @@
     "liabilities": 30292000000,
     "liabilities_to_equity": 4.370509,
     "net_income": 1907000000,
-    "net_margin": 0.015469,
+    "net_margin": 0.015547,
     "operating_income": 2612000000,
-    "operating_margin": 0.021188,
-    "revenue": 123280000000,
-    "revenue_growth": 0.068868,
+    "operating_margin": 0.021294,
+    "revenue": 122662000000,
+    "revenue_growth": 0.06351,
     "value_date": "2018-01-31"
    },
    {
@@ -103,11 +103,11 @@
     "liabilities": 30283000000,
     "liabilities_to_equity": 3.840096,
     "net_income": 3110000000,
-    "net_margin": 0.025523,
+    "net_margin": 0.025668,
     "operating_income": 2614000000,
-    "operating_margin": 0.021452,
-    "revenue": 121852000000,
-    "revenue_growth": -0.011583,
+    "operating_margin": 0.021574,
+    "revenue": 121162000000,
+    "revenue_growth": -0.012229,
     "value_date": "2019-01-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "KROGER CO",
  "peers": {

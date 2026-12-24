@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": -350000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -81,33 +81,33 @@
    {
     "assets": 3321000000,
     "assets_growth": null,
-    "equity": 477000000,
-    "equity_multiplier": 6.962264,
+    "equity": 416000000,
+    "equity_multiplier": 7.983173,
     "fiscal_year": 2016,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": -498000000,
-    "net_margin": -0.115304,
-    "operating_income": -373000000,
-    "operating_margin": -0.086363,
-    "revenue": 4319000000,
-    "revenue_growth": 0.082185,
+    "net_income": -497000000,
+    "net_margin": -0.116339,
+    "operating_income": -372000000,
+    "operating_margin": -0.087079,
+    "revenue": 4272000000,
+    "revenue_growth": 0.070408,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 3552000000,
-    "assets_growth": 0.069557,
-    "equity": 596000000,
-    "equity_multiplier": 5.959732,
+    "assets": 3540000000,
+    "assets_growth": 0.065944,
+    "equity": 611000000,
+    "equity_multiplier": 5.793781,
     "fiscal_year": 2017,
     "liabilities": null,
     "liabilities_to_equity": null,
-    "net_income": -33000000,
-    "net_margin": -0.006282,
-    "operating_income": 127000000,
-    "operating_margin": 0.024177,
-    "revenue": 5253000000,
-    "revenue_growth": 0.216254,
+    "net_income": 43000000,
+    "net_margin": 0.008069,
+    "operating_income": 204000000,
+    "operating_margin": 0.038281,
+    "revenue": 5329000000,
+    "revenue_growth": 0.247425,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "ADVANCED MICRO DEVICES INC",
  "peers": {

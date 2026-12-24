@@ -51,7 +51,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": -369474000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2018,
     "liabilities": null,
@@ -104,8 +104,8 @@
     "fiscal_year": 2021,
     "liabilities": 1860659000,
     "liabilities_to_equity": 2.137278,
-    "net_income": -92629000,
-    "net_margin": -0.10593,
+    "net_income": null,
+    "net_margin": null,
     "operating_income": -92529000,
     "operating_margin": -0.105815,
     "revenue": 874438000,
@@ -152,10 +152,10 @@
     "fiscal_year": 2024,
     "liabilities": 4309431000,
     "liabilities_to_equity": 1.870453,
-    "net_income": 72181000,
-    "net_margin": 0.023623,
-    "operating_income": -19141000,
-    "operating_margin": -0.006264,
+    "net_income": 89327000,
+    "net_margin": 0.029234,
+    "operating_income": -1995000,
+    "operating_margin": -0.000653,
     "revenue": 3055555000,
     "revenue_growth": 0.363335,
     "value_date": "2024-01-31"
@@ -168,10 +168,10 @@
     "fiscal_year": 2025,
     "liabilities": 5382661000,
     "liabilities_to_equity": 1.641308,
-    "net_income": -15241000,
-    "net_margin": -0.003855,
-    "operating_income": -116400000,
-    "operating_margin": -0.029441,
+    "net_income": -19271000,
+    "net_margin": -0.004874,
+    "operating_income": -120430000,
+    "operating_margin": -0.030461,
     "revenue": 3953624000,
     "revenue_growth": 0.293914,
     "value_date": "2025-01-31"
@@ -193,7 +193,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "CrowdStrike Holdings, Inc.",
  "peers": {

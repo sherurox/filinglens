@@ -86,28 +86,28 @@
     "fiscal_year": 2016,
     "liabilities": 709100000,
     "liabilities_to_equity": 0.122728,
-    "net_income": 738300000,
-    "net_margin": 0.272788,
-    "operating_income": 949700000,
-    "operating_margin": 0.350896,
-    "revenue": 2706500000,
-    "revenue_growth": 0.135086,
+    "net_income": 735900000,
+    "net_margin": 0.272112,
+    "operating_income": 945200000,
+    "operating_margin": 0.349505,
+    "revenue": 2704400000,
+    "revenue_growth": 0.134206,
     "value_date": "2016-12-31"
    },
    {
-    "assets": 5776800000,
-    "assets_growth": -0.109467,
-    "equity": 4778800000,
-    "equity_multiplier": 1.208839,
+    "assets": 5758000000,
+    "assets_growth": -0.112365,
+    "equity": 4725200000,
+    "equity_multiplier": 1.218573,
     "fiscal_year": 2017,
-    "liabilities": 996400000,
-    "liabilities_to_equity": 0.208504,
-    "net_income": 670900000,
-    "net_margin": 0.213785,
-    "operating_income": 1062900000,
-    "operating_margin": 0.338697,
-    "revenue": 3138200000,
-    "revenue_growth": 0.159505,
+    "liabilities": 1031200000,
+    "liabilities_to_equity": 0.218234,
+    "net_income": 660000000,
+    "net_margin": 0.210937,
+    "operating_income": 1054600000,
+    "operating_margin": 0.337051,
+    "revenue": 3128900000,
+    "revenue_growth": 0.156966,
     "value_date": "2017-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "INTUITIVE SURGICAL INC",
  "peers": {

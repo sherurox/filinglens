@@ -175,35 +175,35 @@
     "value_date": "2021-12-31"
    },
    {
-    "assets": 29053000000,
-    "assets_growth": 0.164216,
+    "assets": 29052900000,
+    "assets_growth": 0.164212,
     "equity": 9686000000,
-    "equity_multiplier": 2.999484,
+    "equity_multiplier": 2.999473,
     "fiscal_year": 2022,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 1487586000,
-    "net_margin": 0.110102,
-    "operating_income": 2392000000,
-    "operating_margin": 0.177041,
-    "revenue": 13511000000,
-    "revenue_growth": 0.196193,
+    "net_margin": 0.110099,
+    "operating_income": 2391700000,
+    "operating_margin": 0.177015,
+    "revenue": 13511300000,
+    "revenue_growth": 0.19622,
     "value_date": "2022-12-31"
    },
    {
-    "assets": 31410000000,
-    "assets_growth": 0.081128,
-    "equity": 10542000000,
-    "equity_multiplier": 2.979511,
+    "assets": 31410100000,
+    "assets_growth": 0.081135,
+    "equity": 10542300000,
+    "equity_multiplier": 2.979435,
     "fiscal_year": 2023,
     "liabilities": null,
     "liabilities_to_equity": null,
     "net_income": 1730985000,
-    "net_margin": 0.115669,
-    "operating_income": 2780000000,
-    "operating_margin": 0.185767,
-    "revenue": 14965000000,
-    "revenue_growth": 0.107616,
+    "net_margin": 0.115673,
+    "operating_income": 2780200000,
+    "operating_margin": 0.185786,
+    "revenue": 14964500000,
+    "revenue_growth": 0.107554,
     "value_date": "2023-12-31"
    },
    {
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "REPUBLIC SERVICES, INC.",
  "peers": {

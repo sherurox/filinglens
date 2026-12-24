@@ -65,7 +65,7 @@
    {
     "assets": null,
     "assets_growth": null,
-    "equity": 13402000000,
+    "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2015,
     "liabilities": null,
@@ -127,10 +127,10 @@
     "value_date": "2018-12-31"
    },
    {
-    "assets": 294000000000,
-    "assets_growth": -0.008372,
+    "assets": 294005000000,
+    "assets_growth": -0.008355,
     "equity": 21745000000,
-    "equity_multiplier": 13.52035,
+    "equity_multiplier": 13.520579,
     "fiscal_year": 2019,
     "liabilities": 272260000000,
     "liabilities_to_equity": 12.520579,
@@ -144,7 +144,7 @@
    },
    {
     "assets": 549009000000,
-    "assets_growth": 0.867378,
+    "assets_growth": 0.867346,
     "equity": 56060000000,
     "equity_multiplier": 9.793239,
     "fiscal_year": 2020,
@@ -239,7 +239,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "SCHWAB CHARLES CORP",
  "peers": {

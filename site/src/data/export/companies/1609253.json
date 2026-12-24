@@ -88,8 +88,8 @@
     "liabilities_to_equity": null,
     "net_income": 279000000,
     "net_margin": 0.180349,
-    "operating_income": -293000000,
-    "operating_margin": -0.189399,
+    "operating_income": -306000000,
+    "operating_margin": -0.197802,
     "revenue": 1547000000,
     "revenue_growth": -0.356221,
     "value_date": "2016-12-31"
@@ -104,8 +104,8 @@
     "liabilities_to_equity": null,
     "net_income": -266000000,
     "net_margin": -0.132602,
-    "operating_income": 73000000,
-    "operating_margin": 0.036391,
+    "operating_income": 63000000,
+    "operating_margin": 0.031406,
     "revenue": 2006000000,
     "revenue_growth": 0.296703,
     "value_date": "2017-12-31"
@@ -144,7 +144,7 @@
    },
    {
     "assets": 3846000000,
-    "assets_growth": null,
+    "assets_growth": 0.251139,
     "equity": 1688000000,
     "equity_multiplier": 2.278436,
     "fiscal_year": 2021,
@@ -177,8 +177,8 @@
    {
     "assets": 3998000000,
     "assets_growth": 0.007814,
-    "equity": 2219000000,
-    "equity_multiplier": 1.801712,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2023,
     "liabilities": null,
     "liabilities_to_equity": null,
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "California Resources Corp",
  "peers": {

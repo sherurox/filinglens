@@ -37,13 +37,13 @@
     "value_date": "2023-12-31"
    },
    {
-    "assets": 14157000000,
-    "assets_growth": 3.417161,
-    "equity": 8752000000,
-    "equity_multiplier": 1.617573,
+    "assets": 4386000000,
+    "assets_growth": 0.368487,
+    "equity": 3247000000,
+    "equity_multiplier": 1.350785,
     "fiscal_year": 2024,
-    "liabilities": 2966000000,
-    "liabilities_to_equity": 0.338894,
+    "liabilities": 1108000000,
+    "liabilities_to_equity": 0.341238,
     "net_income": 2108000000,
     "net_margin": 0.529648,
     "operating_income": null,
@@ -69,7 +69,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Brookfield Asset Management Ltd.",
  "peers": {

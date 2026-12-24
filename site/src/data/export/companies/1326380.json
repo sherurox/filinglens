@@ -64,7 +64,7 @@
   "rows": [
    {
     "assets": 5041600000,
-    "assets_growth": null,
+    "assets_growth": 0.013204,
     "equity": null,
     "equity_multiplier": null,
     "fiscal_year": 2018,
@@ -81,11 +81,11 @@
    {
     "assets": 4044300000,
     "assets_growth": -0.197814,
-    "equity": 1336200000,
-    "equity_multiplier": 3.026718,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2019,
     "liabilities": 2708100000,
-    "liabilities_to_equity": 2.026718,
+    "liabilities_to_equity": null,
     "net_income": -673000000,
     "net_margin": -0.081228,
     "operating_income": -702000000,
@@ -97,11 +97,11 @@
    {
     "assets": 2819700000,
     "assets_growth": -0.302797,
-    "equity": 611500000,
-    "equity_multiplier": 4.61112,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2020,
     "liabilities": 2208200000,
-    "liabilities_to_equity": 3.61112,
+    "liabilities_to_equity": null,
     "net_income": -470900000,
     "net_margin": -0.072827,
     "operating_income": -399600000,
@@ -113,11 +113,11 @@
    {
     "assets": 2472600000,
     "assets_growth": -0.123098,
-    "equity": 436700000,
-    "equity_multiplier": 5.662011,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2021,
     "liabilities": 2035900000,
-    "liabilities_to_equity": 4.662011,
+    "liabilities_to_equity": null,
     "net_income": -215300000,
     "net_margin": -0.0423,
     "operating_income": -237800000,
@@ -145,11 +145,11 @@
    {
     "assets": 3113400000,
     "assets_growth": -0.110279,
-    "equity": 1322300000,
-    "equity_multiplier": 2.354534,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2023,
     "liabilities": 1791100000,
-    "liabilities_to_equity": 1.354534,
+    "liabilities_to_equity": null,
     "net_income": -313100000,
     "net_margin": -0.052824,
     "operating_income": -311600000,
@@ -161,11 +161,11 @@
    {
     "assets": 2709000000,
     "assets_growth": -0.12989,
-    "equity": 1338600000,
-    "equity_multiplier": 2.023756,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2024,
     "liabilities": 1370400000,
-    "liabilities_to_equity": 1.023756,
+    "liabilities_to_equity": null,
     "net_income": 6700000,
     "net_margin": 0.001271,
     "operating_income": -34500000,
@@ -177,11 +177,11 @@
    {
     "assets": 5875400000,
     "assets_growth": 1.168845,
-    "equity": 4929800000,
-    "equity_multiplier": 1.191813,
+    "equity": null,
+    "equity_multiplier": null,
     "fiscal_year": 2025,
     "liabilities": 945600000,
-    "liabilities_to_equity": 0.191813,
+    "liabilities_to_equity": null,
     "net_income": 131300000,
     "net_margin": 0.034345,
     "operating_income": -26200000,
@@ -207,7 +207,7 @@
     "value_date": "2026-01-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "GameStop Corp.",
  "peers": {

@@ -79,35 +79,35 @@
     "value_date": "2016-12-31"
    },
    {
-    "assets": 7771000000,
-    "assets_growth": 0.45261,
+    "assets": 7770985000,
+    "assets_growth": 0.452607,
     "equity": 5254860000,
-    "equity_multiplier": 1.478822,
+    "equity_multiplier": 1.478819,
     "fiscal_year": 2017,
     "liabilities": 2189248000,
     "liabilities_to_equity": 0.416614,
-    "net_income": 482000000,
-    "net_margin": 0.4,
-    "operating_income": 605000000,
-    "operating_margin": 0.502075,
-    "revenue": 1205000000,
-    "revenue_growth": 1.286063,
+    "net_income": 482261000,
+    "net_margin": 0.40018,
+    "operating_income": 605020000,
+    "operating_margin": 0.502045,
+    "revenue": 1205111000,
+    "revenue_growth": 1.286274,
     "value_date": "2017-12-31"
    },
    {
-    "assets": 21596000000,
-    "assets_growth": 1.77905,
-    "equity": 13700000000,
-    "equity_multiplier": 1.57635,
+    "assets": 21595687000,
+    "assets_growth": 1.779015,
+    "equity": 13699287000,
+    "equity_multiplier": 1.57641,
     "fiscal_year": 2018,
-    "liabilities": 7429000000,
-    "liabilities_to_equity": 0.542263,
-    "net_income": 846000000,
-    "net_margin": 0.388787,
-    "operating_income": 1011000000,
-    "operating_margin": 0.464614,
-    "revenue": 2176000000,
-    "revenue_growth": 0.805809,
+    "liabilities": 7429425000,
+    "liabilities_to_equity": 0.542322,
+    "net_income": 845672000,
+    "net_margin": 0.38859,
+    "operating_income": 1010788000,
+    "operating_margin": 0.464462,
+    "revenue": 2176256000,
+    "revenue_growth": 0.805855,
     "value_date": "2018-12-31"
    },
    {
@@ -223,7 +223,7 @@
     "value_date": "2025-12-31"
    }
   ],
-  "source": "FL-M1 annual facts pivoted from the fct_financials mart and features.ratios (data/features/annual_ratios.parquet); fiscal year = year of the fiscal year end"
+  "source": "SEC Financial Statement Data Sets; every figure as the first 10-K that reports the year gives it, growth against the year before in the same filing (features.own_filing); later restatements are not applied; fiscal year = year of the fiscal year end"
  },
  "name": "Diamondback Energy, Inc.",
  "peers": {
