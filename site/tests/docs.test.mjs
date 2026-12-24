@@ -34,6 +34,11 @@ test("a section of another file is copied in, with links that fit its own folder
   assert.throws(() => includeSections("<!--section:README.md|Gone-->", "docs/a.md", slugOf, read), /docs\/a\.md: README\.md has no section "Gone"/);
 });
 
+test("what the README folds away is shown open on the site", () => {
+  const read = () => "# R\n\n## Costs\n\nAll free.\n\n<details>\n<summary><strong>Show</strong></summary>\n\n| a |\n|---|\n| 1 |\n\n</details>\n\n## B\n";
+  assert.equal(includeSections("<!--section:README.md|Costs-->", "docs/a.md", slugOf, read), "All free.\n\n| a |\n|---|\n| 1 |");
+});
+
 test("code blocks are left alone, and only mermaid blocks are drawn", async () => {
   const text = "# T: a \"b\"\n\nSee [s](SECURITY.md).\n\n```bash\ncat [s](SECURITY.md)\n```\n\n```mermaid\nflowchart LR\n```\n\nEnd.\n";
   assert.deepEqual(segments(text).map((s) => s.lang ?? s.type), ["text", "bash", "text", "mermaid", "text"]);

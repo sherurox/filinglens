@@ -2,7 +2,7 @@
 
 FilingLens turns SEC 10-K filings into a company explorer and cited answers. It has two halves:
 
-- **A batch half on one laptop:** downloads, Spark, dbt, model training, and labeling every risk paragraph. It writes files.
+- **A batch half on one local machine:** downloads, Spark, dbt, model training, and labeling every risk paragraph. It writes files.
 - **A small public half on free hosting:** a static website built from those files, and an API that does one search and one hosted model call per question.
 
 The split is the main design decision. Everything that needs a GPU, much memory or much time happens before a visitor arrives, so the public half fits a free instance with 512 MB of memory.
@@ -14,12 +14,12 @@ The diagrams follow the [C4 model](https://c4model.com) (context, then container
 ```mermaid
 flowchart TB
   accTitle: FilingLens and its surroundings
-  accDescr: Visitors use the public site and API over HTTPS. An analyst uses the MCP server on the laptop. The laptop downloads from SEC EDGAR, gets teacher labels from Kaggle and exports files to the public site. Both halves call the Gemini API.
+  accDescr: Visitors use the public site and API over HTTPS. An analyst uses the MCP server on the local machine. The local machine downloads from SEC EDGAR, gets teacher labels from Kaggle and exports files to the public site. Both halves call the Gemini API.
   visitor(["Visitor<br/>reads the explorer, asks questions"])
-  analyst(["Analyst<br/>uses an MCP client on the laptop"])
+  analyst(["Analyst<br/>uses an MCP client locally"])
   subgraph fl [FilingLens]
     live["Public site and API"]
-    local["Laptop: pipeline, models,<br/>analyst crew, MCP server"]
+    local["Local machine: pipeline, models,<br/>analyst crew, MCP server"]
   end
   sec["SEC EDGAR<br/>filings and financial data sets"]
   gemini["Gemini API, free tier<br/>hosted language model"]
@@ -37,7 +37,7 @@ flowchart TB
 
 ## Containers: the batch pipeline
 
-Runs on the laptop. Each step writes files or tables that the next one reads, and records its counts in `bench/`. Training runs and the model registry are in a local MLflow.
+Runs on the local machine. Each step writes files or tables that the next one reads, and records its counts in `bench/`. Training runs and the model registry are in a local MLflow.
 
 ```mermaid
 flowchart TB
@@ -149,7 +149,7 @@ The count is taken **before** the model call and never given back, so a failure 
 
 ## Containers: the analyst crew and the MCP server
 
-These run on the laptop only. They need the vLLM student, the reranker and the full local index.
+These run on the local machine only. They need the vLLM student, the reranker and the full local index.
 
 ```mermaid
 flowchart TB
@@ -174,7 +174,7 @@ The checker is ordinary code, not a model: every figure in the draft must match 
 
 | State | Place | If it is lost |
 |---|---|---|
-| Raw filings, Iceberg tables, embeddings | `data/` on the laptop, not in git | Download and rebuild |
+| Raw filings, Iceberg tables, embeddings | `data/` on the local machine, not in git | Download and rebuild |
 | Model registry and adapters | Local MLflow volume | Retrain; configurations and scores are in `bench/` |
 | Labels, splits, human verdicts | `gold/`, in git | – |
 | Measurements | `bench/`, in git | – |

@@ -4,6 +4,20 @@ What changed in each release. The format follows [Keep a Changelog](https://keep
 
 Numbers are left out on purpose: they are in [the results](docs/RESULTS.md), next to the files they were measured in.
 
+## [Unreleased]
+
+The program and the measurements are the same as in 1.1.1.
+
+### Added
+
+- **A walkthrough video** of the whole project on the [demo page](docs/DEMO.md), with chapters, captions and its text.
+- **Moving previews in the README**, cut from the video.
+
+### Changed
+
+- **A new README**: what the project is for, what it can do, the models, the tools for Claude, and a guide to the folders and documents. The long teardown table is folded.
+- The website and the main documents say "local machine" where they said "laptop".
+
 ## [1.1.1] - 2026-12-24
 
 A correction: some growth figures and margins on the company pages were wrong.

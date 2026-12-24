@@ -75,7 +75,7 @@ const PICTURES: Record<string, () => Picture> = {
   ], "Cohen’s kappa: 1 is full agreement, 0 is chance. The severity labels fail, so this site doesn’t show them."),
   "milestones/m9-product": () => ({
     title: "Labeling every paragraph",
-    caption: `This runs in real time, at the measured ${measured("batch_rps")} paragraphs a second. All ${measured("tagged_paragraphs")} took more than five hours on one laptop.`,
+    caption: `This runs in real time, at the measured ${measured("batch_rps")} paragraphs a second. All ${measured("tagged_paragraphs")} took more than five hours on one local machine.`,
     alt: `Paragraphs pass the model at ${text("batch_rps")} a second.`,
     rem: 9, scene: { kind: "pace", unit: "paragraphs", stop: num("tagged_paragraphs"), lanes: [{ label: "Small model", rate: num("batch_rps"), per: 1, text: `${text("batch_rps")} a second`, main: true }] },
   }),
@@ -100,13 +100,6 @@ const PICTURES: Record<string, () => Picture> = {
     const list = headings(read("docs/TECH_REPORT.md")).filter((h) => /^\d/.test(h));
     return sheets("The report, section by section", list.map((title) => ({ title, text: "" })), `${list.length} short sections, also as a PDF.`);
   },
-  demo: () => sheets("What the first video shows", [
-    { title: "Connect", text: "Claude Desktop finds the project’s tools" },
-    { title: "Revenue", text: "It looks up Delta’s reported figures" },
-    { title: "Fuel prices", text: "It reads what Delta’s filing says" },
-    { title: "Peers", text: "It finds Delta’s closest companies" },
-    { title: "An unknown company", text: "It gets an error, says so, and doesn’t guess" },
-  ], "The steps of the 61.8-second video below, as an illustration."),
   results: () => {
     const done = readDone(read("docs/RESULTS.md"));
     const [ticked, all] = [done.reduce((n, d) => n + d.done, 0), done.reduce((n, d) => n + d.all, 0)];

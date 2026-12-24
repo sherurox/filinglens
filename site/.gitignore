@@ -7,3 +7,5 @@ playwright-report/
 src/content/docs/project/
 # the measured numbers, from scripts/build-docs.mjs
 src/data/numbers.json
+# the walkthrough video, copied from its GitHub release by scripts/get-video.mjs
+public/video/*.mp4

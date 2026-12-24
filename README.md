@@ -1,27 +1,56 @@
-# FilingLens
+<h1 align="center">FilingLens</h1>
 
-[![python-ci](https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml/badge.svg)](https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml) [![security](https://github.com/sherurox/filinglens/actions/workflows/security.yml/badge.svg)](https://github.com/sherurox/filinglens/actions/workflows/security.yml) [![site-pages](https://github.com/sherurox/filinglens/actions/workflows/site-pages.yml/badge.svg)](https://github.com/sherurox/filinglens/actions/workflows/site-pages.yml) [![coverage: at least 69%](https://img.shields.io/badge/coverage-%E2%89%A569%25-blue)](https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml)
+<p align="center"><strong>What do companies say could go wrong, and how has it changed?</strong></p>
 
-**What do companies say could go wrong, and how has it changed?** FilingLens reads the annual reports (10-Ks) of 300 US companies. It sorts every risk paragraph into a category with a small language model trained for the project, puts the reported numbers next to it, and answers questions with links to the filings.
+<p align="center">
+FilingLens reads the annual reports of 300 US companies, sorts every risk paragraph,<br>
+shows what is new each year, and answers questions with links to the filings.
+</p>
 
-**[Open the website](https://sherurox.github.io/filinglens/)** · [Ask a question](https://sherurox.github.io/filinglens/ask/) · [How it is built](https://sherurox.github.io/filinglens/how-it-is-built/) · [Tech report](docs/TECH_REPORT.md) · [Demo videos](docs/DEMO.md) · [Changelog](CHANGELOG.md)
+<p align="center">
+<a href="https://sherurox.github.io/filinglens/"><strong>Open the website</strong></a> &nbsp;|&nbsp;
+<a href="https://sherurox.github.io/filinglens/demo/"><strong>Watch the video</strong></a> &nbsp;|&nbsp;
+<a href="https://sherurox.github.io/filinglens/ask/">Ask a question</a> &nbsp;|&nbsp;
+<a href="https://sherurox.github.io/filinglens/how-it-is-built/">How it is built</a> &nbsp;|&nbsp;
+<a href="docs/TECH_REPORT.md">Tech report</a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/site-home-dark.png">
-  <img alt="The home page: thousands of small marks that spell 201,516, the number of risk paragraphs" src="docs/img/site-home-light.png">
-</picture>
+<p align="center">
+<a href="https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml"><img alt="python-ci" src="https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml/badge.svg"></a>
+<a href="https://github.com/sherurox/filinglens/actions/workflows/security.yml"><img alt="security" src="https://github.com/sherurox/filinglens/actions/workflows/security.yml/badge.svg"></a>
+<a href="https://github.com/sherurox/filinglens/actions/workflows/site-pages.yml"><img alt="site-pages" src="https://github.com/sherurox/filinglens/actions/workflows/site-pages.yml/badge.svg"></a>
+<a href="https://github.com/sherurox/filinglens/actions/workflows/python-ci.yml"><img alt="coverage: at least 69%" src="https://img.shields.io/badge/coverage-%E2%89%A569%25-blue"></a>
+<a href="https://github.com/sherurox/filinglens/releases/latest"><img alt="latest release" src="https://img.shields.io/github/v/release/sherurox/filinglens"></a>
+<a href="LICENSE"><img alt="license: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
+</p>
 
-## What it does
+<p align="center">
+<a href="https://sherurox.github.io/filinglens/demo/"><img width="960" alt="A silent preview of the walkthrough video. Click to watch it with sound: 6 minutes and 19 seconds" src="docs/img/video-preview.webp"></a>
+</p>
 
-- **Explore:** a page for each company with its financials, its risks by year, and similar companies. Compare up to three, or see how risks shifted since 2018.
-- **Ask:** a question about one company's risks gets an answer from passages of its filings, each one linked. This works for [<!--n:demo_companies-->77<!--/n-->](bench/demo_db_build_neon.json) of the companies. If the live service is asleep or at its limit, recorded answers stand in.
-- **Analyze, on the laptop:** a crew of agents answers harder questions. Code checks every figure against the reported numbers, and an answer that fails twice is withheld. The same tools work in Claude Desktop through MCP.
+| Companies | Risk paragraphs, each with a category | Reported values loaded | Money paid to run it |
+|:---:|:---:|:---:|:---:|
+| **[<!--n:export_companies-->300<!--/n-->](bench/export.json)** | **[<!--n:tagged_paragraphs-->201,516<!--/n-->](bench/batch_tag.json)** | **[<!--n:fsds_num_rows-->113,996,783<!--/n-->](bench/fsds_to_iceberg.json)** | **[$0](docs/COSTS.md)** |
 
-| A company's risks, year by year | How the system works |
+## Why it exists
+
+Every year, US public companies must tell investors what could go wrong. Much of that text comes back the next year with small changes, and the changes are what matter. A [study of twenty years of reports](https://www.nber.org/papers/w25084) found that companies that changed their wording went on to earn lower returns, and that investors seemed not to notice.
+
+Reading it all is slow. A chatbot is fast, but when it isn't sure, it can fill the gap with a guess. FilingLens does the reading ahead of time, marks what grew, and keeps a link to the filing next to every answer.
+
+## What you can do with it
+
+| See what is new at one company | Watch a risk rise and fall over eight years |
 |---|---|
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/site-company-dark.png"><img alt="Delta's page: one block for each risk paragraph of 2020, with yellow for what grew since 2019" src="docs/img/site-company-light.png"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/site-system-dark.png"><img alt="The system as a map, from SEC filings to the website" src="docs/img/site-system-light.png"></picture> |
+| <img alt="Delta's page: the year 2020 is chosen, and the paragraphs that are new since 2019 turn yellow" src="docs/img/clip-company.webp"> | <img alt="A stack of eight yearly pages turns from 2019 to 2020, and paragraphs about the pandemic light up" src="docs/img/clip-years.webp"> |
+| One block for each risk paragraph, yellow for what grew. [Open Delta's page](https://sherurox.github.io/filinglens/companies/dal/) | From 2018 to 2025, for all companies together. [Open Changes over time](https://sherurox.github.io/filinglens/drift/) |
+| **Ask a question, get the sources** | **Follow a figure through its check** |
+| <img alt="A question about fuel prices: the search finds five passages, and the answer links to each" src="docs/img/clip-ask.webp"> | <img alt="A map of the crew: the writer's draft goes to the checker, and a wrong draft goes back" src="docs/img/clip-check.webp"> |
+| Works for [<!--n:demo_companies-->77<!--/n-->](bench/demo_db_build_neon.json) companies. If the live service is asleep, recorded answers stand in. [Ask](https://sherurox.github.io/filinglens/ask/) | A figure that doesn't match the reported one sends the draft back. A second failure means no answer. [See it move](https://sherurox.github.io/filinglens/how-it-is-built/) |
 
-On the site, these pictures move.
+You can also [compare up to three companies](https://sherurox.github.io/filinglens/compare/), read [the crew's 30 test answers](https://sherurox.github.io/filinglens/gallery/) with their mistakes, and [use the tools inside Claude](#use-it-inside-claude).
+
+It shows what to read before you decide. It is not investment advice.
 
 ## Results
 
@@ -37,21 +66,29 @@ Every number links to the file it was measured in, and [CI fails](.github/workfl
 | Do the labels match a person's? | For categories, fairly well (kappa [<!--n:kappa_hand_silver_category-->0.7173<!--/n-->](bench/relabel_agreement.json)). For severity, barely ([<!--n:kappa_hand_silver_severity-->0.1422<!--/n-->](bench/relabel_agreement.json)), so the site doesn't show severity |
 | How much data is behind it? | [<!--n:fsds_num_rows-->113,996,783<!--/n-->](bench/fsds_to_iceberg.json) reported values, loaded with Spark in [<!--n:spark_total_s-->186.4<!--/n-->](bench/fsds_to_iceberg.json) s, and [<!--n:tagged_paragraphs-->201,516<!--/n-->](bench/batch_tag.json) labeled risk paragraphs |
 
-All tables: [docs/RESULTS.md](docs/RESULTS.md). The story of each milestone: [M1](docs/milestones/m1-data-foundation.md), [M2](docs/milestones/m2-labels-and-extraction.md), [M3](docs/milestones/m3-retrieval.md), [M4](docs/milestones/m4-fine-tuning.md), [M5](docs/milestones/m5-serving.md), [M6](docs/milestones/m6-agents-and-mcp.md), [M7](docs/milestones/m7-evaluation.md), [M8](docs/milestones/m8-human-checks.md), [M9](docs/milestones/m9-product.md), [M10](docs/milestones/m10-checks-and-docs.md).
+All tables: [docs/RESULTS.md](docs/RESULTS.md).
 
 **Read these with care.** The category score measures agreement with labels written by another model, on [<!--n:m2_test_rows-->65<!--/n-->](bench/fields_zero_test.json) test paragraphs. The crew's score is one run, and three of its five checks are one person's judgment, suggested by an AI. More limits are on every milestone page and in the [model card](docs/MODEL_CARD.md).
 
 ## How it works
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/img/site-system-dark.png"><img alt="The system as a map, from SEC filings to the website" src="docs/img/site-system-light.png"></picture>
+
+1. **Collect.** The filings and all reported values come from the SEC. Spark loads the values, and dbt builds and tests the tables.
+2. **Teach.** A large model labels examples, and a model almost five times smaller learns from them. The small one then labels every risk paragraph.
+3. **Search.** Each search stays inside one company. On the local machine, a second model reads the best 50 passages again and reorders them.
+4. **Check.** Agents plan, look things up and write a draft. Plain code, not a model, compares each figure with the reported one.
+5. **Publish.** The results become files. The website is built from them, so it needs no server. Only the Ask page calls one small API.
+
 ```mermaid
 flowchart TB
   accTitle: FilingLens and its surroundings
-  accDescr: Visitors use the public site and API over HTTPS. An analyst uses the MCP server on the laptop. The laptop downloads from SEC EDGAR, gets teacher labels from Kaggle and exports files to the public site. Both halves call the Gemini API.
+  accDescr: Visitors use the public site and API over HTTPS. An analyst uses the MCP server on the local machine. The local machine downloads from SEC EDGAR, gets teacher labels from Kaggle and exports files to the public site. Both halves call the Gemini API.
   visitor(["Visitor<br/>reads the explorer, asks questions"])
-  analyst(["Analyst<br/>uses an MCP client on the laptop"])
+  analyst(["Analyst<br/>uses an MCP client locally"])
   subgraph fl [FilingLens]
     live["Public site and API"]
-    local["Laptop: pipeline, models,<br/>analyst crew, MCP server"]
+    local["Local machine: pipeline, models,<br/>analyst crew, MCP server"]
   end
   sec["SEC EDGAR<br/>filings and financial data sets"]
   gemini["Gemini API, free tier<br/>hosted language model"]
@@ -67,14 +104,44 @@ flowchart TB
   live -.->|links to filings| sec
 ```
 
-Everything heavy runs once, on one laptop with an 8 GB GPU, and writes files. The public part is a static site and one small API on free hosting. The full picture is in [ARCHITECTURE](docs/ARCHITECTURE.md), and the reasons are in [eleven decision records](docs/adr/README.md). Good places to start:
+Everything heavy runs once, on one local machine with an 8 GB GPU. The public part is a static site and one small API on free hosting.
 
-- [Search within one company, without a vector index](docs/adr/0004-company-filter-exact-search.md)
-- [Commit the decision rule before each test run](docs/adr/0005-rules-before-test.md)
-- [Ship the student trained on fewer rows](docs/adr/0006-distilled-student.md)
-- [Let code check the agents' numbers](docs/adr/0009-crew-with-a-code-checker.md)
+### The models
 
-**Built with** Python, PySpark, Iceberg, dbt, Dagster, BigQuery, Postgres with pgvector, Qdrant, FAISS, PyTorch, QLoRA, vLLM, ONNX Runtime, MLflow, LlamaIndex Workflows, MCP, FastAPI, OpenTelemetry, Astro and React. It costs $0 to run: [docs/COSTS.md](docs/COSTS.md).
+| Model | Job | Where it runs | License |
+|---|---|---|---|
+| Qwen3-1.7B, trained for this project | Sorts risk paragraphs; plans the crew's work | Local GPU, in 4 bits on vLLM | Apache-2.0 |
+| Qwen3-8B | The teacher: labels the training examples | Kaggle's free GPUs, once | Apache-2.0 |
+| bge-base-en-v1.5 | Turns passages and questions into vectors | Local GPU; on the CPU in the public API | MIT |
+| bge-reranker-base | Reads the best 50 passages again | Local GPU | MIT |
+| Gemini 3.1 Flash-Lite | Writes the answers | Google's free plan | Hosted service |
+
+What the trained model is for, and where it fails: [model card](docs/MODEL_CARD.md). Every other model and library: [data and licenses](docs/DATA.md).
+
+### Built with
+
+| Part | Tools |
+|---|---|
+| Data | PySpark, Apache Iceberg, dbt, DuckDB, Dagster, BigQuery, Databricks |
+| Search | Postgres with pgvector, Qdrant, FAISS |
+| Models | PyTorch, QLoRA, vLLM, llama.cpp, ONNX Runtime, MLflow |
+| Agents | LlamaIndex Workflows, Model Context Protocol |
+| Evaluation | RAGAS, Evidently, promptfoo |
+| Service | FastAPI, Docker, OpenTelemetry, Terraform |
+| Website | Astro, React, and moving pictures without an animation library |
+
+## Use it inside Claude
+
+FilingLens is also a plugin for Claude Desktop, through the Model Context Protocol (MCP). It adds four tools, and all of them can only read:
+
+| Tool | What it does |
+|---|---|
+| `search_filings` | Finds passages in a company's filings, with links |
+| `get_financials` | Returns reported figures by fiscal year |
+| `compare_peers` | Finds the most similar companies and their figures |
+| `extract_risks` | Names the risks in a passage |
+
+The server needs the project's own database and models, so it runs on your machine and isn't hosted. Setup, prompts and a recording: **[step-by-step instructions](docs/MCP_DEMO.md)**.
 
 ## Quickstart
 
@@ -106,22 +173,50 @@ To build the site or run the whole pipeline: [docs/REPRODUCE.md](docs/REPRODUCE.
   - Load it with `set -a; source .env; set +a`.
 - **Checks, as in CI:** `uv run ruff format --check . && uv run ruff check . && uv run pytest`
 
-## Running the milestones
+## Find your way around
 
-The commands are at the end of each milestone's page. What each one needs, and the order: [docs/REPRODUCE.md](docs/REPRODUCE.md).
+| Folder | What is in it |
+|---|---|
+| `src/filinglens/` | The Python package: downloads, features, labels, search, training, serving, agents, evaluation, API |
+| `dbt/` | Tables and their tests |
+| `site/` | The website |
+| `bench/` | Every measurement, failed runs included. The documents take their numbers from here |
+| `gold/` | Labeled test sets and questions, with the split by company |
+| `docs/` | Documents, decision records and one page for each milestone |
+| `tests/` | Python tests; the website's own are in `site/tests/` and `site/e2e/` |
 
-- [FL-M1](docs/milestones/m1-data-foundation.md#reproduce)
-- [FL-M2](docs/milestones/m2-labels-and-extraction.md#reproduce)
-- [FL-M3](docs/milestones/m3-retrieval.md#reproduce)
-- [FL-M4](docs/milestones/m4-fine-tuning.md#reproduce)
-- [FL-M5](docs/milestones/m5-serving.md#reproduce)
-- [FL-M6](docs/milestones/m6-agents-and-mcp.md#reproduce)
-- [FL-M7](docs/milestones/m7-evaluation.md#reproduce)
-- [FL-M8](docs/milestones/m8-human-checks.md#reproduce)
-- [FL-M9](docs/milestones/m9-product.md#reproduce)
-- [FL-M10](docs/milestones/m10-checks-and-docs.md#reproduce)
+| If you want to know | Read |
+|---|---|
+| How the parts fit together | [Architecture](docs/ARCHITECTURE.md) |
+| Why it was built this way | [Eleven decision records](docs/adr/README.md), for example [rules before tests](docs/adr/0005-rules-before-test.md) or [code that checks the agents' numbers](docs/adr/0009-crew-with-a-code-checker.md) |
+| What happens when a part fails | [System design](docs/SYSTEM_DESIGN.md) |
+| How it is protected | [Security](SECURITY.md) |
+| What was tried, including what didn't work | [Experiments](docs/EXPERIMENTS.md) |
+| Everything in one document | [Tech report](docs/TECH_REPORT.md) |
+
+The project was built in ten steps. Each has a page that says what was done, why, what came out and what its limits are:
+
+| | Step | In short | Run it |
+|---|---|---|---|
+| [M1](docs/milestones/m1-data-foundation.md) | Data foundation | Download the filings, load the reported numbers, and test every table | [commands](docs/milestones/m1-data-foundation.md#reproduce) |
+| [M2](docs/milestones/m2-labels-and-extraction.md) | Labels, tables and extraction | Find the risk paragraphs, label a sample, and set a baseline | [commands](docs/milestones/m2-labels-and-extraction.md#reproduce) |
+| [M3](docs/milestones/m3-retrieval.md) | Retrieval and ranking | Find the right paragraph, and decide by a committed rule whether to rerank | [commands](docs/milestones/m3-retrieval.md#reproduce) |
+| [M4](docs/milestones/m4-fine-tuning.md) | Fine-tuning a small model | Teach a 1.7B model from an 8B one on an 8 GB GPU | [commands](docs/milestones/m4-fine-tuning.md#reproduce) |
+| [M5](docs/milestones/m5-serving.md) | Serving and routing | Serve the model in 4 bits, and choose where each request goes | [commands](docs/milestones/m5-serving.md#reproduce) |
+| [M6](docs/milestones/m6-agents-and-mcp.md) | Agents and MCP | A crew whose figures are checked by code, and four tools for Claude | [commands](docs/milestones/m6-agents-and-mcp.md#reproduce) |
+| [M7](docs/milestones/m7-evaluation.md) | Evaluation and monitoring | How well it works, for which companies, and whether that changes | [commands](docs/milestones/m7-evaluation.md#reproduce) |
+| [M8](docs/milestones/m8-human-checks.md) | Human checks | Labels by a person, checks by hand, one more training method | [commands](docs/milestones/m8-human-checks.md#reproduce) |
+| [M9](docs/milestones/m9-product.md) | The product | The website and a public API, for $0 and without a payment card | [commands](docs/milestones/m9-product.md#reproduce) |
+| [M10](docs/milestones/m10-checks-and-docs.md) | Checks, documents and release | Numbers, links and accessibility checked on every push | [commands](docs/milestones/m10-checks-and-docs.md#reproduce) |
+
+What each step needs, and the order: [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 ## Resources and teardown ($0)
+
+FilingLens is built and hosted for $0, on free plans and one free trial. Every resource is listed with the reason it is free and the command that removes it.
+
+<details>
+<summary><strong>Show all resources and how to remove them</strong></summary>
 
 | Resource | Created by | Free because | Teardown |
 |---|---|---|---|
@@ -148,6 +243,7 @@ The commands are at the end of each milestone's page. What each one needs, and t
 | GitHub release `v1.0.0` (the project's release, with the tech report as a PDF) | `gh release create` (FL-M10 T15) | Release assets on a public repository are free | Meant to stay. `gh release delete v1.0.0 --cleanup-tag --yes` |
 | GitHub release `v1.1.0` (the redesigned website, with the tech report as a PDF) | `gh release create` (FL-M10 T17) | Release assets on a public repository are free | Meant to stay. `gh release delete v1.1.0 --cleanup-tag --yes` |
 | GitHub release `v1.1.1` (corrected growth and margins, with the tech report as a PDF) | `gh release create` (FL-M10) | Release assets on a public repository are free | Meant to stay. `gh release delete v1.1.1 --cleanup-tag --yes` |
+| GitHub release `walkthrough-video` (the walkthrough video, 1080p, with captions) | `gh release create` (FL-M10 T14) | Release assets on a public repository are free | Meant to stay: every build of the site copies the video from it. `gh release delete walkthrough-video --cleanup-tag --yes`, and remove `site/scripts/get-video.mjs` from the build |
 | FL-M8 local files: DPO pairs and logs (`data/interim/dpo/`), DPO adapters including the two out-of-memory attempts (`data/interim/adapters/dpo-*`), the demo run folders and `/answer` counter (`data/interim/demo/`); MLflow experiment `fl-m8-dpo` in the local MLflow | `train.dpo_data`, `train.dpo`, `scripts/fl_m8_demo.sh` (FL-M8 T3, T8) | Local disk | `rm -rf data/interim/dpo data/interim/demo data/interim/adapters/dpo-*`; the MLflow row above |
 | jq 1.8.1 (system package) | `sudo apt-get install -y jq` (FL-M8 T2) | Local | `sudo apt-get remove -y jq` |
 | Local Jaeger (`compose.yaml`; traces in memory, gone when it stops) and its image `jaegertracing/jaeger:2.23.0` | `docker compose up -d jaeger` (FL-M7 T10) | Local | `docker compose rm -sf jaeger && docker image rm jaegertracing/jaeger:2.23.0` |
@@ -165,9 +261,12 @@ The commands are at the end of each milestone's page. What each one needs, and t
 | Playwright's Chromium for the site tests (`~/.cache/ms-playwright`) and the system libraries it installs | `npx playwright install --with-deps --only-shell chromium` (FL-M9 T14) | Local | `rm -rf ~/.cache/ms-playwright` |
 | Site dependencies and build output: `site/node_modules`, `site/dist`, `site/.astro` (Node 22.23.5 from nvm, as for promptfoo) | `npm ci`, `npm run build` in `site/` (FL-M9 T11) | Local | `rm -rf site/node_modules site/dist site/.astro` |
 
+</details>
+
 ## Provenance and license
 
-- [PROVENANCE.md](PROVENANCE.md) lists every file as AI-assisted, hand-written or generated.
-- Releases: [CHANGELOG.md](CHANGELOG.md). To cite the project, use [CITATION.cff](CITATION.cff).
-- Deferred ideas are in [docs/LATER.md](docs/LATER.md).
-- Code: Apache-2.0 ([LICENSE](LICENSE)). Data: SEC EDGAR (terms in [docs/DATA.md](docs/DATA.md)).
+- **Who made it:** Shreyas Khandale, with AI assistance. [PROVENANCE.md](PROVENANCE.md) lists every file as AI-assisted, hand-written or generated.
+- **Releases:** [CHANGELOG.md](CHANGELOG.md). Ideas for later: [docs/LATER.md](docs/LATER.md).
+- **Cite it:** use [CITATION.cff](CITATION.cff), or "Cite this repository" on GitHub.
+- **License:** the code is under Apache-2.0 ([LICENSE](LICENSE)). The filings come from SEC EDGAR (terms in [docs/DATA.md](docs/DATA.md)).
+- **Found a problem?** Open an [issue](https://github.com/sherurox/filinglens/issues). For a security problem, see [SECURITY.md](SECURITY.md).

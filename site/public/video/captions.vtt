@@ -1,0 +1,393 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:03.454
+Every year, companies tell investors what could go wrong.
+
+2
+00:00:03.704 --> 00:00:05.002
+Three hundred companies.
+
+3
+00:00:05.002 --> 00:00:07.274
+More than two hundred thousand paragraphs.
+
+4
+00:00:07.624 --> 00:00:09.709
+So how do you find the one line that is new?
+
+5
+00:00:10.809 --> 00:00:11.857
+That line matters.
+
+6
+00:00:11.857 --> 00:00:14.885
+Researchers studied twenty years of company reports.
+
+7
+00:00:15.185 --> 00:00:18.674
+Companies that changed their wording went on to earn lower returns.
+
+8
+00:00:18.974 --> 00:00:20.789
+And most investors didn’t notice.
+
+9
+00:00:21.689 --> 00:00:23.127
+You could read it all yourself.
+
+10
+00:00:23.577 --> 00:00:27.869
+You could pay for Bloomberg, or AlphaSense. Powerful, but priced for firms.
+
+11
+00:00:28.319 --> 00:00:30.228
+Or you could ask a chatbot.
+
+12
+00:00:30.228 --> 00:00:33.623
+We did: 26 questions about real company reports.
+
+13
+00:00:34.173 --> 00:00:35.514
+Most answers were right.
+
+14
+00:00:35.514 --> 00:00:38.365
+But three times, it quietly assumed the wrong year.
+
+15
+00:00:39.515 --> 00:00:40.994
+To tackle this, presenting
+
+16
+00:00:41.394 --> 00:00:42.369
+FilingLens.
+
+17
+00:00:44.369 --> 00:00:46.041
+It takes the fine print apart,
+
+18
+00:00:46.041 --> 00:00:47.546
+shows you what has changed,
+
+19
+00:00:47.546 --> 00:00:49.609
+and links every answer to its source.
+
+20
+00:00:50.909 --> 00:00:53.273
+It’s live, free, and open to everyone.
+
+21
+00:00:55.472 --> 00:00:56.857
+This is the home page.
+
+22
+00:00:56.857 --> 00:00:59.690
+Every mark is about fifty paragraphs of risk,
+
+23
+00:00:59.690 --> 00:01:03.090
+and you can sort them by year, by risk, or by company.
+
+24
+00:01:05.790 --> 00:01:08.744
+Further down, every single paragraph becomes a dot.
+
+25
+00:01:09.044 --> 00:01:11.403
+Choose one risk, and watch it rise and fall.
+
+26
+00:01:16.503 --> 00:01:20.093
+Under the lens, you see what the model does: it reads each line,
+
+27
+00:01:20.093 --> 00:01:21.159
+and names the risk.
+
+28
+00:01:25.814 --> 00:01:30.005
+So let’s follow one company. What changed at Delta, in 2020?
+
+29
+00:01:31.755 --> 00:01:34.132
+Its page opens with the filing itself.
+
+30
+00:01:34.132 --> 00:01:37.634
+One block for every paragraph, and yellow for what grew.
+
+31
+00:01:38.534 --> 00:01:42.155
+In 2020, there were nineteen more warnings than the year before.
+
+32
+00:01:42.155 --> 00:01:44.815
+Fourteen of them about health and the pandemic.
+
+33
+00:01:46.415 --> 00:01:49.228
+Below that: its figures, its risks year by year,
+
+34
+00:01:49.228 --> 00:01:51.044
+and the companies most like it.
+
+35
+00:01:55.194 --> 00:01:56.654
+But was it only Delta?
+
+36
+00:01:58.754 --> 00:02:00.635
+Put it next to United and UPS,
+
+37
+00:02:00.635 --> 00:02:03.959
+and their risks fall into piles that you can compare.
+
+38
+00:02:10.767 --> 00:02:13.782
+Or look at all three hundred companies at once.
+
+39
+00:02:13.782 --> 00:02:16.797
+In 2020, the pandemic lights up the whole wall.
+
+40
+00:02:20.897 --> 00:02:22.757
+Eight years, as a stack of pages.
+
+41
+00:02:23.257 --> 00:02:27.581
+Paragraphs about the pandemic went from 89 to more than 1,400,
+
+42
+00:02:27.581 --> 00:02:28.766
+in a single year.
+
+43
+00:02:33.323 --> 00:02:34.823
+Can I just ask a question?
+
+44
+00:02:36.923 --> 00:02:38.651
+Yes. Let’s ask FilingLens.
+
+45
+00:02:39.551 --> 00:02:41.616
+How do fuel prices affect Delta?
+
+46
+00:02:44.916 --> 00:02:47.968
+The search looks only inside Delta’s own filings,
+
+47
+00:02:47.968 --> 00:02:50.210
+and picks the five closest passages.
+
+48
+00:02:51.710 --> 00:02:55.448
+And every sentence of the answer links back to the filing it came from.
+
+49
+00:03:01.004 --> 00:03:02.412
+But can I trust the answer?
+
+50
+00:03:04.512 --> 00:03:05.936
+For harder questions,
+
+51
+00:03:05.936 --> 00:03:09.125
+a crew of AI agents works on the local machine.
+
+52
+00:03:09.125 --> 00:03:10.820
+And code, not another AI,
+
+53
+00:03:10.820 --> 00:03:13.805
+compares every figure with the reported one.
+
+54
+00:03:14.405 --> 00:03:18.174
+A wrong draft goes back. If it fails again, there is no answer,
+
+55
+00:03:18.174 --> 00:03:20.028
+instead of a confident mistake.
+
+56
+00:03:22.833 --> 00:03:26.422
+Thirty test questions. Twenty-one answers passed every check.
+
+57
+00:03:26.922 --> 00:03:29.855
+You can read all thirty, including the ones that failed.
+
+58
+00:03:33.965 --> 00:03:37.117
+Every AI makes mistakes. We found one in ours, too.
+
+59
+00:03:37.117 --> 00:03:41.195
+So we fixed it, and left the correction where everyone can see it.
+
+60
+00:03:43.645 --> 00:03:45.052
+Which models do the work?
+
+61
+00:03:47.152 --> 00:03:49.812
+A large model, Qwen3, labels the text.
+
+62
+00:03:49.812 --> 00:03:53.312
+Then it teaches a model almost five times smaller,
+
+63
+00:03:53.312 --> 00:03:54.782
+on one local machine.
+
+64
+00:03:57.682 --> 00:04:01.875
+The small one changed only one in a hundred of its numbers.
+
+65
+00:04:01.875 --> 00:04:05.642
+Its score went from 65 to 79, level with its teacher.
+
+66
+00:04:08.748 --> 00:04:11.534
+One search model finds fifty passages,
+
+67
+00:04:11.534 --> 00:04:14.027
+and a second one reads them again.
+
+68
+00:04:14.027 --> 00:04:18.719
+The right passage now makes the top ten for 79 of 100 questions,
+
+69
+00:04:18.719 --> 00:04:19.526
+up from 69.
+
+70
+00:04:22.480 --> 00:04:23.938
+Gemini writes the answer.
+
+71
+00:04:23.938 --> 00:04:27.553
+And when the graphics card is off, a router finds another way.
+
+72
+00:04:31.303 --> 00:04:32.302
+Who is this for?
+
+73
+00:04:34.502 --> 00:04:36.176
+For a research or risk team:
+
+74
+00:04:36.176 --> 00:04:39.107
+ask the same question of three hundred companies,
+
+75
+00:04:39.107 --> 00:04:40.482
+and see it in one view.
+
+76
+00:04:43.582 --> 00:04:45.367
+It also works as a Claude plugin.
+
+77
+00:04:45.867 --> 00:04:48.566
+Add a few lines to Claude’s settings, and restart it.
+
+78
+00:04:50.666 --> 00:04:51.996
+There it is, switched on.
+
+79
+00:04:53.696 --> 00:04:55.053
+Then ask in your own words.
+
+80
+00:04:59.453 --> 00:05:02.646
+Detailed instructions are in the GitHub repository.
+
+81
+00:05:06.186 --> 00:05:08.354
+And for someone who owns a few shares.
+
+82
+00:05:08.354 --> 00:05:10.123
+Before you decide: what is new?
+
+83
+00:05:10.573 --> 00:05:12.027
+Is it only my company?
+
+84
+00:05:12.477 --> 00:05:13.715
+And where does it say so?
+
+85
+00:05:14.415 --> 00:05:15.959
+It won’t tell you what to buy.
+
+86
+00:05:15.959 --> 00:05:17.605
+It shows you what to read first.
+
+87
+00:05:19.855 --> 00:05:21.330
+And what if something breaks?
+
+88
+00:05:23.430 --> 00:05:26.483
+Switch off the database, and the pages still work.
+
+89
+00:05:26.483 --> 00:05:28.620
+Ask falls back to recorded answers.
+
+90
+00:05:33.229 --> 00:05:36.530
+If one visitor floods it, only that visitor has to wait.
+
+91
+00:05:41.834 --> 00:05:42.812
+Every milestone,
+
+92
+00:05:42.812 --> 00:05:46.236
+every decision and every result has its own moving page,
+
+93
+00:05:46.236 --> 00:05:48.804
+and every number links to its measurement.
+
+94
+00:05:55.916 --> 00:05:59.467
+The whole project is open source, and runs for $0.
+
+95
+00:06:03.521 --> 00:06:05.985
+The next annual reports are only weeks away.
+
+96
+00:06:06.535 --> 00:06:07.670
+Don’t read everything.
+
+97
+00:06:08.220 --> 00:06:09.270
+Read what changed.
+
+98
+00:06:11.170 --> 00:06:13.035
+FilingLens. Try it yourself.

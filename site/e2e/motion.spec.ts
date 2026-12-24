@@ -131,7 +131,7 @@ test("security: every case has its text", async ({ page }) => {
   }
 });
 
-const KINDS = [["milestones/m1-data-foundation/", "pace"], ["milestones/m2-labels-and-extraction/", "cells"], ["milestones/m10-checks-and-docs/", "scan"], ["decisions/0006-distilled-student/", "fork"], ["demo/", "sheets"], ["costs/", "meter"]];
+const KINDS = [["milestones/m1-data-foundation/", "pace"], ["milestones/m2-labels-and-extraction/", "cells"], ["milestones/m10-checks-and-docs/", "scan"], ["decisions/0006-distilled-student/", "fork"], ["tech-report/", "sheets"], ["costs/", "meter"]];
 
 test("document pages: each kind of picture runs, keeps its size and can be paused", async ({ page }) => {
   for (const [path, kind] of KINDS) {

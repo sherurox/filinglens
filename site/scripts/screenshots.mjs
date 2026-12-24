@@ -8,8 +8,6 @@ import { BASE } from "./docs-lib.mjs";
 const site = new URL("..", import.meta.url).pathname;
 const out = new URL("../../docs/img/", import.meta.url).pathname;
 const shots = [
-  { name: "site-home", path: "", ready: "fine-marks canvas" },
-  { name: "site-company", path: "companies/dal/", ready: "marked-filing canvas" },
   { name: "site-system", path: "how-it-is-built/", ready: "system-map.is-live canvas" },
 ];
 

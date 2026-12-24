@@ -87,7 +87,7 @@ export const STORIES: Story[] = [
     ],
     steps: [
       { from: "sec", to: "download", title: "Download", text: `${measured("tenk_filings")} annual reports of 300 companies, never more than ${measured("tenk_max_per_s")} requests in a second.` },
-      { from: "download", to: "spark", title: "Load the numbers", text: `Spark writes ${measured("fsds_num_rows")} reported values in ${measured("spark_total_s", " s")} on one laptop.` },
+      { from: "download", to: "spark", title: "Load the numbers", text: `Spark writes ${measured("fsds_num_rows")} reported values in ${measured("spark_total_s", " s")} on one local machine.` },
       { from: "spark", to: "dbt", title: "Shape them", text: `dbt turns them into a star schema with ${measured("fct_rows")} facts, and tests it.` },
       { from: "download", to: "text", title: "Cut out the risks", text: `A parser finds the risk section and splits it into ${measured("corpus_paragraphs")} paragraphs.` },
       { from: "text", to: "tag", title: "Label them", text: `The project’s own small model gives each paragraph a category, ${measured("batch_rps")} a second.` },
@@ -104,7 +104,7 @@ export const STORIES: Story[] = [
       at("test", [89, 24], [25, 85]), at("serve", [89, 76], [75, 85]),
     ],
     steps: [
-      { from: "text", to: "teacher", title: "Ask a big model", text: `An 8B model labels ${measured("teacher_pool")} paragraphs on Kaggle’s free GPUs. It is too big for the laptop.` },
+      { from: "text", to: "teacher", title: "Ask a big model", text: `An 8B model labels ${measured("teacher_pool")} paragraphs on Kaggle’s free GPUs. It is too big for the local machine.` },
       { from: "teacher", to: "filter", title: "Keep the good labels", text: `A rule fixed in advance keeps ${measured("teacher_kept")} of them.` },
       { from: "filter", to: "student", title: "Teach the small one", text: `A 1.7B model learns from 1,500 of these labels. QLoRA trains only a thin adapter, in ${measured("sft_peak_mib", " MiB")} of GPU memory.` },
       { from: "student", to: "test", title: "Test it once", text: `The score rises from ${measured("base_test_f1")} to ${measured("student_test_f1")}. The teacher gets ${measured("teacher_test_f1")}: a tie.` },
@@ -136,7 +136,7 @@ export const STORIES: Story[] = [
       at("writer", [59, 50], [50, 52]), at("checker", [76, 50], [50, 71]), at("answer", [92, 24], [25, 91]), at("withheld", [92, 78], [75, 91]),
     ],
     steps: [
-      { from: "question", to: "planner", title: "Plan", text: "On the laptop, the project’s own model decides which companies, years and tools a question needs." },
+      { from: "question", to: "planner", title: "Plan", text: "On the local machine, the project’s own model decides which companies, years and tools a question needs." },
       { from: "planner", to: "retriever", title: "Fetch", text: "Plain code follows the plan. No model decides here." },
       { from: "tools", to: "retriever", title: "Look things up", text: "Four read-only tools: search filings, get financials, compare peers, extract risks." },
       { from: "retriever", to: "writer", title: "Write a draft", text: "Gemini writes, with a source for every sentence." },

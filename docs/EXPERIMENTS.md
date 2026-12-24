@@ -919,7 +919,7 @@ Nothing about the models was measured again. The numbers below come from command
 
 **A mistake that CI caught.** A new test compared the files named in the README with the files on disk. It passed on the laptop, where folders exist that git ignores, and failed in CI (`0dd187e`). The test now asks git (`e1df748`).
 
-**Moved.** The walkthrough video comes after the site's redesign and isn't part of 1.0.0.
+**Moved.** The walkthrough video came after the site's redesign and isn't part of 1.0.0. It was finished on 23 December 2026 ([demo videos](DEMO.md)).
 
 ### Version 1.1.1: how a wrong figure was found
 

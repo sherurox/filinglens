@@ -598,3 +598,16 @@ No new data and no new model. `docs/numbers.toml` lists every number that the do
 | Libre Franklin, through `@fontsource-variable/libre-franklin` | 5.3.1 | OFL-1.1 | all other text; served from the site |
 
 On 23 December 2026 `npm audit` reported 8 issues in the site's build tools (6 moderate, 2 high), without a compatible fix. They run at build time only, on the project's own files.
+
+### The walkthrough video
+
+The video is a release asset (`walkthrough-video`), and the site's build copies it to the [demo page](DEMO.md). None of the tools below is part of the program.
+
+| What | License or terms | Used for |
+|---|---|---|
+| Kokoro-82M (`hexgrad/Kokoro-82M`), voice `af_heart` | Apache-2.0 | the spoken text (a synthetic voice, run locally) |
+| "Abstract Technology" by ViacheslavStarostin, from Pixabay | Pixabay Content License; registered with Content ID | the music, shortened and repeated in places to fit |
+| Playwright, OpenCV, cairo, ffmpeg | Apache-2.0, Apache-2.0, LGPL-2.1 or MPL-1.1, LGPL or GPL | filming the pages and putting the picture together |
+| Praat, through parselmouth | GPL-3.0 | raising the voice at the end of questions |
+
+Facts from outside the project that the video names, with their sources: changed wording in annual reports and later returns (Cohen, Malloy and Nguyen, "Lazy Prices", *Journal of Finance* 75(3), 2020, [working paper](https://www.nber.org/papers/w25084)). Its remark about a chatbot is the project's own test ([results](EXPERIMENTS.md#version-111-how-a-wrong-figure-was-found)).

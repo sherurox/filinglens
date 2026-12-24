@@ -15,7 +15,7 @@ export const FAILURE_PARTS: Record<string, [string, string]> = {
   api: ["API", "one free instance"],
   neon: ["Database", "Postgres on Neon"],
   gemini: ["Gemini", "hosted model"],
-  laptop: ["Laptop", "pipeline, models"],
+  laptop: ["Local machine", "pipeline, models"],
 };
 
 export const FAILURES: Failure[] = [
@@ -25,7 +25,7 @@ export const FAILURES: Failure[] = [
   { id: "neon", label: "Database down", off: "neon", path: ["visitor", "api", "neon"], fails: true, text: "No search is possible, and the daily counter can’t be reached, so the model isn’t called either. You get the recorded answers." },
   { id: "gemini", label: "Model stalls", off: "gemini", path: LIVE, fails: false, text: "After 8 seconds the API gives up and tries once more. If that fails too, you get the recorded answers. No live run has needed the second try." },
   { id: "many", label: "Ten times the visitors", off: null, path: LIVE, fails: false, text: "The first limit is the daily cap: after 100 live answers, everyone is offered the recorded ones until the next day. The cap protects the free quota." },
-  { id: "laptop", label: "Laptop lost", off: "laptop", path: LIVE, fails: false, text: "The site and the API keep running. The trained adapter exists only there, so it would have to be trained again. Nobody has tested this." },
+  { id: "laptop", label: "Local machine lost", off: "laptop", path: LIVE, fails: false, text: "The site and the API keep running. The trained adapter exists only there, so it would have to be trained again. Nobody has tested this." },
 ];
 
 /** `stop` is the wall that turns requests away; `pass` is how many of them it lets through first. */

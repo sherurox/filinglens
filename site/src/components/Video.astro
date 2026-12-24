@@ -1,0 +1,59 @@
+---
+// The walkthrough video on the demo page (FL-M10 T14), with its chapters and its words as text.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { href } from "../lib/url";
+
+const CHAPTERS: [number, string][] = [
+  [0, "The problem"], [39, "Presenting FilingLens"], [85, "What changed at Delta in 2020?"], [114, "Was it only Delta?"],
+  [152, "Can I just ask?"], [180, "Can I trust the answer?"], [223, "Which models do the work?"], [270, "Who is this for?"],
+  [282, "Inside Claude"], [319, "What if something breaks?"],
+];
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+const words = readFileSync(join(process.cwd(), "public/video/captions.vtt"), "utf8").trim().split("\n\n").slice(1).map((cue) => {
+  const [, time, ...text] = cue.split("\n");
+  const [h, m, s] = time.split(" ")[0].split(":").map(Number);
+  return { at: h * 3600 + m * 60 + s, text: text.join(" ") };
+});
+const parts = CHAPTERS.map(([at, title], i) => ({
+  at, title, text: words.filter((w) => w.at >= at && w.at < (CHAPTERS[i + 1]?.[0] ?? Infinity)).map((w) => w.text).join(" "),
+}));
+---
+
+<walkthrough-video class="walkthrough not-content" data-testid="walkthrough">
+  <video controls playsinline preload="metadata" poster={href("/video/poster.jpg")} src={href("/video/filinglens-walkthrough.mp4")} aria-label="Walkthrough video of FilingLens, 6 minutes and 19 seconds">
+    <track kind="captions" srclang="en" label="English" src={href("/video/captions.vtt")} />
+  </video>
+  <ol class="walkthrough__chapters" aria-label="Chapters">
+    {CHAPTERS.map(([at, title]) => <li><button type="button" class="marker" data-at={at}><span>{clock(at)}</span> {title}</button></li>)}
+  </ol>
+  <details>
+    <summary>Read what the video says</summary>
+    {parts.map((p) => <p><strong>{p.title}.</strong> {p.text}</p>)}
+  </details>
+</walkthrough-video>
+<script>
+  class Walkthrough extends HTMLElement {
+    connectedCallback() {
+      const video = this.querySelector("video")!;
+      this.addEventListener("click", (event) => {
+        const button = (event.target as Element).closest<HTMLElement>("[data-at]");
+        if (!button) return;
+        video.currentTime = Number(button.dataset.at);
+        void video.play().catch(() => {});
+      });
+    }
+  }
+  customElements.define("walkthrough-video", Walkthrough);
+</script>
+
+<style>
+  .walkthrough { display: block; margin-block: 1.5rem; }
+  .walkthrough video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0b151c; }
+  .walkthrough__chapters { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; margin: 0.75rem 0; padding: 0; list-style: none; }
+  .walkthrough__chapters button { padding: 0.35rem 0.5rem; border: 0; background: none; color: inherit; font: inherit; font-size: var(--sl-text-sm); cursor: pointer; }
+  .walkthrough__chapters button:hover { color: var(--on-marker); background: var(--marker); }
+  .walkthrough__chapters span { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .walkthrough summary { padding-block: 0.35rem; font-size: var(--sl-text-sm); cursor: pointer; }
+  .walkthrough details p { margin-top: 0.75rem; max-width: 65ch; }
+</style>

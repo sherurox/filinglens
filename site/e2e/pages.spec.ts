@@ -133,3 +133,17 @@ test("about renders, and no page type is wider than the screen", async ({ page }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), path).toBeLessThanOrEqual(0);
   }
 });
+
+test("demo: the video, its captions and its chapters are served with the page", async ({ page, request }) => {
+  await page.goto("demo/");
+  const player = page.getByTestId("walkthrough");
+  const file = (await player.locator("video").getAttribute("src"))!;
+  const answer = await request.head(file);
+  expect(answer.status()).toBe(200);
+  expect(answer.headers()["content-type"]).toBe("video/mp4");
+  const captions = await (await request.get((await player.locator("track").getAttribute("src"))!)).text();
+  expect(captions).toMatch(/^WEBVTT\n/);
+  await expect(player.getByRole("button")).toHaveCount(10);
+  await player.getByText("Read what the video says").click();
+  await expect(player.getByText("Read what changed.")).toBeVisible();
+});

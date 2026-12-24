@@ -11,6 +11,7 @@ Make the project easy to check, read and run for someone who has never seen it.
 - A new README, a [tech report](../TECH_REPORT.md) that is also a PDF, and [release 1.0.0](../../CHANGELOG.md).
 - A redesigned website in [release 1.1.0](../../CHANGELOG.md): every page in the menu has a moving picture, made from the measured data or showing how a part works.
 - A correction in [release 1.1.1](../../CHANGELOG.md): growth and margins no longer mix restated and unrestated years ([what happened](m6-agents-and-mcp.md#a-wrong-figure-that-passed)).
+- A [walkthrough video](../DEMO.md) of the whole project, 6:19 long.
 
 ## Why
 
@@ -32,7 +33,7 @@ Numbers in documentation go stale without anyone noticing. Here a wrong number s
 
 ## Limits
 
-- The planned walkthrough video isn't recorded yet.
+- The walkthrough video shows the site as it was in December 2026. It isn't made again when a page changes.
 - None of these checks found the wrong ratios of version 1.1.0. A comparison with another system's answers did.
 - Only marked numbers are checked. The check also can't tell whether the sentence around a number is right.
 - axe finds only part of the possible accessibility problems. A pass is a minimum, not proof.

@@ -14,7 +14,7 @@ export function documentPages(milestoneFiles, adrFiles) {
     .sort((a, b) => parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10));
   const records = adrFiles.filter((name) => /^\d{4}-.+\.md$/.test(name)).sort();
   return [
-    { source: "docs/ARCHITECTURE.md", slug: "architecture", description: "How FilingLens is built: a batch half on one laptop and a small public half." },
+    { source: "docs/ARCHITECTURE.md", slug: "architecture", description: "How FilingLens is built: a batch half on one local machine and a small public half." },
     { source: "docs/SYSTEM_DESIGN.md", slug: "system-design", description: "What happens when a part fails, and what would change with more traffic or data." },
     { source: "docs/TECH_REPORT.md", slug: "tech-report", description: "The system, methods, results and limits in one document, also as a PDF." },
     { source: "docs/RESULTS.md", slug: "results" },
@@ -80,13 +80,17 @@ export function rewriteLinks(text, source, slugOf) {
 
 const SECTION = /^<!--section:([^|\n]+)\|([^\n]+)-->$/gm;
 
-/** `<!--section:FILE|HEADING-->` becomes that part of the other file, so a table is kept once. */
+/**
+ * `<!--section:FILE|HEADING-->` becomes that part of the other file, so a table is kept once. What the
+ * README folds away with <details> is shown open here.
+ */
 export function includeSections(text, source, slugOf, read) {
   return text.replace(SECTION, (_, file, heading) => {
     const start = `\n## ${heading}\n`;
     const [, after] = read(file).split(start);
     if (after === undefined) throw new Error(`${source}: ${file} has no section "${heading}"`);
-    return rewriteLinks(after.split("\n## ")[0].trim(), file, slugOf);
+    const part = after.split("\n## ")[0].replace(/^(?:<\/?details>|<summary>.*<\/summary>)\n+/gm, "");
+    return rewriteLinks(part.trim(), file, slugOf);
   });
 }
 

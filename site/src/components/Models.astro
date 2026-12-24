@@ -23,7 +23,7 @@ const json = (data: unknown) => JSON.stringify(data);
   <model-rerank class="motion night" style="display: block" data-testid="model-rerank">
     <h3>A second look at 50 passages</h3>
     <p class="models__lead">
-      Search is fast but rough. On the laptop, a second model reads the question together with each of the 50 best passages
+      Search is fast but rough. On the local machine, a second model reads the question together with each of the 50 best passages
       and sorts them again. One mark is one of 100 test questions, <Fragment set:html={measured("ab_queries")} /> in all.
     </p>
     <div class="motion__row">
@@ -41,12 +41,12 @@ const json = (data: unknown) => JSON.stringify(data);
   <model-router class="motion night" style="display: block" data-testid="model-router">
     <h3>Three places to send a request</h3>
     <p class="models__lead">
-      A planned day of 750 requests. Each kind needs a certain quality, and Gemini takes 500 a day. Switch the laptop’s
+      A planned day of 750 requests. Each kind needs a certain quality, and Gemini takes 500 a day. Switch the local machine’s
       GPU off and see which rule still finds a place for everyone. One light is 10 requests.
     </p>
     <div class="motion__row">
       <button type="button" class="motion__play">Pause</button>
-      <div class="motion__row" role="group" aria-label="Laptop GPU" data-group="gpu">
+      <div class="motion__row" role="group" aria-label="Local GPU" data-group="gpu">
         <button type="button" class="marker" aria-pressed="true">GPU on</button>
         <button type="button" class="marker" aria-pressed="false">GPU off</button>
       </div>

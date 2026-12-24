@@ -7,6 +7,7 @@ import Failure from "./Failure.astro";
 import Limits from "./Limits.astro";
 import PagePicture from "./PagePicture.astro";
 import SystemMap from "./SystemMap.astro";
+import Video from "./Video.astro";
 
 const { id } = Astro.locals.starlightRoute;
 const picture = pictureFor(id);
@@ -16,5 +17,6 @@ const picture = pictureFor(id);
 {id === "architecture" && <SystemMap />}
 {id === "system-design" && <Failure />}
 {id === "security" && <Limits />}
+{id === "demo" && <Video />}
 {picture && <PagePicture picture={picture} />}
 {id === "about" && <SystemMap stories={ABOUT} />}
