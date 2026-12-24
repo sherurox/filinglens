@@ -1,0 +1,31 @@
+{
+  "written": "2026-12-23, before any question was sent to the chatbot",
+  "question": "How often does a general chatbot give the reported figures that a FilingLens test question asks for?",
+  "chatbot": "ChatGPT, on the ChatGPT website, with the model that a new chat selects by itself. The model and plan shown on the page are written down with each answer.",
+  "questions": {
+    "source": "gold/agents/questions.test.jsonl, text unchanged",
+    "used": "the 26 answerable questions (test-001 to test-026)",
+    "left_out": "the 4 missing_data questions: the figure is missing from our tables, not from the filing, so a chatbot that finds it is right"
+  },
+  "asking": [
+    "one new temporary chat for each question, so no memory and no earlier chat helps or hurts",
+    "default settings; web search is left as the page sets it",
+    "one try: no second attempt, no follow-up, no regenerate; a question back or a refusal is the answer",
+    "the whole answer is copied with the page's Copy button",
+    "if the plan's message limit is reached, the run stops and goes on later with the next question"
+  ],
+  "scoring": {
+    "primary": "R1 of docs/AGENT_RUBRIC.md, the same code as for the crew (agents.score.r1): every figure the question asks for is in the answer and matches the reported value as last or first reported, to the last digit written",
+    "clean_up": "before R1, only the way numbers are written is evened out: B, bn, M and mm after a number become billion and million; bold marks and non-breaking spaces are removed",
+    "review": "every answer that fails R1 is read by hand. It is changed to a pass only if the asked figure is there and matches, and the code missed it because of how it is written (for example a table in millions). Each change is written into bench/chatgpt_review.json with a reason. Passes are not changed.",
+    "descriptive": "answers with a link to sec.gov, answers with any link; for each failed answer: figure not given, or a different figure given"
+  },
+  "compared_with": "the FilingLens crew on the same 26 questions, bench/halluc_test.json, r1_asked_figures_stated.after.answerable (24 of 26). Not re-run.",
+  "what_to_say_next_to_it": [
+    "The crew takes figures from the SEC's structured data, and the reference values come from the same data. That is its design, and also an advantage in this test.",
+    "The crew ran on the laptop. The public Ask page is a simpler path and was not part of this.",
+    "26 questions, one try each, one chatbot, one day: a difference of a few answers can be chance.",
+    "A figure that differs from the reference may follow another definition, such as an adjusted margin. The video says 'did not match the reported figure', not 'made up'."
+  ],
+  "reporting": "The result is published whatever it is, with both counts, their Wilson 95% intervals, the date and the model name."
+}
