@@ -17,6 +17,7 @@ The program and the measurements are the same as in 1.1.1.
 
 - **A new README**: what the project is for, what it can do, the models, the tools for Claude, and a guide to the folders and documents. The long teardown table is folded.
 - The website and the main documents say "local machine" where they said "laptop".
+- The home page's title and description name the project and its author for search engines, and the footer says the project isn't connected to other products named FilingLens.
 
 ## [1.1.1] - 2026-12-24
 
