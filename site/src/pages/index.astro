@@ -18,16 +18,50 @@ const items: SearchItem[] = index.companies.map((e) => ({
   href: href(`/companies/${e.slug}/`),
 }));
 const sectors = (Object.keys(SECTOR_LABELS) as Sector[]).map((s) => ({ value: s, label: SECTOR_LABELS[s] }));
+
+// Tells search engines which FilingLens this is and who made it: other products share the name.
+const DESCRIPTION = `FilingLens is an open-source project by Shreyas Khandale. It reads the 10-K filings of ${index.companies.length} US companies, sorts their risk paragraphs and links every answer to its source.`;
+const ABOUT_THE_PROJECT = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "FilingLens",
+  alternateName: "FilingLens by Shreyas Khandale",
+  url: "https://sherurox.github.io/filinglens/",
+  description: DESCRIPTION,
+  disambiguatingDescription: "An independent open-source project, not connected to other products named FilingLens.",
+  applicationCategory: "FinanceApplication",
+  operatingSystem: "Web",
+  isAccessibleForFree: true,
+  license: "https://www.apache.org/licenses/LICENSE-2.0",
+  sameAs: "https://github.com/sherurox/filinglens",
+  author: {
+    "@type": "Person",
+    name: "Shreyas Khandale",
+    alternateName: "Shreyas Pradeepkumar Khandale",
+    url: "https://shreyas-khandale.netlify.app/",
+    sameAs: [
+      "https://www.linkedin.com/in/shreyaskhandale/",
+      "https://github.com/sherurox",
+      "https://scholar.google.com/citations?user=zsCefWQAAAAJ",
+      "https://orcid.org/0009-0005-5806-0596",
+    ],
+  },
+};
 ---
 
 <StarlightPage
   frontmatter={{
-    title: "What companies say could go wrong",
+    title: "FilingLens by Shreyas Khandale",
     template: "splash",
     hero: {},
     prev: false,
     next: false,
-    description: `Risks, financials and peers of ${index.companies.length} companies, read from their annual reports to the SEC.`,
+    description: DESCRIPTION,
+    head: [
+      { tag: "title", content: "FilingLens by Shreyas Khandale: 10-K risk explorer" },
+      { tag: "meta", attrs: { name: "author", content: "Shreyas Pradeepkumar Khandale" } },
+      { tag: "script", attrs: { type: "application/ld+json" }, content: JSON.stringify(ABOUT_THE_PROJECT).replaceAll("<", "\\u003c") },
+    ],
   }}
 >
   <section class="home home__band dots-band not-content">
