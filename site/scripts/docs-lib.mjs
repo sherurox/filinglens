@@ -24,6 +24,7 @@ export function documentPages(milestoneFiles, adrFiles) {
     { source: "docs/REPRODUCE.md", slug: "reproduce" },
     { source: "docs/DEMO.md", slug: "demo" },
     { source: "docs/COSTS.md", slug: "costs" },
+    { source: "docs/posts/one-wrong-figure.md", slug: "posts/one-wrong-figure", description: "How a wrong growth figure got past the checker, how a test against ChatGPT brought it out, and what changed." },
     { source: "PROVENANCE.md", slug: "provenance", description: "Which files were written by hand, with AI assistance, or generated." },
     { source: "SECURITY.md", slug: "security", description: "Threats, controls and known gaps of the public site and API." },
     ...milestones.map((name) => ({ source: `docs/milestones/${name}`, slug: `milestones/${name.replace(/\.md$/, "")}` })),

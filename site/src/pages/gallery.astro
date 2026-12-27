@@ -4,6 +4,7 @@
 import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
 import Gates from "../components/Gates.astro";
 import { paragraphs } from "../lib/citations";
+import { href } from "../lib/url";
 import { galleryItems, galleryRun, RUBRIC, TEMPLATES, CORRECTIONS } from "../lib/gallery";
 
 const unknown = galleryItems.filter((q) => !TEMPLATES.some(([t]) => t === q.template));
@@ -45,7 +46,7 @@ const date = new Date(galleryRun.finished_utc).toLocaleDateString("en-US", { dat
             ))}
           </div>
           {CORRECTIONS[q.qid] && (
-            <p class="qa__correction" data-testid="gallery-correction"><strong>Correction:</strong> {CORRECTIONS[q.qid]}</p>
+            <p class="qa__correction" data-testid="gallery-correction"><strong>Correction:</strong> {CORRECTIONS[q.qid]} <a href={href("/posts/one-wrong-figure/")}>How it got past the checker</a>.</p>
           )}
           <details>
             <summary>Sources ({q.citations.length})</summary>

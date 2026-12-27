@@ -13,6 +13,7 @@ The program and the measurements are the same as in 1.1.1.
 - **A walkthrough video** of the whole project on the [demo page](docs/DEMO.md), with chapters, captions and its text.
 - **Moving previews in the README**, cut from the video.
 - **The trained model and the labeled risk paragraphs on Hugging Face**, with a runnable example. `scripts/huggingface/` holds the export script and the two pages.
+- **A post about the wrong figure in 1.1.0**: how it got past the checker and how it was found. The gallery, the README and the page of milestone 6 link to it.
 
 ### Changed
 
@@ -26,6 +27,7 @@ The program and the measurements are the same as in 1.1.1.
 - Three documents gave the number of reports with a risk section as the source of the risk paragraphs. Nine of those reports have no paragraph of at least 30 words, so the paragraphs come from fewer reports, and from one company fewer.
 - Several documents called the SQL queries hand-written. They are AI-assisted, as `PROVENANCE.md` has always said.
 - The "Who wrote what" picture on the website counted four entries as written by hand that AI wrote or helped to write.
+- Two documents said that ChatGPT's answers were read by hand. Claude read them against the filings.
 
 ## [1.1.1] - 2026-12-24
 

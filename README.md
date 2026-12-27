@@ -194,6 +194,7 @@ To build the site or run the whole pipeline: [docs/REPRODUCE.md](docs/REPRODUCE.
 | What happens when a part fails | [System design](docs/SYSTEM_DESIGN.md) |
 | How it is protected | [Security](SECURITY.md) |
 | What was tried, including what didn't work | [Experiments](docs/EXPERIMENTS.md) |
+| How a wrong figure got past the checker | [One wrong figure](docs/posts/one-wrong-figure.md) |
 | Everything in one document | [Tech report](docs/TECH_REPORT.md) |
 
 The project was built in ten steps. Each has a page that says what was done, why, what came out and what its limits are:
