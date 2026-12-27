@@ -77,7 +77,7 @@ flowchart TB
 |---|---|---|
 | Financial data to Iceberg | `src/filinglens/spark/fsds_to_iceberg.py` | <!--n:fsds_num_rows-->113,996,783<!--/n--> numeric facts |
 | Star schema | `dbt/` | `fct_financials`, `dim_company`, `dim_period`, `dim_tag` |
-| Risk paragraphs | `src/filinglens/extract/sections.py`, `src/filinglens/extract/risk_corpus.py` | from 10-Ks of <!--n:corpus_companies-->295<!--/n--> companies |
+| Risk paragraphs | `src/filinglens/extract/sections.py`, `src/filinglens/extract/risk_corpus.py` | from <!--n:paragraph_filings-->2,198<!--/n--> 10-Ks of <!--n:paragraph_companies-->294<!--/n--> companies |
 | Risk tags | `src/filinglens/app/batch_tag.py` | <!--n:tagged_paragraphs-->201,516<!--/n--> paragraphs |
 | Explorer export | `src/filinglens/app/export.py`, `src/filinglens/app/export_schema.json` | one file for each of <!--n:export_companies-->300<!--/n--> companies |
 
@@ -240,7 +240,7 @@ gold/             silver risk-paragraph splits, table pages with truth, master c
                   synthetic Q&A, retrieval queries, analyst questions, red-team cases, human labels and
                   verdicts in gold/human/ (all committed; "gold" is the spec's directory name)
 eval_cache/       RAGAS samples and the recorded judge replies and vectors (replayed by the CI gate)
-sql/              8 hand-written queries, their index changes, plans, RESULTS.md
+sql/              8 queries, their index changes, plans, RESULTS.md
 infra/terraform/gcp/  BigQuery datasets (state in HCP Terraform)
 notebooks/        data profiling; the Databricks notebook; the Kaggle teacher driver; the FL-M5 router
 scripts/          FL-M4 ablation runner, FL-M3 environment record, FL-M5 GGUF build, serving benchmark,

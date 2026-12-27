@@ -12,6 +12,8 @@ const next = [
   ["Security", "/security/", "Threats, controls and the gaps that are still open"],
   ["Model card", "/model-card/", "What the model is for, how good it is, and where it fails"],
   ["Tech report", "/tech-report/", "The whole project in seven pages, also as a PDF"],
+  ["The model", "https://huggingface.co/ShreyasKhandale/filinglens-risk-student-qwen3-1.7b", "Download it from Hugging Face, with an example that runs on your computer"],
+  ["The dataset", "https://huggingface.co/datasets/ShreyasKhandale/filinglens-10k-risk-paragraphs", "Every risk paragraph with its label, to download from Hugging Face"],
 ];
 ---
 
@@ -27,7 +29,7 @@ const next = [
     <Models />
     <h2 id="deeper">Go deeper</h2>
     <ul class="start not-content">
-      {next.map(([label, path, text]) => <li><a href={href(path)}><strong>{label}</strong>{text}</a></li>)}
+      {next.map(([label, path, text]) => <li><a href={path.startsWith("https:") ? path : href(path)}><strong>{label}</strong>{text}</a></li>)}
     </ul>
   </div>
 </StarlightPage>

@@ -32,11 +32,6 @@ file = "bench/fsds_to_iceberg.json"
 at = "/tables/num/rows"
 format = "{:,}"
 
-[corpus_companies]
-file = "bench/risk_corpus.json"
-at = "/companies_with_ok_filing"
-format = "{}"
-
 [tagged_paragraphs]
 file = "bench/batch_tag.json"
 at = "/totals/paragraphs"
@@ -298,6 +293,17 @@ at = "/runs/2/seconds"
 format = "{}"
 
 # FL-M2 page (T9)
+
+# Reports and companies that have at least one paragraph in the file (docs/DATA.md, FL-M3).
+[paragraph_filings]
+file = "bench/chunks.json"
+at = "/filings"
+format = "{:,}"
+
+[paragraph_companies]
+file = "bench/chunks.json"
+at = "/companies"
+format = "{}"
 
 [corpus_filings]
 file = "bench/risk_corpus.json"

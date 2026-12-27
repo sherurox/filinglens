@@ -20,6 +20,7 @@ FilingLens answers questions about the risk factors and financials in SEC 10-K f
 - **Training:** QLoRA SFT on the laptop GPU: rank 16, learning rate 2e-4, 1 epoch, on 1,500 teacher-labeled paragraphs (run `teacher-n1500-r16-lr0.0002-e1`; 188 steps, peak 3,551 MiB allocated; `bench/sft_*.json`).
 - **Teacher:** `Qwen/Qwen3-8B-AWQ` on Kaggle's free 2× T4. Its 7,200 labels were filtered to 6,259 by a rule fixed in advance (valid, not `not_a_risk`, consistent first token, confidence ≥ 0.9, keyword check).
 - **Registry:** MLflow `filinglens-risk-student` version 1, tagged with the base model, license, config, data version and git SHA (FL-M4).
+- **Download:** [the adapter on Hugging Face](https://huggingface.co/ShreyasKhandale/filinglens-risk-student-qwen3-1.7b), with a runnable example.
 - **Served build:** merged to BF16 and quantized to GPTQ-W4A16 (llm-compressor), 1,349,323,448 bytes of weights, on vLLM 0.34 (`bench/serving.csv`). On the test split it is not detectably different from BF16 (below).
 - **Licenses** of the teacher, the silver labeler (Granite 4.1 3B) and every other model and library: `docs/DATA.md`.
 

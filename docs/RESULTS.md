@@ -15,7 +15,7 @@ Every number below comes from a committed output file, listed next to it. Detail
 | Databricks Free Edition rerun | 2025q1–q4: identical rows and rows per fiscal year as the local run on the same zips; 123.0 s (serverless, Delta) vs 45.7 s (laptop, Iceberg) | `bench/fsds_to_delta_databricks.json`, `bench/fsds_to_iceberg_2025.json` |
 | dbt star schema | `fct_financials` 1,410,590 rows + 3 dimensions; 40 tests. `dbt build` on BigQuery: PASS=48, WARN=3, ERROR=0; marts identical to DuckDB | `bench/dbt_build_bigquery.json`, [dbt docs site](dbt/index.html) |
 | BigQuery (sandbox) + Terraform | Universe subset loaded (1,377,700,562 bytes, 13.8% of the 10 GB cap); datasets created by Terraform, state in HCP Terraform | `bench/bigquery_load.json`, `infra/terraform/gcp/evidence/` |
-| Hand-written SQL (Postgres 18) | 8 queries, each with EXPLAIN ANALYZE before/after one index: from ×2.99 to ×1873.18 | [sql/RESULTS.md](../sql/RESULTS.md), [sql/README.md](../sql/README.md) |
+| SQL (Postgres 18) | 8 queries, each with EXPLAIN ANALYZE before/after one index: from ×2.99 to ×1873.18 | [sql/RESULTS.md](../sql/RESULTS.md), [sql/README.md](../sql/README.md) |
 | Ratio features, three ways | 1M rows: pandas `apply` 16.65 s, NumPy 0.0327 s, Numba 0.0438 s; Numba fastest up to 100k rows; all three bit-for-bit equal | `bench/ratios.csv`, `bench/ratios.json` |
 | Dagster orchestration | Download → Spark → dbt assets; backfill of 2025q1–q4 succeeded, re-downloaded zips byte-identical to the originals, Spark rows identical | `bench/dagster_backfill.json`, [asset graph](img/dagster_asset_graph.png) |
 

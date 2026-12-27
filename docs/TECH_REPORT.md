@@ -8,7 +8,7 @@
 
 FilingLens reads the annual reports of 300 US companies, sorts their risk paragraphs into categories, and answers questions about them with links to the source. It was built by one person on one laptop with an 8 GB GPU, for $0 in services. This report describes the system and what was measured.
 
-The main results: a 1.7B model distilled from an 8B one reached a category macro-F1 of <!--n:student_test_f1-->0.7948<!--/n--> on the test set, up from <!--n:base_test_f1-->0.6525<!--/n--> with a prompt alone, and no difference from its teacher was detected. A reranker raised NDCG@10 from <!--n:ab_before-->0.4238<!--/n--> to <!--n:ab_after-->0.5125<!--/n-->. A crew of agents whose numbers are checked by code passed <!--n:crew_success-->21<!--/n--> of <!--n:crew_questions-->30<!--/n--> test questions, and all <!--n:figures_matched-->49<!--/n--> figures it stated were correct.
+The main results: a 1.7B model distilled from an 8B one reached a category macro-F1 of <!--n:student_test_f1-->0.7948<!--/n--> on the test set, up from <!--n:base_test_f1-->0.6525<!--/n--> with a prompt alone, and no difference from its teacher was detected. A reranker raised NDCG@10 from <!--n:ab_before-->0.4238<!--/n--> to <!--n:ab_after-->0.5125<!--/n-->. A crew of agents whose numbers are checked by code passed <!--n:crew_success-->21<!--/n--> of <!--n:crew_questions-->30<!--/n--> test questions, and all <!--n:figures_matched-->49<!--/n--> figures it stated matched our table. One of them was still wrong, because the table was; section 5.4 explains it.
 
 These scores have limits that matter. The labels were written by a model, the test sets are small, and a human agreed with the severity labels little better than chance. Section 6 says what the results do and do not show.
 
@@ -30,7 +30,7 @@ The project's contribution is not a new method. It is a complete system built fr
 |---|---|
 | Annual reports, fiscal years 2018 to 2025 | <!--n:tenk_filings-->2,258<!--/n--> filings of <!--n:export_companies-->300<!--/n--> companies |
 | Reported values from the SEC's Financial Statement Data Sets | <!--n:fsds_num_rows-->113,996,783<!--/n--> rows over <!--n:fsds_quarters-->35<!--/n--> quarters |
-| Risk paragraphs of at least 30 words | <!--n:corpus_paragraphs-->201,516<!--/n--> from <!--n:corpus_filings-->2,207<!--/n--> filings |
+| Risk paragraphs of at least 30 words | <!--n:corpus_paragraphs-->201,516<!--/n--> from <!--n:paragraph_filings-->2,198<!--/n--> filings of <!--n:paragraph_companies-->294<!--/n--> companies |
 | Search passages | <!--n:embed_rows-->203,200<!--/n--> |
 
 The companies are 50 from each of six sectors, taken roughly from the largest down. Downloads were limited to 8 requests a second; the SEC allows 10.

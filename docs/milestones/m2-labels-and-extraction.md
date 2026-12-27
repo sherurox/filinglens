@@ -17,7 +17,7 @@ A model can only be judged against labels. The plan was to label by hand; the la
 
 | Part | Result |
 |---|---|
-| Risk paragraphs | <!--n:corpus_paragraphs-->201,516<!--/n-->, from <!--n:corpus_filings-->2,207<!--/n--> of <!--n:corpus_all_filings-->2,258<!--/n--> filings |
+| Risk paragraphs | <!--n:corpus_paragraphs-->201,516<!--/n-->, from <!--n:paragraph_filings-->2,198<!--/n--> of <!--n:corpus_all_filings-->2,258<!--/n--> filings. A risk section was found in <!--n:corpus_filings-->2,207<!--/n-->, but some have no paragraph of at least 30 words |
 | Agreement between two labeling models, <!--n:kappa_models_pairs-->326<!--/n--> paragraphs (Cohen's kappa) | Category <!--n:kappa_models_category-->0.697<!--/n-->, first year <!--n:kappa_models_year-->0.781<!--/n-->, severity only <!--n:kappa_models_severity-->0.303<!--/n--> |
 | Prompt alone, category macro-F1 on <!--n:m2_test_rows-->65<!--/n--> test paragraphs | <!--n:m2_baseline_f1-->0.6295<!--/n--> (95% interval <!--n:m2_baseline_f1_low-->0.474<!--/n--> to <!--n:m2_baseline_f1_high-->0.712<!--/n-->): the score [M4](m4-fine-tuning.md) had to beat |
 | Company names matched to the right SEC number | <!--n:entity_cik_correct-->97<!--/n--> of 100 sampled matches |

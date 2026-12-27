@@ -1,5 +1,5 @@
 # Local services (all bound to 127.0.0.1):
-# - postgres: the hand-written SQL in sql/ (FL-M1 T11–T12); pgvector index for retrieval (FL-M3)
+# - postgres: the SQL in sql/ (FL-M1 T11–T12); pgvector index for retrieval (FL-M3)
 # - labelstudio: labeling the gold set (FL-M2 T4–T16)
 # - mlflow: experiment tracking + model registry (FL-M4)
 # - qdrant: vector store compared with pgvector and FAISS (FL-M3)

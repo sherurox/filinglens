@@ -1,4 +1,4 @@
-# Hand-written SQL on the marts (Postgres 18)
+# SQL on the marts (Postgres 18)
 
 Evidence for FL-M1 "Done when" D4: 8 queries over `marts.fct_financials` (1,410,590 rows) and the dimensions, each measured before and after one index change.
 

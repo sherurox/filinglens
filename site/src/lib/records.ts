@@ -42,7 +42,7 @@ export function readOrigins(text: string) {
   const table = text.split(/^\| File \| Origin .*$/m)[1];
   for (const line of table.split("\n").filter((l) => l.startsWith("|") && !/^\|[-| ]+$/.test(l))) {
     const origin = cells(line)[1] ?? "";
-    if (/hand-written|written by/i.test(origin)) count.hand += 1;
+    if (/^\**hand-written|, except .*hand-written/i.test(origin)) count.hand += 1;
     else if (/^AI-assisted/.test(origin)) count.ai += 1;
     else count.tool += 1;
   }

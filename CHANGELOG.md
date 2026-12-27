@@ -12,12 +12,20 @@ The program and the measurements are the same as in 1.1.1.
 
 - **A walkthrough video** of the whole project on the [demo page](docs/DEMO.md), with chapters, captions and its text.
 - **Moving previews in the README**, cut from the video.
+- **The trained model and the labeled risk paragraphs on Hugging Face**, with a runnable example. `scripts/huggingface/` holds the export script and the two pages.
 
 ### Changed
 
 - **A new README**: what the project is for, what it can do, the models, the tools for Claude, and a guide to the folders and documents. The long teardown table is folded.
 - The website and the main documents say "local machine" where they said "laptop".
 - The home page's title and description name the project and its author for search engines, and the footer says the project isn't connected to other products named FilingLens.
+
+### Fixed
+
+- The tech report's summary said that all figures the crew stated were correct. They matched our table, but one was wrong because the table was.
+- Three documents gave the number of reports with a risk section as the source of the risk paragraphs. Nine of those reports have no paragraph of at least 30 words, so the paragraphs come from fewer reports, and from one company fewer.
+- Several documents called the SQL queries hand-written. They are AI-assisted, as `PROVENANCE.md` has always said.
+- The "Who wrote what" picture on the website counted four entries as written by hand that AI wrote or helped to write.
 
 ## [1.1.1] - 2026-12-24
 

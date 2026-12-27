@@ -7,7 +7,7 @@ Download the filings, load 114 million reported numbers, and turn them into tabl
 - An `asyncio` client that downloads 10-K documents from SEC EDGAR and never goes over the request limit.
 - A Spark job that writes the SEC's Financial Statement Data Sets to Iceberg tables, partitioned by fiscal year.
 - A dbt star schema (one fact table, three dimensions), built on DuckDB and again on BigQuery.
-- Dagster to run the steps in order, eight hand-written SQL queries, and a benchmark of three ways to compute ratios.
+- Dagster to run the steps in order, eight SQL queries, and a benchmark of three ways to compute ratios.
 
 ## Why
 
@@ -64,7 +64,7 @@ cd dbt && uv run dbt build && cd ..                    # star schema on DuckDB
 uv run python -m filinglens.ingest.load_bigquery       # universe subset -> filinglens_raw
 cd dbt && uv run dbt build --target bigquery && uv run dbt docs generate --target bigquery --static && cd ..
 
-# Postgres + hand-written SQL
+# Postgres and the SQL queries
 docker compose up -d --wait
 uv run python -m filinglens.sql.load_postgres
 uv run python -m filinglens.sql.explain_bench

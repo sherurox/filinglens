@@ -279,6 +279,7 @@ The spec asks for a hand-labeled gold set, a re-label a week later (kappa) and 1
 - Command: `uv run python -m filinglens.extract.risk_corpus` (2026-11-17, 49.6 s, 8 workers). Stats: `bench/risk_corpus.json`.
 - 2,258 10-Ks: Item 1A found in 2,207 (2,177 by an "Item 1A" heading, 30 by a bare "Risk Factors" heading), 43 too short, 8 without a heading; 295 of 300 companies have at least one.
 - 201,516 paragraphs of at least 30 words (median 106 words, p95 271, max 835); from 21,504 (2018) to 27,833 (2024) per year.
+- **Download:** [on Hugging Face](https://huggingface.co/datasets/ShreyasKhandale/filinglens-10k-risk-paragraphs), with the category of every paragraph, the teacher's labels and the silver sets. `scripts/huggingface/hf_export.py` builds the files and stops if a count or a SHA-256 differs from the recorded one.
 - Known misses (LATER.md): annual-report layouts (GE, C, NEM, FDX before FY2021), Item 1A incorporated by reference from Exhibit 13 (BNY, USB, WFC), a 40-F filer (BNS).
 
 ### Silver risk-paragraph set: `gold/risk_paragraphs.{train,dev,test}.jsonl`

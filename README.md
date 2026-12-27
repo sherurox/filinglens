@@ -116,6 +116,8 @@ Everything heavy runs once, on one local machine with an 8 GB GPU. The public pa
 | bge-reranker-base | Reads the best 50 passages again | Local GPU | MIT |
 | Gemini 3.1 Flash-Lite | Writes the answers | Google's free plan | Hosted service |
 
+**Download from Hugging Face:** [the trained model](https://huggingface.co/ShreyasKhandale/filinglens-risk-student-qwen3-1.7b) and [the labeled risk paragraphs](https://huggingface.co/datasets/ShreyasKhandale/filinglens-10k-risk-paragraphs).
+
 What the trained model is for, and where it fails: [model card](docs/MODEL_CARD.md). Every other model and library: [data and licenses](docs/DATA.md).
 
 ### Built with
@@ -244,6 +246,7 @@ FilingLens is built and hosted for $0, on free plans and one free trial. Every r
 | GitHub release `v1.1.0` (the redesigned website, with the tech report as a PDF) | `gh release create` (FL-M10 T17) | Release assets on a public repository are free | Meant to stay. `gh release delete v1.1.0 --cleanup-tag --yes` |
 | GitHub release `v1.1.1` (corrected growth and margins, with the tech report as a PDF) | `gh release create` (FL-M10) | Release assets on a public repository are free | Meant to stay. `gh release delete v1.1.1 --cleanup-tag --yes` |
 | GitHub release `walkthrough-video` (the walkthrough video, 1080p, with captions) | `gh release create` (FL-M10 T14) | Release assets on a public repository are free | Meant to stay: every build of the site copies the video from it. `gh release delete walkthrough-video --cleanup-tag --yes`, and remove `site/scripts/get-video.mjs` from the build |
+| Hugging Face account `ShreyasKhandale`: model `filinglens-risk-student-qwen3-1.7b` and dataset `filinglens-10k-risk-paragraphs` | `python scripts/huggingface/hf_export.py`, then `hf upload` | Public repositories are free: no card, no paid plan | Meant to stay. `hf repos delete ShreyasKhandale/filinglens-risk-student-qwen3-1.7b`; `hf repos delete ShreyasKhandale/filinglens-10k-risk-paragraphs --repo-type dataset`; `hf auth logout` |
 | FL-M8 local files: DPO pairs and logs (`data/interim/dpo/`), DPO adapters including the two out-of-memory attempts (`data/interim/adapters/dpo-*`), the demo run folders and `/answer` counter (`data/interim/demo/`); MLflow experiment `fl-m8-dpo` in the local MLflow | `train.dpo_data`, `train.dpo`, `scripts/fl_m8_demo.sh` (FL-M8 T3, T8) | Local disk | `rm -rf data/interim/dpo data/interim/demo data/interim/adapters/dpo-*`; the MLflow row above |
 | jq 1.8.1 (system package) | `sudo apt-get install -y jq` (FL-M8 T2) | Local | `sudo apt-get remove -y jq` |
 | Local Jaeger (`compose.yaml`; traces in memory, gone when it stops) and its image `jaegertracing/jaeger:2.23.0` | `docker compose up -d jaeger` (FL-M7 T10) | Local | `docker compose rm -sf jaeger && docker image rm jaegertracing/jaeger:2.23.0` |
